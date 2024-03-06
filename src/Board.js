@@ -1,17 +1,19 @@
-class Board{
-    constructor(grid,josephGrid,dynamicCombatText,eventsPreparationGrid,commonDeck,retiredDeck,currentPlayer,turns){
-        this.grid                   = grid;
-        this.josephGrid             = josephGrid;
+import Grid from "./Grid";
+export default class Board{
+    constructor(grids,dynamicCombatText,currentPlayer,turns,img){
+        this.grids                   = grids;
         this.dynamicCombatText      = dynamicCombatText;
-        this.eventsPreparationGrid  = eventsPreparationGrid;
-        this.commonDeck             = commonDeck;
-        this.retiredDeck            = retiredDeck;
         this.currentPlayer          = currentPlayer;
         this.turns                  = turns;
+        this.img                    = img;
 
     }
 
     updateDynamicCombatText(){
         
+    }
+    static create(grids,dynamicCombatText,eventsPreparationGrid,currentPlayer,turns,img){
+        const grids = Grid.create();
+        return new Board(grids,dynamicCombatText,eventsPreparationGrid,currentPlayer,turns,img);
     }
 }

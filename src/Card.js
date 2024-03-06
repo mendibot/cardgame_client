@@ -1,4 +1,4 @@
-class Card{
+export default class Card{
     constructor(name,descriptionS,descriptionE,rarity,cellId,xSize,ySize){
         this.name               = name;
         this.descriptionS        = descriptionS;
