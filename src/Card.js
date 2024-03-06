@@ -1,7 +1,8 @@
 class Card{
-    constructor(name,description,rarity,cellId,xSize,ySize){
+    constructor(name,descriptionS,descriptionE,rarity,cellId,xSize,ySize){
         this.name               = name;
-        this.description        = description;
+        this.descriptionS        = descriptionS;
+        this.descriptionE        = descriptionE;
         this.rarity             = rarity;
         this.cellId             = cellId;
         this.xSize              = xSize;
