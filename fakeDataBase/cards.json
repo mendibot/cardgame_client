@@ -1,0 +1,74 @@
+[
+    {
+        "type": "event",
+        "name": "Flint",
+        "name_2": "Sukarri",
+        "description_en": "A card that you can use to create fire, but if there is no material to ignite, it woll not be of much use.",
+        "description_eu": "Sua sortzeko erabil dezakezun txartel bat, baina pizteko materialik ez badago, ez du askorako balio.",
+        "rarity": "common",
+        "effect": "burn"
+    },
+    {
+        "type": "event",
+        "name": "Alcohol Bottle",
+        "name_2": "Alkohol botila",
+        "description_en": "A bottle of alcohol from the tavern. You throw it at the opponent, dousing them with alcohol.",
+        "description_eu": "Alkohol botila bat tabernatik. Aurkariari botatzen diozu alkoholarekin.",
+        "rarity": "rare",
+        "effect": "oiled"
+    },
+    {
+        "type": "event",
+        "name": "Song",
+        "name_2": "Adventurer",
+        "description_en": "The tavern orchestra sings a song to support you in battle, boosting your morale and therefore increasing your attack and defense.",
+        "description_eu": "Tabernako orkestrak abesti bat abesten du borrokan laguntzeko, zure morala indartuz eta, beraz, zure erasoa eta defentsa areagotuz.",
+        "rarity": "epic"
+    },
+    {
+        "type": "event",
+        "name": "Joseph",
+        "name_2": "Adventurer",
+        "description_en": "affects ONLY those in play on the board (not those in hand). Good 70% and bad 30%. Effect changes depend of the character that use the card.",
+        "description_eu": "taula gainean jokatzen dutenei bakarrik eragiten die (ez eskuan daudenei). Onak % 70 eta txarrak % 30. Aldaketak txartelaren izaeraren araberakoak dira.",
+        "rarity": "joseph"
+    },
+    {
+        "type": "minion",
+        "name": "Waiter",
+        "name_2": "Adventurer",
+        "description_en": "Tavern waiter. He is quite angry about the chaos and will do anything to stop it.",
+        "description_eu": "Tabernako zerbitzaria. Haserre dago kaosagatik eta edozer egingo du hori eragozteko.",
+        "atk": 10,
+        "def": 4,
+        "ho": 11,
+        "rarity": "common"
+    },
+    {
+        "type": "minion",
+        "name": "Lumberjack",
+        "name_2": "Adventurer",
+        "description_en": "A lumberjack from distant lands. What could he be doing in a place like this?",
+        "description_eu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean?",
+        "description_en_2": "If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
+        "description_eu_2": "Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
+        "atk": 12,
+        "def": 5,
+        "ho": 10,
+        "rarity": "rare"
+    },
+    {
+        "type": "minion",
+        "name": "Adventurer",
+        "name_2": "Adventurer",
+        "description_en": "Coming from the Far Far territory and with an experience of thousand of combatts.",
+        "description_eu": "Urrutiko lurraldetik etorria eta milaka borrokalariren esperientziarekin.",
+        "description_en_2": "Reduces the loss of durability of equipped weapons by 50% due to his combat prowess, and if the equipped weapon is the sword, +1 to his total attack.",
+        "description_eu_2": "Arma ekipatuen iraunkortasun galera % 50 murrizten du bere borrokagatik, eta arma hornitua ezpata bada, +1 bere eraso guztiarengatik.",
+        "atk": 13,
+        "def": 6,
+        "ho": 12,
+        "rarity": "epic"
+    }
+
+]
