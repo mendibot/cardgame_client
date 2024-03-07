@@ -38,4 +38,20 @@ export default class Grid{
         
         return new Grid([arraycells,eventcells,array3cells,josephGrid]);
     }
+
+    render(){
+        for(let i = 0;i <arraycells.lenght;i++){
+            for(let j = 0;j<arraycells[0].lenght;i++){
+                const x1 = arraycells[i][j].xPos;
+                const y1 = arraycells[i][j].yPos;
+                const w1 = arraycells[i][j].xSize;
+                const h1 = arraycells[i][j].ySize;
+
+                globals.ctx.fillStyle = "blue";
+                globals.ctx.fillRect(x1, y1, w1, h1);
+            }
+             
+
+        }
+    }
 }
