@@ -26,49 +26,37 @@
         "rarity": "epic"
     },
     {
-        "type": "event",
+        "category": "event",
         "name": "Joseph",
+        "quantity": 1,
+        "type": null,
+        "rarity": "rare",
         "name_2": "Adventurer",
         "description_en": "affects ONLY those in play on the board (not those in hand). Good 70% and bad 30%. Effect changes depend of the character that use the card.",
-        "description_eu": "taula gainean jokatzen dutenei bakarrik eragiten die (ez eskuan daudenei). Onak % 70 eta txarrak % 30. Aldaketak txartelaren izaeraren araberakoak dira.",
-        "rarity": "joseph"
+        "description_eu": "taula gainean jokatzen dutenei bakarrik eragiten die (ez eskuan daudenei). Onak % 70 eta txarrak % 30. Aldaketak txartelaren izaeraren araberakoak dira."
     },
     {
-        "type": "minion",
-        "name": "Waiter",
-        "name_2": "Adventurer",
-        "description_en": "Tavern waiter. He is quite angry about the chaos and will do anything to stop it.",
-        "description_eu": "Tabernako zerbitzaria. Haserre dago kaosagatik eta edozer egingo du hori eragozteko.",
-        "atk": 10,
-        "def": 4,
-        "ho": 11,
-        "rarity": "common"
-    },
-    {
-        "type": "minion",
+        "category": "minion",
+        "quantity": 1,
+        "type": null,
+        "rarity": "rare",
         "name": "Lumberjack",
-        "name_2": "Adventurer",
-        "description_en": "A lumberjack from distant lands. What could he be doing in a place like this?",
-        "description_eu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean?",
-        "description_en_2": "If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
-        "description_eu_2": "Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
-        "atk": 12,
-        "def": 5,
-        "ho": 10,
-        "rarity": "rare"
-    },
-    {
-        "type": "minion",
-        "name": "Adventurer",
-        "name_2": "Adventurer",
-        "description_en": "Coming from the Far Far territory and with an experience of thousand of combatts.",
-        "description_eu": "Urrutiko lurraldetik etorria eta milaka borrokalariren esperientziarekin.",
-        "description_en_2": "Reduces the loss of durability of equipped weapons by 50% due to his combat prowess, and if the equipped weapon is the sword, +1 to his total attack.",
-        "description_eu_2": "Arma ekipatuen iraunkortasun galera % 50 murrizten du bere borrokagatik, eta arma hornitua ezpata bada, +1 bere eraso guztiarengatik.",
-        "atk": 13,
-        "def": 6,
-        "ho": 12,
-        "rarity": "epic"
+        "name_2": "",
+        "description_en": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
+        "description_eu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
+            "atk": 12,
+            "def": 5,
+            "hp": 10 
     }
-
 ]
+
+
+insert into cards (category, quantity, type, rarity, name_en, name_eu, description_en, description_eu) values ('minion', 4, null, 'rare', 'Lumberjack', 'Adventurer',
+'A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.',
+'Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.');
+
+insert into attributes (name_en, name_eu, description_en, description_eu) values ('atk', 'min', 'It is the statistic that determines the damage.', 'Kaltea zehazten duen estatistika da.');
+insert into attributes (name_en, name_eu, description_en, description_eu) values ('def', 'def', 'It is the statistic that determines how much damage you receive.', 'Zenbat kalte jasotzen duen zehazten duen estatistika da.');
+insert into attributes (name_en, name_eu, description_en, description_eu) values ('hp', 'biz', 'It is the amount of life you have.', 'Zenbat bizitza duzun esaten duen estatistika da.');
+insert into attributes (name_en, name_eu, description_en, description_eu) values ('blk', 'blk', 'It is the amount of damage the weapon blocked.', 'Armak blokeatze duen kaltea da.');
+insert into attributes (name_en, name_eu, description_en, description_eu) values ('dur', 'iraun', 'It is the statistic that determines the damage.', 'Kaltea zehazten duen estatistika da.');
