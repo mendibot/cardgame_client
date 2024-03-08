@@ -10,7 +10,7 @@ export default class Cell{
 
     }
 
-    static create(id,state,xPos,yPos){
-        return new Cell(id,state,xPos,yPos);
+    static create(id,state,xPos,yPos,xSize,ySize){
+        return new Cell(id,state,xPos,yPos,xSize,ySize);
     }
 }
