@@ -8,25 +8,66 @@ constructor (cardData)
     this.cardData = cardData;
 }
 
-createCard ()
+createCard (idCard)
 {
+    let card;
     let cardId;
     let nameEn;
     let nameEu;
     let category;
     let cardDescriptionEn;
-    let cardDEscriptionEu;
+    let cardDescriptionEu;
     let rarity;
     let type;
+    let attributes = [];
 
 
 
-    for (let i = 0; i < this.CardData.length; ++i)
+    for (let i = 0; i < this.cardData.length; ++i)
     {
-        if (category === this.weaponData[i].category)
+        if (cardId === this.cardData[i])
         {
-            cardId;
+            category = this.cardData[i].category
+        
+            switch(category)
+            {
+                case "minion":
+
+                cardId = cardData[i].cardId;
+                nameEn = cardData[i].nameEn;
+                nameEu = cardData[i].nameEu;
+                cardDescriptionEn = cardData[i].cardDescriptionEn;
+                cardDescriptionEu = cardData[i].cardDescriptionEu;
+                rarity = cardData[i].rarity;
+                type = cardData[i].type;
+                attributes = cardData[i].attributes;
+
+                card = new Minion (cardId, nameEn, nameEu, cardDescriptionEn, cardDescriptionEu, rarity, type, attack, defend,);
+                break;
+
+
+
+                case "event":
+
+                cardId = cardData[i].cardId;
+                nameEn = cardData[i].nameEn;
+                nameEu = cardData[i].nameEu;
+                cardDescriptionEn = cardData[i].cardDescriptionEn;
+                cardDescriptionEu = cardData[i].cardDescriptionEu;
+                rarity = cardData[i].rarity;
+                type = cardData[i].type;
+                attributes = cardData[i].attributes;
+
+                card = new Event (cardId, nameEn, nameEu, cardDescriptionEn, cardDescriptionEu, rarity, type);
+                break;
+                
+
+            }
+
         }
+        
+
+        return card; 
     }
     
 }
