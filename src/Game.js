@@ -85,26 +85,9 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                console.log(this.board.grids.Grid.length - 1);
-                for(let i = 0;i < this.board.grids.Grid[0].length ;i++){
-                    for(let j = 0;j < this.board.grids.Grid[0][0].length ;j++){
-                        console.log(this.board.grids.Grid[0][i][j].length);
-                        for(let u = 0;u < 1;u++){
-                            console.log("i " + i +"j "+ j);
-                            
-                           
-                            const x1 = this.board.grids.Grid[u][i][j].xPos;
-                            const y1 = this.board.grids.Grid[u][i][j].yPos;
-                            const w1 = this.board.grids.Grid[u][i][j].xSize;
-                            const h1 = this.board.grids.Grid[u][i][j].ySize;
-            
-                            globals.ctx.fillStyle = "blue";
-                            globals.ctx.fillRect(x1, y1, w1, h1);
-                        }
-
-                    }
-                }
-              console.log("playing");
+               
+                this.drawgrids()
+             
                 break;
     
             case State.NEWGAME:
@@ -133,11 +116,32 @@ export default class Game {
 
     gamerender(){
 
-        drawcards();
+        
     }
 
-    drawcards(){
+    drawgrids(){
+        for(let i = 0;i < this.board.grids.Grid.length ;i++){
+            this.drawgrid(this.board.grids.Grid[i])
+        }
+    }
+
+    drawgrid(grid){
+        for(let j = 0;j < grid.length ;j++){
+            
+            for(let u = 0;u < grid[0].length;u++){
+                //console.log("i " + i +"j "+ j);
                 
+                console.log(grid[j][u]);
+                const x1 = grid[j][u].xPos;
+                const y1 = grid[j][u].yPos;
+                const w1 = grid[j][u].xSize;
+                const h1 = grid[j][u].ySize;
+
+                globals.ctx.fillStyle = "blue";
+                globals.ctx.fillRect(x1, y1, w1, h1);
+            }
+
+        }         
 
 
     }

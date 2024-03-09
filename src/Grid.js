@@ -22,25 +22,43 @@ export default class Grid{
                 id++;
             }
         }
+
+        let array3cells= [];
+    for(let i = 0;i< 1;i++){
+        array3cells[i] = []; // Initialize as empty array
+        for(let j = 0; j < 3;j++){
+            array3cells[i][j] = Cell.create(id,false,(j + 8.85)*400,4050,280,390);
+            id++;
+        }
+    } 
+
+
+        
       
 
-        // let eventcells= [[]]; 
-        // for(let i = 0;i < 2;i++){
-        //     for(let j = 0; j < 2;j++){
-        //         eventcells[i][j] = Cell.create(id,false,(i + 60)*10,j*10,30,30);
-        //         id++;
-        //     }
-        // }
+        let eventcells= []; 
+        for(let i = 0;i < 2;i++){
+            eventcells[i] = []; // Initialize as empty array
+            for(let j = 0; j < 2;j++){
+                eventcells[i][j] = Cell.create(id,false,(i + 2)*480,(j + 5.2)*580,380,510);
+                id++;
+            }
+        }
 
-    //     let array3cells= []; 
-    //    for(let j = 0; j < 3;j++){
-    //             array3cells[i] = Cell.create(id,false,(i + 60)*10,j*10,30,30);
-    //             id++;
-    //         }
+        let eventcells2= []; 
+        for(let i = 0;i < 2;i++){
+            eventcells2[i] = []; // Initialize as empty array
+            for(let j = 0; j < 2;j++){
+                eventcells2[i][j] = Cell.create(id,false,(i + 13.2)*480,(j + 5.2)*580,380,510);
+                id++;
+            }
+        }
+
+
 
     //     let josephGrid = Cell.create(id,false,20,20,30,30);
         
-        return new Grid([arraycells]);
+        return new Grid([arraycells,array3cells,eventcells,eventcells2]);
     }
 
 
