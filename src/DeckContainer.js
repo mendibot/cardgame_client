@@ -1,29 +1,41 @@
+import Deck from "./Deck.js";
 
-
-
-createDecks (CardData)
+export default class DeckContainer 
 {
-    for (let i = 0 ; i < deckGeneral.length; i++)
+
+    //constructor (cardData)
+    //{
+        //this.cardData = cardData;
+    //}
+
+    createDecks (cardData)
     {
-        category = deckGeneral[i].category;
-        card = deckGeneral[i];
+        const deckGeneral = Deck.createGeneralDeck(cardData);
 
-        switch(category)
-    {
-        case "minion":
-            deckMinion.push(card)
-            break;
+        for (let i = 0 ; i < deckGeneral.length; i++)
+        {
+            category = deckGeneral[i].category;
+            card = deckGeneral[i];
 
-        case "events":
-            deckEvents.push(card)
-            break
+            switch(category)
+        {
+            case "minion":
+                deckMinion.push(card)
+                break;
 
+            case "events":
+                deckEvents.push(card)
+                break
+
+        }
+
+        }
+
+        ///return arrayDecks
+        
     }
 
-    }
-    
 }
-
 
 
 //////////luego coge random deckMInion y deckEvent y repartelo en plan random

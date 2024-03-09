@@ -1,15 +1,16 @@
 import Card from "./Card";
 
-class Weapon extends Card {
-    constructor(name, description, rarity, cellID, xSize, ySize, attack, block, durability, blunt, effects, quantity, coolDown) {
-        super(name, description, rarity, cellID, xSize, ySize);
+export default class Weapon extends Card {
+    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity, type, attack, block, durability, turnForUse, amount) { //blunt, effects, coolDown) { 
+        super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity);
+        this.type = type; ///type solo en weapons //rarity there is not in character
         this.attack = attack;
         this.block = block;
         this.durability = durability;
-        this.blunt = blunt;
-        this.effects = effects;
-        this.quantity = quantity;
-        this.coolDown = coolDown;
+        this.turnForUse = turnForUse;
+        this.amount = amount;
+        this.blunt;
+
     }
 
     getWeaponLife() {

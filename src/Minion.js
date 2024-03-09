@@ -1,12 +1,16 @@
 import Card from "./Card";
 
-class Minion extends Card {
-    constructor(name, description, rarity, cellID, xSize, ySize, life, attack, passive, weapon) {
-        super(name, description, rarity, cellID, xSize, ySize);
-        this.life = life;
+export default class Minion extends Card {
+    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity, attack, defend, hp) {
+        super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu);
+
+        this.rarity = rarity;
+        this.type = type;
         this.attack = attack;
-        this.passive = passive;
-        this.weapon = weapon;
+        this.defend = defend;
+        this.hp = hp;
+        this.passive;
+        this.weapon;
     }
 
     getMinionLife() {

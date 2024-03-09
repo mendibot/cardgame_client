@@ -1,18 +1,29 @@
 import CardFactory from "./CardFactory";
 
-let card;
-let generalDeck = [];
+export default class Deck {
 
-createGeneralDeck(CardData) //creara el mazo general con todas las cartas
-{
-    const factory = new CardFactory(cardData);
-    let idCard = 0;
+    //constructor (cardData)
+    //{
+        //this.cardData = cardData;
+    //}
+    
 
-    for (let i = 1; i < CardData.length; i++)
+    createGeneralDeck(cardData) //creara el mazo general con todas las cartas
     {
-        card = factory.createCard(idCard);
-        generalDeck.push(card);
-    }
+        let card;
+        const generalDeck = [];
 
-    return generalDeck;
+        const factory = new CardFactory(cardData);
+        let cardId= 0;
+
+        for (let i = 1; i < this.cardData.length; i++)
+        {
+            cardId ++; //saca todos los Id con el length del array del database
+
+            card = factory.createCard(cardId);
+            generalDeck.push(card);
+        }
+
+        return generalDeck;
+    }
 }

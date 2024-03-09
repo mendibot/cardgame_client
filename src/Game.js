@@ -9,9 +9,8 @@ class Game {
 
     initGame(){
 
-        let decksArray = [];
-
-        decksArray = DeckContainer.create(cardData);
+        
+        const decksArray = DeckContainer.create(cardData); ///array de objetos decks y cardData es el JSON
 
     }
     updateGame(){
