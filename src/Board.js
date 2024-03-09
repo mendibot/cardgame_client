@@ -1,19 +1,23 @@
-import Grid from "./Grid";
+import Grid from "./Grid.js";
 export default class Board{
     constructor(grids,dynamicCombatText,currentPlayer,turns,img){
-        this.grids                   = grids;
+        this.grids                  = grids;
         this.dynamicCombatText      = dynamicCombatText;
         this.currentPlayer          = currentPlayer;
         this.turns                  = turns;
-        this.img                    = img;
+        // this.img                    = img;
 
     }
 
     updateDynamicCombatText(){
         
     }
-    static create(grids,dynamicCombatText,eventsPreparationGrid,currentPlayer,turns,img){
+    static create(){
         const grids = Grid.create();
-        return new Board(grids,dynamicCombatText,eventsPreparationGrid,currentPlayer,turns,img);
+        const dynamicCombatText = "aaa";
+        const currentPlayer = 0;
+        const turns = 4;
+
+        return new Board(grids,dynamicCombatText,currentPlayer,turns);
     }
 }
