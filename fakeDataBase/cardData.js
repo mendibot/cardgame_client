@@ -113,7 +113,7 @@ const jsonData = `
         "dur": 2
       },
       {
-        "turns for use": 1
+        "turns_for_use": 1
       },
       {
         "amount": 4

@@ -92,7 +92,7 @@ export default class CardFactory {
                     attack = attributes[0].atk;
                     block = attributes[1].blk;
                     durability = attributes[2].dur;
-                    turnForUse = attributes[3].turns;
+                    turnForUse = attributes[3].turns_for_use;
                     amount = attributes[4].amount;
                     
                     card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, type, attack, block, durability, turnForUse, amount)
