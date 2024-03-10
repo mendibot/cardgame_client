@@ -1,9 +1,10 @@
-import Card from "./Card";
+import Card from "./Card.js";
 
 export default class Weapon extends Card {
     constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity, type, attack, block, durability, turnForUse, amount) { //blunt, effects, coolDown) { 
         super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity);
         this.type = type; ///type solo en weapons //rarity there is not in character
+        this.rarity = rarity;
         this.attack = attack;
         this.block = block;
         this.durability = durability;

@@ -8,13 +8,20 @@ export default class DeckContainer
         //this.cardData = cardData;
     //}
 
-    createDecks (cardData)
+    static createDecks (cardData) ////la funcion splice cuando se utiliza???? y STATIC porque no hay objetos creados de antes
     {
-        const deckGeneral = Deck.createGeneralDeck(cardData);
+        let arrayDecks = []; //array de objetos decks y no puede ser CONST !!!!!!
+        const deckMinion = [];
+        const deckEvents = [];
+        const deckCharacter = [];
+        //const deckCommon = []
+        let category;
+        let card;
+        const deckGeneral = Deck.createGeneralDeck(cardData); //crea la baraja general 
 
-        for (let i = 0 ; i < deckGeneral.length; i++)
+        for (let i = 0 ; i < deckGeneral.length; i++) //reparte la baraja general en diferentes decks segun category y demás
         {
-            category = deckGeneral[i].category;
+            category = deckGeneral[i].category; //coge cada carta de la baraja general y metelo en la baraja correspondiente
             card = deckGeneral[i];
 
             switch(category)
@@ -23,15 +30,29 @@ export default class DeckContainer
                 deckMinion.push(card)
                 break;
 
-            case "events":
+            case "event":
                 deckEvents.push(card)
-                break
+                break;
+
+            case "weapon":
+                deckEvents.push(card);
+                break;
+
+            case "character":
+                deckCharacter.push(card);
+                break;
+
+            case "joseph":
+                deckEvents.push(card);
+                break;
 
         }
 
         }
 
-        ///return arrayDecks
+        arrayDecks = [deckMinion, deckEvents, deckCharacter];
+
+        return arrayDecks;
         
     }
 
@@ -40,4 +61,4 @@ export default class DeckContainer
 
 //////////luego coge random deckMInion y deckEvent y repartelo en plan random
 
-///en game vamos a tener un array de decks (cardHand 1, cardHand 2, deckCommon, deckDismissed vacio)
+///en game vamos a tener un array de decks (cardHand 1, cardHand 2, deckCommon, deckDismissed vacio)  

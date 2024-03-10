@@ -1,24 +1,17 @@
-<<<<<<< HEAD
-import DeckContainer from "./DeckContainer.js";
-
-
-
-class Game {
-    constructor(currentTurn){
-=======
 import { State } from "./Constants.js";
 import globals from "./globals.js";
 import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler } from "./events.js";
 import Board from "./Board.js";
+import { cardData } from "../fakeDataBase/cardData.js";
+import DeckContainer from "./DeckContainer.js";
 
 export default class Game {
     constructor(currentTurn,canvas,context){
->>>>>>> Develop
         this.currentTurn = currentTurn;
         this.canvas      = canvas;
         this.context     = context;
         this.board       = {};
-        this.deck        = null;
+        this.decksArray  = [];
     
     }
 
@@ -28,19 +21,14 @@ export default class Game {
 
     initGame(){
 
-<<<<<<< HEAD
-        
-        const decksArray = DeckContainer.create(cardData); ///array de objetos decks y cardData es el JSON
-
-=======
         globals.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
         globals.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
         globals.canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
 
         
         this.board = Board.create()
+        this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
        
->>>>>>> Develop
     }
     updateGame(){
         switch(globals.gameState){
