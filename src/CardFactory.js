@@ -24,7 +24,6 @@ export default class CardFactory {
         let rarity;
         let type;
         let attributes = [];
-        let life;
         let attack;
         let defense;
         let hp;
@@ -47,17 +46,17 @@ export default class CardFactory {
                 {
                     case "minion":
 
-                    cardId = cardData[i].cardId;
-                    nameEn = cardData[i].nameEn;
-                    nameEu = cardData[i].nameEu;
-                    cardDescriptionEn = cardData[i].cardDescriptionEn;
-                    cardDescriptionEu = cardData[i].cardDescriptionEu;
-                    rarity = cardData[i].rarity;
-                    type = cardData[i].type;
-                    attributes = cardData[i].attributes;
-                    life = attributes[1];
-                    attack = attributes[2];
-                    passive = attributes[3];
+                    cardId = this.cardData[i].cardId;
+                    nameEn = this.cardData[i].nameEn;
+                    nameEu = this.cardData[i].nameEu;
+                    cardDescriptionEn = this.cardData[i].cardDescriptionEn;
+                    cardDescriptionEu = this.cardData[i].cardDescriptionEu;
+                    rarity = this.cardData[i].rarity;
+                    type = this.cardData[i].type;
+                    attributes = this.cardData[i].attributes;
+                    attack = attributes[1];
+                    defense = attributes[2];
+                    hp = attributes[3];
                     
 
                     card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, attack, defense, hp);
@@ -67,14 +66,12 @@ export default class CardFactory {
 
                     case "event":
 
-                    cardId = cardData[i].cardId;
-                    nameEn = cardData[i].nameEn;
-                    nameEu = cardData[i].nameEu;
-                    cardDescriptionEn = cardData[i].cardDescriptionEn;
-                    cardDescriptionEu = cardData[i].cardDescriptionEu;
-                    rarity = cardData[i].rarity;
-                    type = cardData[i].type;
-                    attributes = cardData[i].attributes;
+                    cardId = this.cardData[i].cardId;
+                    nameEn = this.cardData[i].nameEn;
+                    nameEu = this.cardData[i].nameEu;
+                    cardDescriptionEn = this.cardData[i].cardDescriptionEn;
+                    cardDescriptionEu = this.cardData[i].cardDescriptionEu;
+                    rarity = this.cardData[i].rarity;
 
                     card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity);
                     break;
@@ -83,14 +80,19 @@ export default class CardFactory {
 
                     case "weapon":
 
-                    cardId = cardData[i].cardId;
-                    nameEn = cardData[i].nameEn;
-                    nameEu = cardData[i].nameEu;
-                    cardDescriptionEn = cardData[i].cardDescriptionEn;
-                    cardDescriptionEu = cardData[i].cardDescriptionEu;
-                    rarity = cardData[i].rarity;
-                    type = cardData[i].type;
-                    attributes = cardData[i].attributes;
+                    cardId = this.cardData[i].cardId;
+                    nameEn = this.cardData[i].nameEn;
+                    nameEu = this.cardData[i].nameEu;
+                    cardDescriptionEn = this.cardData[i].cardDescriptionEn;
+                    cardDescriptionEu = this.cardData[i].cardDescriptionEu;
+                    rarity = this.cardData[i].rarity;
+                    type = this.cardData[i].type;
+                    attributes = this.cardData[i].attributes;
+                    attack = attributes[1];
+                    block = attributes[2];
+                    durability = attributes[3];
+                    turnForUse = attributes[4];
+                    amount = attributes[5];
                     
                     card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, type, attack, block, durability, turnForUse, amount)
                     break;
@@ -99,11 +101,11 @@ export default class CardFactory {
 
                     case "joseph":
 
-                    cardId = cardData[i].cardId;
-                    nameEn = cardData[i].nameEn;
-                    nameEu = cardData[i].nameEu;
-                    cardDescriptionEn = cardData[i].cardDescriptionEn;
-                    cardDescriptionEu = cardData[i].cardDescriptionEu;
+                    cardId = this.cardData[i].cardId;
+                    nameEn = this.cardData[i].nameEn;
+                    nameEu = this.cardData[i].nameEu;
+                    cardDescriptionEn = this.cardData[i].cardDescriptionEn;
+                    cardDescriptionEu = this.cardData[i].cardDescriptionEu;
 
                     card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu);
                     break;
@@ -112,11 +114,11 @@ export default class CardFactory {
 
                     case "character":
 
-                    cardId = cardData[i].cardId;
-                    nameEn = cardData[i].nameEn;
-                    nameEu = cardData[i].nameEu;
-                    cardDescriptionEn = cardData[i].cardDescriptionEn;
-                    cardDescriptionEu = cardData[i].cardDescriptionEu;
+                    cardId = this.cardData[i].cardId;
+                    nameEn = this.cardData[i].nameEn;
+                    nameEu = this.cardData[i].nameEu;
+                    cardDescriptionEn = this.cardData[i].cardDescriptionEn;
+                    cardDescriptionEu = this.cardData[i].cardDescriptionEu;
 
                     card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu);
                     break;

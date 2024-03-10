@@ -5,7 +5,6 @@ export default class Minion extends Card {
         super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu);
 
         this.rarity = rarity;
-        this.type = type;
         this.attack = attack;
         this.defend = defend;
         this.hp = hp;
