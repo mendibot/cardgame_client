@@ -1,4 +1,4 @@
-import Card from "./Card";
+import Card from "./Card.js";
 
 export default class Weapon extends Card {
     constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity, type, attack, block, durability, turnForUse, amount) { //blunt, effects, coolDown) { 

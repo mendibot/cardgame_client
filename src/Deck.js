@@ -1,4 +1,4 @@
-import CardFactory from "./CardFactory";
+import CardFactory from "./CardFactory.js";
 
 export default class Deck {
 
@@ -8,7 +8,7 @@ export default class Deck {
     //}
     
 
-    createGeneralDeck(cardData) //creara el mazo general con todas las cartas
+    static createGeneralDeck(cardData) //creara el mazo general con todas las cartas y STATIC no hay objetos creados de antes (se hace dentro de la funcion pero es local function)
     {
         let card;
         const generalDeck = [];
@@ -16,7 +16,7 @@ export default class Deck {
         const factory = new CardFactory(cardData);
         let cardId= 0;
 
-        for (let i = 1; i < this.cardData.length; i++)
+        for (let i = 1; i <= cardData.length; i++)
         {
             cardId ++; //saca todos los Id con el length del array del database
 
@@ -25,5 +25,6 @@ export default class Deck {
         }
 
         return generalDeck;
+        
     }
 }

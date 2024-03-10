@@ -8,13 +8,15 @@ export default class DeckContainer
         //this.cardData = cardData;
     //}
 
-    createDecks (cardData) ////la funcion splice cuando se utiliza????
+    static createDecks (cardData) ////la funcion splice cuando se utiliza???? y STATIC porque no hay objetos creados de antes
     {
-        const arrayDecks = []; //array de objetos decks
+        let arrayDecks = []; //array de objetos decks y no puede ser CONST !!!!!!
         const deckMinion = [];
         const deckEvents = [];
         const deckCharacter = [];
         //const deckCommon = []
+        let category;
+        let card;
         const deckGeneral = Deck.createGeneralDeck(cardData); //crea la baraja general 
 
         for (let i = 0 ; i < deckGeneral.length; i++) //reparte la baraja general en diferentes decks segun category y demás
@@ -28,7 +30,7 @@ export default class DeckContainer
                 deckMinion.push(card)
                 break;
 
-            case "events":
+            case "event":
                 deckEvents.push(card)
                 break;
 
