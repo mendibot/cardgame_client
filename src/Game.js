@@ -28,6 +28,7 @@ export default class Game {
         
         this.board = Board.create()
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
+        //console.log("deck:" + this.decksArray[0][0].nameEu);
        
     }
     updateGame(){
@@ -112,15 +113,9 @@ export default class Game {
                 console.error("Error: Game State invalid");
         }
 
-        
-    
 
     }
 
-    gamerender(){
-
-        
-    }
 
     drawgrids(){
         for(let i = 0;i < this.board.grids.Grid.length ;i++){
@@ -134,7 +129,7 @@ export default class Game {
             for(let u = 0;u < grid[0].length;u++){
                 //console.log("i " + i +"j "+ j);
                 
-                console.log(grid[j][u]);
+                // console.log(grid[j][u]);
                 const x1 = grid[j][u].xPos;
                 const y1 = grid[j][u].yPos;
                 const w1 = grid[j][u].xSize;

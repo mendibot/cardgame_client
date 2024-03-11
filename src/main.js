@@ -1,7 +1,7 @@
 import globals from "./globals.js";
 import Game from "./Game.js";
 import { State } from "./Constants.js";
-window.onload = init;
+window.onload = btn();
 
 function init(){
     console.log("init");
@@ -25,8 +25,25 @@ function initHTMLelements(){
     globals.ctx.imageSmoothingEnabled = false;
 
 
-    
+}
 
+function btn(){
+    document.addEventListener("DOMContentLoaded", function() {
+        // Obtener referencias a los elementos HTML
+        const canvasDiv = document.getElementById("gameScreen");
+        const btnDiv = document.getElementById("btn");
+        const toggleButton = document.getElementById("toggleButton");
+
+        // Agregar evento de clic al botón
+        toggleButton.addEventListener("click", function() {
+            // Ocultar el div del botón
+            btnDiv.style.display = "none";
+            // Mostrar el div del canvas
+            canvasDiv.style.display = "block";
+            init();
+
+        });
+    });
 }
 
 function gameLoop(timeStamp,play){

@@ -18,6 +18,7 @@ export default class DeckContainer
         let category;
         let card;
         const deckGeneral = Deck.createGeneralDeck(cardData); //crea la baraja general 
+        
 
         for (let i = 0 ; i < deckGeneral.length; i++) //reparte la baraja general en diferentes decks segun category y demás
         {
@@ -51,7 +52,7 @@ export default class DeckContainer
         }
 
         arrayDecks = [deckMinion, deckEvents, deckCharacter];
-
+        
         return arrayDecks;
         
     }
