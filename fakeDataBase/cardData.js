@@ -66,8 +66,7 @@ const jsonData = `
       {
         "hp": 10
       }
-    ],
-    "
+    ]
   },
   {
     "cardsid": 5,
