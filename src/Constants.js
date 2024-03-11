@@ -16,11 +16,15 @@ export const State = {
 };
 
 export const Grids = {
-    BATTLE_GRID1: 1,
-    BATTLE_GRID2: 2,
-    HAND1_GRID:   3,
-    HAND2_GRID:   4,
-    EVENT_GRID:   5,
-    
-
+    BATTLE_GRID1:   1,
+    BATTLE_GRID2:   2,
+    HAND1_GRID:     3,
+    HAND2_GRID:     4,
+    EVENT_GRID1:    5,
+    EVENT_GRID2:    6,
+    JOSEPH_GRID:    7,
+    MINION_GRID1:   8,
+    MINION_GRID2:   9,
+    PLAYER_GRID1:   10,
+    PLAYER_GRID2:   11,
 }
