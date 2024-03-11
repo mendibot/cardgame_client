@@ -11,6 +11,7 @@ export default class Grid{
         
     }
     static create(){
+        
         let arraycells= []; 
         let id = 0;
         for(let i = 0;i < 3;i++){

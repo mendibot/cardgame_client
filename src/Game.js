@@ -95,7 +95,7 @@ export default class Game {
             case State.PLAYING:
                
                 //this.drawgrids()
-                this.renderCard();
+                this.renderCardsAllGrids();
                 break;
     
             default:
@@ -132,9 +132,30 @@ export default class Game {
 
 
     }
-    renderCard(){
-        let card = this.decksArray[0][0]; 
-        let cell = this.board.grids.Grid[0][0][0];
+    renderCardsAllGrids(){
+        for(let i = 0;i < this.board.grids.Grid.length ;i++){
+            this.RenderCardsGrid(this.board.grids.Grid[i])
+        }
+    }
+    RenderCardsGrid(grid){
+        for(let j = 0;j < grid.length ;j++){
+            
+            for(let u = 0;u < grid[0].length;u++){
+                console.log(grid[j][u]);
+               this.renderCard(grid[j][u]);
+
+               
+            }
+
+        }         
+    }
+    renderCard(cell){
+
+         
+        // cell = this.board.grids.Grid[0][0][2];
+       cell.card = this.decksArray[0][0];
+      // console.log(cell);
+        let card = cell.card;
         let offset = 30;
 
         this.board.grids.Grid[0][0][0].card = card;
@@ -144,7 +165,6 @@ export default class Game {
         card.yPos  = cell.yPos;
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
-        card.rarity = "epic";
         let border = this.drawCardBorder(card.rarity);
        console.log(border);
             
