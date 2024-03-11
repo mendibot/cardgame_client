@@ -32,6 +32,7 @@ export default class CardFactory {
         let durability;
         let turnForUse;
         let amount;
+        let smallImg;
 
 
 
@@ -58,6 +59,8 @@ export default class CardFactory {
                     attack = attributes[0].atk;
                     defense = attributes[1].def;
                     hp = attributes[2].hp;
+                    //smallImg = this.cardData.smallImg;
+
                     
 
                     card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, attack, defense, hp);
@@ -136,6 +139,8 @@ export default class CardFactory {
 
         
     }
+
+
 
 }
 

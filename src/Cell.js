@@ -1,7 +1,7 @@
 export default class Cell{
-    constructor(id,state,xPos,yPos,xSize,ySize){
+    constructor(id,card,xPos,yPos,xSize,ySize){
 
-        this.state  = state;
+        this.card   = card;
         this.id     = id;
         this.xPos   = xPos;
         this.yPos   = yPos;
@@ -10,7 +10,7 @@ export default class Cell{
 
     }
 
-    static create(id,state,xPos,yPos,xSize,ySize){
-        return new Cell(id,state,xPos,yPos,xSize,ySize);
+    static create(id,card,xPos,yPos,xSize,ySize){
+        return new Cell(id,card,xPos,yPos,xSize,ySize);
     }
 }

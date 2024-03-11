@@ -12,6 +12,8 @@ export default class Game {
         this.context     = context;
         this.board       = {};
         this.decksArray  = [];
+        this.Image       = [];
+        this.borderImg   = [];
     
     }
 
@@ -20,10 +22,11 @@ export default class Game {
     }
 
     initGame(){
-
+        this.loadassets();
         globals.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
         globals.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
         globals.canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
+        
 
         
         this.board = Board.create()
@@ -40,6 +43,7 @@ export default class Game {
     
             case State.PLAYING:
                 console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -90,23 +94,8 @@ export default class Game {
     
             case State.PLAYING:
                
-                this.drawgrids()
-             
-                break;
-    
-            case State.NEWGAME:
-                   
-                break;
-    
-            case State.CONTROLS:
-                    
-                break;
-
-            case State.GAMEOVER:
-                   
-                break;
-            case State.WIN:
-                   
+                //this.drawgrids()
+                this.renderCard();
                 break;
     
             default:
@@ -143,6 +132,45 @@ export default class Game {
 
 
     }
+    renderCard(){
+        let card = this.decksArray[0][0]; 
+        let cell = this.board.grids.Grid[0][0][0];
+        let offset = 30;
+
+        this.board.grids.Grid[0][0][0].card = card;
+        //console.log(this.board.grids.Grid[0][0].card);
+
+        card.xPos  = cell.xPos;
+        card.yPos  = cell.yPos;
+        card.xSize = cell.xSize;
+        card.ySize = cell.ySize;
+        card.rarity = "epic";
+        let border = this.drawCardBorder(card.rarity);
+       console.log(border);
+            
+        
+        globals.ctx.drawImage(this.Image[0], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+        globals.ctx.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+
+        
+
+
+    }
+
+    drawCardBorder(rarity){
+     
+        if(rarity === "common"){
+            return 0;
+        }
+        else if(rarity === "rare"){
+            return 1;
+        }
+        else if (rarity === "epic"){
+            return 2;
+        }
+
+        
+    }
 
     initVars(){
 
@@ -163,6 +191,25 @@ export default class Game {
         }
     
         globals.currentSound = Sounds.NO_SOUND;
+
+    }
+    loadassets(){
+  
+    let common_card = new Image();
+    common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.borderImg.push(common_card);
+
+    let common_card_img = new Image();
+    common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.Image.push(common_card_img);
+    
+    let rare_card = new Image();
+    rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.borderImg.push(rare_card);
+
+    let epic_card = new Image();
+    epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.borderImg.push(epic_card);
 
     }
 

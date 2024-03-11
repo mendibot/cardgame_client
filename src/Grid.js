@@ -17,7 +17,7 @@ export default class Grid{
             arraycells[i] = []; // Initialize as empty array
             for(let j = 0; j < 7;j++){
            
-                arraycells[i][j] = Cell.create(id,false,(j + 6.85)*400,(i+ 4.8)*515,280,390);
+                arraycells[i][j] = Cell.create(id,null,(j + 6.85)*400,(i+ 4.8)*515,280,390);
         
                 id++;
             }
@@ -27,7 +27,7 @@ export default class Grid{
     for(let i = 0;i< 1;i++){
         array3cells[i] = []; // Initialize as empty array
         for(let j = 0; j < 3;j++){
-            array3cells[i][j] = Cell.create(id,false,(j + 8.85)*400,4050,280,390);
+            array3cells[i][j] = Cell.create(id,null,(j + 8.85)*400,4050,280,390);
             id++;
         }
     } 
@@ -40,7 +40,7 @@ export default class Grid{
         for(let i = 0;i < 2;i++){
             eventcells[i] = []; // Initialize as empty array
             for(let j = 0; j < 2;j++){
-                eventcells[i][j] = Cell.create(id,false,(i + 2)*480,(j + 5.2)*580,380,510);
+                eventcells[i][j] = Cell.create(id,null,(i + 2)*480,(j + 5.2)*580,380,510);
                 id++;
             }
         }
@@ -49,7 +49,7 @@ export default class Grid{
         for(let i = 0;i < 2;i++){
             eventcells2[i] = []; // Initialize as empty array
             for(let j = 0; j < 2;j++){
-                eventcells2[i][j] = Cell.create(id,false,(i + 13.2)*480,(j + 5.2)*580,380,510);
+                eventcells2[i][j] = Cell.create(id,null,(i + 13.2)*480,(j + 5.2)*580,380,510);
                 id++;
             }
         }
