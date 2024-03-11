@@ -1,12 +1,15 @@
-import Card from "./Card";
+import Card from "./Card.js";
 
-class Event extends Card {
-    constructor(name, description, rarity, cellID, xSize, ySize, duration) {
-        super(name, description, rarity, cellID, xSize, ySize);
-        this.duration = duration;
+export default class Event extends Card {
+    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity) { //duration
+        super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu);
+
+        this.rarity = rarity;
+        //this.duration = duration;
+
     }
 
-    getEventDuration() {
-        return this.duration;
-    }
+    //getEventDuration() {
+        //return this.duration;
+    //}
 }
