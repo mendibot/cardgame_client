@@ -55,7 +55,7 @@ export default class DeckContainer
         deckMinion.sort(() => Math.random() - 0.5);
         deckCharacter.sort(() => Math.random() - 0.5);
 
-        console.log(deckEvents, deckMinion, deckCharacter);
+       // console.log(deckEvents, deckMinion, deckCharacter);
 
         arrayDecks = [deckMinion, deckEvents, deckCharacter];
         

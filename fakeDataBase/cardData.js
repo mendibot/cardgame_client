@@ -104,7 +104,7 @@ const jsonData = `
     "quantity": 10,
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 0,
+    "img_small": 1,
     "img_big": "img_cubieros_metal_grande.png",
 
     "attributes": [
