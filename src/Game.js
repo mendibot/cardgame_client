@@ -134,7 +134,7 @@ export default class Game {
             for(let u = 0;u < grid[0].length;u++){
                 //console.log("i " + i +"j "+ j);
                 
-                console.log(grid[j][u]);
+                // console.log(grid[j][u]);
                 const x1 = grid[j][u].xPos;
                 const y1 = grid[j][u].yPos;
                 const w1 = grid[j][u].xSize;
