@@ -2,6 +2,8 @@ class turn{
     constructor(currentTurn,phase){
         this.currentTurn        = currentTurn;
         this.phase              = phase;
+        this.hand               = hand;
+        this.minions            = minions;
 
     }
     nextPhase(){
@@ -12,5 +14,12 @@ class turn{
     }
     changeTurn(){
 
+    }
+    getTurnHand() {
+        return this.hand;
+    }
+
+    getTurnMinions() {
+        return this.minions;
     }
 }

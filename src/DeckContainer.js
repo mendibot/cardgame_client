@@ -51,11 +51,17 @@ export default class DeckContainer
 
         }
 
+        deckEvents.sort(() => Math.random() - 0.5);
+        deckMinion.sort(() => Math.random() - 0.5);
+        deckCharacter.sort(() => Math.random() - 0.5);
+
+        console.log(deckEvents, deckMinion, deckCharacter);
+
         arrayDecks = [deckMinion, deckEvents, deckCharacter];
         
         return arrayDecks;
         
-    }
+    }  
 
 }
 
