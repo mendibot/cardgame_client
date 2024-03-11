@@ -1,19 +1,8 @@
 export const State = {
-    INVALID:    -1,
-    LOADING:    0,
-    PLAYING:    1,
-    NEWGAME:    2,
-    OVER:       5,
-    HISTORIA:   6,
-    CONTROLS:   3,
-    HIGHSCORE:  4,
-    GAMEOVER:   7,
-    LOADING_MENU: 8,
-    LOADING_PLAY: 9,
-    WIN:10,
-    LOADING_HIGHSCORE:12,
-    LOADING_GAMEOVER:13,
-};
+    INVALID:     -1,
+    LOADING:      0,
+    PLAYING:      1,
+}
 
 export const Grids = {
     BATTLE_GRID1: 1,
@@ -23,4 +12,9 @@ export const Grids = {
     EVENT_GRID:   5,
     
 
+}
+
+export const CardImg = {
+    LEÑADOR:         0,
+    CUBIERTOS_METAL: 1,
 }

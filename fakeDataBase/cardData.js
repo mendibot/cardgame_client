@@ -12,7 +12,7 @@ const jsonData = `
     "type": "NULL",
     "border_small": "carta_joseph_pequeña.png",
     "border_big": "carta_joseph_con_nombre_grande.png",
-    "img_small": "img_joseph_pequeña.png",
+    "img_small": 1,
     "img_big": "img_joseph_grande.png",
 
 
@@ -33,7 +33,7 @@ const jsonData = `
     "type": "NULL",
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": "img_barril_pequeña.png",
+    "img_small": 1,
     "img_big": "img_barril_grande.png",
 
     "attributes": [
@@ -49,11 +49,11 @@ const jsonData = `
     "category": "minion",
     "card_descriptionen": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
     "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
-    "rarity": "rare",
+    "rarity": "common",
     "type": "NULL",
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": "img_leñador_pequeña.png",
+    "img_small": 0,
     "img_big": "img_leñador_grande.png",
 
     "attributes": [
@@ -79,7 +79,7 @@ const jsonData = `
     "type": "NULL",
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": "img_erudito_pequeña.png",
+    "img_small": 1,
     "img_big": "img_erudito_grande.png",
 
     "attributes": [
@@ -99,7 +99,7 @@ const jsonData = `
     "type": "range",
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": "img_cubieros_metal_pequeña.png",
+    "img_small": 0,
     "img_big": "img_cubieros_metal_grande.png",
 
     "attributes": [

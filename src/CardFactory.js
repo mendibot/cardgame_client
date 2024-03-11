@@ -11,6 +11,7 @@ export default class CardFactory {
     constructor (cardData)
     {
         this.cardData = cardData;
+        console.log(cardData);
     }
 
     createCard (cardId)
@@ -32,7 +33,7 @@ export default class CardFactory {
         let durability;
         let turnForUse;
         let amount;
-        let smallImg;
+        let smallImg ;
 
 
 
@@ -59,11 +60,11 @@ export default class CardFactory {
                     attack = attributes[0].atk;
                     defense = attributes[1].def;
                     hp = attributes[2].hp;
-                    //smallImg = this.cardData.smallImg;
+                    smallImg = this.cardData[i].img_small;
 
                     
 
-                    card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, attack, defense, hp);
+                    card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,smallImg, rarity, attack, defense, hp);
                     break;
 
 
@@ -76,8 +77,8 @@ export default class CardFactory {
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
                     rarity = this.cardData[i].rarity;
-
-                    card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity);
+                    smallImg = this.cardData[i].img_small;
+                    card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity,smallImg);
                     break;
 
 
@@ -97,8 +98,11 @@ export default class CardFactory {
                     durability = attributes[2].dur;
                     turnForUse = attributes[3].turns_for_use;
                     amount = attributes[4].amount;
-                    
-                    card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, type, attack, block, durability, turnForUse, amount)
+                    //smallImg = this.cardData[i].img_small;
+                    smallImg = 1;
+                   // console.log(smallImg);
+                    card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, smallImg, type, attack, block, durability, turnForUse, amount)
+                   console.log(card.smallImg);
                     break;
 
 
@@ -110,8 +114,8 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
-
-                    card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu);
+                    smallImg = this.cardData[i].img_small;
+                    card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu,smallImg);
                     break;
 
 
@@ -123,8 +127,8 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
-
-                    card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu);
+                    smallImg = this.cardData[i].img_small;
+                    card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu,smallImg);
                     break;
                     
 

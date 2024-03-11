@@ -42,7 +42,7 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
                 
                 break;
             case State.LOADING_MENU:
@@ -94,8 +94,9 @@ export default class Game {
     
             case State.PLAYING:
                
-                //this.drawgrids()
+               // this.drawgrids()
                 this.renderCardsAllGrids();
+               // console.log(this.decksArray[1][0]);
                 break;
     
             default:
@@ -134,15 +135,29 @@ export default class Game {
     }
     renderCardsAllGrids(){
         for(let i = 0;i < this.board.grids.Grid.length ;i++){
-            this.RenderCardsGrid(this.board.grids.Grid[i])
+            this.RenderCardsGrid(this.board.grids.Grid[i],i)
         }
     }
-    RenderCardsGrid(grid){
+    RenderCardsGrid(grid,i){
         for(let j = 0;j < grid.length ;j++){
             
             for(let u = 0;u < grid[0].length;u++){
-                console.log(grid[j][u]);
-               this.renderCard(grid[j][u]);
+                //console.log(grid[j][u]);
+                if(i===1 || i === 5){
+                    grid[j][u].card =  this.decksArray[0][0];
+                   }
+                   if(i===2 && u === 0 && j === 0){
+                    grid[j][u].card =  this.decksArray[1][0];
+                    
+                   }
+
+                   if( grid[j][u].card != undefined){
+                    this.renderCard(grid[j][u]);
+                   }
+
+
+                
+  
 
                
             }
@@ -153,12 +168,13 @@ export default class Game {
 
          
         // cell = this.board.grids.Grid[0][0][2];
-       cell.card = this.decksArray[0][0];
+        
+    //    cell.card = this.decksArray[0][0];
       // console.log(cell);
         let card = cell.card;
         let offset = 30;
 
-        this.board.grids.Grid[0][0][0].card = card;
+        //this.board.grids.Grid[0][0][0].card = card;
         //console.log(this.board.grids.Grid[0][0].card);
 
         card.xPos  = cell.xPos;
@@ -166,10 +182,11 @@ export default class Game {
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
         let border = this.drawCardBorder(card.rarity);
-       console.log(border);
-            
+        console.log(card);
+       
         
-        globals.ctx.drawImage(this.Image[0], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+        
+        globals.ctx.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
         globals.ctx.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
         
@@ -180,9 +197,11 @@ export default class Game {
     drawCardBorder(rarity){
      
         if(rarity === "common"){
+            //console.log("common");
             return 0;
         }
         else if(rarity === "rare"){
+           // console.log("rare");
             return 1;
         }
         else if (rarity === "epic"){
@@ -219,9 +238,7 @@ export default class Game {
     common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.borderImg.push(common_card);
 
-    let common_card_img = new Image();
-    common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(common_card_img);
+
     
     let rare_card = new Image();
     rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
@@ -230,6 +247,16 @@ export default class Game {
     let epic_card = new Image();
     epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.borderImg.push(epic_card);
+
+    let common_card_img = new Image();
+    common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.Image.push(common_card_img);
+
+
+    let rare_weapon_img = new Image();
+    rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.Image.push(rare_weapon_img);
+    
 
     }
 
