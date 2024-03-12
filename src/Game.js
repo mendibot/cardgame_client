@@ -32,6 +32,7 @@ export default class Game {
         
         this.board = Board.create()
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
+        this.asingCards();
         //console.log("deck:" + this.decksArray[0][0].nameEu);
        
     }
@@ -96,7 +97,7 @@ export default class Game {
             case State.PLAYING:
                 globals.ctx.drawImage(this.boardimg, 0, 0, globals.canvas.width, globals.canvas.height);
 
-               // this.drawgrids()
+                //this.drawgrids()
                 this.renderCardsAllGrids();
                // console.log(this.decksArray[1][0]);
                 break;
@@ -156,11 +157,6 @@ export default class Game {
                    if( grid[j][u].card != undefined){
                     this.renderCard(grid[j][u]);
                    }
-
-
-                
-  
-
                
             }
 
@@ -209,6 +205,9 @@ export default class Game {
         else if (rarity === "epic"){
             return 2;
         }
+        else{
+            return 3;
+        }
 
         
     }
@@ -248,6 +247,10 @@ export default class Game {
     epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.borderImg.push(epic_card);
 
+    let joseph_card = new Image();
+    joseph_card.src = "./img/bordes_pequeños/carta_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.borderImg.push(joseph_card);
+
     let common_card_img = new Image();
     common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.Image.push(common_card_img);
@@ -257,6 +260,14 @@ export default class Game {
     rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.Image.push(rare_weapon_img);
 
+    let grasebarrel_img = new Image();
+    grasebarrel_img.src = "./img/imagenes_pequeñas/img_barril_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.Image.push(grasebarrel_img);
+
+    let joseph_img = new Image();
+    joseph_img.src = "./img/imagenes_pequeñas/img_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.Image.push(joseph_img);
+
     let boardimgbk = new Image();
     boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
     this.boardimg = boardimgbk;
@@ -264,7 +275,20 @@ export default class Game {
 
     }
 
+    asingCards(){
+        //console.log(this.decksArray);
+        console.log( this.board.grids.Grid[6][0].length);
+ 
+        let deck  = this.decksArray[3][1];
 
+        for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
+          
+            this.board.grids.Grid[6][0][i].card = deck[i];
+            
+        }
+    }
+
+    
 
 
 }

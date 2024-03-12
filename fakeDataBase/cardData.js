@@ -11,9 +11,9 @@ const jsonData = `
     "rarity": "NULL",
     "type": "NULL",
     "quantity": 4,
-    "border_small": "carta_joseph_pequeña.png",
+    "border_small": 1,
     "border_big": "carta_joseph_con_nombre_grande.png",
-    "img_small": 1,
+    "img_small": 3,
     "img_big": "img_joseph_grande.png",
 
 
@@ -35,7 +35,7 @@ const jsonData = `
     "quantity": 10,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 1,
+    "img_small": 2,
     "img_big": "img_barril_grande.png",
 
     "attributes": [
