@@ -299,7 +299,7 @@ export default class Game {
 
 
     this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
-    this.board.grids.Grid[9][0][0].card =  this.decksArray[3][0];
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 
