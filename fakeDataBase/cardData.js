@@ -83,7 +83,7 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 1,
+    "img_small": 4,
     "img_big": "img_erudito_grande.png",
 
     "attributes": [

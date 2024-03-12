@@ -94,11 +94,28 @@ export default class Grid{
             }
         }
 
+        let character1 = []; 
+        for(let i = 0;i < 1;i++){
+            character1[i] = []; // Initialize as empty array
+            for(let j = 0; j < 1;j++){
+                character1[i][j] = Cell.create(id,null,(i + 0.25)*650,(j +5.15)* 720,450,750);
+                id++;
+            }
+        }
+
+        let character2 = []; 
+        for(let i = 0;i < 1;i++){
+            character2[i] = []; // Initialize as empty array
+            for(let j = 0; j < 1;j++){
+                character2[i][j] = Cell.create(id,null,(i + 11.38)*650,(j +5.15)* 720,450,750);
+                id++;
+            }
+        }
 
 
     //     let josephGrid = Cell.create(id,false,20,20,30,30);
         
-        return new Grid([arraycells,array3cells,eventcells,eventcells2,arraycells2,array3cells2,hand1,hand2]);
+        return new Grid([arraycells,array3cells,eventcells,eventcells2,arraycells2,array3cells2,hand1,hand2,character1,character2]);
     }
 
 

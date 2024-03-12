@@ -255,7 +255,6 @@ export default class Game {
     common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.Image.push(common_card_img);
 
-
     let rare_weapon_img = new Image();
     rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.Image.push(rare_weapon_img);
@@ -268,6 +267,10 @@ export default class Game {
     joseph_img.src = "./img/imagenes_pequeñas/img_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.Image.push(joseph_img);
 
+    let XG = new Image();
+    XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
+    this.Image.push(XG);
+
     let boardimgbk = new Image();
     boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
     this.boardimg = boardimgbk;
@@ -276,16 +279,28 @@ export default class Game {
     }
 
     asingCards(){
-        //console.log(this.decksArray);
-        console.log( this.board.grids.Grid[6][0].length);
+        console.log(this.decksArray);
+        //console.log( this.board.grids.Grid[6][0].length);
  
-        let deck  = this.decksArray[3][1];
+        let deck  = this.decksArray[3][0];
+        let deck2  = this.decksArray[3][1];
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
             this.board.grids.Grid[6][0][i].card = deck[i];
             
         }
+        //console.log(this.board.grids.Grid);
+        for(let i = 0; i< this.board.grids.Grid[7][0].length;i++){
+          
+            this.board.grids.Grid[7][0][i].card = deck2[i];
+            
+        }
+
+
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[3][0];
+    //console.log(this.board.grids.Grid[8][0][0]);
     }
 
     
