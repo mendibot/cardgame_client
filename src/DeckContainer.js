@@ -14,6 +14,12 @@ export default class DeckContainer
         const deckMinion = [];
         const deckEvents = [];
         const deckCharacter = [];
+
+        const hands = [];
+
+        const hand1 = [];
+        const hand2 = [];
+
         //const deckCommon = []
         let category;
         let card;
@@ -49,15 +55,24 @@ export default class DeckContainer
 
         }
 
-        }
+        }        
 
         deckEvents.sort(() => Math.random() - 0.5);
         deckMinion.sort(() => Math.random() - 0.5);
         deckCharacter.sort(() => Math.random() - 0.5);
 
-       // console.log(deckEvents, deckMinion, deckCharacter);
+        for (let i = 0; i < 5; i++){
+            hand1.push(deckEvents[0]);
+            deckEvents.splice();
+            hand2.push(deckEvents[0]);
+            deckEvents.splice();
+        }
 
-        arrayDecks = [deckMinion, deckEvents, deckCharacter];
+        hands.push(hand1);
+        hands.push(hand2);
+
+        arrayDecks = [deckMinion, deckEvents, deckCharacter, hands];
+        console.log(arrayDecks);
         
         return arrayDecks;
         
