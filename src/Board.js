@@ -5,7 +5,7 @@ export default class Board{
         this.dynamicCombatText      = dynamicCombatText;
         this.currentPlayer          = currentPlayer;
         this.turns                  = turns;
-        // this.img                    = img;
+        this.img                    = img;
 
     }
 

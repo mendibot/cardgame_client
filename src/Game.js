@@ -14,6 +14,7 @@ export default class Game {
         this.decksArray  = [];
         this.Image       = [];
         this.borderImg   = [];
+        this.boardimg    = {};
     
     }
 
@@ -93,7 +94,8 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-               
+                globals.ctx.drawImage(this.boardimg, 0, 0, globals.canvas.width, globals.canvas.height);
+
                // this.drawgrids()
                 this.renderCardsAllGrids();
                // console.log(this.decksArray[1][0]);
@@ -237,8 +239,6 @@ export default class Game {
     let common_card = new Image();
     common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.borderImg.push(common_card);
-
-
     
     let rare_card = new Image();
     rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
@@ -256,6 +256,10 @@ export default class Game {
     let rare_weapon_img = new Image();
     rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
     this.Image.push(rare_weapon_img);
+
+    let boardimgbk = new Image();
+    boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
+    this.boardimg = boardimgbk;
     
 
     }
