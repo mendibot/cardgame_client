@@ -24,11 +24,31 @@ export default class Grid{
             }
         }
 
+        let arraycells2= []; 
+        for(let i = 0;i < 3;i++){
+            arraycells2[i] = []; // Initialize as empty array
+            for(let j = 0; j < 7;j++){
+           
+                arraycells2[i][j] = Cell.create(id,null,(j + 6.85)*400,(i+ 1.1)*515,280,390);
+        
+                id++;
+            }
+        }
+
         let array3cells= [];
     for(let i = 0;i< 1;i++){
         array3cells[i] = []; // Initialize as empty array
         for(let j = 0; j < 3;j++){
             array3cells[i][j] = Cell.create(id,null,(j + 8.85)*400,4050,280,390);
+            id++;
+        }
+    } 
+
+    let array3cells2= [];
+    for(let i = 0;i< 1;i++){
+        array3cells2[i] = []; // Initialize as empty array
+        for(let j = 0; j < 3;j++){
+            array3cells2[i][j] = Cell.create(id,null,(j + 8.85)*400,50,280,390);
             id++;
         }
     } 
@@ -59,7 +79,7 @@ export default class Grid{
 
     //     let josephGrid = Cell.create(id,false,20,20,30,30);
         
-        return new Grid([arraycells,array3cells,eventcells,eventcells2]);
+        return new Grid([arraycells,array3cells,eventcells,eventcells2,arraycells2,array3cells2]);
     }
 
 

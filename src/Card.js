@@ -1,14 +1,15 @@
 export default class Card{
-    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, smallImg, bigImg){ 
+    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg){ 
         
-        this.cardsId              = cardsId;
-        this.nameEn               = nameEn;
-        this.nameEu               = nameEu;
-        this.category             = category;
-        this.cardDescriptionEn    = cardDescriptionEn;
-        this.CardDescriptionEu    = cardDescriptionEu;
-        this.smallImg             = smallImg;
-        this.bigImg               = bigImg;
+        this.cardsId                = cardsId;
+        this.nameEn                 = nameEn;
+        this.nameEu                 = nameEu;
+        this.category               = category;
+        this.cardDescriptionEn      = cardDescriptionEn;
+        this.cardDescriptionEu      = cardDescriptionEu;
+        this.quantity               = quantity;
+        this.smallImg               = smallImg;
+        this.bigImg;
         this.cellId;
         this.xSize;
         this.ySize;
