@@ -9,7 +9,7 @@ export default class Card{
         this.cardDescriptionEu      = cardDescriptionEu;
         this.quantity               = quantity;
         this.smallImg               = smallImg;
-        this.bigImg;
+        this.bigImg                 = bigImg;
         this.cellId;
         this.xSize;
         this.ySize;
