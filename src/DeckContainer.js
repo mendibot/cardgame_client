@@ -15,6 +15,11 @@ export default class DeckContainer
         const deckEvents = [];
         const deckCharacter = [];
 
+        const deckMinionsPlayers = [];
+
+        const minions1 = [];
+        const minions2 = [];
+
         const hands = [];
 
         const hand1 = [];
@@ -71,7 +76,19 @@ export default class DeckContainer
         hands.push(hand1);
         hands.push(hand2);
 
-        arrayDecks = [deckMinion, deckEvents, deckCharacter, hands];
+
+        for (let i = 0; i < 10; i++){
+            minions1.push(deckMinion[6]);
+            deckMinion.splice(6,1);
+            minions2.push(deckMinion[6]);
+            deckMinion.splice(6,1);
+        }
+
+        deckMinionsPlayers.push(minions1);
+        deckMinionsPlayers.push(minions2);
+
+
+        arrayDecks = [deckMinion, deckEvents, deckCharacter, hands, deckMinionsPlayers];
         console.log(arrayDecks);
         
         return arrayDecks;
