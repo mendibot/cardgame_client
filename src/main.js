@@ -3,6 +3,8 @@ import Game from "./Game.js";
 import { State } from "./Constants.js";
 window.onload = btn();
 
+///variable play fuera y quita global asi
+
 function init(){
     console.log("init");
     initHTMLelements();
