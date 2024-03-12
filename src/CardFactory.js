@@ -77,7 +77,7 @@ export default class CardFactory {
                         defense = attributes[1].def;
                         hp = attributes[2].hp;
 
-                        card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, quantity, attack, defense, hp,smallImg);
+                        card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, quantity, smallImg, bigImg, attack, defense, hp);
                             
                     
                         break;
@@ -99,7 +99,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
 
-                        card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity,smallImg);
+                        card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity, smallImg, bigImg);
         
                         break;
 
@@ -128,7 +128,7 @@ export default class CardFactory {
                         bigImg = this.cardData[i].img_big;
                         
                         
-                        card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity, type, attack, block, durability, turnForUse, amount,smallImg)
+                        card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity, smallImg, bigImg, type, attack, block, durability, turnForUse, amount)
                         console.log(card.smallImg);
                         break;
 
@@ -147,7 +147,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
 
-                        card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg);
+                        card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg, bigImg);
                         break;
 
 
@@ -166,7 +166,7 @@ export default class CardFactory {
                         bigImg = this.cardData[i].img_big;
                         
 
-                        card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg);
+                        card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg, bigImg,);
                         break;
                     
 
