@@ -184,7 +184,7 @@ export default class Game {
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
         let border = this.drawCardBorder(card.rarity);
-        console.log(card);
+        // console.log(card);
        
         
         
