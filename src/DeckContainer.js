@@ -63,9 +63,9 @@ export default class DeckContainer
 
         for (let i = 0; i < 5; i++){
             hand1.push(deckEvents[0]);
-            deckEvents.splice();
+            deckEvents.splice(0,1);
             hand2.push(deckEvents[0]);
-            deckEvents.splice();
+            deckEvents.splice(0,1);
         }
 
         hands.push(hand1);
