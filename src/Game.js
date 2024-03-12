@@ -141,7 +141,7 @@ export default class Game {
         for(let j = 0;j < grid.length ;j++){
             
             for(let u = 0;u < grid[0].length;u++){
-                console.log(grid[j][u]);
+                //console.log(grid[j][u]);
                this.renderCard(grid[j][u]);
 
                
@@ -166,7 +166,7 @@ export default class Game {
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
         let border = this.drawCardBorder(card.rarity);
-       console.log(border);
+       //console.log(border);
             
         
         globals.ctx.drawImage(this.Image[0], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);

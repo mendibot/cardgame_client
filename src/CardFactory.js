@@ -33,6 +33,7 @@ export default class CardFactory {
         let turnForUse;
         let amount;
         let smallImg;
+        let bigImg;
 
 
 
@@ -53,6 +54,8 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                    smallImg = this.cardData[i].img_small;
+                    bigImg = this.cardData[i].img_big;
                     rarity = this.cardData[i].rarity;
                     type = this.cardData[i].type;
                     attributes = this.cardData[i].attributes;
@@ -63,7 +66,7 @@ export default class CardFactory {
 
                     
 
-                    card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, attack, defense, hp);
+                    card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,smallImg, bigImg, rarity, attack, defense, hp);
                     break;
 
 
@@ -75,9 +78,11 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                    smallImg = this.cardData[i].img_small;
+                    bigImg = this.cardData[i].img_big;
                     rarity = this.cardData[i].rarity;
 
-                    card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity);
+                    card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, smallImg, bigImg, rarity);
                     break;
 
 
@@ -89,6 +94,8 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                    smallImg = this.cardData[i].img_small;
+                    bigImg = this.cardData[i].img_big;
                     rarity = this.cardData[i].rarity;
                     type = this.cardData[i].type;
                     attributes = this.cardData[i].attributes;
@@ -98,7 +105,7 @@ export default class CardFactory {
                     turnForUse = attributes[3].turns_for_use;
                     amount = attributes[4].amount;
                     
-                    card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, type, attack, block, durability, turnForUse, amount)
+                    card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, smallImg, bigImg, rarity, type, attack, block, durability, turnForUse, amount)
                     break;
 
 
@@ -110,8 +117,10 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                    smallImg = this.cardData[i].img_small;
+                    bigImg = this.cardData[i].img_big;
 
-                    card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu);
+                    card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, smallImg, bigImg);
                     break;
 
 
@@ -123,8 +132,10 @@ export default class CardFactory {
                     nameEu = this.cardData[i].card_nameeu;
                     cardDescriptionEn = this.cardData[i].card_descriptionen;
                     cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                    smallImg = this.cardData[i].img_small;
+                    bigImg = this.cardData[i].img_big;
 
-                    card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu);
+                    card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, smallImg, bigImg);
                     break;
                     
 

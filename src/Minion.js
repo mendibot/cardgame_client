@@ -1,8 +1,8 @@
 import Card from "./Card.js";
 
 export default class Minion extends Card {
-    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,rarity, attack, defend, hp) {
-        super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu);
+    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu,smallImg, bigImg, rarity, attack, defend, hp) {
+        super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, smallImg, bigImg);
 
         this.rarity = rarity;
         this.attack = attack;
