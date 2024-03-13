@@ -170,7 +170,7 @@ export default class Game {
     //    cell.card = this.decksArray[0][0];
       // console.log(cell);
         let card = cell.card;
-        let offset = 30;
+        let offset = 12;
 
         //this.board.grids.Grid[0][0][0].card = card;
         //console.log(this.board.grids.Grid[0][0].card);
