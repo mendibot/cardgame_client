@@ -170,7 +170,7 @@ export default class Game {
     //    cell.card = this.decksArray[0][0];
       // console.log(cell);
         let card = cell.card;
-        let offset = 30;
+        let offset = 12;
 
         //this.board.grids.Grid[0][0][0].card = card;
         //console.log(this.board.grids.Grid[0][0].card);
@@ -245,9 +245,10 @@ export default class Game {
             for(let u = 0;u < grid[0].length;u++){
                  
 
-                
-                console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].xSize) < globals.mouse.y);
-               if( (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x ){
+                //console.log(grid[j][u]);
+                //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
+                //Colision raton y celdas
+               if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize > globals.mouse.y){
                 console.log(grid[j][u].id);
                }
                
