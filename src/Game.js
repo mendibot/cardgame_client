@@ -1,4 +1,4 @@
-import { State } from "./Constants.js";
+import { State, canvas, ctx } from "./Constants.js";
 import globals from "./globals.js";
 import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler } from "./events.js";
 import Board from "./Board.js";
@@ -24,9 +24,9 @@ export default class Game {
 
     initGame(){
         this.loadassets();
-        globals.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
-        globals.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
-        globals.canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
+        canvas.addEventListener("mouseup",canvasMouseupHandler,false);
+        canvas.addEventListener("mousedown",canvasMousedownHandler,false);
+        canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
         
 
         
@@ -95,7 +95,7 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                globals.ctx.drawImage(this.boardimg, 0, 0, globals.canvas.width, globals.canvas.height);
+                globals.ctx.drawImage(this.boardimg, 0, 0, canvas.width, canvas.height);
 
                 //this.drawgrids()
                 this.renderCardsAllGrids();
