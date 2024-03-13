@@ -4,6 +4,7 @@ import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler } fr
 import Board from "./Board.js";
 import { cardData } from "../fakeDataBase/cardData.js";
 import DeckContainer from "./DeckContainer.js";
+import Assets from "./Assets.js";
 
 export default class Game {
     constructor(currentTurn,canvas,context){
@@ -23,7 +24,9 @@ export default class Game {
     }
 
     initGame(){
-        this.loadassets();
+        let asset = new Assets();
+        asset.loadassets();
+        //this.loadassets();
         globals.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
         globals.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
         globals.canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
