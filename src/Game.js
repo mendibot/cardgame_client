@@ -184,9 +184,14 @@ export default class Game {
         // console.log(card);
        
         
-        if(cell.state === undefined ){        
+        if(cell.state === undefined ){       
+
             this.context.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
             this.context.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+            if (card.category === "minion" || card.category === "weapon"){
+                this.context.fillText("x ", card.xPos, card.yPos);
+            }
+
         }
         else if(cell.state === 1){
             this.context.drawImage(this.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize + 30 - offset, card.ySize + 30 - offset);
