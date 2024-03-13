@@ -197,6 +197,11 @@ export default class Game {
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize + 30 - offset, card.ySize + 30 - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize + 30, card.ySize + 30);
                 break;
+            case 2:
+                
+                this.context.drawImage(this.assets.Image[card.smallImg], this.canvas.width/2.5, this.canvas.height/2.5  + offset, card.xSize + 300 - offset, card.ySize + 300 - offset);
+                this.context.drawImage(this.assets.borderImg[border], this.canvas.width/2.5, this.canvas.height/2.5 , card.xSize + 300, card.ySize + 300);
+                break;
             
         }
 
@@ -262,12 +267,21 @@ export default class Game {
                 //console.log(grid[j][u]);
                 //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
                 //Colision raton y celdas
-               if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y){
+               if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y && grid[j][u].state != 2 ){
                 console.log(grid[j][u].id);
                 grid[j][u].state = 1;
+                if(globals.action.mousePressed){
+                    grid[j][u].state = 2;
+                }
                }
-               else{
+               else if( grid[j][u].state != 2){
                 grid[j][u].state = 0;
+               }
+
+               else if(grid[j][u].state === 2 && globals.action.mousePressed){
+
+                grid[j][u].state = 0;
+
                }
                
             }
