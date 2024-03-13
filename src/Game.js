@@ -1,4 +1,4 @@
-import { State, canvas, ctx } from "./Constants.js";
+import { State } from "./Constants.js";
 import globals from "./globals.js";
 import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler } from "./events.js";
 import Board from "./Board.js";
@@ -24,9 +24,9 @@ export default class Game {
 
     initGame(){
         this.loadassets();
-        canvas.addEventListener("mouseup",canvasMouseupHandler,false);
-        canvas.addEventListener("mousedown",canvasMousedownHandler,false);
-        canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
+        this.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
+        this.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
+        this.canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
         
 
         
@@ -45,7 +45,7 @@ export default class Game {
     
             case State.PLAYING:
                 console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
-                this.getMousePositionOnCell()
+                
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -95,9 +95,9 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                globals.ctx.drawImage(this.boardimg, 0, 0, canvas.width, canvas.height);
+                this.context.drawImage(this.boardimg, 0, 0, this.canvas.width, this.canvas.height);
 
-                this.drawgrids()
+                //this.drawgrids()
                 this.renderCardsAllGrids();
                // console.log(this.decksArray[1][0]);
                 break;
@@ -184,8 +184,8 @@ export default class Game {
        
         
         
-        globals.ctx.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
-        globals.ctx.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+        this.context.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+        this.context.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
         
 
@@ -233,29 +233,6 @@ export default class Game {
         globals.currentSound = Sounds.NO_SOUND;
 
     }
-    getMousePositionOnCell(){
-        
-            for(let i = 0;i < this.board.grids.Grid.length ;i++){
-                this.cells(this.board.grids.Grid[i],i)
-            }
-    }
-    cells(grid,i){
-        for(let j = 0;j < grid.length ;j++){
-            
-            for(let u = 0;u < grid[0].length;u++){
-                 
-
-                
-                console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].xSize) < globals.mouse.y);
-               if( (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x ){
-                console.log(grid[j][u].id);
-               }
-               
-            }
-
-        }         
-    }
-
     loadassets(){
   
     let common_card = new Image();
@@ -322,7 +299,7 @@ export default class Game {
 
 
     this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
-    this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[2][0];
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 
