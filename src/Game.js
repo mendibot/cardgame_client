@@ -188,8 +188,8 @@ export default class Game {
        
         
         
-        this.context.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
-        this.context.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+        this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+        this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
         
 
