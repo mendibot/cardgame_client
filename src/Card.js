@@ -15,11 +15,13 @@ export default class Card{
         this.ySize;
         this.xPos;
         this.yPos;  
+        this.state;
                     
 
     }
 
     update(){
+
         
     }
 

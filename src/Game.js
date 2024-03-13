@@ -45,6 +45,7 @@ export default class Game {
     
             case State.PLAYING:
                 console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                this.getMousePositionOnCell();
                 
                 break;
             case State.LOADING_MENU:
@@ -97,7 +98,7 @@ export default class Game {
             case State.PLAYING:
                 this.context.drawImage(this.boardimg, 0, 0, this.canvas.width, this.canvas.height);
 
-                //this.drawgrids()
+                this.drawgrids()
                 this.renderCardsAllGrids();
                // console.log(this.decksArray[1][0]);
                 break;
@@ -128,8 +129,8 @@ export default class Game {
                 const w1 = grid[j][u].xSize;
                 const h1 = grid[j][u].ySize;
 
-                globals.ctx.fillStyle = "blue";
-                globals.ctx.fillRect(x1, y1, w1, h1);
+                this.context.fillStyle = "blue";
+                this.context.fillRect(x1, y1, w1, h1);
             }
 
         }         
@@ -183,9 +184,15 @@ export default class Game {
         // console.log(card);
        
         
-        
-        this.context.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
-        this.context.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+        if(cell.state === undefined ){        
+            this.context.drawImage(this.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+            this.context.drawImage(this.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+        }
+        else if(cell.state === 1){
+            this.context.drawImage(this.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize + 30 - offset, card.ySize + 30 - offset);
+            this.context.drawImage(this.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize + 30, card.ySize + 30);
+        }
+
 
         
 
@@ -249,8 +256,12 @@ export default class Game {
                 //console.log(grid[j][u]);
                 //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
                 //Colision raton y celdas
-               if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize > globals.mouse.y){
+               if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y){
                 console.log(grid[j][u].id);
+                grid[j][u].state = 1;
+               }
+               else{
+                grid[j][u].state = undefined;
                }
                
             }
