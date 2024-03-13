@@ -44,8 +44,8 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
-                
+                console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                this.getMousePositionOnCell()
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -97,7 +97,7 @@ export default class Game {
             case State.PLAYING:
                 globals.ctx.drawImage(this.boardimg, 0, 0, canvas.width, canvas.height);
 
-                //this.drawgrids()
+                this.drawgrids()
                 this.renderCardsAllGrids();
                // console.log(this.decksArray[1][0]);
                 break;
@@ -233,6 +233,29 @@ export default class Game {
         globals.currentSound = Sounds.NO_SOUND;
 
     }
+    getMousePositionOnCell(){
+        
+            for(let i = 0;i < this.board.grids.Grid.length ;i++){
+                this.cells(this.board.grids.Grid[i],i)
+            }
+    }
+    cells(grid,i){
+        for(let j = 0;j < grid.length ;j++){
+            
+            for(let u = 0;u < grid[0].length;u++){
+                 
+
+                
+                console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].xSize) < globals.mouse.y);
+               if( (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x ){
+                console.log(grid[j][u].id);
+               }
+               
+            }
+
+        }         
+    }
+
     loadassets(){
   
     let common_card = new Image();
