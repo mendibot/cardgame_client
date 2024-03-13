@@ -246,7 +246,7 @@ export default class Game {
                  
 
                 
-                console.log( grid[j][u].xPos/5.4751 >= globals.mouse.x && (grid[j][u].xPos/5.4751 + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos/5.4751 >= globals.mouse.y && (grid[j][u].yPos/5.4751 + grid[j][u].xSize) < globals.mouse.y  );
+                console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].xSize) < globals.mouse.y);
                if( (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x ){
                 console.log(grid[j][u].id);
                }
