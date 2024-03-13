@@ -7,7 +7,7 @@ export default class Cell{
         this.yPos   = yPos;
         this.xSize  = xSize;
         this.ySize  = ySize;
-        this.state  = undefined;
+        this.state  = 0;
 
     }
 
