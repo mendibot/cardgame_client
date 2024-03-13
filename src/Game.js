@@ -128,8 +128,8 @@ export default class Game {
                 const w1 = grid[j][u].xSize;
                 const h1 = grid[j][u].ySize;
 
-                globals.ctx.fillStyle = "blue";
-                globals.ctx.fillRect(x1, y1, w1, h1);
+                this.context.fillStyle = "blue";
+                this.context.fillRect(x1, y1, w1, h1);
             }
 
         }         
