@@ -3,30 +3,37 @@ import Game from "./Game.js";
 import { State } from "./Constants.js";
 window.onload = btn();
 
-///variable play fuera y quita global asi
+let canvas;
+let ctx;
+let play;
+let timeStamp = 0;  
 
+///variable play fuera y quita global asi
 function init(){
     console.log("init");
     initHTMLelements();
-    
-    globals.play = Game.create(0,globals.canvas,globals.ctx)
-    globals.play.initGame();
+    play = Game.create(0, canvas, ctx);
+    play.initGame();
     console.log("init");
     globals.gameState = State.PLAYING;
-    window.requestAnimationFrame(gameLoop(0,globals.play));
+    window.requestAnimationFrame(gameLoop);
+    //console.log("correcto");
   
 }
+
 
 function initHTMLelements(){
 
     //Canvas, context Screen
-    globals.canvas = document.getElementById('gameScreen');
-    globals.ctx = globals.canvas.getContext('2d');
+    canvas = document.getElementById('gameScreen');
+    ctx = canvas.getContext('2d');
     
     //Eliminacion del Anti-Aliasing
-    globals.ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = false;
+}
 
-
+export function HTMLelements(){
+    
 }
 
 function btn(){
@@ -48,10 +55,12 @@ function btn(){
     });
 }
 
-function gameLoop(timeStamp,play){
+
+
+function gameLoop(){
     
 
- window.requestAnimationFrame(gameLoop,globals.canvas);
+ window.requestAnimationFrame(gameLoop);
 
  //Tiempo real de ciclo de ejecucion
  const elapsedCycleSeconds = (timeStamp - globals.previousCycleMilliSecons) / 1000; // seconds
@@ -71,11 +80,11 @@ function gameLoop(timeStamp,play){
  if (globals.cycleRealTime >= globals.frameTimeObj){
 
      //Update the game logic. gameLogic.js
-     globals.play.updateGame();
+     play.updateGame();
     
 
      //Perform the drawing operation. gameRender.js
-     globals.play.renderGame();
+     play.renderGame();
      
      //Corregimos los excesos de tiempo
      //globals.deltaTime -= globals.frameTimeObj;

@@ -2,11 +2,6 @@ import { State } from "./Constants.js";
 
 export default {
 
-    //Acceso al canvas y context
-    canvas: {},
-    ctx: {},
-    ctxHUD: {},
-
     game:{},
 
     action: {},
