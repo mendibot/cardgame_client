@@ -14,9 +14,6 @@ export default class Game {
         this.board       = {};
         this.decksArray  = [];
         this.assets      = {};
-        //this.Image       = [];
-        //this.borderImg   = [];
-        //this.boardimg    = {};
     
     }
 
@@ -194,10 +191,50 @@ export default class Game {
                 console.log(this.assets.Image);
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+
+
+                //pintar los iconos
+                if (card.category === "minion" || card.category === "weapon"){//corculos
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 15, card.yPos + card.ySize - 10, card.xSize / 2.2, card.ySize / 3.3);
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize / 2 -15, card.yPos + card.ySize - 10, card.xSize / 2.2, card.ySize / 3.3);
+                    this.context.drawImage(this.assets.icons[0], card.xPos -15, card.yPos + card.ySize - 10, card.xSize / 2.2, card.ySize / 3.3);
+                }
+                if (card.category === "minion"){// pintar el ataque minion
+                    this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize - 3, card.xSize / 4.5, card.ySize / 6);
+                    this.context.fillText(card.attack, card.xPos + 1, card.yPos + card.ySize + 8);
+                }
+                if (card.category === "weapon"){// pintar el ataque weapon
+                    if (card.type === "range"){
+                        this.context.drawImage(this.assets.icons[2], card.xPos - 7, card.yPos + card.ySize - 5, card.xSize / 4.5, card.ySize / 6);
+                    }
+                    else if (card.type === "melee"){
+                        this.context.drawImage(this.assets.icons[1], card.xPos - 7, card.yPos + card.ySize - 5, card.xSize / 4.5, card.ySize / 6);
+                    }
+                    this.context.fillText(card.attack, card.xPos + 1, card.yPos + card.ySize + 8);
+                }
+                if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
+                    this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 -12, card.yPos + card.ySize - 3, card.xSize / 4.5, card.ySize / 6);
+                    if (card.category === "minion"){
+                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 + 7, card.yPos + card.ySize + 8);
+                    }
+                    if (card.category === "weapon"){
+                        this.context.fillText(card.block, card.xPos + card.xSize / 2 + 7, card.yPos + card.ySize + 8);
+                    }
+                    
+                }
+                if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
+                    this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize - 13, card.yPos + card.ySize - 3, card.xSize / 4.5, card.ySize / 6);
+                    if (card.category === "minion"){
+                        this.context.fillText(card.hp, card.xPos + card.xSize + 1, card.yPos + card.ySize + 8);
+                    }
+                    if (card.category === "weapon"){
+                        this.context.fillText(card.durability, card.xPos + card.xSize, card.yPos + card.ySize + 8);
+                    }
+                }
                 break;
             case 1:
-                this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize + 30 - offset, card.ySize + 30 - offset);
-                this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize + 30, card.ySize + 30);
+                this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.3 - offset, card.ySize * 1.3 - offset);
+                this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
                 break;
             case 2:
                 console.log(card.bigImg);

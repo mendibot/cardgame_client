@@ -4,6 +4,7 @@ export default class Assets
     {
         this.Image = [];
         this.borderImg = [];
+        this.icons = [];
         this.boardimg;
         this.asssetsToLoad = [];
         this.assetsLoaded;  ///reinicia los assetsLoaded en algun lado???
@@ -17,6 +18,11 @@ export default class Assets
         this.joseph_img;
         this.joseph_img_big;
         this.XG;
+        this.circle;
+        this.sword;
+        this.bow;
+        this.shield;
+        this.heart;
         this.boardimgbk;
         this.imgToLoad;
 
@@ -140,13 +146,35 @@ export default class Assets
         this.XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
         this.Image.push(this.XG);
         this.asssetsToLoad.push(this.XG);
+        this.circle = new Image();
+        this.circle.addEventListener("load", this.loadHandler.bind(this), false);
+        this.circle.src = "./img/iconos/circulo.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.circle);
+        this.asssetsToLoad.push(this.circle);
 
-        this.XG = new Image();
-        this.XG.addEventListener("load", this.loadHandler.bind(this), false);
-        this.XG.src = "./img/imagenes_grandes/img_erudito_grande.png"; //La ruta es relativa al HTML no al JS
-        this.Image.push(this.XG);
-        this.asssetsToLoad.push(this.XG);
-    
+        this.sword = new Image();
+        this.sword.addEventListener("load", this.loadHandler.bind(this), false);
+        this.sword.src = "./img/iconos/meele_atk.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.sword);
+        this.asssetsToLoad.push(this.sword);
+
+        this.bow = new Image();
+        this.bow.addEventListener("load", this.loadHandler.bind(this), false);
+        this.bow.src = "./img/iconos/distancia.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.bow);
+        this.asssetsToLoad.push(this.bow);
+
+        this.shield = new Image();
+        this.shield.addEventListener("load", this.loadHandler.bind(this), false);
+        this.shield.src = "./img/iconos/defensa.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.shield);
+        this.asssetsToLoad.push(this.shield);
+
+        this.heart = new Image();
+        this.heart.addEventListener("load", this.loadHandler.bind(this), false);
+        this.heart.src = "./img/iconos/vida.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.heart);
+        this.asssetsToLoad.push(this.heart);
         this.boardimgbk = new Image();
         this.boardimgbk.addEventListener("load", this.loadHandler.bind(this), false);
         this.boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
