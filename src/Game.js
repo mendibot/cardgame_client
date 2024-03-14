@@ -185,11 +185,13 @@ export default class Game {
         card.yPos  = cell.yPos;
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
-        let border = this.drawCardBorder(card.rarity);
+        let border = this.drawCardBorder(card.rarity,0);
+        let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
        
         switch(cell.state){
             case 0:
+                console.log(this.assets.Image);
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
                 break;
@@ -198,33 +200,37 @@ export default class Game {
                 this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize + 30, card.ySize + 30);
                 break;
             case 2:
-                
-                this.context.drawImage(this.assets.Image[card.smallImg], this.canvas.width/2.5, this.canvas.height/2.5  + offset, card.xSize + 300 - offset, card.ySize + 300 - offset);
-                this.context.drawImage(this.assets.borderImg[border], this.canvas.width/2.5, this.canvas.height/2.5 , card.xSize + 300, card.ySize + 300);
+                console.log(card.bigImg);
+                this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
+                this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                 break;
             
         }
 
 
-    
-
+                        
     }
 
-    drawCardBorder(rarity){
+    drawCardBorder(rarity,imgType){
      
         if(rarity === "common"){
             //console.log("common");
-            return 0;
+            if(imgType === 0){return 0;}
+            else{return 4;}
+            
         }
         else if(rarity === "rare"){
            // console.log("rare");
-            return 1;
+           if(imgType === 0){return 1;}
+           else{return 5;}
         }
         else if (rarity === "epic"){
-            return 2;
+            if(imgType === 0){return 2;}
+            else{return 6;}
         }
         else{
-            return 3;
+            if(imgType === 0){return 3;}
+            else{return 7;}
         }
 
         

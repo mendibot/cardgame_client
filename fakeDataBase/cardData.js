@@ -13,8 +13,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": 1,
     "border_big": "carta_joseph_con_nombre_grande.png",
-    "img_small": 3,
-    "img_big": "img_joseph_grande.png",
+    "img_small": 6,
+    "img_big": 7,
 
 
     "attributes": [
@@ -35,8 +35,8 @@ const jsonData = `
     "quantity": 10,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 2,
-    "img_big": "img_barril_grande.png",
+    "img_small": 4,
+    "img_big": 5,
 
     "attributes": [
       {
@@ -57,7 +57,7 @@ const jsonData = `
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
     "img_small": 0,
-    "img_big": "img_leñador_grande.png",
+    "img_big": 1,
 
     "attributes": [
       {
@@ -83,8 +83,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 4,
-    "img_big": "img_erudito_grande.png",
+    "img_small": 8,
+    "img_big": 9,
 
     "attributes": [
       {
@@ -104,8 +104,8 @@ const jsonData = `
     "quantity": 10,
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 1,
-    "img_big": "img_cubieros_metal_grande.png",
+    "img_small": 2,
+    "img_big": 3,
 
     "attributes": [
       {
