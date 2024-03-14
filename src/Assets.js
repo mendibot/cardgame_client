@@ -1,0 +1,163 @@
+export default class Assets
+{
+    constructor()  ////////se ejecuta en LOADING 
+    {
+        this.Image = [];
+        this.borderImg = [];
+        this.icons = [];
+        this.boardimg;
+        this.asssetsToLoad = [];
+        this.assetsLoaded;  ///reinicia los assetsLoaded en algun lado???
+        this.common_card;
+        this.rare_card;
+        this.epic_card;
+        this.joseph_card;
+        this.common_card_img;
+        this.rare_weapon_img;
+        this.grasebarrel_img;
+        this.joseph_img;
+        this.XG;
+        this.circle;
+        this.sword;
+        this.bow;
+        this.shield;
+        this.heart;
+        this.boardimgbk;
+
+    }
+
+    loadassets(){
+  
+        console.log("CARGANDO ASSETS");
+        this.common_card = new Image();
+        this.common_card.addEventListener("load", this.loadHandler.bind(this), false);/// 
+        this.common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.borderImg.push(this.common_card);
+        this.asssetsToLoad.push(this.common_card);
+        
+        this.rare_card = new Image();
+        this.rare_card.addEventListener("load", this.loadHandler.bind(this), false);
+        this.rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.borderImg.push(this.rare_card);
+        this.asssetsToLoad.push(this.rare_card);
+    
+        this.epic_card = new Image();
+        this.epic_card.addEventListener("load", this.loadHandler.bind(this), false);
+        this.epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.borderImg.push(this.epic_card);
+        this.asssetsToLoad.push(this.epic_card);
+    
+        this.joseph_card = new Image();
+        this.joseph_card.addEventListener("load", this.loadHandler.bind(this), false);
+        this.joseph_card.src = "./img/bordes_pequeños/carta_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.borderImg.push(this.joseph_card);
+        this.asssetsToLoad.push(this.joseph_card);
+    
+        this.common_card_img = new Image();
+        this.common_card_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.common_card_img);
+        this.asssetsToLoad.push(this.common_card_img);
+    
+        this.rare_weapon_img = new Image();
+        this.rare_weapon_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.rare_weapon_img);
+        this.asssetsToLoad.push(this.rare_weapon_img);
+    
+        this.grasebarrel_img = new Image();
+        this.grasebarrel_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.grasebarrel_img.src = "./img/imagenes_pequeñas/img_barril_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.grasebarrel_img);
+        this.asssetsToLoad.push(this.grasebarrel_img);
+    
+        this.joseph_img = new Image();
+        this.joseph_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.joseph_img.src = "./img/imagenes_pequeñas/img_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.joseph_img);
+        this.asssetsToLoad.push(this.joseph_img);
+    
+        this.XG = new Image();
+        this.XG.addEventListener("load", this.loadHandler.bind(this), false);
+        this.XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.XG);
+        this.asssetsToLoad.push(this.XG);
+
+        this.circle = new Image();
+        this.circle.addEventListener("load", this.loadHandler.bind(this), false);
+        this.circle.src = "./img/iconos/circulo.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.circle);
+        this.asssetsToLoad.push(this.circle);
+
+        this.sword = new Image();
+        this.sword.addEventListener("load", this.loadHandler.bind(this), false);
+        this.sword.src = "./img/iconos/meele_atk.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.sword);
+        this.asssetsToLoad.push(this.sword);
+
+        this.bow = new Image();
+        this.bow.addEventListener("load", this.loadHandler.bind(this), false);
+        this.bow.src = "./img/iconos/distancia.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.bow);
+        this.asssetsToLoad.push(this.bow);
+
+        this.shield = new Image();
+        this.shield.addEventListener("load", this.loadHandler.bind(this), false);
+        this.shield.src = "./img/iconos/defensa.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.shield);
+        this.asssetsToLoad.push(this.shield);
+
+        this.heart = new Image();
+        this.heart.addEventListener("load", this.loadHandler.bind(this), false);
+        this.heart.src = "./img/iconos/vida.png"; //La ruta es relativa al HTML no al JS
+        this.icons.push(this.heart);
+        this.asssetsToLoad.push(this.heart);
+    
+        this.boardimgbk = new Image();
+        this.boardimgbk.addEventListener("load", this.loadHandler.bind(this), false);
+        this.boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
+        this.boardimg = this.boardimgbk;
+        this.asssetsToLoad.push(this.boardimgbk);
+
+        
+        
+    
+        }  
+
+
+    loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados
+        {
+            this.assetsLoaded++;
+
+            console.log("loadhandler");
+            //Una vez se han cargado todos los acttivos pasamos 
+            if(this.assetsLoaded === this.asssetsToLoad.length)
+            {
+                //UPDATE: Remove the load event listener for image
+                for (let i = 0; i < this.Image.length; ++i)
+                {
+                    this.Image[i].removeEventListener("load", loadHandler, false);
+                }
+        
+                //Remove the load event listener from border images
+                for (let i = 0; i < this.borderImg.length; ++i)
+                {
+                    this.borderImg[i].removeEventListener("load", loadHandler, false );
+                }
+
+                //Remove the load event listener from border boardimg
+                for (let i = 0; i < this.boardimg.length; ++i)
+                {
+                    this.boardimg[i].removeEventListener("load", loadHandler, false );
+                }
+
+
+                console.log("Assets finished loading");
+        
+                //Start the game
+                globals.gameState = State.PLAYING;
+            }
+
+        }
+
+}
