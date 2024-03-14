@@ -78,7 +78,7 @@ export default class CardFactory {
                         hp = attributes[2].hp;
 
                         card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, quantity, attack, defense, hp,smallImg,bigImg);
-                            
+                            console.log(bigImg);
                     
                         break;
 
@@ -129,7 +129,7 @@ export default class CardFactory {
                         
                         
                         card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity, type, attack, block, durability, turnForUse, amount,smallImg,bigImg)
-                        console.log(card.smallImg);
+                       console.log(bigImg)
                         break;
 
 

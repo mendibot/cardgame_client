@@ -237,7 +237,7 @@ export default class Game {
                 this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
                 break;
             case 2:
-                console.log(card.bigImg);
+               // console.log(card);
                 this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
                 this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                 break;

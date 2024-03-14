@@ -146,6 +146,14 @@ export default class Assets
         this.XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
         this.Image.push(this.XG);
         this.asssetsToLoad.push(this.XG);
+
+        this.XG = new Image();
+        this.XG.addEventListener("load", this.loadHandler.bind(this), false);
+        this.XG.src = "./img/imagenes_grandes/img_erudito_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.XG);
+        this.asssetsToLoad.push(this.XG);
+
+
         this.circle = new Image();
         this.circle.addEventListener("load", this.loadHandler.bind(this), false);
         this.circle.src = "./img/iconos/circulo.png"; //La ruta es relativa al HTML no al JS
