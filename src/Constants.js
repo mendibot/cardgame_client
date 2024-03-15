@@ -21,3 +21,7 @@ export const CardImg = {
     LEÑADOR:         0,
     CUBIERTOS_METAL: 1,
 }
+
+export const Phases={
+    MOVE: 0,
+}

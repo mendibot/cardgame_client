@@ -1,4 +1,5 @@
 import Cell from "./Cell.js";
+import globals from "./globals.js";
 export default class Grid{
     constructor(Grid){
         this.Grid = Grid;
@@ -6,6 +7,44 @@ export default class Grid{
     getBlankCell(){
 
     }
+
+    getMousePositionOnCell(){
+        
+        for(let i = 0;i < this.Grid.length ;i++){
+            this.cells(this.Grid[i])
+            
+        }
+    }
+    cells(grid){
+    for(let j = 0;j < grid.length ;j++){
+        
+        for(let u = 0;u < grid[0].length;u++){
+             
+
+            //console.log(grid[j][u]);
+            //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
+            //Colision raton y celdas
+           if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y && grid[j][u].state != 2 ){
+            console.log(grid[j][u].id);
+            grid[j][u].state = 1;
+            if(globals.action.mousePressed){
+                grid[j][u].state = 2;
+            }
+           }
+           else if( grid[j][u].state != 2){
+            grid[j][u].state = 0;
+           }
+
+           else if(grid[j][u].state === 2 && globals.action.mousePressed){
+
+            grid[j][u].state = 0;
+
+           }
+           
+        }
+
+    }         
+}
 
     updateCardPosition(){
         

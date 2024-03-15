@@ -1,4 +1,5 @@
-class turn{
+import { Phases } from "./Constants.js";
+class Turn{
     constructor(currentTurn,phase){
         this.currentTurn        = currentTurn;
         this.phase              = phase;
@@ -11,6 +12,12 @@ class turn{
     }
     updateTurn(){
 
+        switch(phase){
+            case MOVE:
+                get
+                break; 
+        }
+
     }
     changeTurn(){
 
@@ -22,4 +29,6 @@ class turn{
     getTurnMinions() {
         return this.minions;
     }
+
+    
 }
