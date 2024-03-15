@@ -15,10 +15,13 @@ export default class DeckContainer
         const deckEvents = [];
         const deckCharacter = [];
 
-        const minionDecks = [];
-
         const minions1 = [];
         const minions2 = [];
+        const minionDecks = [];
+
+        const tableMinions1 = [];
+        const tableMinions2 = [];
+        const tableMinionsDeck = [];
 
         const hands = [];
 
@@ -79,13 +82,40 @@ export default class DeckContainer
         hands.push(hand1);
         hands.push(hand2);
 
+        //create the minions decks for the table
+        let minion = 0;
+        let tempMinions = [];
+        for (let i = 0;i < 6; i++){
+            minion = Math.floor(Math.random() * deckMinion.length);
+            while(deckMinion[minion].hp != 10){
+                minion = Math.floor(Math.random() * deckMinion.length);
+            }
+            tempMinions.push(deckMinion[minion])
+            deckMinion.splice(minion,1);
+        }
+
+        const reps1 = tempMinions.length;
+        for (let i = 0; i < reps1 / 2; i++){
+            tableMinions1.push(tempMinions[0]);
+            tempMinions.splice(0,1);
+            tableMinions2.push(tempMinions[0]);
+            tempMinions.splice(0,1);
+        }
+
+        tableMinionsDeck.push(tableMinions1);
+        tableMinionsDeck.push(tableMinions2);
+
         //create the minions decks
 
-        for (let i = 0; i < 10; i++){
-            minions1.push(deckMinion[6]);
-            deckMinion.splice(6,1);
-            minions2.push(deckMinion[6]);
-            deckMinion.splice(6,1);
+        const reps2 = deckMinion.length;
+
+        for (let i = 0; i < reps2 / 2; i++){
+            minion = Math.floor(Math.random() * deckMinion.length);
+            minions1.push(deckMinion[minion]);
+            deckMinion.splice(minion,1);
+            minion = Math.floor(Math.random() * deckMinion.length);
+            minions2.push(deckMinion[minion]);
+            deckMinion.splice(minion,1);
         }
 
         minionDecks.push(minions1);
@@ -105,7 +135,7 @@ export default class DeckContainer
         }
 
 
-        arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks];
+        arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks, tableMinionsDeck];
         console.log(arrayDecks);
         
         return arrayDecks;

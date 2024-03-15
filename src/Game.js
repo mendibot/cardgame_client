@@ -46,7 +46,7 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
                 this.getMousePositionOnCell();
                 
                 break;
@@ -188,7 +188,7 @@ export default class Game {
        
         switch(cell.state){
             case 0:
-                console.log(this.assets.Image);
+                //console.log(this.assets.Image);
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
