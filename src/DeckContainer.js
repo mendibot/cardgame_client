@@ -15,7 +15,7 @@ export default class DeckContainer
         const deckEvents = [];
         const deckCharacter = [];
 
-        const deckMinionsPlayers = [];
+        const minionDecks = [];
 
         const minions1 = [];
         const minions2 = [];
@@ -24,6 +24,8 @@ export default class DeckContainer
 
         const hand1 = [];
         const hand2 = [];
+
+        const playableCharactersDeck = [];
 
         //const deckCommon = []
         let category;
@@ -62,9 +64,10 @@ export default class DeckContainer
 
         }        
 
-        deckEvents.sort(() => Math.random() - 0.5);
-        deckMinion.sort(() => Math.random() - 0.5);
-        deckCharacter.sort(() => Math.random() - 0.5);
+        //codigo para randomizar las cartas
+        // deckCharacter.sort(() => Math.random() - 0.5);
+
+        //Create the players hands
 
         for (let i = 0; i < 5; i++){
             hand1.push(deckEvents[0]);
@@ -76,6 +79,7 @@ export default class DeckContainer
         hands.push(hand1);
         hands.push(hand2);
 
+        //create the minions decks
 
         for (let i = 0; i < 10; i++){
             minions1.push(deckMinion[6]);
@@ -84,16 +88,31 @@ export default class DeckContainer
             deckMinion.splice(6,1);
         }
 
-        deckMinionsPlayers.push(minions1);
-        deckMinionsPlayers.push(minions2);
+        minionDecks.push(minions1);
+        minionDecks.push(minions2);
+
+        //random characte asignation
+
+        let temp = 0;
+        let character = 0;
+
+        for (let i = 0; i < 2; i++){
+            while (character === temp){
+                character = Math.floor(Math.random() * 4);
+            }
+            temp = character;
+            playableCharactersDeck.push(deckCharacter[character])
+        }
 
 
-        arrayDecks = [deckMinion, deckEvents, deckCharacter, hands, deckMinionsPlayers];
+        arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks];
         console.log(arrayDecks);
         
         return arrayDecks;
         
     }  
+
+    
 
 }
 
