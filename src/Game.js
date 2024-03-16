@@ -1,10 +1,11 @@
-import { State } from "./Constants.js";
+import { CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler,canvasContextmenuHandler } from "./events.js";
 import Board from "./Board.js";
 import { cardData } from "../fakeDataBase/cardData.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
+import { CardStates } from "./Constants.js";
 
 export default class Game {
     constructor(currentTurn,canvas,context){
@@ -23,7 +24,7 @@ export default class Game {
 
     initGame(){ ////static que lo coge en game.js
         this.assets = new Assets(); 
-        console.log(this.assets);
+        //console.log(this.assets);
         this.assets.loadassets();
         this.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
         this.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
@@ -46,7 +47,7 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
                 this.board.grids.getMousePositionOnCell();
                 
                 break;
@@ -133,7 +134,13 @@ export default class Game {
 
                 this.context.fillStyle = "blue";
                 this.context.fillRect(x1, y1, w1, h1);
+
+                if(grid[j][u].state === CellStates.HOVER){
+                    this.context.fillStyle = "red";
+                    this.context.fillRect(x1, y1, w1, h1);
+                }
             }
+
 
         }         
 
@@ -186,9 +193,9 @@ export default class Game {
         let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
        
-        switch(cell.state){
-            case 0:
-                console.log(this.assets.Image);
+        switch(card.state){
+            case CardStates.NOT_SELECTED:
+                //console.log(this.assets.Image);
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
@@ -232,11 +239,11 @@ export default class Game {
                     }
                 }
                 break;
-            case 1:
+            case CardStates.HOVER:
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.3 - offset, card.ySize * 1.3 - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
                 break;
-            case 2:
+            case CardStates.ZOOM:
                // console.log(card);
                 this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
                 this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);

@@ -1,5 +1,6 @@
 import Cell from "./Cell.js";
 import globals from "./globals.js";
+import { CellStates,CardStates } from "./Constants.js";
 export default class Grid{
     constructor(Grid){
         this.Grid = Grid;
@@ -20,35 +21,54 @@ export default class Grid{
         
         for(let u = 0;u < grid[0].length;u++){
              
-
-            //console.log(grid[j][u]);
-            //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
-            //Colision raton y celdas
-           if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y && grid[j][u].state != 2 ){
-            console.log(grid[j][u].id);
-            grid[j][u].state = 1;
-            if(globals.action.mousePressed){
-                grid[j][u].state = 2;
-            }
-           }
-           else if( grid[j][u].state != 2){
-            grid[j][u].state = 0;
-           }
-
-           else if(grid[j][u].state === 2 && globals.action.mousePressed){
-
-            grid[j][u].state = 0;
-
-           }
+            
+            this.updateCellState(grid[j][u]);
+            this.updatecardstate(grid[j][u].card);
            
+        }
         }
 
     }         
-}
 
-    updateCardPosition(){
+
+    updatecardstate(card){
+        if(card != undefined){
+            console.log("id:" + card.id + "state:" + card.state);
+        //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
+        //Colision raton y celdas
+       if( card.xPos <= globals.mouse.x && card.xPos + card.xSize > globals.mouse.x && card.yPos <= globals.mouse.y && card.yPos + card.ySize >  globals.mouse.y && card.state != 2 ){
         
+        card.state = CardStates.HOVER;
+        
+        if(globals.action.mousePressed){
+            card.state = CardStates.ZOOM;
+        }
+       }
+       else if( card.state != CardStates.ZOOM ){
+        card.state = CardStates.NOT_SELECTED;
+       }
+
+       else if(card.state === 2 && globals.action.mousePressed){
+
+        card.state = CardStates.NOT_SELECTED;
+            }
+        }
     }
+
+    updateCellState(cell){
+        if( cell.xPos <= globals.mouse.x && cell.xPos + cell.xSize > globals.mouse.x && cell.yPos <= globals.mouse.y && cell.yPos + cell.ySize >  globals.mouse.y && cell.state != 2 ){
+        
+            cell.state = CellStates.HOVER;
+            
+            if(globals.action.mousePressed){
+                cell.state = CellStates.SELECTED;
+            }
+    }
+    else{
+        cell.state = CellStates.NOT_SELECTED;
+    }
+    }
+
     static create(){
         
         let arraycells= []; 

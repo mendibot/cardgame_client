@@ -25,3 +25,16 @@ export const CardImg = {
 export const Phases={
     MOVE: 0,
 }
+
+export const CellStates ={
+    NOT_SELECTED: -1,
+    HOVER: 0,
+    SELECTED: 1,
+}
+
+export const CardStates ={
+    NOT_SELECTED: -1,
+    HOVER: 0,
+    SELECTED: 1,
+    ZOOM: 2,
+}

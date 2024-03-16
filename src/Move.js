@@ -1,11 +1,11 @@
 class Move extends Phase {
-    constructor(name, actionsAllowed, grid, minion) {
-        super(name, actionsAllowed);
+    constructor(name, grid, minion) {
+        super(name);
         this.grid = grid;
         this.minion = minion;
     }
 
-    moveMinion() {
-        // Implementar movimiento de esbirro
+   static moveMinion() {
+       
     }
 }

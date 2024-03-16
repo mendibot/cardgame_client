@@ -1,10 +1,11 @@
 import { Phases } from "./Constants.js";
+import Move from "./Move.js";
 class Turn{
     constructor(currentTurn,phase){
         this.currentTurn        = currentTurn;
         this.phase              = phase;
         this.hand               = hand;
-        this.minions            = minions;
+        this.grids              = grids;
 
     }
     nextPhase(){
@@ -14,7 +15,10 @@ class Turn{
 
         switch(phase){
             case MOVE:
-                get
+
+                
+                
+
                 break; 
         }
 
