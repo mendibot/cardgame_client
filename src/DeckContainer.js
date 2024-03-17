@@ -15,15 +15,20 @@ export default class DeckContainer
         const deckEvents = [];
         const deckCharacter = [];
 
-        const deckMinionsPlayers = [];
-
         const minions1 = [];
         const minions2 = [];
+        const minionDecks = [];
+
+        const tableMinions1 = [];
+        const tableMinions2 = [];
+        const tableMinionsDeck = [];
 
         const hands = [];
 
         const hand1 = [];
         const hand2 = [];
+
+        const playableCharactersDeck = [];
 
         //const deckCommon = []
         let category;
@@ -62,9 +67,10 @@ export default class DeckContainer
 
         }        
 
-        deckEvents.sort(() => Math.random() - 0.5);
-        deckMinion.sort(() => Math.random() - 0.5);
-        deckCharacter.sort(() => Math.random() - 0.5);
+        //codigo para randomizar las cartas
+        // deckCharacter.sort(() => Math.random() - 0.5);
+
+        //Create the players hands
 
         for (let i = 0; i < 5; i++){
             hand1.push(deckEvents[0]);
@@ -76,24 +82,67 @@ export default class DeckContainer
         hands.push(hand1);
         hands.push(hand2);
 
-
-        for (let i = 0; i < 10; i++){
-            minions1.push(deckMinion[6]);
-            deckMinion.splice(6,1);
-            minions2.push(deckMinion[6]);
-            deckMinion.splice(6,1);
+        //create the minions decks for the table
+        let minion = 0;
+        let tempMinions = [];
+        for (let i = 0;i < 6; i++){
+            minion = Math.floor(Math.random() * deckMinion.length);
+            while(deckMinion[minion].hp != 10){
+                minion = Math.floor(Math.random() * deckMinion.length);
+            }
+            tempMinions.push(deckMinion[minion])
+            deckMinion.splice(minion,1);
         }
 
-        deckMinionsPlayers.push(minions1);
-        deckMinionsPlayers.push(minions2);
+        const reps1 = tempMinions.length;
+        for (let i = 0; i < reps1 / 2; i++){
+            tableMinions1.push(tempMinions[0]);
+            tempMinions.splice(0,1);
+            tableMinions2.push(tempMinions[0]);
+            tempMinions.splice(0,1);
+        }
+
+        tableMinionsDeck.push(tableMinions1);
+        tableMinionsDeck.push(tableMinions2);
+
+        //create the minions decks
+
+        const reps2 = deckMinion.length;
+
+        for (let i = 0; i < reps2 / 2; i++){
+            minion = Math.floor(Math.random() * deckMinion.length);
+            minions1.push(deckMinion[minion]);
+            deckMinion.splice(minion,1);
+            minion = Math.floor(Math.random() * deckMinion.length);
+            minions2.push(deckMinion[minion]);
+            deckMinion.splice(minion,1);
+        }
+
+        minionDecks.push(minions1);
+        minionDecks.push(minions2);
+
+        //random characte asignation
+
+        let temp = 0;
+        let character = 0;
+
+        for (let i = 0; i < 2; i++){
+            while (character === temp){
+                character = Math.floor(Math.random() * 4);
+            }
+            temp = character;
+            playableCharactersDeck.push(deckCharacter[character])
+        }
 
 
-        arrayDecks = [deckMinion, deckEvents, deckCharacter, hands, deckMinionsPlayers];
+        arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks, tableMinionsDeck];
         console.log(arrayDecks);
         
         return arrayDecks;
         
     }  
+
+    
 
 }
 

@@ -215,9 +215,9 @@ export default class Game {
         let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
        
-        switch(card.state){
-            case CardStates.NOT_SELECTED:
-                //console.log(this.assets.Image);
+        switch(cell.state){
+            case 0:
+                console.log(this.assets.Image);
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 

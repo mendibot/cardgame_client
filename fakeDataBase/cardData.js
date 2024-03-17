@@ -72,6 +72,33 @@ const jsonData = `
     ]
   },
   {
+    "cardsid": 6,
+    "card_nameen": "Lumberjack",
+    "card_nameeu": "Egurgilea",
+    "category": "minion",
+    "card_descriptionen": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
+    "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
+    "rarity": "common",
+    "type": "NULL",
+    "quantity": 26,
+    "border_small": "carta_rara_pequeña.png",
+    "border_big": "carta_rara_con_nombre_grande.png",
+    "img_small": 0,
+    "img_big": 1,
+
+    "attributes": [
+      {
+        "atk": 12
+      },
+      {
+        "def": 5
+      },
+      {
+        "hp": 10
+      }
+    ]
+  },
+  {
     "cardsid": 5,
     "card_nameen": "X.G",
     "card_nameeu": "X.G",
