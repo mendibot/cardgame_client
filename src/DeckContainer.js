@@ -73,11 +73,11 @@ export default class DeckContainer
         //Create the players hands
 
         for (let i = 0; i < 5; i++){
-           let random = Math.floor(Math.random() * deckEvents.length - 1);
+           let random = Math.floor(Math.random() * deckEvents.length - 1) + 1;
            
             hand1.push(deckEvents[random]);
             deckEvents.splice(random,1);
-            random = Math.floor(Math.random() * deckEvents.length - 1);
+            random = Math.floor(Math.random() * deckEvents.length - 1) + 1;
             hand2.push(deckEvents[random]);
             deckEvents.splice(random,1);
         }
