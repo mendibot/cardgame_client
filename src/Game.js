@@ -170,7 +170,7 @@ export default class Game {
     }
     renderCardsAllGrids(){
         for(let i = 0;i < this.board.grids.Grid.length ;i++){
-            this.RenderCardsGrid(this.board.grids.Grid[i],i)
+            this.RenderCardsGrid(this.board.grids.Grid[i])
         }
     }
     RenderCardsGrid(grid){
@@ -180,7 +180,7 @@ export default class Game {
                 //console.log(grid[j][u]);
 
                    if( grid[j][u].card != undefined){
-                    console.log( grid[j][u]);
+                    //console.log( grid[j][u]);
                     this.renderCard(grid[j][u]);
                    }
                
@@ -210,7 +210,7 @@ export default class Game {
         let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
        
-        switch(cell.state){
+        switch(card.state){
             case CardStates.NOT_SELECTED:
                 
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);

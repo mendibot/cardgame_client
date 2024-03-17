@@ -43,14 +43,14 @@ export default class Grid{
         card.state = CardStates.HOVER;
         
         if(globals.action.mousePressed){
-            card.state = CardStates.SELECTED;
+            card.state = CardStates.ZOOM;
         }
        }
        else if( card.state != CardStates.ZOOM ){
         card.state = CardStates.NOT_SELECTED;
        }
 
-       else if(card.state === 2 && globals.action.mousePressed){
+       else if(card.state === CardStates.ZOOM && globals.action.mousePressed){
 
         card.state = CardStates.NOT_SELECTED;
             }
@@ -65,7 +65,7 @@ export default class Grid{
             if(globals.action.mousePressed && cell.card === null){
                 cell.state = CellStates.SELECTED;
             }
-            console.log(cell);
+           // console.log(cell);
     }
     else{
         cell.state = CellStates.NOT_SELECTED;
