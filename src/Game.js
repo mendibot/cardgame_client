@@ -173,7 +173,7 @@ export default class Game {
             this.RenderCardsGrid(this.board.grids.Grid[i],i)
         }
     }
-    RenderCardsGrid(grid,i){
+    RenderCardsGrid(grid){
         for(let j = 0;j < grid.length ;j++){
             
             for(let u = 0;u < grid[0].length;u++){
@@ -211,7 +211,7 @@ export default class Game {
         // console.log(card);
        
         switch(cell.state){
-            case 0:
+            case CardStates.NOT_SELECTED:
                 
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
@@ -266,12 +266,16 @@ export default class Game {
                 this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                 break;
 
-                case CardStates.SELECTED:
+            case CardStates.SELECTED:
                     // console.log(card);
                      this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
                      this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                      break;
             
+            case CardStates.BACK:
+                
+                     this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+                     this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
         }
 
 
@@ -394,7 +398,7 @@ export default class Game {
 
 
     this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0];
-    this.board.grids.Grid[9][0][0].card =  this.decksArray[2][0];
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[1][0];
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 
