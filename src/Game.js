@@ -173,14 +173,14 @@ export default class Game {
             this.RenderCardsGrid(this.board.grids.Grid[i],i)
         }
     }
-    RenderCardsGrid(grid,i){
+    RenderCardsGrid(grid){
         for(let j = 0;j < grid.length ;j++){
             
             for(let u = 0;u < grid[0].length;u++){
                 //console.log(grid[j][u]);
 
                    if( grid[j][u].card != undefined){
-                    console.log( grid[j][u]);
+                    console.log(grid[j][u]);
                     this.renderCard(grid[j][u]);
                    }
                
