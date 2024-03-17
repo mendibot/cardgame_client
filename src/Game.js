@@ -43,7 +43,7 @@ export default class Game {
 
 
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
-        this.asingCards();
+        
 
         let movePhase = Move.create();
         let phases =[movePhase];
@@ -53,6 +53,7 @@ export default class Game {
         this.turns[1] = Turn.create(phases,hands[1],this.board.grids,Players.PLAYER2);
         this.currentTurn = this.turns[0];
         //console.log("deck:" + this.decksArray[0][0].nameEu);
+        this.asingCards();
         console.log(this.currentTurn.player);
        
     }
@@ -177,15 +178,9 @@ export default class Game {
             
             for(let u = 0;u < grid[0].length;u++){
                 //console.log(grid[j][u]);
-                if(i===1 || i === 5){
-                    grid[j][u].card =  this.decksArray[0][0];
-                   }
-                   if(i===2 && u === 0 && j === 0){
-                    grid[j][u].card =  this.decksArray[1][0];
-                    
-                   }
 
                    if( grid[j][u].card != undefined){
+                    console.log( grid[j][u]);
                     this.renderCard(grid[j][u]);
                    }
                
@@ -217,7 +212,7 @@ export default class Game {
        
         switch(cell.state){
             case 0:
-                console.log(this.assets.Image);
+                
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
@@ -381,8 +376,8 @@ export default class Game {
         console.log(this.decksArray);
         //console.log( this.board.grids.Grid[6][0].length);
  
-        let deck  = this.decksArray[3][0];
-        let deck2  = this.decksArray[3][1];
+        let deck  = this.decksArray[2][0];
+        let deck2  = this.decksArray[2][1];
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
@@ -393,11 +388,12 @@ export default class Game {
         for(let i = 0; i< this.board.grids.Grid[7][0].length;i++){
           
             this.board.grids.Grid[7][0][i].card = deck2[i];
+            //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
 
 
-    this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0];
     this.board.grids.Grid[9][0][0].card =  this.decksArray[2][0];
     //console.log(this.board.grids.Grid[8][0][0]);
     }

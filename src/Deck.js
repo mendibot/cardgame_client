@@ -15,7 +15,7 @@ export default class Deck {
 
         const factory = new CardFactory(cardData);
         let cardId= 0;
-
+        console.log(cardData.length);
         for (let i = 1; i <= cardData.length; i++)
         {
             

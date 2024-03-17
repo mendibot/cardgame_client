@@ -21,7 +21,7 @@ export default class Grid{
     for(let j = 0;j < grid.length ;j++){
         
         for(let u = 0;u < grid[0].length;u++){
-             console.log(currentTurn);
+            // console.log(currentTurn);
             if(currentTurn.player === grid[j][u].player){           
                 this.updateCellState(grid[j][u]);
                 this.updatecardstate(grid[j][u].card);}
