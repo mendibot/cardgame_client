@@ -12,7 +12,7 @@ let timeStamp = 0;
 function init(){
     console.log("init");
     initHTMLelements();
-    play = Game.create(0, canvas, ctx);
+    play = Game.create(canvas, ctx);
     play.initGame();
     console.log("init");
     globals.gameState = State.PLAYING;

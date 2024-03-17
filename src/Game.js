@@ -6,10 +6,14 @@ import { cardData } from "../fakeDataBase/cardData.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates } from "./Constants.js";
+import { Turn } from "./Turn.js";
+import { Phases } from "./Constants.js";
+import Move from "./Move.js";
+
 
 export default class Game {
-    constructor(currentTurn,canvas,context){
-        this.currentTurn = currentTurn;
+    constructor(canvas,context){
+        this.currentTurn = [];
         this.canvas      = canvas;
         this.context     = context;
         this.board       = {};
@@ -18,8 +22,9 @@ export default class Game {
     
     }
 
-    static create(currentTurn,canvas,context){
-        return new Game(currentTurn,canvas,context);
+    static create(canvas,context){
+        
+        return new Game(canvas,context);
     }
 
     initGame(){ ////static que lo coge en game.js
@@ -33,9 +38,18 @@ export default class Game {
         
 
         
-        this.board = Board.create()
+        this.board = Board.create();
+
+
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
         this.asingCards();
+
+        let movePhase = Move.create();
+        let phases =[movePhase];
+        let hands = [this.decksArray[3][0],this.decksArray[3][1]]
+        console.log(hands[0]);
+        this.currentTurn[0] = Turn.create(phases,hands[0],this.board.grids);
+        this.currentTurn[1] = Turn.create(phases,hands[1],this.board.grids);
         //console.log("deck:" + this.decksArray[0][0].nameEu);
        
     }
@@ -139,6 +153,10 @@ export default class Game {
                     this.context.fillStyle = "red";
                     this.context.fillRect(x1, y1, w1, h1);
                 }
+                if(grid[j][u].state === CellStates.SELECTED){
+                    this.context.fillStyle = "green";
+                    this.context.fillRect(x1, y1, w1, h1);
+                }
             }
 
 
@@ -189,6 +207,7 @@ export default class Game {
         card.yPos  = cell.yPos;
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
+
         let border = this.drawCardBorder(card.rarity,0);
         let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
@@ -248,6 +267,12 @@ export default class Game {
                 this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
                 this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                 break;
+
+                case CardStates.SELECTED:
+                    // console.log(card);
+                     this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
+                     this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
+                     break;
             
         }
 

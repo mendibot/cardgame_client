@@ -33,15 +33,15 @@ export default class Grid{
 
     updatecardstate(card){
         if(card != undefined){
-            console.log("id:" + card.id + "state:" + card.state);
+            //console.log("id:" + card.id + "state:" + card.state);
         //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
         //Colision raton y celdas
-       if( card.xPos <= globals.mouse.x && card.xPos + card.xSize > globals.mouse.x && card.yPos <= globals.mouse.y && card.yPos + card.ySize >  globals.mouse.y && card.state != 2 ){
+       if( card.xPos <= globals.mouse.x && card.xPos + card.xSize > globals.mouse.x && card.yPos <= globals.mouse.y && card.yPos + card.ySize >  globals.mouse.y && card.state != CardStates.ZOOM ){
         
         card.state = CardStates.HOVER;
         
         if(globals.action.mousePressed){
-            card.state = CardStates.ZOOM;
+            card.state = CardStates.SELECTED;
         }
        }
        else if( card.state != CardStates.ZOOM ){
@@ -56,13 +56,14 @@ export default class Grid{
     }
 
     updateCellState(cell){
-        if( cell.xPos <= globals.mouse.x && cell.xPos + cell.xSize > globals.mouse.x && cell.yPos <= globals.mouse.y && cell.yPos + cell.ySize >  globals.mouse.y && cell.state != 2 ){
+        if( cell.xPos <= globals.mouse.x && cell.xPos + cell.xSize > globals.mouse.x && cell.yPos <= globals.mouse.y && cell.yPos + cell.ySize >  globals.mouse.y ){
         
             cell.state = CellStates.HOVER;
             
-            if(globals.action.mousePressed){
+            if(globals.action.mousePressed && cell.card === null){
                 cell.state = CellStates.SELECTED;
             }
+            console.log(cell);
     }
     else{
         cell.state = CellStates.NOT_SELECTED;

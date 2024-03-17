@@ -1,22 +1,23 @@
-import { Phases } from "./Constants.js";
-import Move from "./Move.js";
-class Turn{
-    constructor(currentTurn,phase){
+export class Turn{
+    constructor(currentTurn,phases,hands,grids){
         this.currentTurn        = currentTurn;
-        this.phase              = phase;
-        this.hand               = hand;
+        this.phases             = phases;
+        this.hands              = hands;
         this.grids              = grids;
 
+    }
+    static create(phases,hand,grids){
+        return new Turn(0,phases,hand,grids);
     }
     nextPhase(){
 
     }
-    updateTurn(){
+    updateTurn(phase){
 
         switch(phase){
-            case MOVE:
+            case Phases.MOVE:
 
-                
+
                 
 
                 break; 
