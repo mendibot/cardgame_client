@@ -27,7 +27,14 @@ class PreparePhase extends Phase {
 
         this.passToPrepareEvents() //una vez seleccionado, haz click en el grid de prepared events y pasalo a ese grid en el hueco que haya libre automaticamente
 
-        ////accede a weapon
+        let cardModified = this.giveSelectedCard();
+
+        this.setDecks(this.deckHand, this.deckPreparedEvents, cardModified);
+
+        this.setGrids(this.gridHand, gridPreparedEvents, cardModified)
+        
+        
+        ////accede a weapon ??? como update??????
 
         
 
@@ -42,17 +49,28 @@ class PreparePhase extends Phase {
     }
 
     healMinions() { //si no matas en el anterior turno, al empezar next turno y phase 1, se cura antes que nada????
+        
         // Implementar curación de esbirros
     }
 
-    setDecks(Deck[]) {
+    setDecks(deckHand, deckPreparedEvents, cardModified) { ///modifica el this.decks cada vez que se mueva carta //se llama
 
-        ///modifica el this.decks cada vez que se mueva carta 
+        const index = deckHand.indexOf(cardModified);
+
+        deckHand.splice(index, 1); //se saca del deckHand
+
+        deckPreparedEvents.push(cardModified); //se mete en el deckPreparedEvents
     }
 
-    setGrids(Grid[]) {
+    setGrids(gridHand, gridPreparedEvents, cardModified) { //modifica el grid cada vez que mueva carta
 
-        //modifica el grid cada vez que mueva carta
+        ///cardModified sacas de la funcion giveSelectedCard()
+
+        const index = gridHand.indexOf(cardModified);
+
+        gridHand.splice(index, 1); //se saca del deckHand
+
+        gridPreparedEvents.push(cardModified); //se mete en el deckPreparedEvents
 
     }
 
@@ -239,7 +257,7 @@ class PreparePhase extends Phase {
 
         cardSelected.preparing = true; ///aqui alguna funcion para que baje de turn of use por cada ronda
         
-        cardSelected.update();
+        //cardSelected.update();
 
     }
 
