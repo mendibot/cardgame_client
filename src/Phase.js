@@ -3,6 +3,16 @@ export default class Phase{
         this.name           = name;
         this.actionsAllowed = actionsAllowed;
     }
+
+
+    calculateCollisionBetweenCardAndMouse(){
+
+    }
+
+    calculateCollisionBetweenGridAndMouse(){
+
+    }
+    
     execute(){
 
     }

@@ -11,7 +11,18 @@ export default class Weapon extends Card {
         this.turnForUse = turnForUse;
         this.amount = amount;
         this.blunt;
+        this.preparing;
 
+    }
+
+    update(){
+
+        if (this.preparing === true)
+        {
+            if ()
+            this.turnForUse()
+            //por cada ronda se quita uno de turno de preparacion
+        }
     }
 
     getWeaponLife() {

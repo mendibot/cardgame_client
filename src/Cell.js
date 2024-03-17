@@ -8,6 +8,7 @@ export default class Cell{
         this.xSize  = xSize;
         this.ySize  = ySize;
         this.state  = 0;
+        this.collisioned = false; //collision with mouse?
 
     }
 

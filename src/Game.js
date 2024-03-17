@@ -33,6 +33,7 @@ export default class Game {
 
         
         this.board = Board.create()
+        console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
         this.asingCards();
         //console.log("deck:" + this.decksArray[0][0].nameEu);
@@ -313,6 +314,7 @@ export default class Game {
                if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y && grid[j][u].state != 2 ){
                 console.log(grid[j][u].id);
                 grid[j][u].state = 1;
+                console.log("position mouse: " + globals.mouse.x);
                 if(globals.action.mousePressed){
                     grid[j][u].state = 2;
                 }

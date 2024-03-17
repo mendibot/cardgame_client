@@ -1,17 +1,44 @@
 import Phase from "./Phase.js"
 class PreparePhase extends Phase {
-    constructor(name, actionsAllowed, events, minions) {
+    constructor(name, actionsAllowed, deckHands, gridHand) {
         super(name, actionsAllowed);
-        this.events = events;
-        this.minions = minions;
-        this.deckPrepareEvent;
-        this.deckHand;
-        this.gridPrepareEvents;
-        this.gridHand;
+        this.deckHands = deckHands; //hazlo como dijo oskar saber que player es desde turno ya.
+        this.gridHand = gridHand;
+        //this.minions = minions;
+        this.deckPrepareEvent = [];
+        this.gridPrepareEvent = [];
+        this.timeForUse_modifies = false;
+
+        ///calculate collsiion mouse
+        ///
     }
 
+    collsionmouse 
+
     executeEvents() {
+
         // Implementar ejecución de eventos
+
+        this.takeOutTurnForUse() // quita turn for use lo primero de todo al
+        
+        this.isCollisionBetweenGridAndMouse() //no argumento, utiliza this.gridHand // primero calcula si hay collision que llamara desde clase mouse
+
+        this.gridStatesIfCollision() // cambia el grid a selected si se cumple condicion
+
+        this.passToPrepareEvents() //una vez seleccionado, haz click en el grid de prepared events y pasalo a ese grid en el hueco que haya libre automaticamente
+
+        ////accede a weapon
+
+        
+
+        this.timeForUse_modifies = false; //al terminar la fase pasa a false para que la siguiente ronda al princiopio de fase quita turn of use al weapon
+
+        
+
+        //una vez que el weapon este dentro del grid de prepared events, este se modifica weapon: update() tipo weapon.isPreparing = true y se empieza a bajar turno de uso para al final poder equiparlo
+
+        //Despues de todo esto, se actualiza grid de preapred and hand y lo mismo con deck
+
     }
 
     healMinions() { //si no matas en el anterior turno, al empezar next turno y phase 1, se cura antes que nada????
@@ -20,9 +47,255 @@ class PreparePhase extends Phase {
 
     setDecks(Deck[]) {
 
+        ///modifica el this.decks cada vez que se mueva carta 
     }
 
     setGrids(Grid[]) {
 
+        //modifica el grid cada vez que mueva carta
+
     }
+
+    isCollisionBetweenGridAndMouse(grid, currentTurn) //// grid = gridHands[currentplayer] y el gridhands = this.board.grids.Grid[2] y ..... [3]
+    {
+
+        for(let i = 0;i < grid.length ;i++){ //length del gridHand en total (tiene sus arrays dentro)
+            
+            for(let j = 0;j < grid[0].length;j++){ //todos los grids tienen mismo length, asi que se coje el 0 por ejemplo
+
+                    
+
+                //state 0 es sin pasar el raton ni si quiera
+                //state 1 es pasado el raton (hover)
+                //state 2 es haciendo click (seleccionado)
+
+                //console.log(grid[j][u]);
+                //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
+                //Colision raton y celdas
+                if( grid[i][j].xPos <= globals.mouse.x && grid[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 */){
+
+                    grid[i][j].collisioned = true;
+
+            
+           /*         
+                    //console.log(grid[j][u].id);
+                    grid[i][j].state = 1;
+                    console.log("position mouse: " + globals.mouse.x);
+                if(globals.action.mousePressed){
+                    grid[j][u].state = 2;
+                }
+                }
+                else if( grid[j][u].state != 2){
+                grid[j][u].state = 0;
+                }
+
+                else if(grid[j][u].state === 2 && globals.action.mousePressed){
+
+                grid[j][u].state = 0;
+
+                } */
+                
+                 }
+
+                 else {
+
+                    grid[i][j].collisioned=false;
+
+                 }
+
+            }         
+        }
+
+    }
+
+
+
+    gridStatesIfCollision(grid)
+    {
+        let counter = anyCellSelected(grid);
+
+        for(let i = 0;i < grid.length ;i++){  ///de antes hay que mirar si hay selecciondo algun otra carta de antes y si es asi, los de antes pasan a no selected
+            
+            for(let j = 0;j < grid[0].length;j++){
+
+              
+                if (grid[i][j].collisioned === true && grid[i][j].state != 2)
+                    
+                    grid[i][j].state = 1; //HOVER 
+
+                    if (globals.action.mousePressed)
+                    {
+                        if (counter === 0)
+                        {
+                            grid[i][j].state = 2;
+                        }
+
+                        if (counter != 0) //si hay alguna carta seleccionada de antes,
+                        {
+                            takeOutSelectedCells(grid);
+
+                            grid[i][j].state = 2;
+                        } 
+                    }
+                    
+
+                    
+
+               
+
+
+            }
+        }
+    }
+
+    //// is there any cell selected before , I mean, count = 0 porque condicion de grid[i][j].selectd NO se da
+
+    anyCellSelected(grid) //si hay, me da cuantos hay
+    {
+        let counter = 0;
+        for(let i = 0;i < grid.length ;i++){  ///de antes hay que mirar si hay selecciondo algun otra carta de antes y si es asi, los de antes pasan a no selected
+            
+            for(let j = 0;j < grid[0].length;j++){
+
+                if (grid[i][j].state === 2)
+                {
+                    counter ++; //si hay alguna carta seleccionada en el grid, el counter dara cuantas 
+                }
+            }
+        }
+
+        return counter;
+
+    }
+
+    takeOutSelectedCells(grid)
+    {
+        for(let i = 0;i < grid.length ;i++){  
+            
+            for(let j = 0;j < grid[0].length;j++){
+
+                if (grid[i][j].state === 2)
+                {
+                    grid[i][j].state = 0; //si hay alguna carta seleccionada en el grid, lo pasaremos a no seleccionado
+                }
+            }
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+        /*if (gridHand[currentTurn]) ///hay colision (gridHand[0]= this.board.grids.Grid[2] seria del player 1)
+        {
+            grindHand[currentTurn][i][j].id //este el id que demuestra en ese momento
+        }
+
+    }*/
+
+
+
+
+    giveSelectedCard()
+    {
+        let cardSelected;
+
+        for(let i = 0;i < grid.length ;i++){  
+            
+            for(let j = 0;j < grid[0].length;j++){
+
+                if (grid[i][j].state === 2)
+                {
+                    cardSelected = grid[i][j].card;
+                }
+            }
+        }
+
+        return cardSelected;
+
+
+
+
+    }
+
+    passToPrepareEvents()
+    {
+        let cardSelected = this.giveSelectedCard(); //del deckHand
+        let emptyCell = this.giveEmptyPreparedEventsCell(); //decEvents
+
+        if (this.isCollisionBetweenGridAndMouse(this.gridPrepareEvent) && globals.action.mousePressed)
+            {
+               
+                    cardSelected.card.xPos = emptyCell.xPos; //a cualquier cell del grid prepared xPos; //para eso accede al weapon y mira si hay alguno con mismo xPos de alguno de estos grid
+                    cardSelected.card.yPos = emptyCell.yPos; //a cualquier cell del grid prepared yPos;
+                    
+            }
+
+        cardSelected.preparing = true; ///aqui alguna funcion para que baje de turn of use por cada ronda
+        
+        cardSelected.update();
+
+    }
+
+    giveEmptyPreparedEventsCell()
+    {
+        let emptyCell;
+
+        for (let i = 0; i < deckPreparedEvents.length; ++i)
+
+        {
+            for(let j = 0;j < grid.length ;j++){
+            
+                for(let k = 0;k < grid[0].length;k++){
+
+
+                    if (deckPreparedEvents[i].xPos != grid[j][k].x)
+                    {
+                        emptyCell = grid[j][k];
+                    }
+
+                }
+
+            }
+
+            //else No hay empty cells
+        }
+
+        return emptyCell;
+    }
+
+
+    takeOutTurnForUse()
+    {
+       
+
+        if (timeForUse_modifies === false)
+        {
+
+
+            for (let i = 0; i < deckPreparedEvents.length; ++i)
+
+            {
+                        
+                
+                deckPreparedEvents[i].turnForUse--;
+
+                    
+                
+            }
+
+            this.timeForUse_modifies = true;
+
+        }
+
+
+        }
+
+
 }

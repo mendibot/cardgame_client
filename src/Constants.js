@@ -11,7 +11,7 @@ export const Grids = {
     HAND2_GRID:     4,
     EVENT_GRID1:    5,
     EVENT_GRID2:    6,
-    JOSEPH_GRID:    7,
+    JOSEPH_GRID:    7, //no hay hecho
     MINION_GRID1:   8,
     MINION_GRID2:   9,
     PLAYER_GRID1:   10,
