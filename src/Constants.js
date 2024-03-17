@@ -38,3 +38,7 @@ export const CardStates ={
     SELECTED: 1,
     ZOOM: 2,
 }
+export const Players ={
+    PLAYER1: 0,
+    PLAYER2: 1,
+}
