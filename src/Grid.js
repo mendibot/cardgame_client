@@ -36,7 +36,7 @@ export default class Grid{
             //console.log("id:" + card.id + "state:" + card.state);
         //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
         //Colision raton y celdas
-       if( card.xPos <= globals.mouse.x && card.xPos + card.xSize > globals.mouse.x && card.yPos <= globals.mouse.y && card.yPos + card.ySize >  globals.mouse.y && card.state != CardStates.ZOOM ){
+       if( card.xPos <= globals.mouse.x && card.xPos + card.xSize > globals.mouse.x && card.yPos <= globals.mouse.y && card.yPos + card.ySize >  globals.mouse.y && card.state != CardStates.ZOOM){
         
         card.state = CardStates.HOVER;
         
