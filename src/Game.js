@@ -7,13 +7,14 @@ import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates } from "./Constants.js";
 import { Turn } from "./Turn.js";
-import { Phases } from "./Constants.js";
+import { Players } from "./Constants.js";
 import Move from "./Move.js";
 
 
 export default class Game {
     constructor(canvas,context){
-        this.currentTurn = [];
+        this.turns       = [];
+        this.currentTurn = {};
         this.canvas      = canvas;
         this.context     = context;
         this.board       = {};
@@ -48,9 +49,11 @@ export default class Game {
         let phases =[movePhase];
         let hands = [this.decksArray[3][0],this.decksArray[3][1]]
         console.log(hands[0]);
-        this.currentTurn[0] = Turn.create(phases,hands[0],this.board.grids);
-        this.currentTurn[1] = Turn.create(phases,hands[1],this.board.grids);
+        this.turns[0] = Turn.create(phases,hands[0],this.board.grids,Players.PLAYER1);
+        this.turns[1] = Turn.create(phases,hands[1],this.board.grids,Players.PLAYER2);
+        this.currentTurn = this.turns[0];
         //console.log("deck:" + this.decksArray[0][0].nameEu);
+        console.log(this.currentTurn.player);
        
     }
     updateGame(){
@@ -62,7 +65,7 @@ export default class Game {
     
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
-                this.board.grids.getMousePositionOnCell();
+                this.board.grids.getMousePositionOnCell(this.currentTurn);
                 
                 break;
             case State.LOADING_MENU:

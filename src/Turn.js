@@ -1,13 +1,14 @@
 export class Turn{
-    constructor(currentTurn,phases,hands,grids){
+    constructor(currentTurn,phases,hands,grids,player){
         this.currentTurn        = currentTurn;
         this.phases             = phases;
         this.hands              = hands;
         this.grids              = grids;
+        this.player             = player;
 
     }
-    static create(phases,hand,grids){
-        return new Turn(0,phases,hand,grids);
+    static create(phases,hand,grids,player){
+        return new Turn(0,phases,hand,grids,player);
     }
     nextPhase(){
 

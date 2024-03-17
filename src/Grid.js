@@ -10,21 +10,22 @@ export default class Grid{
 
     }
 
-    getMousePositionOnCell(){
+    getMousePositionOnCell(currentTurn){
         
         for(let i = 0;i < this.Grid.length ;i++){
-            this.cells(this.Grid[i])
+            this.cells(this.Grid[i],currentTurn)
             
         }
     }
-    cells(grid){
+    cells(grid,currentTurn){
     for(let j = 0;j < grid.length ;j++){
         
         for(let u = 0;u < grid[0].length;u++){
-             
-            
-            this.updateCellState(grid[j][u]);
-            this.updatecardstate(grid[j][u].card);
+             console.log(currentTurn);
+            if(currentTurn.player === grid[j][u].player){           
+                this.updateCellState(grid[j][u]);
+                this.updatecardstate(grid[j][u].card);}
+
            
         }
         }
