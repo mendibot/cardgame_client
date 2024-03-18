@@ -1,23 +1,87 @@
-export class Turn{
-    constructor(currentTurn,phases,hands,grids,player){
+import PreparePhase from "./PreparePhase.js";
+import {Phases} from "./Constants.js";
+
+
+export default class Turn{
+    constructor(currentTurn, decksArray,gridsArray,player){
         this.currentTurn        = currentTurn;
-        this.phases             = phases;
-        this.hands              = hands;
-        this.grids              = grids;
+        this.decksArray         = decksArray;
+        this.gridsArray         = gridsArray;
         this.player             = player;
+        this.phases             = [];
+        
+        this.deckEvents         = []; //se puede this.decksArray [1] aqui ???
+        this.playableCharactersDeck = [];
+        this.hands              = [];
+        this.minionDecks        = [];
+        this.tableMinionsDeck   = [];
+
+        this.gridsHand          = [];
+        this.gridPreparation    = [];
 
     }
-    static create(phases,hand,grids,player){
-        return new Turn(0,phases,hand,grids,player);
+    static create(currentTurn, decksArray, gridsArray, player){
+
+        
+
+        this.deckEvents = decksArray[0];
+        this.playableCharactersDeck = decksArray[1];
+        this.hands      = decksArray[2];
+        console.log(this.hands);
+        this.minionDecks = decksArray[3];
+        this.tableMinionsDeck = decksArray[4];
+
+        this.gridHand = gridsArray.Grid[1];
+        this.gridPreparation = gridsArray.Grid[2];
+
+       // let reinicio = Reinicio.create();
+        let preparePhase = new PreparePhase ("Preparation phase", 0, this.hands[currentTurn], this.gridHand[currentTurn],this.gridPreparation[currentTurn]);
+        //let movePhase = Move.create(this.minionDecks[currentTurn], this.tableMinionsDeck[currentTurn]); ///estos luego seria una factoria de phase que se le envia que fase quieres y te lo saca
+        //let play_event = PlayEvents.create();
+        //let attack = Attack.create(tableMinionsDeck);
+        
+        this.phases =[/*reinicio*/, preparePhase, /*movePhase, play_event, attack*/];
+        
+        return new Turn(currentTurn,decksArray,gridsArray,player);
     }
+    
     nextPhase(){
 
     }
-    updateTurn(phase){
+    updateTurn(/*phase*/){
+
+        let phase = 1;
 
         switch(phase){
+            case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
+                phases[phase].execute;
+                phase ++; //por ahora haremos secuencial
+                break;
+                
+            case Phases.PREPARATION:
+                phases[phase].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
+                phase ++;
+                break;
+            
             case Phases.MOVE:
+                phases[phase].execute();
+                phase ++;
+                break;
 
+            case Phases.PLAY_EVENT:
+                phases[phase].execute();
+                phase ++
+                break;
+
+            case Phases.ATTACK:
+                phases[phase].execute();
+                phase ++
+                break;
+
+            //case Phases.CHOOSE:
+                //ChoosePhase.execute();
+
+            //un counter que cuenta las fases que se han hecho y ha llegar a x cantidad, se cambia de turno y actualiza valores
 
                 
 

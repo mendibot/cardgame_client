@@ -6,7 +6,7 @@ import { cardData } from "../fakeDataBase/cardData.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates } from "./Constants.js";
-import { Turn } from "./Turn.js";
+import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import Move from "./Move.js";
 
@@ -46,15 +46,17 @@ export default class Game {
         console.log(this.decksArray);
         
 
-        let movePhase = Move.create();
-        let phases =[movePhase];
-        let hands = [this.decksArray[3][0],this.decksArray[3][1]]
-        console.log(hands[0]);
-        this.turns[0] = Turn.create(phases,hands[0],this.board.grids,Players.PLAYER1);
-        this.turns[1] = Turn.create(phases,hands[1],this.board.grids,Players.PLAYER2);
+        //let hands = [this.decksArray[3][0],this.decksArray[3][1]]
+        //console.log(hands[0]);
+
+        let currentTurnPlayer1 = 0;
+        let currentTurnPlayer2 = 1;
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
         this.currentTurn = this.turns[0];
         //console.log("deck:" + this.decksArray[0][0].nameEu);
         this.asingCards();
+        console.log(this.currentTurn);
         console.log(this.currentTurn.player);
        
     }
@@ -68,6 +70,7 @@ export default class Game {
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
                 this.board.grids.getMousePositionOnCell(this.currentTurn);
+                this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
                 
                 break;
             case State.LOADING_MENU:

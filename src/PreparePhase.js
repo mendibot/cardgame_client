@@ -1,21 +1,21 @@
 import Phase from "./Phase.js"
-class PreparePhase extends Phase {
-    constructor(name, actionsAllowed, deckHands, gridHand) {
+export default class PreparePhase extends Phase {
+    constructor(name, actionsAllowed, deckHands, gridHand, gridPrepareEvent) {
         super(name, actionsAllowed);
         this.deckHands = deckHands; //hazlo como dijo oskar saber que player es desde turno ya.
         this.gridHand = gridHand;
+        this.gridPrepareEvent = gridPrepareEvent;
         //this.minions = minions;
         this.deckPrepareEvent = [];
-        this.gridPrepareEvent = [];
         this.timeForUse_modifies = false;
 
         ///calculate collsiion mouse
         ///
     }
 
-    collsionmouse 
+    //collsionmouse 
 
-    executeEvents() {
+    execute() {
 
         // Implementar ejecución de eventos
 
@@ -74,12 +74,12 @@ class PreparePhase extends Phase {
 
     }
 
-    isCollisionBetweenGridAndMouse(grid, currentTurn) //// grid = gridHands[currentplayer] y el gridhands = this.board.grids.Grid[2] y ..... [3]
+    isCollisionBetweenGridAndMouse() //// grid = gridHands[currentplayer] y el gridhands = this.board.grids.Grid[2] y ..... [3]
     {
 
-        for(let i = 0;i < grid.length ;i++){ //length del gridHand en total (tiene sus arrays dentro)
+        for(let i = 0;i < this.gridHand.length ;i++){ //length del gridHand en total (tiene sus arrays dentro)
             
-            for(let j = 0;j < grid[0].length;j++){ //todos los grids tienen mismo length, asi que se coje el 0 por ejemplo
+            for(let j = 0;j < this.gridHand[0].length;j++){ //todos los grids tienen mismo length, asi que se coje el 0 por ejemplo
 
                     
 
@@ -90,7 +90,7 @@ class PreparePhase extends Phase {
                 //console.log(grid[j][u]);
                 //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
                 //Colision raton y celdas
-                if( grid[i][j].xPos <= globals.mouse.x && grid[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 */){
+                if( grid[i][j].xPos <= globals.mouse.x && this.gridHand[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 */){
 
                     grid[i][j].collisioned = true;
 

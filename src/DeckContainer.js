@@ -141,9 +141,11 @@ export default class DeckContainer
 
 
         arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks, tableMinionsDeck];
+        
         console.log(arrayDecks);
         
         return arrayDecks;
+       
         
     }  
 

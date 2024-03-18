@@ -23,7 +23,12 @@ export const CardImg = {
 }
 
 export const Phases={
-    MOVE: 0,
+    REINICIO: -1,
+    PREPARATION: 0,
+    MOVE: 2,
+    PLAY_EVENT: 3,
+    ATTACK: 4,
+
 }
 
 export const CellStates ={
