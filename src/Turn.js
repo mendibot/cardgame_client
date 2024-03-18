@@ -1,15 +1,28 @@
-class turn{
-    constructor(currentTurn,phase){
+export class Turn{
+    constructor(currentTurn,phases,hands,grids,player){
         this.currentTurn        = currentTurn;
-        this.phase              = phase;
-        this.hand               = hand;
-        this.minions            = minions;
+        this.phases             = phases;
+        this.hands              = hands;
+        this.grids              = grids;
+        this.player             = player;
 
+    }
+    static create(phases,hand,grids,player){
+        return new Turn(0,phases,hand,grids,player);
     }
     nextPhase(){
 
     }
-    updateTurn(){
+    updateTurn(phase){
+
+        switch(phase){
+            case Phases.MOVE:
+
+
+                
+
+                break; 
+        }
 
     }
     changeTurn(){
@@ -22,4 +35,6 @@ class turn{
     getTurnMinions() {
         return this.minions;
     }
+
+    
 }

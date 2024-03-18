@@ -2,24 +2,62 @@
 const jsonData = ` 
 [
   {
-    "cardsid": 4,
-    "card_nameen": "Joseph",
-    "card_nameeu": "Joseph",
-    "category": "joseph",
-    "card_descriptionen": "Joseph affects ONLY those in play on the board (not those in hand). Good 70% and bad 30%. Effect changes depend of the character that use the card",
-    "card_descriptioneu": "Joseph affects BAKARRIK taulan jokoan daudenak (ez eskuan daudenak). Ona% 70 eta txarra% 30. Efektu-aldaketak txartelak erabiltzen duen karakterearen araberakoak dira",
-    "rarity": "NULL",
+    "cardsid": 1,
+    "card_nameen": "Lumberjack",
+    "card_nameeu": "Egurgilea",
+    "category": "minion",
+    "card_descriptionen": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
+    "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
+    "rarity": "common",
     "type": "NULL",
     "quantity": 4,
-    "border_small": 1,
-    "border_big": "carta_joseph_con_nombre_grande.png",
-    "img_small": 6,
-    "img_big": 7,
-
+    "border_small": "carta_rara_pequeña.png",
+    "border_big": "carta_rara_con_nombre_grande.png",
+    "img_small": 0,
+    "img_big": 1,
 
     "attributes": [
       {
-        "": null
+        "atk": 12
+      },
+      {
+        "def": 5
+      },
+      {
+        "hp": 10
+      }
+    ]
+  },
+  {
+    "cardsid": 2,
+    "card_nameen": "Metal Cutlery",
+    "card_nameeu": "Metalezko mahai-tresnak",
+    "category": "weapon",
+    "card_descriptionen": "You find metal cutlery on the surrounding tables and start throwing them until you run out.",
+    "card_descriptioneu": "Inguruko mahaietan metalezko mahai-tresnak aurkitzen dituzu, eta amaitu arte botatzen hasten zara.",
+    "rarity": "rare",
+    "type": "range",
+    "quantity": 4,
+    "border_small": "carta_rara_pequeña.png",
+    "border_big": "carta_rara_con_nombre_grande.png",
+    "img_small": 2,
+    "img_big": 3,
+
+    "attributes": [
+      {
+        "atk": 5
+      },
+      {
+        "blk": 2
+      },
+      {
+        "dur": 2
+      },
+      {
+        "turns_for_use": 1
+      },
+      {
+        "amount": 4
       }
     ]
   },
@@ -45,56 +83,24 @@ const jsonData = `
     ]
   },
   {
-    "cardsid": 1,
-    "card_nameen": "Lumberjack",
-    "card_nameeu": "Egurgilea",
-    "category": "minion",
-    "card_descriptionen": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
-    "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
-    "rarity": "common",
+    "cardsid": 4,
+    "card_nameen": "Joseph",
+    "card_nameeu": "Joseph",
+    "category": "joseph",
+    "card_descriptionen": "Joseph affects ONLY those in play on the board (not those in hand). Good 70% and bad 30%. Effect changes depend of the character that use the card",
+    "card_descriptioneu": "Joseph affects BAKARRIK taulan jokoan daudenak (ez eskuan daudenak). Ona% 70 eta txarra% 30. Efektu-aldaketak txartelak erabiltzen duen karakterearen araberakoak dira",
+    "rarity": "NULL",
     "type": "NULL",
-    "quantity": 26,
-    "border_small": "carta_rara_pequeña.png",
-    "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 0,
-    "img_big": 1,
+    "quantity": 1,
+    "border_small": 1,
+    "border_big": "carta_joseph_con_nombre_grande.png",
+    "img_small": 6,
+    "img_big": 7,
+
 
     "attributes": [
       {
-        "atk": 12
-      },
-      {
-        "def": 5
-      },
-      {
-        "hp": 10
-      }
-    ]
-  },
-  {
-    "cardsid": 6,
-    "card_nameen": "Lumberjack",
-    "card_nameeu": "Egurgilea",
-    "category": "minion",
-    "card_descriptionen": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
-    "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
-    "rarity": "common",
-    "type": "NULL",
-    "quantity": 26,
-    "border_small": "carta_rara_pequeña.png",
-    "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 0,
-    "img_big": 1,
-
-    "attributes": [
-      {
-        "atk": 12
-      },
-      {
-        "def": 5
-      },
-      {
-        "hp": 10
+        "": null
       }
     ]
   },
@@ -107,7 +113,95 @@ const jsonData = `
     "card_descriptioneu": "Erudito X.G, hizkuntza gaiztoak dituen hiriko jaioterria, egoera zailetan bere haserrea kontrolatzeko gai ez den izaki bat da. Material gogoetatsuaren urregintzan diharduen mago-familia batetik dator.",
     "rarity": "NULL",
     "type": "NULL",
+    "quantity": 1,
+    "border_small": "carta_character_pequeña.png",
+    "border_big": "carta_character_con_nombre_grande.png",
+    "img_small": 8,
+    "img_big": 9,
+
+    "attributes": [
+      {
+        "": null
+      }
+    ]
+  },
+
+  {
+    "cardsid": 6,
+    "card_nameen": "Aulkia",
+    "card_nameeu": "Chair",
+    "category": "weapon",
+    "card_descriptionen": "You grab a chair from the tavern and hit the opponent with it. The chair breaks upon use.",
+    "card_descriptioneu": "Hartu aulki bat tabernatik eta jo aurkariari. Aulkia hautsi egiten da.",
+    "rarity": "common",
+    "type": "melee",
     "quantity": 4,
+    "border_small": "carta_comun_pequeña.png",
+    "border_big": "carta_comun_con_nombre_grande.png",
+    "img_small": 2,
+    "img_big": 3,
+
+    "attributes": [
+      {
+        "atk": 7
+      },
+      {
+        "blk": 4
+      },
+      {
+        "dur": 10
+      },
+      {
+        "turns_for_use": 3
+      },
+      {
+        "amount": "NULL"
+      }
+    ]
+  },
+  {
+    "cardsid": 7,
+    "card_nameen": "Ukulele",
+    "card_nameeu": "Ukulele",
+    "category": "weapon",
+    "card_descriptionen": "You steal the ukulele from the tavern singer, a used wooden ukulele, and hit the opponent with it. As you do so, the ukulele breaks, so it does not cause much damage.",
+    "card_descriptioneu": "Tabernako abeslariaren ukelelea lapurtu, eta aurkariari jo. Ukelea hausten denez, ez du kalte handirik eragiten.",
+    "rarity": "common",
+    "type": "range",
+    "quantity": 4,
+    "border_small": "carta_comun_pequeña.png",
+    "border_big": "carta_comun_con_nombre_grande.png",
+    "img_small": 2,
+    "img_big": 3,
+
+    "attributes": [
+      {
+        "atk": 5
+      },
+      {
+        "blk": 3
+      },
+      {
+        "dur": 10
+      },
+      {
+        "turns_for_use": 2
+      },
+      {
+        "amount": "NULL"
+      }
+    ]
+  },
+  {
+    "cardsid": 8,
+    "card_nameen": "Angelo di Mortis",
+    "card_nameeu": "Angelo di Mortis",
+    "category": "character",
+    "card_descriptionen": "Born into a wealthy family, he has always liked toys. His cousin Arthur Alonzo gave him an oil lamp, cor the one who liked to wander at dusk through the dark corridors of the family mansion.",
+    "card_descriptioneu": "Familia aberats batean jaioa, beti gustatu izan zaizkio jostailuak. Arthur Alonzo lehengusuak olio-lanpara bat oparitu zion, iluntzean, familiaren etxea. Misterioaren zalea zen, baina beldur pixka bat.",
+    "rarity": "NULL",
+    "type": "NULL",
+    "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
     "img_small": 8,
@@ -120,38 +214,101 @@ const jsonData = `
     ]
   },
   {
-    "cardsid": 2,
-    "card_nameen": "Metal Cutlery",
-    "card_nameeu": "Metalezko mahai-tresnak",
-    "category": "weapon",
-    "card_descriptionen": "You find metal cutlery on the surrounding tables and start throwing them until you run out.",
-    "card_descriptioneu": "Inguruko mahaietan metalezko mahai-tresnak aurkitzen dituzu, eta amaitu arte botatzen hasten zara.",
-    "rarity": "rare",
-    "type": "range",
-    "quantity": 10,
-    "border_small": "carta_rara_pequeña.png",
-    "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 2,
-    "img_big": 3,
+    "cardsid": 9,
+    "card_nameen": "Lucretia",
+    "card_nameeu": "Lucretia",
+    "category": "character",
+    "card_descriptionen": "Lucretia was born into a family of carnies. Abandoned at five years old In the inhospitable lands of the east, he learned to survive in the harshest loneliness deep He mastered the arts of the most rudimentary crafts and to know in depth the fauna and flora of the land.",
+    "card_descriptioneu": "Ferialari-familia batean jaio zen Lucretia. Bost urterekin abandonatua ekialdeko lur babesgabeetan, bakardaderik bakartienean bizitzen ikasi zuen. sakona. Eskulangintzako arterik oinarrizkoenak menderatu zituen eta lurreko fauna eta flora sakon ezagutzeko.",
+    "rarity": "NULL",
+    "type": "NULL",
+    "quantity": 1,
+    "border_small": "carta_character_pequeña.png",
+    "border_big": "carta_character_con_nombre_grande.png",
+    "img_small": 8,
+    "img_big": 9,
 
     "attributes": [
       {
-        "atk": 5
-      },
-      {
-        "blk": 2
-      },
-      {
-        "dur": 2
-      },
-      {
-        "turns_for_use": 1
-      },
-      {
-        "amount": 4
+        "": null
       }
     ]
-  }
+  },
+  {
+    "cardsid": 10,
+    "card_nameen": "The Decrepit Trone",
+    "card_nameeu": "The Decrepit Trone",
+    "category": "character",
+    "card_descriptionen": "In their chambers, the nobles kept a colossal wooden chair solid oak with a multitude of engravings, the work of a great craftsman carpenter. Any guest of honor was taken to glimpse his gloss, who even dared to bow to him when they captured the magical essence it gave off.",
+    "card_descriptioneu": "Bere kameretan, nobleek haritzezko zur-aulki trinko bat gordetzen zuten, hainbat grabaturekin: artisau-arotz handi baten lana. Ohorezko edozein gonbidatuk ikusi zuen bere distira, eta, gainera, aireratu zuen esentzia magikoa harrapatu zutenean, haren aurrean makurtzen ere ausartu zen.",
+    "rarity": "NULL",
+    "type": "NULL",
+    "quantity": 1,
+    "border_small": "carta_character_pequeña.png",
+    "border_big": "carta_character_con_nombre_grande.png",
+    "img_small": 8,
+    "img_big": 9,
+
+    "attributes": [
+      {
+        "": null
+      }
+    ]
+  },
+  {
+    "cardsid": 11,
+    "card_nameen": "Pazu Bizups",
+    "card_nameeu": "Pazu Bizups",
+    "category": "minion",
+    "card_descriptionen": "Sometimes when killed, he retains 1 HP due to bicep reserves (5% chance). A lover of Lucretia, a short but quite resilient minion.",
+    "card_descriptioneu": "Batzuetan, hiltzen dutenean, 1 HP izaten du, bipedo-erreserbak direla eta (%5eko probabilitatea). Gracietiako maitale bat, minoi labur baina nahiko gogorra.",
+    "rarity": "common",
+    "type": "NULL",
+    "quantity": 2,
+    "border_small": "carta_comun_pequeña.png",
+    "border_big": "carta_comun_con_nombre_grande.png",
+    "img_small": 0,
+    "img_big": 1,
+
+    "attributes": [
+      {
+        "atk": 10
+      },
+      {
+        "def": 5
+      },
+      {
+        "hp": 10
+      }
+    ]
+  },
+  {
+    "cardsid": 12,
+    "card_nameen": "Ozantus",
+    "card_nameeu": "Ozantus",
+    "category": "minion",
+    "card_descriptionen": "Crazy and selfish. Passive ability: He attacks with his finger, and being drunk, sometimes he has +1 ATK if he aims well or not.",
+    "card_descriptioneu": "Zoroa eta berekoia. Ahalmen pasiboa: Hatzarekin egiten du eraso, eta mozkortuta dago; batzuetan +1 ATK du ondo apuntatzen badu edo ez.",
+    "rarity": "common",
+    "type": "NULL",
+    "quantity": 2,
+    "border_small": "carta_comun_pequeña.png",
+    "border_big": "carta_comun_con_nombre_grande.png",
+    "img_small": 0,
+    "img_big": 1,
+
+    "attributes": [
+      {
+        "atk": 10
+      },
+      {
+        "def": 5
+      },
+      {
+        "hp": 10
+      }
+    ]
+  }  
 ]`;
 
 

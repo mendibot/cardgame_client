@@ -1,14 +1,20 @@
-import { State } from "./Constants.js";
+import { CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler,canvasContextmenuHandler } from "./events.js";
 import Board from "./Board.js";
 import { cardData } from "../fakeDataBase/cardData.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
+import { CardStates } from "./Constants.js";
+import { Turn } from "./Turn.js";
+import { Players } from "./Constants.js";
+import Move from "./Move.js";
+
 
 export default class Game {
-    constructor(currentTurn,canvas,context){
-        this.currentTurn = currentTurn;
+    constructor(canvas,context){
+        this.turns       = [];
+        this.currentTurn = {};
         this.canvas      = canvas;
         this.context     = context;
         this.board       = {};
@@ -17,13 +23,14 @@ export default class Game {
     
     }
 
-    static create(currentTurn,canvas,context){
-        return new Game(currentTurn,canvas,context);
+    static create(canvas,context){
+        
+        return new Game(canvas,context);
     }
 
     initGame(){ ////static que lo coge en game.js
         this.assets = new Assets(); 
-        console.log(this.assets);
+        //console.log(this.assets);
         this.assets.loadassets();
         this.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
         this.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
@@ -33,10 +40,22 @@ export default class Game {
 
         
         this.board = Board.create()
-        console.log(this.board.grids.Grid[9]);
+        //console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
-        this.asingCards();
+
+        console.log(this.decksArray);
+        
+
+        let movePhase = Move.create();
+        let phases =[movePhase];
+        let hands = [this.decksArray[3][0],this.decksArray[3][1]]
+        console.log(hands[0]);
+        this.turns[0] = Turn.create(phases,hands[0],this.board.grids,Players.PLAYER1);
+        this.turns[1] = Turn.create(phases,hands[1],this.board.grids,Players.PLAYER2);
+        this.currentTurn = this.turns[0];
         //console.log("deck:" + this.decksArray[0][0].nameEu);
+        this.asingCards();
+        console.log(this.currentTurn.player);
        
     }
     updateGame(){
@@ -48,7 +67,7 @@ export default class Game {
     
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
-                this.getMousePositionOnCell();
+                this.board.grids.getMousePositionOnCell(this.currentTurn);
                 
                 break;
             case State.LOADING_MENU:
@@ -134,7 +153,17 @@ export default class Game {
 
                 this.context.fillStyle = "blue";
                 this.context.fillRect(x1, y1, w1, h1);
+
+                if(grid[j][u].state === CellStates.HOVER){
+                    this.context.fillStyle = "red";
+                    this.context.fillRect(x1, y1, w1, h1);
+                }
+                if(grid[j][u].state === CellStates.SELECTED){
+                    this.context.fillStyle = "green";
+                    this.context.fillRect(x1, y1, w1, h1);
+                }
             }
+
 
         }         
 
@@ -142,23 +171,17 @@ export default class Game {
     }
     renderCardsAllGrids(){
         for(let i = 0;i < this.board.grids.Grid.length ;i++){
-            this.RenderCardsGrid(this.board.grids.Grid[i],i)
+            this.RenderCardsGrid(this.board.grids.Grid[i])
         }
     }
-    RenderCardsGrid(grid,i){
+    RenderCardsGrid(grid){
         for(let j = 0;j < grid.length ;j++){
             
             for(let u = 0;u < grid[0].length;u++){
                 //console.log(grid[j][u]);
-                if(i===1 || i === 5){
-                    grid[j][u].card =  this.decksArray[0][0];
-                   }
-                   if(i===2 && u === 0 && j === 0){
-                    grid[j][u].card =  this.decksArray[1][0];
-                    
-                   }
 
                    if( grid[j][u].card != undefined){
+                    //console.log( grid[j][u]);
                     this.renderCard(grid[j][u]);
                    }
                
@@ -183,13 +206,14 @@ export default class Game {
         card.yPos  = cell.yPos;
         card.xSize = cell.xSize;
         card.ySize = cell.ySize;
+
         let border = this.drawCardBorder(card.rarity,0);
         let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
        
-        switch(cell.state){
-            case 0:
-                //console.log(this.assets.Image);
+        switch(card.state){
+            case CardStates.NOT_SELECTED:
+                
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
 
@@ -233,16 +257,26 @@ export default class Game {
                     }
                 }
                 break;
-            case 1:
+            case CardStates.HOVER:
                 this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.3 - offset, card.ySize * 1.3 - offset);
                 this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
                 break;
-            case 2:
+            case CardStates.ZOOM:
                // console.log(card);
                 this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
                 this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                 break;
+
+            case CardStates.SELECTED:
+                    // console.log(card);
+                     this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
+                     this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
+                     break;
             
+            case CardStates.BACK:
+                
+                     this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+                     this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
         }
 
 
@@ -296,43 +330,7 @@ export default class Game {
 
     }
     
-    getMousePositionOnCell(){
-        
-            for(let i = 0;i < this.board.grids.Grid.length ;i++){
-                this.cells(this.board.grids.Grid[i],i)
-            }
-    }
-    cells(grid,i){
-        for(let j = 0;j < grid.length ;j++){
-            
-            for(let u = 0;u < grid[0].length;u++){
-                 
 
-                //console.log(grid[j][u]);
-                //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
-                //Colision raton y celdas
-               if( grid[j][u].xPos <= globals.mouse.x && grid[j][u].xPos + grid[j][u].xSize > globals.mouse.x && grid[j][u].yPos <= globals.mouse.y && grid[j][u].yPos + grid[j][u].ySize >  globals.mouse.y && grid[j][u].state != 2 ){
-                console.log(grid[j][u].id);
-                grid[j][u].state = 1;
-                console.log("position mouse: " + globals.mouse.x);
-                if(globals.action.mousePressed){
-                    grid[j][u].state = 2;
-                }
-               }
-               else if( grid[j][u].state != 2){
-                grid[j][u].state = 0;
-               }
-
-               else if(grid[j][u].state === 2 && globals.action.mousePressed){
-
-                grid[j][u].state = 0;
-
-               }
-               
-            }
-
-        }         
-    }
 
     /*loadassets(){
   
@@ -383,8 +381,8 @@ export default class Game {
         console.log(this.decksArray);
         //console.log( this.board.grids.Grid[6][0].length);
  
-        let deck  = this.decksArray[3][0];
-        let deck2  = this.decksArray[3][1];
+        let deck  = this.decksArray[2][0];
+        let deck2  = this.decksArray[2][1];
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
@@ -395,12 +393,13 @@ export default class Game {
         for(let i = 0; i< this.board.grids.Grid[7][0].length;i++){
           
             this.board.grids.Grid[7][0][i].card = deck2[i];
+            //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
 
 
-    this.board.grids.Grid[8][0][0].card =  this.decksArray[2][0];
-    this.board.grids.Grid[9][0][0].card =  this.decksArray[2][0];
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0];
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[1][0];
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 

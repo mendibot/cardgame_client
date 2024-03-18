@@ -21,3 +21,25 @@ export const CardImg = {
     LEÑADOR:         0,
     CUBIERTOS_METAL: 1,
 }
+
+export const Phases={
+    MOVE: 0,
+}
+
+export const CellStates ={
+    NOT_SELECTED: -1,
+    HOVER: 0,
+    SELECTED: 1,
+}
+
+export const CardStates ={
+    NOT_SELECTED: -1,
+    HOVER: 0,
+    SELECTED: 1,
+    ZOOM: 2,
+    BACK: 3,
+}
+export const Players ={
+    PLAYER1: 0,
+    PLAYER2: 1,
+}

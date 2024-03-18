@@ -34,7 +34,7 @@ export default class DeckContainer
         let category;
         let card;
         const deckGeneral = Deck.createGeneralDeck(cardData); //crea la baraja general 
-        
+       
 
         for (let i = 0 ; i < deckGeneral.length; i++) //reparte la baraja general en diferentes decks segun category y demás
         {
@@ -47,9 +47,9 @@ export default class DeckContainer
                 deckMinion.push(card)
                 break;
 
-            case "event":
-                deckEvents.push(card)
-                break;
+            // case "event":
+            //     deckEvents.push(card)
+            //     break;
 
             case "weapon":
                 deckEvents.push(card);
@@ -59,9 +59,9 @@ export default class DeckContainer
                 deckCharacter.push(card);
                 break;
 
-            case "joseph":
-                deckEvents.push(card);
-                break;
+            // case "joseph":
+            //     deckEvents.push(card);
+            //     break;
 
         }
 
@@ -72,15 +72,20 @@ export default class DeckContainer
 
         //Create the players hands
 
+        console.log(deckEvents);
         for (let i = 0; i < 5; i++){
-            hand1.push(deckEvents[0]);
-            deckEvents.splice(0,1);
-            hand2.push(deckEvents[0]);
-            deckEvents.splice(0,1);
+            let random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
+            hand1.push(deckEvents[random]);
+            deckEvents.splice(random,1);
+            random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
+            hand2.push(deckEvents[random]);
+            deckEvents.splice(random,1);
+
         }
 
         hands.push(hand1);
         hands.push(hand2);
+        console.log(hand1,hand2);
 
         //create the minions decks for the table
         let minion = 0;
