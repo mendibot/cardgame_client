@@ -20,15 +20,12 @@ export default class Deck {
         {
             
             cardId ++; //saca todos los Id con el length del array del database
-            
             card = factory.createCard(cardId); //le mando el pedido (cardId) a la factoria de cartas y este me devuelve la carta
-            for (let j = 0; j < card.quantity; j++)
-            {
-            generalDeck.push(card); //todas las cartas las meto en una general deck
-            }
+                generalDeck.push(card); //todas las cartas las meto en una general deck
         }
 
+        console.log(generalDeck);
         return generalDeck;
-        
+
     }
 }

@@ -72,13 +72,12 @@ export default class DeckContainer
 
         //Create the players hands
 
+        console.log(deckEvents);
         for (let i = 0; i < 5; i++){
             let random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
-            console.log(random);
             hand1.push(deckEvents[random]);
             deckEvents.splice(random,1);
             random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
-            console.log(random);
             hand2.push(deckEvents[random]);
             deckEvents.splice(random,1);
 

@@ -53,7 +53,7 @@ const jsonData = `
     "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
     "rarity": "common",
     "type": "NULL",
-    "quantity": 26,
+    "quantity": 4,
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
     "img_small": 0,

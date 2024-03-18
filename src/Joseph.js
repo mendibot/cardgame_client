@@ -1,8 +1,8 @@
 import Card from "./Card.js";
 
 export default class Joseph extends Card {
-    constructor(cardId, cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg) { 
-        super(cardId, cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg);
+    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg, cardId) { 
+        super(cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg, cardId);
 
     }
 
