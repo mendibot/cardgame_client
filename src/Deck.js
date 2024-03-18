@@ -12,14 +12,19 @@ export default class Deck {
     {
         let card;
         const generalDeck = [];
+        let repeats = 0;
 
         const factory = new CardFactory(cardData);
+
         /*let cardId= 0;
         console.log(cardData.length);
         for (let i = 1; i <= cardData.length; i++)
+        let cardId= 0;
+        for (let i = 0; i < cardData.length - 1; i++)
+
         {
-            
             cardId ++; //saca todos los Id con el length del array del database
+
             card = factory.createCard(cardId); //le mando el pedido (cardId) a la factoria de cartas y este me devuelve la carta
             generalDeck.push(card); //todas las cartas las meto en una general deck
         }*/
@@ -45,7 +50,6 @@ export default class Deck {
                 card = factory.createCard(cardId); //salen las cantidades exactas quitando el create de arriba y con su id
                 card.id = id;
                 generalDeck.push(card);
-
             }
         }
 
