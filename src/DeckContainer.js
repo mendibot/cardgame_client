@@ -47,9 +47,9 @@ export default class DeckContainer
                 deckMinion.push(card)
                 break;
 
-            case "event":
-                deckEvents.push(card)
-                break;
+            // case "event":
+            //     deckEvents.push(card)
+            //     break;
 
             case "weapon":
                 deckEvents.push(card);
@@ -59,9 +59,9 @@ export default class DeckContainer
                 deckCharacter.push(card);
                 break;
 
-            case "joseph":
-                deckEvents.push(card);
-                break;
+            // case "joseph":
+            //     deckEvents.push(card);
+            //     break;
 
         }
 
@@ -72,19 +72,20 @@ export default class DeckContainer
 
         //Create the players hands
 
+        console.log(deckEvents);
         for (let i = 0; i < 5; i++){
-           let random = Math.floor(Math.random() * deckEvents.length - 1) + 1;
-           
+            let random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
             hand1.push(deckEvents[random]);
             deckEvents.splice(random,1);
-            random = Math.floor(Math.random() * deckEvents.length - 1) + 1;
+            random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
             hand2.push(deckEvents[random]);
             deckEvents.splice(random,1);
+
         }
 
         hands.push(hand1);
         hands.push(hand2);
-        console.log( hand1,hand2);
+        console.log(hand1,hand2);
 
         //create the minions decks for the table
         let minion = 0;

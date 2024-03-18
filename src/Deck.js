@@ -12,23 +12,23 @@ export default class Deck {
     {
         let card;
         const generalDeck = [];
+        let repeats = 0;
 
         const factory = new CardFactory(cardData);
         let cardId= 0;
-        console.log(cardData.length);
-        for (let i = 1; i <= cardData.length; i++)
+        for (let i = 0; i < cardData.length - 1; i++)
         {
-            
             cardId ++; //saca todos los Id con el length del array del database
-            
-            card = factory.createCard(cardId); //le mando el pedido (cardId) a la factoria de cartas y este me devuelve la carta
-            for (let j = 0; j < card.quantity; j++)
-            {
-            generalDeck.push(card); //todas las cartas las meto en una general deck
+            for (let j = 0; j < cardData[cardId].quantity; j++){
+                repeats++
+                card = factory.createCard(cardId); //le mando el pedido (cardId) a la factoria de cartas y este me devuelve la carta
+                card.cardId = repeats;
+                generalDeck.push(card); //todas las cartas las meto en una general deck
             }
         }
 
+        console.log(generalDeck);
         return generalDeck;
-        
+
     }
 }

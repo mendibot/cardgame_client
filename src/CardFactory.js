@@ -17,7 +17,6 @@ export default class CardFactory {
     createCard (cardId)
     {
         let card;
-        let cardsId;
         let nameEn;
         let nameEu;
         let category;
@@ -40,9 +39,6 @@ export default class CardFactory {
         let durability;
         let turnForUse;
         let amount;
-      
-
-
 
         for (let i = 0; i < this.cardData.length; ++i)
         {
@@ -56,10 +52,7 @@ export default class CardFactory {
                 switch(category)
                 {
                     case "minion":
-                        
-                        
-
-                        cardsId = this.cardData[i].cardsid;
+                        cardId = this.cardData[i].cardsid;
                         nameEn = this.cardData[i].card_nameen;
                         nameEu = this.cardData[i].card_nameeu;
                         cardDescriptionEn = this.cardData[i].card_descriptionen;
@@ -77,7 +70,7 @@ export default class CardFactory {
                         defense = attributes[1].def;
                         hp = attributes[2].hp;
 
-                        card = new Minion (cardsId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, quantity, attack, defense, hp,smallImg,bigImg);
+                        card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, quantity, attack, defense, hp,smallImg,bigImg);
                             console.log(bigImg);
                     
                         break;
