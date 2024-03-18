@@ -1,8 +1,7 @@
 export default class Card{
-    constructor(cardsId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, cardId){ 
+    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg){ 
         
         this.cardId                 = cardId;
-        this.cardsId                = cardsId;
         this.nameEn                 = nameEn;
         this.nameEu                 = nameEu;
         this.category               = category;
@@ -18,6 +17,7 @@ export default class Card{
         this.xPos;
         this.yPos;  
         this.state;
+        this.id;
                     
 
     }

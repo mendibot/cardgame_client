@@ -4,7 +4,7 @@ import Weapon from "./Weapon.js";
 import Joseph from "./Joseph.js";
 import Character from "./Character.js";
 
-export let repeats = 0;
+//export let repeats = 0;
 export default class CardFactory {
 
 
@@ -44,20 +44,20 @@ export default class CardFactory {
         for (let i = 0; i < this.cardData.length; ++i)
         {
             
-            for(let j = 0; j < this.cardData[i].quantity; j++)
+           //for(let j = 0; j < this.cardData[i].quantity; j++)
                     
                 
 
                 if (cardId === this.cardData[i].cardsid)
                 {
                     category = this.cardData[i].category
-                    repeats++;
+                    //repeats++;
                 
                     switch(category)
                     {
                         case "minion":
                             
-                            idCard = repeats;
+                            //idCard = repeats;
                             cardId = this.cardData[i].cardsid;
                             nameEn = this.cardData[i].card_nameen;
                             nameEu = this.cardData[i].card_nameeu;
@@ -76,14 +76,14 @@ export default class CardFactory {
                             defense = attributes[1].def;
                             hp = attributes[2].hp;
 
-                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, rarity, quantity, attack, defense, hp,smallImg,bigImg, idCard);
+                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp);
                         
                             break;
 
 
 
                         case "event":
-                            idCard = repeats;
+                            //idCard = repeats;
                             cardId = this.cardData[i].cardsid;
                             nameEn = this.cardData[i].card_nameen;
                             nameEu = this.cardData[i].card_nameeu;
@@ -97,14 +97,14 @@ export default class CardFactory {
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity,smallImg,bigImg, idCard);
+                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, rarity);
             
                             break;
 
 
 
                         case "weapon":
-                            idCard = repeats;
+                            //idCard = repeats;
                             cardId = this.cardData[i].cardsid;
                             nameEn = this.cardData[i].card_nameen;
                             nameEu = this.cardData[i].card_nameeu;
@@ -126,13 +126,13 @@ export default class CardFactory {
                             bigImg = this.cardData[i].img_big;
                             
                             
-                            card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, rarity, quantity, type, attack, block, durability, turnForUse, amount,smallImg,bigImg, idCard)
+                            card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount)
                             break;
 
 
 
                         case "joseph":
-                            idCard = repeats;
+                            //idCard = repeats;
                             cardId = this.cardData[i].cardsid;
                             nameEn = this.cardData[i].card_nameen;
                             nameEu = this.cardData[i].card_nameeu;
@@ -144,13 +144,13 @@ export default class CardFactory {
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, idCard);
+                            card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg);
                             break;
 
 
 
                         case "character":
-                            idCard = repeats;
+                            //idCard = repeats;
                             cardId = this.cardData[i].cardsid;
                             nameEn = this.cardData[i].card_nameen;
                             nameEu = this.cardData[i].card_nameeu;
@@ -163,7 +163,7 @@ export default class CardFactory {
                             bigImg = this.cardData[i].img_big;
                             
 
-                            card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, idCard);
+                            card = new Character (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg,bigImg);
                             break;
                         
                         

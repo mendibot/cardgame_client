@@ -43,6 +43,8 @@ export default class Game {
 
 
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
+
+        console.log(this.decksArray);
         
 
         let movePhase = Move.create();
