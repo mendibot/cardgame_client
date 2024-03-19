@@ -1,3 +1,4 @@
+import { CardStates } from "./Constants.js";
 export default class Card{
     constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg){ 
         
@@ -11,7 +12,6 @@ export default class Card{
         this.smallImg               = smallImg;
         this.smallBorder            = 0;
         this.bigImg                 = bigImg;
-        this.cellId;
         this.xSize;
         this.ySize;
         this.xPos;
@@ -23,8 +23,42 @@ export default class Card{
     }
 
     update(){
+        switch (this.state) {
+            case CardStates.NOT_SELECTED:
+                
+                break;
+            case CardStates.HOVER:
+                
+                break;
+            case CardStates.SELECTED:
+                
+                break;
+            case CardStates.BACK:
+                
+                break;
+            default:
+                break;
+        } 
+    }
 
-        
+
+
+    verifyIfOderCardIsSelected(decks){
+
+        for(let i = 0; i < decks.length;i++){
+            for (let j = 0; j < decks[0].length; j++) {
+                if(decks[i][j].state === CardStates.SELECTED){
+                    return true;
+                }
+                
+            }
+        }
+
+    }
+
+    setPos(x,y){
+        this.xPos = x;
+        this.yPos = y;
     }
 
 }
