@@ -138,8 +138,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 2,
-    "img_big": 3,
+    "img_small": 18,
+    "img_big": 19,
 
     "attributes": [
       {
@@ -171,8 +171,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 2,
-    "img_big": 3,
+    "img_small": 22,
+    "img_big": 23,
 
     "attributes": [
       {
@@ -204,8 +204,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 8,
-    "img_big": 9,
+    "img_small": 10,
+    "img_big": 11,
 
     "attributes": [
       {
@@ -225,8 +225,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 8,
-    "img_big": 9,
+    "img_small": 12,
+    "img_big": 13,
 
     "attributes": [
       {
@@ -246,8 +246,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 8,
-    "img_big": 9,
+    "img_small": 20,
+    "img_big": 21,
 
     "attributes": [
       {
@@ -267,8 +267,8 @@ const jsonData = `
     "quantity": 2,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 0,
-    "img_big": 1,
+    "img_small": 16,
+    "img_big": 17,
 
     "attributes": [
       {
@@ -294,8 +294,8 @@ const jsonData = `
     "quantity": 2,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 0,
-    "img_big": 1,
+    "img_small": 14,
+    "img_big": 15,
 
     "attributes": [
       {

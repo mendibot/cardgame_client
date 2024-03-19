@@ -18,6 +18,18 @@ export default class Assets
         this.joseph_img;
         this.joseph_img_big;
         this.XG;
+        this.angelo_img;
+        this.angelo_img_big;
+        this.lucretia_img;
+        this.lucretia_img_big;
+        this.ozantus_img;
+        this.ozantus_img_big;
+        this.pazus_bizups_img;
+        this.pazus_bizups_img_big;
+        this.silla_img;
+        this.silla_img_big;
+        this.trono_decrepito_img;
+        this.trono_decrepito_img_big;
         this.circle;
         this.sword;
         this.bow;
@@ -153,6 +165,89 @@ export default class Assets
         this.Image.push(this.XG);
         this.asssetsToLoad.push(this.XG);
 
+        this.angelo_img = new Image();
+        this.angelo_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.angelo_img.src = "./img/imagenes_pequeñas/img_angelo_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.angelo_img);
+        this.asssetsToLoad.push(this.angelo_img);
+
+        this.angelo_img_big = new Image();
+        this.angelo_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.angelo_img_big.src = "./img/imagenes_grandes/img_angelo_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.angelo_img_big);
+        this.asssetsToLoad.push(this.angelo_img_big);
+
+        this.lucretia_img = new Image();
+        this.lucretia_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.lucretia_img.src = "./img/imagenes_pequeñas/img_lucretia_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.lucretia_img);
+        this.asssetsToLoad.push(this.lucretia_img);
+
+        this.lucretia_img_big = new Image();
+        this.lucretia_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.lucretia_img_big.src = "./img/imagenes_grandes/img_lucretia_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.lucretia_img_big);
+        this.asssetsToLoad.push(this.lucretia_img_big);
+        
+        this.ozantus_img = new Image();
+        this.ozantus_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.ozantus_img.src = "./img/imagenes_pequeñas/img_ozantus_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.ozantus_img);
+        this.asssetsToLoad.push(this.ozantus_img);
+
+        this.ozantus_img_big = new Image();
+        this.ozantus_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.ozantus_img_big.src = "./img/imagenes_grandes/img_ozantus_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.ozantus_img_big);
+        this.asssetsToLoad.push(this.ozantus_img_big);
+
+        this.pazus_bizups_img = new Image();
+        this.pazus_bizups_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.pazus_bizups_img.src = "./img/imagenes_pequeñas/img_pazus_bizups_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.pazus_bizups_img);
+        this.asssetsToLoad.push(this.pazus_bizups_img);
+
+        this.pazus_bizups_img_big = new Image();
+        this.pazus_bizups_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.pazus_bizups_img_big.src = "./img/imagenes_grandes/img_pazus_bizups_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.pazus_bizups_img_big);
+        this.asssetsToLoad.push(this.pazus_bizups_img_big);
+
+        this.silla_img = new Image();
+        this.silla_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.silla_img.src = "./img/imagenes_pequeñas/img_silla_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.silla_img);
+        this.asssetsToLoad.push(this.silla_img);
+
+        this.silla_img_big = new Image();
+        this.silla_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.silla_img_big.src = "./img/imagenes_grandes/img_silla_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.silla_img_big);
+        this.asssetsToLoad.push(this.silla_img_big);
+
+        this.trono_decrepito_img = new Image();
+        this.trono_decrepito_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.trono_decrepito_img.src = "./img/imagenes_pequeñas/img_trono_decrepito_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.trono_decrepito_img);
+        this.asssetsToLoad.push(this.trono_decrepito_img);
+
+        this.trono_decrepito_img_big = new Image();
+        this.trono_decrepito_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.trono_decrepito_img_big.src = "./img/imagenes_grandes/img_trono_decrepito_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.trono_decrepito_img_big);
+        this.asssetsToLoad.push(this.trono_decrepito_img_big);
+
+        this.ukelele_img = new Image();
+        this.ukelele_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.ukelele_img.src = "./img/imagenes_pequeñas/img_ukelele_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.ukelele_img);
+        this.asssetsToLoad.push(this.ukelele_img);
+
+        this.ukelele_img_big = new Image();
+        this.ukelele_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.ukelele_img_big.src = "./img/imagenes_grandes/img_ukelele_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.ukelele_img_big);
+        this.asssetsToLoad.push(this.ukelele_img_big);
 
         this.circle = new Image();
         this.circle.addEventListener("load", this.loadHandler.bind(this), false);
