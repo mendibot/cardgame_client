@@ -1,6 +1,5 @@
 import { CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
-import { canvasMousedownHandler,canvasMouseupHandler,canvasMousemoveHandler,canvasContextmenuHandler } from "./events.js";
 import Board from "./Board.js";
 import { cardData } from "../fakeDataBase/cardData.js";
 import DeckContainer from "./DeckContainer.js";
@@ -8,7 +7,8 @@ import Assets from "./Assets.js";
 import { CardStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
-import Move from "./Move.js";
+import ImputMouse from "./ImputMouse.js";
+
 
 
 export default class Game {
@@ -20,6 +20,7 @@ export default class Game {
         this.board       = {};
         this.decksArray  = [];
         this.assets      = {};
+        this.mouse       = {};
     
     }
 
@@ -31,11 +32,15 @@ export default class Game {
     initGame(){ ////static que lo coge en game.js
         this.assets = new Assets(); 
         //console.log(this.assets);
+
         this.assets.loadassets();
-        this.canvas.addEventListener("mouseup",canvasMouseupHandler,false);
-        this.canvas.addEventListener("mousedown",canvasMousedownHandler,false);
-        this.canvas.addEventListener("mousemove",canvasMousemoveHandler,false);
-        this.canvas.addEventListener('contextmenu', canvasContextmenuHandler);
+
+        this.mouse = new ImputMouse();
+        
+        this.canvas.addEventListener("mouseup", this.mouse.canvasMouseupHandler.bind(this), false);
+        this.canvas.addEventListener("mousedown", this.mouse.canvasMousedownHandler.bind(this), false);
+        this.canvas.addEventListener("mousemove", this.mouse.canvasMousemoveHandler.bind(this), false);
+        this.canvas.addEventListener('contextmenu', this.mouse.canvasContextmenuHandler.bind(this), false);
         
 
         
@@ -321,14 +326,7 @@ export default class Game {
         //Inicializamos el estado del juego
         globals.gameState = State.LOADING;
     
-        globals.action = {
-            mousePressed: false,
-        }
-        globals.mouse = {
-            x: -1,
-            y: -1,
-        }
-    
+
         globals.currentSound = Sounds.NO_SOUND;
 
     }
