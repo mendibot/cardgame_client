@@ -27,7 +27,7 @@ export default class Turn{
         this.deckEvents = decksArray[0];
         this.playableCharactersDeck = decksArray[1];
         this.hands      = decksArray[2];
-        console.log(this.hands);
+        // console.log(this.hands);
         this.minionDecks = decksArray[3];
         this.tableMinionsDeck = decksArray[4];
 

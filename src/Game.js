@@ -43,7 +43,7 @@ export default class Game {
         //console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
 
-        console.log(this.decksArray);
+        // console.log(this.decksArray);
         
 
         //let hands = [this.decksArray[3][0],this.decksArray[3][1]]
@@ -56,8 +56,8 @@ export default class Game {
         this.currentTurn = this.turns[0];
         //console.log("deck:" + this.decksArray[0][0].nameEu);
         this.asingCards();
-        console.log(this.currentTurn);
-        console.log(this.currentTurn.player);
+        // console.log(this.currentTurn);
+        // console.log(this.currentTurn.player);
        
     }
     updateGame(){
@@ -381,7 +381,7 @@ export default class Game {
     }*/
 
     asingCards(){
-        console.log(this.decksArray);
+        // console.log(this.decksArray);
         //console.log( this.board.grids.Grid[6][0].length);
  
         let deck  = this.decksArray[2][0];

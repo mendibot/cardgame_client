@@ -72,7 +72,7 @@ export default class DeckContainer
 
         //Create the players hands
 
-        console.log(deckEvents);
+        // console.log(deckEvents);
         for (let i = 0; i < 5; i++){
             let random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
             hand1.push(deckEvents[random]);
@@ -85,7 +85,7 @@ export default class DeckContainer
 
         hands.push(hand1);
         hands.push(hand2);
-        console.log(hand1,hand2);
+        // console.log(hand1,hand2);
 
         //create the minions decks for the table
         let minion = 0;
@@ -142,7 +142,7 @@ export default class DeckContainer
 
         arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks, tableMinionsDeck];
         
-        console.log(arrayDecks);
+        // console.log(arrayDecks);
         
         return arrayDecks;
        
