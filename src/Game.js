@@ -76,6 +76,11 @@ export default class Game {
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
                 this.board.grids.getMousePositionOnCell(this.currentTurn);
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
+                //this.decksArray.update();
+                //this.board.update();
+                //this.player.update();
+                //text se update en cada fase especifica
+
                 
                 break;
             case State.LOADING_MENU:

@@ -130,7 +130,7 @@ export default class PreparePhase extends Phase {
 
     gridStatesIfCollision(grid)
     {
-        let counter = anyCellSelected(grid);
+        let counter = this.anyCellSelected(grid);
 
         for(let i = 0;i < grid.length ;i++){  ///de antes hay que mirar si hay selecciondo algun otra carta de antes y si es asi, los de antes pasan a no selected
             
@@ -166,7 +166,9 @@ export default class PreparePhase extends Phase {
         }
     }
 
-    //// is there any cell selected before , I mean, count = 0 porque condicion de grid[i][j].selectd NO se da
+    //// is there any cell selected before , I mean, count = 0 porque condicion de grid[i][j].selectd NO se 
+    
+    /*
 
     anyCellSelected(grid) //si hay, me da cuantos hay
     {
@@ -185,6 +187,7 @@ export default class PreparePhase extends Phase {
         return counter;
 
     }
+    */
 
     takeOutSelectedCells(grid)
     {
