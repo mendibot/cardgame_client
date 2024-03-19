@@ -50,12 +50,49 @@ class Attack extends Phase {
                 break;
 
         }
-
+        return damage;
         
 
     }
 
-    weaponDurabilityReduction() {
+    attackerWeaponDurabilityReduction() {
         // Implementar reducción de durabilidad de arma
+        let D20 = Math.floor(Math.random() * 20) + 1;
+        let durReduction;
+        let amounReduction;
+        switch(this.attackerMinion.weapon.amount){
+            case null:
+                if (D20 <= 3){
+                    durReduction = 2;
+                }
+                else if (D20 >= 18){
+                    durReduction = 0;
+                }
+                else{
+                    durReduction = 1;
+                }
+
+                return durReduction;
+
+            default:
+                if (D20 <= 3){
+                    amounReduction  = 2;
+                }
+                else if (D20 >= 18){
+                    durReduction = 0;
+                    let luck = Math.floor(Math.random() * 2) + 1;
+                    if (luck === 1){
+                        amounReduction  = 1;
+                    }
+                    else{
+                        amounReduction  = 0
+                    }
+                }
+                else{
+                    amounReduction  = 1;
+                }
+
+                return amounReduction;
+        }
     }
 }
