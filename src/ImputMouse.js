@@ -70,11 +70,35 @@ export default class ImputMouse {
                 if(currentTurn.player === grid[j][u].player){   
                     //console.log(grid[j][u]);
                     grid[j][u].updateCellState(this.x,this.y,this.leftButtomPressed,this.rigthButtomPressed);
-                    console.log(this.rigthButtomPressed);
+                    //console.log(this.rigthButtomPressed);
                 }
     
                
             }
+            }
+    }
+
+
+    getMousePositionOnCard(decks){
+        
+        for(let i = 0;i < decks.length ;i++){
+            
+            this.colisionCards(decks[i]);
+            
+        }
+    }
+    colisionCards(deck){
+        for(let j = 0;j < deck.length ;j++){
+            for (let index = 0; index < deck[j].length; index++) {
+                // console.log(deck);
+                  
+                // console.log(deck[j][index]);
+                deck[j][index].updateCardState(this.x,this.y,this.leftButtomPressed,this.rigthButtomPressed,deck);
+                //console.log(this.rigthButtomPressed);
+                
+            }
+                 
+            
             }
     }
 

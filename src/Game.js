@@ -75,6 +75,7 @@ export default class Game {
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids.Grid);
+                this.mouse.getMousePositionOnCard(this.decksArray);
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -127,7 +128,7 @@ export default class Game {
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
 
                 this.drawgrids()
-                this.renderCardsAllGrids();
+                this.RenderCardsGrid();
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -175,48 +176,45 @@ export default class Game {
 
 
     }
-    renderCardsAllGrids(){
-        for(let i = 0;i < this.board.grids.Grid.length ;i++){
-            this.RenderCardsGrid(this.board.grids.Grid[i])
-        }
-    }
-    RenderCardsGrid(grid){
-        for(let j = 0;j < grid.length ;j++){
-            
-            for(let u = 0;u < grid[0].length;u++){
-                //console.log(grid[j][u]);
 
-                   if( grid[j][u].card != undefined){
-                    //console.log( grid[j][u]);
-                    this.renderCard(grid[j][u]);
-                   }
+    RenderCardsGrid(){
+        for(let j = 0;j < this.decksArray.length ;j++){
+            
+            for(let u = 0;u < this.decksArray[j].length;u++){
+
+                for (let index = 0; index < this.decksArray[j][u].length; index++) {
+                   
+                    if( this.decksArray[j][u][index] != undefined ){
+                        //console.log( grid[j][u]);
+                        this.renderCard(this.decksArray[j][u][index]);
+                       }
+                }
+                //console.log( this.decksArray[j][u]);
+
+
                
             }
 
         }         
     }
-    renderCard(cell){
+    renderCard(card){
 
          
         // cell = this.board.grids.Grid[0][0][2];
         
     //    cell.card = this.decksArray[0][0];
       // console.log(cell);
-        let card = cell.card;
+        
         let offset = 12;
 
         //this.board.grids.Grid[0][0][0].card = card;
         //console.log(this.board.grids.Grid[0][0].card);
-
-        card.xPos  = cell.xPos;
-        card.yPos  = cell.yPos;
-        card.xSize = cell.xSize;
-        card.ySize = cell.ySize;
+        
 
         let border = this.drawCardBorder(card.rarity,0);
         let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
-       
+        
         switch(card.state){
             case CardStates.NOT_SELECTED:
                 
@@ -275,8 +273,8 @@ export default class Game {
 
             case CardStates.SELECTED:
                     // console.log(card);
-                     this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
-                     this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
+                    this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.4 - offset, card.ySize * 1.3 - offset);
+                this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
                      break;
             
             case CardStates.BACK:
@@ -385,13 +383,19 @@ export default class Game {
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
-            this.board.grids.Grid[6][0][i].card = deck[i];
+            deck[i].xPos  = this.board.grids.Grid[6][0][i].xPos;
+            deck[i].yPos  = this.board.grids.Grid[6][0][i].yPos;
+            deck[i].ySize = this.board.grids.Grid[6][0][i].ySize;
+            deck[i].xSize = this.board.grids.Grid[6][0][i].xSize;
             
         }
         //console.log(this.board.grids.Grid);
         for(let i = 0; i< this.board.grids.Grid[7][0].length;i++){
           
-            this.board.grids.Grid[7][0][i].card = deck2[i];
+            deck2[i].xPos  = this.board.grids.Grid[7][0][i].xPos;
+            deck2[i].yPos  = this.board.grids.Grid[7][0][i].yPos;
+            deck2[i].ySize = this.board.grids.Grid[7][0][i].ySize;
+            deck2[i].xSize = this.board.grids.Grid[7][0][i].xSize;
             //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
