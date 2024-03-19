@@ -10,27 +10,7 @@ export default class Grid{
 
     }
 
-    getMousePositionOnCell(currentTurn){
-        
-        for(let i = 0;i < this.Grid.length ;i++){
-            this.cells(this.Grid[i],currentTurn)
-            
-        }
-    }
-    cells(grid,currentTurn){
-    for(let j = 0;j < grid.length ;j++){
-        
-        for(let u = 0;u < grid[0].length;u++){
-            // console.log(currentTurn);
-            if(currentTurn.player === grid[j][u].player){           
-                this.updateCellState(grid[j][u]);
-                this.updatecardstate(grid[j][u].card);}
-
-           
-        }
-        }
-
-    }         
+      
 
 
     updatecardstate(card){
@@ -57,20 +37,7 @@ export default class Grid{
         }
     }
 
-    updateCellState(cell){
-        if( cell.xPos <= globals.mouse.x && cell.xPos + cell.xSize > globals.mouse.x && cell.yPos <= globals.mouse.y && cell.yPos + cell.ySize >  globals.mouse.y ){
-        
-            cell.state = CellStates.HOVER;
-            
-            if(globals.action.mousePressed && cell.card === null){
-                cell.state = CellStates.SELECTED;
-            }
-           // console.log(cell);
-    }
-    else{
-        cell.state = CellStates.NOT_SELECTED;
-    }
-    }
+
 
     static create(){
         

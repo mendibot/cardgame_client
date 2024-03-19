@@ -1,3 +1,4 @@
+import { CellStates } from "./Constants.js";
 export default class Cell{
     constructor(id,card,xPos,yPos,xSize,ySize,player){
 
@@ -15,5 +16,24 @@ export default class Cell{
 
     static create(id,card,xPos,yPos,xSize,ySize,player){
         return new Cell(id,card,xPos,yPos,xSize,ySize,player);
+    }
+
+
+    updateCellState(x,y,rigthButtomPressed,leftButtomPressed){
+        //console.log(x);
+        if( this.xPos <= x && this.xPos + this.xSize > x && this.yPos <= y && this.yPos + this.ySize >  y ){
+        
+            this.state = CellStates.HOVER;
+            console.log("colision");
+           // console.log(leftButtomPressed);
+            if(leftButtomPressed){
+                this.state = CellStates.SELECTED;
+                
+            }
+           // console.log(cell);
+    }
+    else{
+        this.state = CellStates.NOT_SELECTED;
+    }
     }
 }
