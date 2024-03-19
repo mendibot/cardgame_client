@@ -35,12 +35,9 @@ export default class Game {
 
         this.assets.loadassets();
 
-        this.mouse = new ImputMouse();
+        this.mouse = new ImputMouse(this.canvas);
         
-        this.canvas.addEventListener("mouseup", this.mouse.canvasMouseupHandler.bind(this), false);
-        this.canvas.addEventListener("mousedown", this.mouse.canvasMousedownHandler.bind(this), false);
-        this.canvas.addEventListener("mousemove", this.mouse.canvasMousemoveHandler.bind(this), false);
-        this.canvas.addEventListener('contextmenu', this.mouse.canvasContextmenuHandler.bind(this), false);
+        this.mouse.attachListeners();
         
 
         
@@ -82,6 +79,9 @@ export default class Game {
                 //text se update en cada fase especifica
 
                 
+                this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
+
+                this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids.Grid);
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
