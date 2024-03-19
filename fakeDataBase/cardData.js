@@ -9,7 +9,7 @@ const jsonData = `
     "card_descriptionen": "A lumberjack from distant lands. What could he be doing in a place like this? If equipped with the axe, due to his great skill in the art of logging, he intimidates the enemy, reducing their defense by 1.",
     "card_descriptioneu": "Lurralde urrunetako egurgilea. Zer egin zezakeen horrelako leku batean? Aizkoraz hornitzen bada, bere trebezia handia dela eta, etsaia beldurtzen du, hauen defentsa 1ekin murriztuz.",
     "rarity": "common",
-    "type": "NULL",
+    "type": null,
     "quantity": 4,
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
@@ -69,7 +69,7 @@ const jsonData = `
     "card_descriptionen": "You throw a grease barrel at the selected opponent, causing them to slip and move back one space.",
     "card_descriptioneu": "Bota koipe-upel bat hautatutako aurkariari, irristarazi eta espazio bat atzerantz mugiaraziz.",
     "rarity": "common",
-    "type": "NULL",
+    "type": null,
     "quantity": 10,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
@@ -89,8 +89,8 @@ const jsonData = `
     "category": "joseph",
     "card_descriptionen": "Joseph affects ONLY those in play on the board (not those in hand). Good 70% and bad 30%. Effect changes depend of the character that use the card",
     "card_descriptioneu": "Joseph affects BAKARRIK taulan jokoan daudenak (ez eskuan daudenak). Ona% 70 eta txarra% 30. Efektu-aldaketak txartelak erabiltzen duen karakterearen araberakoak dira",
-    "rarity": "NULL",
-    "type": "NULL",
+    "rarity": null,
+    "type": null,
     "quantity": 1,
     "border_small": 1,
     "border_big": "carta_joseph_con_nombre_grande.png",
@@ -111,8 +111,8 @@ const jsonData = `
     "category": "character",
     "card_descriptionen": "A native of the city of evil tongues, The Scholar X.G is a being incapable of controlling his anger in adverse situations. He comes from a family of magicians dedicated to goldsmithing of reflective material.",
     "card_descriptioneu": "Erudito X.G, hizkuntza gaiztoak dituen hiriko jaioterria, egoera zailetan bere haserrea kontrolatzeko gai ez den izaki bat da. Material gogoetatsuaren urregintzan diharduen mago-familia batetik dator.",
-    "rarity": "NULL",
-    "type": "NULL",
+    "rarity": null,
+    "type": null,
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
@@ -155,7 +155,7 @@ const jsonData = `
         "turns_for_use": 3
       },
       {
-        "amount": "NULL"
+        "amount": null
       }
     ]
   },
@@ -188,7 +188,7 @@ const jsonData = `
         "turns_for_use": 2
       },
       {
-        "amount": "NULL"
+        "amount": null
       }
     ]
   },
@@ -199,8 +199,8 @@ const jsonData = `
     "category": "character",
     "card_descriptionen": "Born into a wealthy family, he has always liked toys. His cousin Arthur Alonzo gave him an oil lamp, cor the one who liked to wander at dusk through the dark corridors of the family mansion.",
     "card_descriptioneu": "Familia aberats batean jaioa, beti gustatu izan zaizkio jostailuak. Arthur Alonzo lehengusuak olio-lanpara bat oparitu zion, iluntzean, familiaren etxea. Misterioaren zalea zen, baina beldur pixka bat.",
-    "rarity": "NULL",
-    "type": "NULL",
+    "rarity": null,
+    "type": null,
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
@@ -220,8 +220,8 @@ const jsonData = `
     "category": "character",
     "card_descriptionen": "Lucretia was born into a family of carnies. Abandoned at five years old In the inhospitable lands of the east, he learned to survive in the harshest loneliness deep He mastered the arts of the most rudimentary crafts and to know in depth the fauna and flora of the land.",
     "card_descriptioneu": "Ferialari-familia batean jaio zen Lucretia. Bost urterekin abandonatua ekialdeko lur babesgabeetan, bakardaderik bakartienean bizitzen ikasi zuen. sakona. Eskulangintzako arterik oinarrizkoenak menderatu zituen eta lurreko fauna eta flora sakon ezagutzeko.",
-    "rarity": "NULL",
-    "type": "NULL",
+    "rarity": null,
+    "type": null,
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
@@ -241,8 +241,8 @@ const jsonData = `
     "category": "character",
     "card_descriptionen": "In their chambers, the nobles kept a colossal wooden chair solid oak with a multitude of engravings, the work of a great craftsman carpenter. Any guest of honor was taken to glimpse his gloss, who even dared to bow to him when they captured the magical essence it gave off.",
     "card_descriptioneu": "Bere kameretan, nobleek haritzezko zur-aulki trinko bat gordetzen zuten, hainbat grabaturekin: artisau-arotz handi baten lana. Ohorezko edozein gonbidatuk ikusi zuen bere distira, eta, gainera, aireratu zuen esentzia magikoa harrapatu zutenean, haren aurrean makurtzen ere ausartu zen.",
-    "rarity": "NULL",
-    "type": "NULL",
+    "rarity": null,
+    "type": null,
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
@@ -263,7 +263,7 @@ const jsonData = `
     "card_descriptionen": "Sometimes when killed, he retains 1 HP due to bicep reserves (5% chance). A lover of Lucretia, a short but quite resilient minion.",
     "card_descriptioneu": "Batzuetan, hiltzen dutenean, 1 HP izaten du, bipedo-erreserbak direla eta (%5eko probabilitatea). Gracietiako maitale bat, minoi labur baina nahiko gogorra.",
     "rarity": "common",
-    "type": "NULL",
+    "type": null,
     "quantity": 2,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
@@ -290,7 +290,7 @@ const jsonData = `
     "card_descriptionen": "Crazy and selfish. Passive ability: He attacks with his finger, and being drunk, sometimes he has +1 ATK if he aims well or not.",
     "card_descriptioneu": "Zoroa eta berekoia. Ahalmen pasiboa: Hatzarekin egiten du eraso, eta mozkortuta dago; batzuetan +1 ATK du ondo apuntatzen badu edo ez.",
     "rarity": "common",
-    "type": "NULL",
+    "type": null,
     "quantity": 2,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
