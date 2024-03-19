@@ -237,6 +237,18 @@ export default class Assets
         this.Image.push(this.trono_decrepito_img_big);
         this.asssetsToLoad.push(this.trono_decrepito_img_big);
 
+        this.ukelele_img = new Image();
+        this.ukelele_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.ukelele_img.src = "./img/imagenes_pequeñas/img_ukelele_pequeña.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.ukelele_img);
+        this.asssetsToLoad.push(this.ukelele_img);
+
+        this.ukelele_img_big = new Image();
+        this.ukelele_img_big.addEventListener("load", this.loadHandler.bind(this), false);
+        this.ukelele_img_big.src = "./img/imagenes_grandes/img_ukelele_grande.png"; //La ruta es relativa al HTML no al JS
+        this.Image.push(this.ukelele_img_big);
+        this.asssetsToLoad.push(this.ukelele_img_big);
+
         this.circle = new Image();
         this.circle.addEventListener("load", this.loadHandler.bind(this), false);
         this.circle.src = "./img/iconos/circulo.png"; //La ruta es relativa al HTML no al JS
