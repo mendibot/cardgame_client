@@ -1,7 +1,7 @@
 export default class Phase{
-    constructor(name,actionsAllowed){
+    constructor(name,/*actionsAllowed*/){
         this.name           = name;
-        this.actionsAllowed = actionsAllowed;
+        //this.actionsAllowed = actionsAllowed;
     }
 
 
