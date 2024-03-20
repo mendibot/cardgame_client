@@ -71,11 +71,14 @@ export default class Game {
     
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
-                
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids.Grid);
                 this.mouse.getMousePositionOnCard(this.decksArray);
+               
+                this.updateCards();
+                this.updateCells();
+                this.mouse.update();
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -323,9 +326,39 @@ export default class Game {
         globals.currentSound = Sounds.NO_SOUND;
 
     }
+    updateCards(){
+        
+        for(let i = 0;i < this.decksArray.length ;i++){
+            
+            this.updateCard(this.decksArray[i]);
+            
+        }
+    }
+    updateCard(deck){
+
+        for(let j = 0;j < deck.length ;j++){
+            for (let index = 0; index < deck[j].length; index++) {
+
+                deck[j][index].update();  
+                }
+            }
+    }
+
+    updateCells(){
+        for(let i = 0;i < this.board.grids.Grid.length ;i++){
+            this.updateCell(this.board.grids.Grid[i])
+        }
+    }
+    updateCell(grid){
+
+        for(let j = 0;j < grid.length ;j++){
+            
+            for(let u = 0;u < grid[0].length;u++){
+                grid[j][u].update();
+            }
+        }
     
-
-
+    }
     /*loadassets(){
   
     let common_card = new Image();
