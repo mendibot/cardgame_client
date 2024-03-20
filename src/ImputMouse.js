@@ -2,42 +2,60 @@ export default class ImputMouse {
     
     constructor(canvas)
     {
-        this.x                  = 0;
-        this.y                  = 0;
-        this.leftButtomPressed  = false;
-        this.rigthButtomPressed = false;
-        this.canvas             = canvas;   
+        this.x                            = 0;
+        this.y                            = 0;
+        this.leftButtomPressed            = false;
+        this.rigthButtomPressed           = false;
+        this.previusleftButtomPressed     = false;
+        this.previusRigthButtomPressed    = false;
+        this.canvas                       = canvas;   
      }
 
+
+     update(){
+       //console.log("clicl actual: " + this.rigthButtomPressed + " pClick: " + this.previusRigthButtomPressed );
+        this.previusRigthButtomPressed = this.rigthButtomPressed; 
+        this.previusleftButtomPressed  = this.leftButtomPressed;
+     }
 
 
     canvasMousedownHandler(event)
     {
-        if(event.which === 1) { // 1 representa el botón izquierdo del ratón
-            // Acciones para clic izquierdo
-            this.rigthButtomPressed = true;
-            
-        } else if(event.which === 3) { // 3 representa el botón derecho del ratón
-            // Acciones para clic derecho
-            // Por ejemplo, puedes añadir lógica específica para clic derecho aquí
+        
+        if(event.which === 1 ) { // 1 representa el botón izquierdo del ratón
+  
             this.leftButtomPressed = true;
+          
+            
+        } 
+
+        else if(event.which === 3 ) { // 3 representa el botón derecho del ratón
+
+            
+            this.rigthButtomPressed = true;
+           
         }
+
     }
 
     canvasMouseupHandler(event)
     {
+       
         
     if(event.which === 1) { // 1 representa el botón izquierdo del ratón
         // Acciones para clic izquierdo
-        
-        console.log("PRESSED=D");
-        this.rigthButtomPressed = false;
-        
-    } else if(event.which === 3) { // 3 representa el botón derecho del ratón
-        // Acciones para clic derecho
         console.log("PRESSED=I");
         // Por ejemplo, puedes añadir lógica específica para clic derecho aquí
         this.leftButtomPressed = false;
+        
+  
+        
+    } else if(event.which === 3) { // 3 representa el botón derecho del ratón
+        // Acciones para clic derecho
+        console.log("PRESSED=D");
+        this.rigthButtomPressed = false;
+
+
     }
     }
 
@@ -55,7 +73,8 @@ export default class ImputMouse {
     }
 
     getMousePositionOnCell(currentTurn,Grid){
-        
+         
+         
         for(let i = 0;i < Grid.length ;i++){
             
             this.colisionCells(Grid[i],currentTurn);
@@ -88,19 +107,41 @@ export default class ImputMouse {
         }
     }
     colisionCards(deck){
+
         for(let j = 0;j < deck.length ;j++){
             for (let index = 0; index < deck[j].length; index++) {
-                // console.log(deck);
-                  
-                // console.log(deck[j][index]);
-                deck[j][index].updateCardState(this.x,this.y,this.leftButtomPressed,this.rigthButtomPressed,deck);
-                //console.log(this.rigthButtomPressed);
+                
+                    if(deck[j][index].xPos <= this.x && deck[j][index].xPos + deck[j][index].xSize > this.x && deck[j][index].yPos <= this.y && deck[j][index].yPos + deck[j][index].ySize >  this.y ){
+                        deck[j][index].isCollidingWithMouse = true;
+                        if(this.leftButtomPressed === false && this.previusleftButtomPressed){
+                    
+                            deck[j][index].isPressedLeft = true;
+                            
+                        }
+                        else{
+                            deck[j][index].isPressedLeft = false;
+                        }
+                         if(this.rigthButtomPressed === false && this.previusRigthButtomPressed){
+                          
+                            deck[j][index].isPressedRight = true;
+                        }
+                        else{
+                            deck[j][index].isPressedRight = false;
+                        }
+                    
+                        }
+                        else{
+                            deck[j][index].isCollidingWithMouse = false;
+                           
+                            
+                        }
+                
+
                 
             }
-                 
-            
             }
     }
+
 
     attachListeners() {
 
@@ -110,5 +151,6 @@ export default class ImputMouse {
     this.canvas.addEventListener('contextmenu', this.canvasContextmenuHandler.bind(this), false);
 
     }
+
 
 }

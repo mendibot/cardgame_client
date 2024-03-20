@@ -24,7 +24,7 @@ export default class Cell{
         if( this.xPos <= x && this.xPos + this.xSize > x && this.yPos <= y && this.yPos + this.ySize >  y ){
         
             this.state = CellStates.HOVER;
-            console.log("colision");
+            //console.log("colision");
            // console.log(leftButtomPressed);
             if(leftButtomPressed){
                 this.state = CellStates.SELECTED;
