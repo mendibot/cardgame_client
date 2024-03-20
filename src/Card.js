@@ -38,7 +38,7 @@ export default class Card{
                 break;
             case CardStates.HOVER:
 
-                    if(this.isPressedLeft){
+                    if(this.isPressedLeft ){
                         this.state = CardStates.SELECTED;
                     }
                     else if(this.isPressedRight){
@@ -52,10 +52,10 @@ export default class Card{
                 break;
             case CardStates.SELECTED:
 
-                    if(this.isPressedLeft){
+                    if(this.isPressedLeft && this.isCollidingWithMouse){
                         this.state = CardStates.NOT_SELECTED;
                     }
-                    else if(this.isPressedRight){
+                    else if(this.isPressedRight && this.isCollidingWithMouse){
                         this.state = CardStates.ZOOM;
                     }
                 break;

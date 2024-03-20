@@ -136,6 +136,11 @@ export default class ImputMouse {
                 
                     if(deck[j][index].xPos <= this.x && deck[j][index].xPos + deck[j][index].xSize > this.x && deck[j][index].yPos <= this.y && deck[j][index].yPos + deck[j][index].ySize >  this.y ){
                         deck[j][index].isCollidingWithMouse = true;
+                    }
+                    else{
+                        deck[j][index].isCollidingWithMouse = false;
+            
+                        }
                         if(this.leftButtomPressed === false && this.previusleftButtomPressed){
                     
                             deck[j][index].isPressedLeft = true;
@@ -153,15 +158,7 @@ export default class ImputMouse {
                         }
                     
                         }
-                        else{
-                            deck[j][index].isCollidingWithMouse = false;
-                           
-                            
-                        }
-                
 
-                
-            }
             }
     }
 
