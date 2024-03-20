@@ -73,10 +73,11 @@ export default class Game {
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
-                //this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids.Grid);
+                this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids.Grid);
                 this.mouse.getMousePositionOnCard(this.decksArray);
                
                 this.updateCards();
+                this.updateCells();
                 this.mouse.update();
                 break;
             case State.LOADING_MENU:
@@ -344,6 +345,22 @@ export default class Game {
                 deck[j][index].update();  
                 }
             }
+    }
+
+    updateCells(){
+        for(let i = 0;i < this.board.grids.Grid.length ;i++){
+            this.updateCell(this.board.grids.Grid[i])
+        }
+    }
+    updateCell(grid){
+
+        for(let j = 0;j < grid.length ;j++){
+            
+            for(let u = 0;u < grid[0].length;u++){
+                grid[j][u].update();
+            }
+        }
+    
     }
     /*loadassets(){
   

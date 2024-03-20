@@ -88,8 +88,31 @@ export default class ImputMouse {
                 // console.log(currentTurn);
                 if(currentTurn.player === grid[j][u].player){   
                     //console.log(grid[j][u]);
-                    grid[j][u].updateCellState(this.x,this.y,this.leftButtomPressed,this.rigthButtomPressed);
-                    //console.log(this.rigthButtomPressed);
+                    if(grid[j][u].xPos <= this.x && grid[j][u].xPos + grid[j][u].xSize > this.x && grid[j][u].yPos <= this.y && grid[j][u].yPos + grid[j][u].ySize >  this.y ){
+                        grid[j][u].isCollidingWithMouse = true;
+                        
+                        if(this.leftButtomPressed === false && this.previusleftButtomPressed){
+                            
+                            grid[j][u].isPressedLeft = true;
+                            
+                        }
+                        else{
+                            grid[j][u].isPressedLeft = false;
+                        }
+                         if(this.rigthButtomPressed === false && this.previusRigthButtomPressed){
+                          
+                            grid[j][u].isPressedRight = true;
+                        }
+                        else{
+                            grid[j][u].isPressedRight = false;
+                        }
+                    
+                        }
+                        else{
+                            grid[j][u].isCollidingWithMouse = false;
+                           
+                            
+                        }
                 }
     
                

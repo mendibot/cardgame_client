@@ -11,29 +11,47 @@ export default class Cell{
         this.state  = 0;
         this.collisioned = false; //collision with mouse?
         this.player = player;
+        this.isCollidingWithMouse = false;
+        this.isPressedLeft = false;
+        this.isPressedRight = false;
 
     }
 
     static create(id,card,xPos,yPos,xSize,ySize,player){
         return new Cell(id,card,xPos,yPos,xSize,ySize,player);
     }
-
-
-    updateCellState(x,y,rigthButtomPressed,leftButtomPressed){
-        //console.log(x);
-        if( this.xPos <= x && this.xPos + this.xSize > x && this.yPos <= y && this.yPos + this.ySize >  y ){
-        
-            this.state = CellStates.HOVER;
-            //console.log("colision");
-           // console.log(leftButtomPressed);
-            if(leftButtomPressed){
-                this.state = CellStates.SELECTED;
+    update(){
+        switch (this.state) {  
+            case CellStates.NOT_SELECTED:
                 
-            }
-           // console.log(cell);
+                    if (this.isCollidingWithMouse) {
+                        this.state = CellStates.HOVER
+    
+                    }
+                
+                break;
+            case CellStates.HOVER:
+
+                    if(this.isPressedLeft){
+                        this.state = CellStates.SELECTED;
+                    }
+                    else if(!this.isCollidingWithMouse){
+                        
+                        this.state = CellStates.NOT_SELECTED;
+                    }
+                
+                break;
+            case CellStates.SELECTED:
+
+                    // if(this.isPressedLeft === false){
+                    //     this.state = CellStates.NOT_SELECTED;
+                    // }
+
+
+                break;
+            default:
+                break;
+        } 
     }
-    else{
-        this.state = CellStates.NOT_SELECTED;
-    }
-    }
+
 }
