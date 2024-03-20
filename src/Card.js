@@ -62,7 +62,6 @@ export default class Card{
     }
 
     updateCardState(x,y,rigthButtomPressed,leftButtomPressed,decks){
-        console.log(x);
         if( this.xPos <= x && this.xPos + this.xSize > x && this.yPos <= y && this.yPos + this.ySize >  y && this.state != CardStates.ZOOM && this.state != CardStates.SELECTED){
         
             this.state = CardStates.HOVER;

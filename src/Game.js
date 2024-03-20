@@ -30,7 +30,7 @@ export default class Game {
     }
 
     initGame(){ ////static que lo coge en game.js
-        this.assets = new Assets(); 
+        this.assets = new Assets(cardData); 
         //console.log(this.assets);
 
         this.assets.loadassets();
@@ -210,16 +210,13 @@ export default class Game {
         //this.board.grids.Grid[0][0][0].card = card;
         //console.log(this.board.grids.Grid[0][0].card);
         
-
-        let border = this.drawCardBorder(card.rarity,0);
-        let borderbig = this.drawCardBorder(card.rarity,1);
         // console.log(card);
         
         switch(card.state){
             case CardStates.NOT_SELECTED:
                 
-                this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
-                this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+                this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+                this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
 
 
                 //pintar los iconos
@@ -262,25 +259,25 @@ export default class Game {
                 }
                 break;
             case CardStates.HOVER:
-                this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.3 - offset, card.ySize * 1.3 - offset);
-                this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
+                this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.3 - offset, card.ySize * 1.3 - offset);
+                this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
                 break;
             case CardStates.ZOOM:
                // console.log(card);
-                this.context.drawImage(this.assets.Image[card.bigImg], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
-                this.context.drawImage(this.assets.borderImg[borderbig], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
+                this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width/2.5, this.canvas.height/2.5  - 50, card.xSize + 400 - offset, card.ySize + 400 - offset);
+                this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width/2.5, this.canvas.height/3.5 , card.xSize + 400, card.ySize + 500);
                 break;
 
             case CardStates.SELECTED:
                     // console.log(card);
-                    this.context.drawImage(this.assets.Image[card.smallImg], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.4 - offset, card.ySize * 1.3 - offset);
-                this.context.drawImage(this.assets.borderImg[border], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -15 + offset, card.yPos -15 + offset, card.xSize * 1.4 - offset, card.ySize * 1.3 - offset);
+                this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
                      break;
             
             case CardStates.BACK:
                 
-                     this.context.drawImage(this.assets.Image[card.smallImg], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
-                     this.context.drawImage(this.assets.borderImg[border], card.xPos, card.yPos, card.xSize, card.ySize);
+                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
+                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
         }
 
 
