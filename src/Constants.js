@@ -44,6 +44,10 @@ export const CardStates ={
     ZOOM: 2,
     BACK: 3,
     HIDDEN:4,
+    MOVED: 5,
+    PREPARING: 6,
+    PREPARING_HOVER : 7,
+    PREPARED:       8,
 }
 export const Players ={
     PLAYER1: 0,

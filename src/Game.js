@@ -225,7 +225,7 @@ export default class Game {
         
         // console.log(card);
         
-        switch(card.state){
+        switch(card.zoomState){
             case CardStates.NOT_SELECTED:
                 
                 this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
@@ -349,6 +349,7 @@ export default class Game {
         for(let j = 0;j < deck.length ;j++){
             for (let index = 0; index < deck[j].deck.length; index++) {
 
+                deck[j].deck[index].updateZoom();  
                 deck[j].deck[index].update();  
                 }
             }

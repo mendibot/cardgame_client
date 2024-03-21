@@ -13,6 +13,7 @@ export default class Card{
         this.smallBorder            = 0;
         this.bigImg                 = bigImg;
         this.state                  = CardStates.NOT_SELECTED;
+        this.zoomState              = CardStates.NOT_SELECTED;
         this.isCollidingWithMouse   = false;
         this.isPressedLeft          = false;
         this.isPressedRight         = false;
@@ -59,6 +60,18 @@ export default class Card{
                     else if(this.isPressedRight && this.isCollidingWithMouse){
                         this.state = CardStates.ZOOM;
                     }
+
+                    if(isAnyCellSellected()){
+                        moveCard();
+                        this.state = CardStates.MOVED;
+                    }
+                    else if(isAnyEnemyMinionSellected()){
+                        //ejecutar ataque
+                    }
+
+                    else if(isAnyEventCellSellected()){
+                        this.state = CardStates.PREPARING;
+                    }
                 break;
             case CardStates.BACK:
 
@@ -70,17 +83,84 @@ export default class Card{
                     }
 
                 break;
-            case CardStates.ZOOM:
-                
-                    if(this.isPressedLeft){
-                        this.state = CardStates.NOT_SELECTED;
-                    }
-                    else if(this.isPressedRight){
-                        this.state = CardStates.BACK;
-                    }
             case CardStates.HIDDEN:
                 
                 break;
+
+            case CardStates.PREPARING:
+                if(this.isPressedRight){
+                    this.state = CardStates.ZOOM;
+                }
+                break;
+
+            case CardStates.MOVED:
+                
+                
+
+            break;
+            default:
+                break;
+        } 
+    }
+
+    updateZoom(){
+        //console.log("update");
+        switch (this.zoomState) {  
+            case CardStates.NOT_SELECTED:
+                
+                    if (this.isCollidingWithMouse) {
+                        this.zoomState = CardStates.HOVER
+    
+                    }
+                
+                break;
+            case CardStates.SELECTED:
+
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.zoomState = CardStates.NOT_SELECTED;
+                }
+                else if(this.isPressedRight && this.isCollidingWithMouse){
+                    this.zoomState = CardStates.ZOOM;
+                }
+
+
+                break;
+            case CardStates.HOVER:
+
+                    if(this.isPressedLeft ){
+                        this.zoomState = CardStates.SELECTED;
+                    }
+                    else if(this.isPressedRight){
+                        this.zoomState = CardStates.ZOOM;
+                    }
+                    else if(!this.isCollidingWithMouse){
+                        
+                        this.zoomState = CardStates.NOT_SELECTED;
+                    }
+                
+                break;
+            case CardStates.BACK:
+
+                    if(this.isPressedLeft){
+                        this.zoomState = CardStates.NOT_SELECTED;
+                    }
+                    else if(this.isPressedRight){
+                        this.zoomState = CardStates.ZOOM;
+                    }
+
+                break;
+            case CardStates.ZOOM:
+                
+                    if(this.isPressedLeft){
+                        this.zoomState = CardStates.NOT_SELECTED;
+                    }
+                    else if(this.isPressedRight){
+                        this.zoomState = CardStates.BACK;
+                    }
+    
+                break;
+
+               
             default:
                 break;
         } 
