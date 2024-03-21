@@ -168,7 +168,7 @@ const jsonData = `
     "card_descriptionen": "You steal the ukulele from the tavern singer, a used wooden ukulele, and hit the opponent with it. As you do so, the ukulele breaks, so it does not cause much damage.",
     "card_descriptioneu": "Tabernako abeslariaren ukelelea lapurtu, eta aurkariari jo. Ukelea hausten denez, ez du kalte handirik eragiten.",
     "rarity": "common",
-    "type": "range",
+    "type": "melee",
     "quantity": 4,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",

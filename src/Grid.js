@@ -108,7 +108,7 @@ export default class Grid{
         for(let i = 0;i < 1;i++){
             hand1[i] = []; // Initialize as empty array
             for(let j = 0; j < 5;j++){
-                hand1[i][j] = Cell.create(id,null,(i + 45),(j + 0.10)*180,63,100,Players.PLAYER1);
+                hand1[i][j] = Cell.create(id,null,(i + 45),(j + 0.10)*169,63,100,Players.PLAYER1);
                 id++;
             }
         }
@@ -118,7 +118,7 @@ export default class Grid{
         for(let i = 0;i < 1;i++){
             hand2[i] = []; // Initialize as empty array
             for(let j = 0; j < 5;j++){
-                hand2[i][j] = Cell.create(id,null,(i + 1820),(j + 0.10)*180,63,100,Players.PLAYER2);
+                hand2[i][j] = Cell.create(id,null,(i + 1820),(j + 0.10)*169,63,100,Players.PLAYER2);
                 id++;
             }
         }
