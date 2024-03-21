@@ -106,32 +106,6 @@ export default class Card{
     }
 
 
-    updateCardState(x,y,rigthButtomPressed,leftButtomPressed,decks){
-        if( this.xPos <= x && this.xPos + this.xSize > x && this.yPos <= y && this.yPos + this.ySize >  y && this.state != CardStates.ZOOM && this.state != CardStates.SELECTED){
-        
-            this.state = CardStates.HOVER;
-            console.log("colisionCard");
-           // console.log(leftButtomPressed);
-            if(leftButtomPressed){
-                let othercardselected = this.verifyIfOderCardIsSelected(decks);
-                if(!othercardselected){
-                    this.state = CardStates.SELECTED;
-                }
-                
-                
-            }
-            else if(rigthButtomPressed){
-                this.state = CardStates.ZOOM;
-            }
-           // console.log(cell);
-    }
-    else if(this.state != CardStates.ZOOM && this.state != CardStates.SELECTED ){
-        this.state = CardStates.NOT_SELECTED;
-    }
-    else if(this.state === CardStates.ZOOM && leftButtomPressed){
-        this.state = CardStates.NOT_SELECTED;
-
-    }
-    }
+   
 }
 
