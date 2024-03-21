@@ -12,7 +12,6 @@ export default class Deck {
     {
         let card;
         const generalDeck = [];
-        let repeats = 0;
 
         const factory = new CardFactory(cardData);
 
@@ -66,7 +65,7 @@ export default class Deck {
     getCardSelected() ///los decks serian deckMiononFoe, deckMinionCurrent.....
     {
 
-        let cardSelected
+        let cardSelected;
 
         for(let i = 0;i < this.deck.length ;i++){  
 
@@ -78,5 +77,21 @@ export default class Deck {
         }
 
         return cardSelected; 
+    }
+
+    isAnyCardSelected()
+    {
+        let isCardSelected = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+
+            if (this.deck[i].state === SELECTED)
+            {
+                isCardSelected = this.deck[i];
+            }
+            
+        }
+
+        return isCardSelected; 
     }
 }

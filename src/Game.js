@@ -83,6 +83,8 @@ export default class Game {
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
+
+                console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -345,9 +347,9 @@ export default class Game {
     updateCard(deck){
 
         for(let j = 0;j < deck.length ;j++){
-            for (let index = 0; index < deck[j].length; index++) {
+            for (let index = 0; index < deck[j].deck.length; index++) {
 
-                deck[j][index].update();  
+                deck[j].deck[index].update();  
                 }
             }
     }
@@ -416,8 +418,8 @@ export default class Game {
         //console.log(this.decksArray[0][0].deck);
         //console.log( this.board.grids.Grid[6][0].length);
  
-        let deck  = this.decksArray[1][0].deck;
-        let deck2  = this.decksArray[1][1].deck;
+        let deck  = this.decksArray[2][0].deck;
+        let deck2  = this.decksArray[2][1].deck;
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           

@@ -21,6 +21,7 @@ export default class Card{
         this.xPos;
         this.yPos;  
         this.id;
+        this.originDeck;        //De que deck proviene
                     
 
     }

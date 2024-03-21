@@ -10,7 +10,7 @@ export default class Move extends Phase {
 
     static create(grid,minion){
 
-        let minionDecks = [arrayDecks[1], arrayDecks[2]];
+        let minionDecks = [arrayDecks[2][currentPlayer].deck, arrayDecks[2]];
         this.minionDeck
         return new Move(grid,);
     }
