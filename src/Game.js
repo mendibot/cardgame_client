@@ -45,6 +45,8 @@ export default class Game {
         //console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
 
+        console.log(this.decksArray[1][0].deck[0]);
+
        // console.log(this.decksArray[1].getCardSelected());
 
         // console.log(this.decksArray);
@@ -185,22 +187,7 @@ export default class Game {
     RenderCardsGrid(){
         for(let j = 0;j < this.decksArray.length ;j++){
 
-            if (this.decksArray[j].length === 1)
-                {
-                    for (let index = 0; index < this.decksArray[j].deck.length; index++) {
-                   
-                        if( this.decksArray[j].deck[index] != undefined ){
-                            //console.log( grid[j][u]);
-                            this.renderCard(this.decksArray[j].deck[index]);
-                           }
-                    }
-                }
-
-
-
-            if (this.decksArray[j].length > 1)
-            {
-            
+              
                 for(let u = 0;u < this.decksArray[j].length;u++){
 
                
@@ -212,11 +199,7 @@ export default class Game {
                            }
 
                     }
-                }
-            }
-
-                
-                //console.log( this.decksArray[j][u]);
+                }         //console.log( this.decksArray[j][u]);
                
         }
 
@@ -430,11 +413,11 @@ export default class Game {
     }*/
 
     asingCards(){
-        // console.log(this.decksArray);
+        //console.log(this.decksArray[0][0].deck);
         //console.log( this.board.grids.Grid[6][0].length);
  
-        let deck  = this.decksArray[2][0].deck;
-        let deck2  = this.decksArray[2][1].deck;
+        let deck  = this.decksArray[1][0].deck;
+        let deck2  = this.decksArray[1][1].deck;
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
@@ -456,8 +439,8 @@ export default class Game {
         }
 
 
-    this.board.grids.Grid[8][0][0].card =  this.decksArray[1].deck[0];
-    this.board.grids.Grid[9][0][0].card =  this.decksArray[1].deck[0];
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0].deck;
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[1][0].deck;
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 

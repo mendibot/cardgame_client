@@ -150,23 +150,43 @@ export default class DeckContainer
         let temp = 0;
         let character = 0;
 
-        for (let i = 0; i < 2; i++){
+        //for (let i = 0; i < 2; i++){
             while (character === temp){
                 character = Math.floor(Math.random() * 4);
             }
             temp = character;
 
-            playableCharactersDeck.push(deckCharacter[character])
-        }
+            let player1CharacterDeck = new Deck (deckCharacter[character]);
+            playableCharactersDeck.push(player1CharacterDeck);
 
-        let characterPlayerDeck = new Deck (playableCharactersDeck);
+
+
+            //player1CharacterDeck.push(deckCharacter[character]);
+
+            while (character === temp){
+                character = Math.floor(Math.random() * 4);
+            }
+            temp = character;
+
+            
+            let player2CharacterDeck = new Deck (deckCharacter[character]);
+            playableCharactersDeck.push(player2CharacterDeck);
+            //player2CharacterDeck.push(deckCharacter[character]);
+
+
+            
+
+        
+
+
+
         
 
         ////////////////////////crea los objetos deck y metelos en el array como objeto deck//////////////
 
 
 
-        arrayDecks = [deckEvent, characterPlayerDeck , hands, minionDecks, tableMinionsDeck]; ////////const???????
+        arrayDecks = [ deckEvent,playableCharactersDeck, hands, minionDecks, tableMinionsDeck]; ////////const??????? //en los calculos no cojas deckEvent
         
         // console.log(arrayDecks);
         

@@ -124,6 +124,7 @@ export default class ImputMouse {
     getMousePositionOnCard(decks){
         
         for(let i = 0;i < decks.length ;i++){
+
             
             this.colisionCards(decks[i]);
             
@@ -132,29 +133,29 @@ export default class ImputMouse {
     colisionCards(deck){
 
         for(let j = 0;j < deck.length ;j++){
-            for (let index = 0; index < deck[j].length; index++) {
+            for (let index = 0; index < deck[j].deck.length; index++) {
                 
-                    if(deck[j][index].xPos <= this.x && deck[j][index].xPos + deck[j][index].xSize > this.x && deck[j][index].yPos <= this.y && deck[j][index].yPos + deck[j][index].ySize >  this.y ){
-                        deck[j][index].isCollidingWithMouse = true;
+                    if(deck[j].deck[index].xPos <= this.x && deck[j].deck[index].xPos + deck[j].deck[index].xSize > this.x && deck[j].deck[index].yPos <= this.y && deck[j].deck[index].yPos + deck[j].deck[index].ySize >  this.y ){
+                        deck[j].deck[index].isCollidingWithMouse = true;
                     }
                     else{
-                        deck[j][index].isCollidingWithMouse = false;
+                        deck[j].deck[index].isCollidingWithMouse = false;
             
                         }
                         if(this.leftButtomPressed === false && this.previusleftButtomPressed){
                     
-                            deck[j][index].isPressedLeft = true;
+                            deck[j].deck[index].isPressedLeft = true;
                             
                         }
                         else{
-                            deck[j][index].isPressedLeft = false;
+                            deck[j].deck[index].isPressedLeft = false;
                         }
                          if(this.rigthButtomPressed === false && this.previusRigthButtomPressed){
                           
-                            deck[j][index].isPressedRight = true;
+                            deck[j].deck[index].isPressedRight = true;
                         }
                         else{
-                            deck[j][index].isPressedRight = false;
+                            deck[j].deck[index].isPressedRight = false;
                         }
                     
                         }
