@@ -181,25 +181,48 @@ export default class Game {
 
     RenderCardsGrid(){
         for(let j = 0;j < this.decksArray.length ;j++){
-            
-            for(let u = 0;u < this.decksArray[j].length;u++){
 
-                for (let index = 0; index < this.decksArray[j][u].deck.length; index++) {
+            if (this.decksArray[j].length === 1)
+                {
+                    for (let index = 0; index < this.decksArray[j].deck.length; index++) {
                    
-                    if( this.decksArray[j][u].deck[index] != undefined ){
-                        //console.log( grid[j][u]);
-                        this.renderCard(this.decksArray[j][u].deck[index]);
-                       }
+                        if( this.decksArray[j].deck[index] != undefined ){
+                            //console.log( grid[j][u]);
+                            this.renderCard(this.decksArray[j].deck[index]);
+                           }
+                    }
                 }
-                //console.log( this.decksArray[j][u]);
 
+
+
+            if (this.decksArray[j].length > 1)
+            {
+            
+                for(let u = 0;u < this.decksArray[j].length;u++){
 
                
+                    for (let index = 0; index < this.decksArray[j][u].deck.length; index++) {
+                   
+                        if( this.decksArray[j][u].deck[index] != undefined ){
+                            //console.log( grid[j][u]);
+                            this.renderCard(this.decksArray[j][u].deck[index]);
+                           }
+
+                    }
+                }
             }
 
-        }         
+                
+                //console.log( this.decksArray[j][u]);
+               
+        }
+
+                   
+        
     }
-    renderCard(card){
+    
+    renderCard(card)
+    {
 
          
         // cell = this.board.grids.Grid[0][0][2];
@@ -403,14 +426,10 @@ export default class Game {
         }
 
 
-    this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0].deck[0];
-    this.board.grids.Grid[9][0][0].card =  this.decksArray[1][0].deck[0];
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[1].deck[0];
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[1].deck[0];
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 
-    
-
 
 }
-
-

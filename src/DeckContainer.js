@@ -13,7 +13,6 @@ export default class DeckContainer
         let arrayDecks = []; //array de objetos decks y no puede ser CONST !!!!!!
         const deckMinion = [];
         const deckEvents = [];
-        const eventsDecks = [];
         const deckCharacter = [];
 
         const minions1 = [];
@@ -30,7 +29,6 @@ export default class DeckContainer
         const hand2 = [];
 
         const playableCharactersDeck = [];
-        const charactersPlayersDeck = [];
 
         //const deckCommon = []
         let category;
@@ -161,24 +159,14 @@ export default class DeckContainer
             playableCharactersDeck.push(deckCharacter[character])
         }
 
-        
-
         let characterPlayerDeck = new Deck (playableCharactersDeck);
-
-        charactersPlayersDeck.push(characterPlayerDeck);
-
-
-        let deckEventPlayers = new Deck (deckEvent);
-        eventsDecks.push(deckEventPlayers);
-
-
         
 
         ////////////////////////crea los objetos deck y metelos en el array como objeto deck//////////////
 
 
 
-        arrayDecks = [eventsDecks, charactersPlayersDeck , hands, minionDecks, tableMinionsDeck]; ////////const???????
+        arrayDecks = [deckEvent, characterPlayerDeck , hands, minionDecks, tableMinionsDeck]; ////////const???????
         
         // console.log(arrayDecks);
         
