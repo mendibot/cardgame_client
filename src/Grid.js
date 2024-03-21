@@ -47,7 +47,7 @@ export default class Grid{
             arraycells[i] = []; // Initialize as empty array
             for(let j = 0; j < 7;j++){
            
-                arraycells[i][j] = Cell.create(id,null,(j + 6.75)*97,(i+ 4.9)*120,70,100,Players.PLAYER1);
+                arraycells[i][j] = Cell.create(id,null,(j + 6.75)*97,(i+ 4.9)*120,63,100,Players.PLAYER1);
         
                 id++;
             }
@@ -58,7 +58,7 @@ export default class Grid{
             arraycells2[i] = []; // Initialize as empty array
             for(let j = 0; j < 7;j++){
            
-                arraycells2[i][j] = Cell.create(id,null,(j + 6.75)*97,(i+ 1.1)*120,70,100,Players.PLAYER2);
+                arraycells2[i][j] = Cell.create(id,null,(j + 6.75)*97,(i+ 1.1)*120,63,100,Players.PLAYER2);
         
                 id++;
             }
@@ -68,7 +68,7 @@ export default class Grid{
     for(let i = 0;i< 1;i++){
         array3cells[i] = []; // Initialize as empty array
         for(let j = 0; j < 3;j++){
-            array3cells[i][j] = Cell.create(id,null,(j + 8.7)*97,960,70,100,Players.PLAYER1);
+            array3cells[i][j] = Cell.create(id,null,(j + 8.7)*97.5,960,63,100,Players.PLAYER1);
             id++;
         }
     } 
@@ -77,7 +77,7 @@ export default class Grid{
     for(let i = 0;i< 1;i++){
         array3cells2[i] = []; // Initialize as empty array
         for(let j = 0; j < 3;j++){
-            array3cells2[i][j] = Cell.create(id,null,(j + 8.7)*97,5,70,100,Players.PLAYER2);
+            array3cells2[i][j] = Cell.create(id,null,(j + 8.7)*97.5,5,63,100,Players.PLAYER2);
             id++;
         }
     } 
@@ -90,7 +90,7 @@ export default class Grid{
         for(let i = 0;i < 2;i++){
             eventcells[i] = []; // Initialize as empty array
             for(let j = 0; j < 2;j++){
-                eventcells[i][j] = Cell.create(id,null,(i + 2.2)*105,(j + 4.35)*160,100,150,Players.PLAYER1);
+                eventcells[i][j] = Cell.create(id,null,(i + 2.2)*105,(j + 5.30)*140,63,100,Players.PLAYER1);
                 id++;
             }
         }
@@ -99,7 +99,7 @@ export default class Grid{
         for(let i = 0;i < 2;i++){
             eventcells2[i] = []; // Initialize as empty array
             for(let j = 0; j < 2;j++){
-                eventcells2[i][j] = Cell.create(id,null,(i + 14.5)*105,(j + 4.35)*160,100,150,Players.PLAYER2);
+                eventcells2[i][j] = Cell.create(id,null,(i + 14.83)*105,(j + 5.30)*140,63,100,Players.PLAYER2);
                 id++;
             }
         }
@@ -108,7 +108,7 @@ export default class Grid{
         for(let i = 0;i < 1;i++){
             hand1[i] = []; // Initialize as empty array
             for(let j = 0; j < 5;j++){
-                hand1[i][j] = Cell.create(id,null,(i + 45),(j + 0.1)*170,100,165,Players.PLAYER1);
+                hand1[i][j] = Cell.create(id,null,(i + 45),(j + 0.10)*180,63,100,Players.PLAYER1);
                 id++;
             }
         }
@@ -118,7 +118,7 @@ export default class Grid{
         for(let i = 0;i < 1;i++){
             hand2[i] = []; // Initialize as empty array
             for(let j = 0; j < 5;j++){
-                hand2[i][j] = Cell.create(id,null,(i + 1780),(j + 0.1)*170,100,165,Players.PLAYER2);
+                hand2[i][j] = Cell.create(id,null,(i + 1820),(j + 0.10)*180,63,100,Players.PLAYER2);
                 id++;
             }
         }
