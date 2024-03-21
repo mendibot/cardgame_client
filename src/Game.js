@@ -45,6 +45,10 @@ export default class Game {
         //console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
 
+        console.log(this.decksArray[0][0].deck[0]);
+
+       // console.log(this.decksArray[1].getCardSelected());
+
         // console.log(this.decksArray);
         
 
@@ -79,6 +83,8 @@ export default class Game {
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
+
+                console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
             case State.LOADING_MENU:
                 loadingmenu();
@@ -182,25 +188,29 @@ export default class Game {
 
     RenderCardsGrid(){
         for(let j = 0;j < this.decksArray.length ;j++){
-            
-            for(let u = 0;u < this.decksArray[j].length;u++){
 
-                for (let index = 0; index < this.decksArray[j][u].length; index++) {
-                   
-                    if( this.decksArray[j][u][index] != undefined ){
-                        //console.log( grid[j][u]);
-                        this.renderCard(this.decksArray[j][u][index]);
-                       }
-                }
-                //console.log( this.decksArray[j][u]);
-
+              
+                for(let u = 0;u < this.decksArray[j].length;u++){
 
                
-            }
+                    for (let index = 0; index < this.decksArray[j][u].deck.length; index++) {
+                   
+                        if( this.decksArray[j][u].deck[index] != undefined ){
+                            //console.log( grid[j][u]);
+                            this.renderCard(this.decksArray[j][u].deck[index]);
+                           }
 
-        }         
+                    }
+                }         //console.log( this.decksArray[j][u]);
+               
+        }
+
+                   
+        
     }
-    renderCard(card){
+    
+    renderCard(card)
+    {
 
          
         // cell = this.board.grids.Grid[0][0][2];
@@ -414,9 +424,9 @@ export default class Game {
     updateCard(deck){
 
         for(let j = 0;j < deck.length ;j++){
-            for (let index = 0; index < deck[j].length; index++) {
+            for (let index = 0; index < deck[j].deck.length; index++) {
 
-                deck[j][index].update();  
+                deck[j].deck[index].update();  
                 }
             }
     }
@@ -482,11 +492,11 @@ export default class Game {
     }*/
 
     asingCards(){
-        // console.log(this.decksArray);
+        //console.log(this.decksArray[0][0].deck);
         //console.log( this.board.grids.Grid[6][0].length);
  
-        let deck  = this.decksArray[2][0];
-        let deck2  = this.decksArray[2][1];
+        let deck  = this.decksArray[2][0].deck;
+        let deck2  = this.decksArray[2][1].deck;
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
@@ -508,14 +518,10 @@ export default class Game {
         }
 
 
-    this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0];
-    this.board.grids.Grid[9][0][0].card =  this.decksArray[1][0];
+    this.board.grids.Grid[8][0][0].card =  this.decksArray[1][0].deck;
+    this.board.grids.Grid[9][0][0].card =  this.decksArray[1][0].deck;
     //console.log(this.board.grids.Grid[8][0][0]);
     }
 
-    
-
 
 }
-
-

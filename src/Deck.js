@@ -2,17 +2,16 @@ import CardFactory from "./CardFactory.js";
 
 export default class Deck {
 
-    //constructor (cardData)
-    //{
-        //this.cardData = cardData;
-    //}
+    constructor (deck)
+    {
+        this.deck = deck;
+    }
     
 
     static createGeneralDeck(cardData) //creara el mazo general con todas las cartas y STATIC no hay objetos creados de antes (se hace dentro de la funcion pero es local function)
     {
         let card;
         const generalDeck = [];
-        let repeats = 0;
 
         const factory = new CardFactory(cardData);
 
@@ -57,7 +56,42 @@ export default class Deck {
 
         //console.log(generalDeck[5].id)
         // console.log(generalDeck);
+        this.generalDeck = generalDeck;
         return generalDeck;
 
+    }
+
+
+    getCardSelected() ///los decks serian deckMiononFoe, deckMinionCurrent.....
+    {
+
+        let cardSelected;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+
+            if (this.deck[i].state === SELECTED)
+            {
+                cardSelected = this.deck[i];
+            }
+            
+        }
+
+        return cardSelected; 
+    }
+
+    isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
+    {
+        let isCardSelected = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+
+            if (this.deck[i].state === SELECTED)
+            {
+                isCardSelected = this.deck[i];
+            }
+            
+        }
+
+        return isCardSelected; 
     }
 }
