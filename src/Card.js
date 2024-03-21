@@ -12,28 +12,72 @@ export default class Card{
         this.smallImg               = smallImg;
         this.smallBorder            = 0;
         this.bigImg                 = bigImg;
+        this.state                  = CardStates.NOT_SELECTED;
+        this.isCollidingWithMouse   = false;
+        this.isPressedLeft          = false;
+        this.isPressedRight         = false;
         this.xSize;
         this.ySize;
         this.xPos;
         this.yPos;  
-        this.state                  = CardStates.NOT_SELECTED;
         this.id;
                     
 
     }
 
     update(){
-        switch (this.state) {
+        //console.log("update");
+        switch (this.state) {  
             case CardStates.NOT_SELECTED:
+                
+                    if (this.isCollidingWithMouse) {
+                        this.state = CardStates.HOVER
+    
+                    }
                 
                 break;
             case CardStates.HOVER:
+
+                    if(this.isPressedLeft ){
+                        this.state = CardStates.SELECTED;
+                    }
+                    else if(this.isPressedRight){
+                        this.state = CardStates.ZOOM;
+                    }
+                    else if(!this.isCollidingWithMouse){
+                        
+                        this.state = CardStates.NOT_SELECTED;
+                    }
                 
                 break;
             case CardStates.SELECTED:
-                
+
+                    if(this.isPressedLeft && this.isCollidingWithMouse){
+                        this.state = CardStates.NOT_SELECTED;
+                    }
+                    else if(this.isPressedRight && this.isCollidingWithMouse){
+                        this.state = CardStates.ZOOM;
+                    }
                 break;
             case CardStates.BACK:
+
+                    if(this.isPressedLeft){
+                        this.state = CardStates.NOT_SELECTED;
+                    }
+                    else if(this.isPressedRight){
+                        this.state = CardStates.ZOOM;
+                    }
+
+                break;
+            case CardStates.ZOOM:
+                
+                    if(this.isPressedLeft){
+                        this.state = CardStates.NOT_SELECTED;
+                    }
+                    else if(this.isPressedRight){
+                        this.state = CardStates.BACK;
+                    }
+            case CardStates.HIDDEN:
                 
                 break;
             default:
@@ -61,8 +105,8 @@ export default class Card{
         this.yPos = y;
     }
 
+
     updateCardState(x,y,rigthButtomPressed,leftButtomPressed,decks){
-        console.log(x);
         if( this.xPos <= x && this.xPos + this.xSize > x && this.yPos <= y && this.yPos + this.ySize >  y && this.state != CardStates.ZOOM && this.state != CardStates.SELECTED){
         
             this.state = CardStates.HOVER;

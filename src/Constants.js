@@ -43,8 +43,17 @@ export const CardStates ={
     SELECTED: 1,
     ZOOM: 2,
     BACK: 3,
+    HIDDEN:4,
 }
 export const Players ={
     PLAYER1: 0,
     PLAYER2: 1,
+}
+
+export const ImgRoutes ={
+    SMALLIMG: "./img/imagenes_pequeñas/",
+    BIGIMG: "./img/imagenes_grandes/",
+    SMALLBORDER: "./img/bordes_pequeños/",
+    BIGBORDER: "./img/bordes_grandes/",
+    ICONS: "./img/iconos/",
 }

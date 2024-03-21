@@ -16,7 +16,6 @@ export default class CardFactory {
     createCard (cardId)
     {
         let card;
-        let idCard;
         let nameEn;
         let nameEu;
         let category;

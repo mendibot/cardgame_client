@@ -13,8 +13,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 0,
-    "img_big": 1,
+    "img_small": "img_leñador_pequeña.png",
+    "img_big": "img_leñador_grande.png",
 
     "attributes": [
       {
@@ -40,8 +40,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_rara_pequeña.png",
     "border_big": "carta_rara_con_nombre_grande.png",
-    "img_small": 2,
-    "img_big": 3,
+    "img_small": "img_cubieros_metal_pequeña.png",
+    "img_big": "img_cubieros_metal_grande.png",
 
     "attributes": [
       {
@@ -73,15 +73,16 @@ const jsonData = `
     "quantity": 10,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 4,
-    "img_big": 5,
-
+    "img_small": "img_barril_pequeña.png",
+    "img_big": "img_barril_grande.png",
+    
     "attributes": [
       {
         "": null
       }
     ]
   },
+
   {
     "cardsid": 4,
     "card_nameen": "Joseph",
@@ -92,10 +93,10 @@ const jsonData = `
     "rarity": null,
     "type": null,
     "quantity": 1,
-    "border_small": 1,
+    "border_small": "carta_joseph_pequeña.png",
     "border_big": "carta_joseph_con_nombre_grande.png",
-    "img_small": 6,
-    "img_big": 7,
+    "img_small": "img_joseph_pequeña.png",
+    "img_big": "img_joseph_grande.png",
 
 
     "attributes": [
@@ -116,8 +117,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 8,
-    "img_big": 9,
+    "img_small": "img_erudito_pequeña.png",
+    "img_big": "img_erudito_grande.png",
 
     "attributes": [
       {
@@ -138,8 +139,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 18,
-    "img_big": 19,
+    "img_small": "img_silla_pequeña.png",
+    "img_big": "img_silla_grande.png",
 
     "attributes": [
       {
@@ -171,8 +172,8 @@ const jsonData = `
     "quantity": 4,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 22,
-    "img_big": 23,
+    "img_small": "img_ukelele_pequeña.png",
+    "img_big": "img_ukelele_grande.png",
 
     "attributes": [
       {
@@ -204,8 +205,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 10,
-    "img_big": 11,
+    "img_small": "img_angelo_pequeña.png",
+    "img_big": "img_angelo_grande.png",
 
     "attributes": [
       {
@@ -225,8 +226,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 12,
-    "img_big": 13,
+    "img_small": "img_lucretia_pequeña.png",
+    "img_big": "img_lucretia_grande.png",
 
     "attributes": [
       {
@@ -246,8 +247,8 @@ const jsonData = `
     "quantity": 1,
     "border_small": "carta_character_pequeña.png",
     "border_big": "carta_character_con_nombre_grande.png",
-    "img_small": 20,
-    "img_big": 21,
+    "img_small": "img_trono_decrepito_pequeña.png",
+    "img_big": "img_trono_decrepito_grande.png",
 
     "attributes": [
       {
@@ -267,8 +268,8 @@ const jsonData = `
     "quantity": 2,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 16,
-    "img_big": 17,
+    "img_small": "img_pazus_bizups_pequeña.png",
+    "img_big": "img_pazus_bizups_grande.png",
 
     "attributes": [
       {
@@ -294,8 +295,8 @@ const jsonData = `
     "quantity": 2,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
-    "img_small": 14,
-    "img_big": 15,
+    "img_small": "img_ozantus_pequeña.png",
+    "img_big": "img_ozantus_grande.png",
 
     "attributes": [
       {
