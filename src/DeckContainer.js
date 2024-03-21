@@ -13,6 +13,7 @@ export default class DeckContainer
         let arrayDecks = []; //array de objetos decks y no puede ser CONST !!!!!!
         const deckMinion = [];
         const deckEvents = [];
+        const eventsDecks = [];
         const deckCharacter = [];
 
         const minions1 = [];
@@ -29,6 +30,7 @@ export default class DeckContainer
         const hand2 = [];
 
         const playableCharactersDeck = [];
+        const charactersPlayersDeck = [];
 
         //const deckCommon = []
         let category;
@@ -83,8 +85,17 @@ export default class DeckContainer
 
         }
 
-        hands.push(hand1);
-        hands.push(hand2);
+        let deckEvent = new Deck (deckEvents);
+
+        ///////////////////////////
+
+        //hands.push(hand1);
+        let handPlayer1 = new Deck (hand1);
+        hands.push(handPlayer1);
+
+        let handPlayer2 = new Deck (hand2);
+        hands.push(handPlayer2);
+        //hands.push(hand2);
         // console.log(hand1,hand2);
 
         //create the minions decks for the table
@@ -107,8 +118,13 @@ export default class DeckContainer
             tempMinions.splice(0,1);
         }
 
-        tableMinionsDeck.push(tableMinions1);
-        tableMinionsDeck.push(tableMinions2);
+        //tableMinionsDeck.push(tableMinions1);
+        let boardMinionDeck1 = new Deck (tableMinions1);
+        tableMinionsDeck.push(boardMinionDeck1);
+        
+        //tableMinionsDeck.push(tableMinions2);
+        let boardMinionDeck2 = new Deck (tableMinions2);
+        tableMinionsDeck.push(boardMinionDeck2);
 
         //create the minions decks
 
@@ -123,8 +139,13 @@ export default class DeckContainer
             deckMinion.splice(minion,1);
         }
 
-        minionDecks.push(minions1);
-        minionDecks.push(minions2);
+        //minionDecks.push(minions1);
+        let minionPlayer1 = new Deck (minions1);
+        minionDecks.push(minionPlayer1);
+
+        //minionDecks.push(minions2);
+        let minionPlayer2 = new Deck (minions2);
+        minionDecks.push(minionPlayer2);
 
         //random characte asignation
 
@@ -136,11 +157,28 @@ export default class DeckContainer
                 character = Math.floor(Math.random() * 4);
             }
             temp = character;
+
             playableCharactersDeck.push(deckCharacter[character])
         }
 
+        
 
-        arrayDecks = [deckEvents, playableCharactersDeck, hands, minionDecks, tableMinionsDeck];
+        let characterPlayerDeck = new Deck (playableCharactersDeck);
+
+        charactersPlayersDeck.push(characterPlayerDeck);
+
+
+        let deckEventPlayers = new Deck (deckEvent);
+        eventsDecks.push(deckEventPlayers);
+
+
+        
+
+        ////////////////////////crea los objetos deck y metelos en el array como objeto deck//////////////
+
+
+
+        arrayDecks = [eventsDecks, charactersPlayersDeck , hands, minionDecks, tableMinionsDeck]; ////////const???????
         
         // console.log(arrayDecks);
         
