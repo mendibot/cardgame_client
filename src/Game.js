@@ -266,7 +266,7 @@ export default class Game {
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
 
                  //pintar los iconos
-                 if (card.category === "minion" || card.category === "weapon"){//corculos
+                if (card.category === "minion" || card.category === "weapon"){//corculos
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 15, card.yPos + card.ySize , 30  * 1.3, 30  * 1.3);
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize / 2 -25, card.yPos + card.ySize , 30  * 1.3, 30  * 1.3);
                     this.context.drawImage(this.assets.icons[0], card.xPos -35, card.yPos + card.ySize, 30  * 1.3, 30  * 1.3);
@@ -314,6 +314,44 @@ export default class Game {
                     // console.log(card);
                 this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, 54 * 1.4, 58 * 1.4);
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
+
+                if (card.category === "minion" || card.category === "weapon"){//corculos
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 13, card.yPos + card.ySize + 5, 30  * 1.4, 30  * 1.4);
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize / 2 -22, card.yPos + card.ySize + 5, 30  * 1.4, 30  * 1.4);
+                    this.context.drawImage(this.assets.icons[0], card.xPos -31, card.yPos + card.ySize + 5, 30  * 1.4, 30  * 1.4);
+                }
+                if (card.category === "minion"){// pintar el ataque minion
+                    this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
+                    this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
+                }
+                if (card.category === "weapon"){// pintar el ataque weapon
+                    if (card.type === "range"){
+                        this.context.drawImage(this.assets.icons[2], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
+                    }
+                    else if (card.type === "melee"){
+                        this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
+                    }
+                    this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
+                }
+                if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
+                    this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 2, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
+                    if (card.category === "minion"){
+                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
+                    } 
+                    if (card.category === "weapon"){
+                        this.context.fillText(card.block, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
+                    }
+                    
+                }
+                if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
+                    this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize + 5, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
+                    if (card.category === "minion"){
+                        this.context.fillText(card.hp, card.xPos + card.xSize - 9, card.yPos + card.ySize + 28);
+                    }
+                    if (card.category === "weapon"){
+                        this.context.fillText(card.durability, card.xPos + card.xSize - 9, card.yPos + card.ySize + 28);
+                    }
+                }
                      break;
             
             case CardStates.BACK:
