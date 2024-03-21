@@ -79,7 +79,7 @@ export default class Deck {
         return cardSelected; 
     }
 
-    isAnyCardSelected()
+    isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
         let isCardSelected = false;
 

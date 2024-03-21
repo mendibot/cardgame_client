@@ -21,7 +21,7 @@ export default class Card{
         this.xPos;
         this.yPos;  
         this.id;
-        this.originDeck;        //De que deck proviene
+        this.parentDeck;        //De que deck proviene
                     
 
     }
@@ -106,6 +106,11 @@ export default class Card{
         this.yPos = y;
     }
 
+    
+    setParentDeck(objectDeck)
+    {
+        this.parentDeck = objectDeck;                                            
+    }
 
    
 }
