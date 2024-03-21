@@ -45,7 +45,7 @@ export default class Game {
         //console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
 
-        console.log(this.decksArray[1][0].deck[0]);
+        console.log(this.decksArray[0][0].deck[0]);
 
        // console.log(this.decksArray[1].getCardSelected());
 
