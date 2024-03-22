@@ -118,11 +118,11 @@ export default class Card{
 
                break;
             case CardStates.HOVER:
-                console.log(this.parentDeck.isAnyCardSelected());
+                //console.log(this.parentDeck.isAnyCardSelected());
                     if(this.isPressedLeft  && !this.parentDeck.isAnyCardSelected()){
                         this.zoomState = CardStates.SELECTED;
                     }
-                    else if(this.isPressedRight){
+                    else if(this.isPressedRight && !this.parentDeck.isAnyCardZoom()){
                         this.zoomState = CardStates.ZOOM;
                     }
                     else if(!this.isCollidingWithMouse){
@@ -158,20 +158,6 @@ export default class Card{
         } 
     }
 
-
-
-    verifyIfOderCardIsSelected(decks){
-
-        for(let i = 0; i < decks.length;i++){
-            for (let j = 0; j < decks[0].length; j++) {
-                if(decks[i][j].state === CardStates.SELECTED){
-                    return true;
-                }
-                
-            }
-        }
-
-    }
 
     setPos(x,y){
         this.xPos = x;
