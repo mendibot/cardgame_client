@@ -1,7 +1,8 @@
 import { CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
-import { cardData } from "../fakeDataBase/cardData.js";
+//import { cardData1 } from "../fakeDataBase/cardData.js";
+import { cardData } from "./client.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates } from "./Constants.js";
@@ -30,6 +31,8 @@ export default class Game {
     }
 
     initGame(){ ////static que lo coge en game.js
+        console.log(cardData);
+        
         this.assets = new Assets(cardData); 
         //console.log(this.assets);
 
