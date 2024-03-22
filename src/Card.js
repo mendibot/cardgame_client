@@ -43,9 +43,6 @@ export default class Card{
                     if(this.isPressedLeft ){
                         this.state = CardStates.SELECTED;
                     }
-                    else if(this.isPressedRight){
-                        this.state = CardStates.ZOOM;
-                    }
                     else if(!this.isCollidingWithMouse){
                         
                         this.state = CardStates.NOT_SELECTED;
@@ -56,9 +53,6 @@ export default class Card{
 
                     if(this.isPressedLeft && this.isCollidingWithMouse){
                         this.state = CardStates.NOT_SELECTED;
-                    }
-                    else if(this.isPressedRight && this.isCollidingWithMouse){
-                        this.state = CardStates.ZOOM;
                     }
 
                     if(isAnyCellSellected()){
@@ -78,9 +72,6 @@ export default class Card{
                     if(this.isPressedLeft){
                         this.state = CardStates.NOT_SELECTED;
                     }
-                    else if(this.isPressedRight){
-                        this.state = CardStates.ZOOM;
-                    }
 
                 break;
             case CardStates.HIDDEN:
@@ -88,14 +79,14 @@ export default class Card{
                 break;
 
             case CardStates.PREPARING:
-                if(this.isPressedRight){
-                    this.state = CardStates.ZOOM;
-                }
+
                 break;
 
             case CardStates.MOVED:
-                
-                
+
+            break;
+
+            case CardStates.INACTIVE:
 
             break;
             default:
@@ -124,7 +115,7 @@ export default class Card{
                 }
 
 
-                break;
+               break;
             case CardStates.HOVER:
 
                     if(this.isPressedLeft ){
