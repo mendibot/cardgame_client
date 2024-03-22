@@ -7,6 +7,29 @@ class Attack extends Phase {
         this.defenderMinion = defenderMinion;
     }
 
+
+    execute()
+    {
+        update()
+        {
+            updateX;
+            updateCards();
+            //...............
+        
+
+            if(tableMinionDeck[currentTurn].anyArrayMinionSelected() && tableMinionDeck[contrary].isAnyFoeSelected() && tableMinionDeck[currentTurn].isInRange())
+            {
+                let minionAttacker = tabelMinionDeck[currentTurn].giveSelectedMinion();
+                let minionDefender = tableMinionDeck[currentTurn].giveSelectedMinion();
+                let weaponToEqquip = eventPreparation[currentTurn].giveSelectedWeapon();
+                
+                eventAttack = new EventAttack(minionAttacker, minionDefender, weaponToEqquip)
+
+                eventAttack.execute();
+            }
+        }
+    }
+
     damageCalculation() {
         // Implementar cálculo de daño
 

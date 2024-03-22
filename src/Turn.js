@@ -51,6 +51,17 @@ export default class Turn{
     nextPhase(){
 
     }
+
+    init()
+    {
+        for (temporalEvents) ////////////eventos temporales
+        {
+            temporalEvents[i].execute;
+        }
+    }
+
+
+
     updateTurn(/*phase*/){
 
         let phase = 1;
@@ -101,6 +112,19 @@ export default class Turn{
 
     getTurnMinions() {
         return this.minions;
+    }
+
+
+
+    //////////////////create los events y luego ejecuta segun condicion
+    create event cooldDown() ///ponemos en turno porque al empezar turno es cuando se baja turn of use o esta preparado
+    if (event.coolDown > 0)
+    {
+        event.execute
+    } 
+
+    else{
+        cardData.setPerpared() ///pasa cardState= PREPARED
     }
 
     
