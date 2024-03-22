@@ -37,7 +37,21 @@ export default class Grid{
         }
     }
 
+    isAnyCellSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
+    {
+        let isCellSelected = false;
 
+        for(let i = 0;i < this.Grid.length ;i++){  
+
+            if (this.Grid[i].state === SELECTED)
+            {
+                isCellSelected = this.Grid[i];
+            }
+            
+        }
+
+        return isCardSelected; 
+    }
 
     static create(){
         

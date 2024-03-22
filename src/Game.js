@@ -84,7 +84,7 @@ export default class Game {
                 this.updateCells();
                 this.mouse.update();
 
-                console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
+                //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
             case State.LOADING_MENU:
                 loadingmenu();

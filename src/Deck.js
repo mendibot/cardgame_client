@@ -1,4 +1,5 @@
 import CardFactory from "./CardFactory.js";
+import { CardStates } from "./Constants.js";
 
 export default class Deck {
 
@@ -81,14 +82,20 @@ export default class Deck {
 
     isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
+
+        console.log(this.deck);
         let isCardSelected = false;
 
         for(let i = 0;i < this.deck.length ;i++){  
 
-            if (this.deck[i].state === SELECTED)
+            if (this.deck[i].state === CardStates.SELECTED)
             {
-                isCardSelected = this.deck[i];
+                
+                isCardSelected = true;
+                break;
+
             }
+            
             
         }
 

@@ -40,8 +40,9 @@ export default class Card{
                 break;
             case CardStates.HOVER:
 
-                    if(this.isPressedLeft ){
+                    if(this.isPressedLeft && !this.parentDeck.isAnyCardSelected()){
                         this.state = CardStates.SELECTED;
+                        //console.log(this.parentDeck.isAnyCardSelected());
                     }
                     else if(!this.isCollidingWithMouse){
                         
@@ -55,17 +56,17 @@ export default class Card{
                         this.state = CardStates.NOT_SELECTED;
                     }
 
-                    if(isAnyCellSellected()){
-                        moveCard();
-                        this.state = CardStates.MOVED;
-                    }
-                    else if(isAnyEnemyMinionSellected()){
-                        //ejecutar ataque
-                    }
+                    // if(isAnyCellSellected()){
+                    //     moveCard();
+                    //     this.state = CardStates.MOVED;
+                    // }
+                    // else if(isAnyEnemyMinionSellected()){
+                    //     //ejecutar ataque
+                    // }
 
-                    else if(isAnyEventCellSellected()){
-                        this.state = CardStates.PREPARING;
-                    }
+                    // else if(isAnyEventCellSellected()){
+                    //     this.state = CardStates.PREPARING;
+                    // }
                 break;
             case CardStates.BACK:
 
@@ -117,8 +118,8 @@ export default class Card{
 
                break;
             case CardStates.HOVER:
-
-                    if(this.isPressedLeft ){
+                console.log(this.parentDeck.isAnyCardSelected());
+                    if(this.isPressedLeft  && !this.parentDeck.isAnyCardSelected()){
                         this.zoomState = CardStates.SELECTED;
                     }
                     else if(this.isPressedRight){
