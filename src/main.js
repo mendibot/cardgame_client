@@ -1,23 +1,45 @@
 import globals from "./globals.js";
 import Game from "./Game.js";
 import { State } from "./Constants.js";
+import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 window.onload = btn();
 
 let canvas;
 let ctx;
 let play;
 let timeStamp = 0;  
+let cardData;
 
 ///variable play fuera y quita global asi
 function init(){
     console.log("init");
     initHTMLelements();
-    play = Game.create(canvas, ctx);
-    play.initGame();
-    console.log("init");
-    globals.gameState = State.PLAYING;
-    window.requestAnimationFrame(gameLoop);
-    //console.log("correcto");
+
+    //const axios = require('axios');
+
+    axios.get('http://localhost:3000/cards')
+        .then(function (response) {
+            // handle success
+            console.log(response);
+            console.log(response.data);
+            cardData = response.data;
+        })
+        .catch(function (error) {
+            // handle error
+            console.log(error);
+        })
+        .finally(function () {
+            console.log(cardData);
+            play = Game.create(canvas, ctx, cardData);
+            play.initGame();
+            console.log("init");
+            globals.gameState = State.PLAYING;
+            window.requestAnimationFrame(gameLoop);
+            //console.log("correcto");
+            
+        });
+    
+   
   
 }
 

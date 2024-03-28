@@ -2,7 +2,7 @@ import { CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
-import { cardData } from "./client.js";
+//import { cardData } from "./client.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates } from "./Constants.js";
@@ -13,7 +13,7 @@ import ImputMouse from "./ImputMouse.js";
 
 
 export default class Game {
-    constructor(canvas,context){
+    constructor(canvas,context, cardData){ //data
         this.turns       = [];
         this.currentTurn = {};
         this.canvas      = canvas;
@@ -22,18 +22,19 @@ export default class Game {
         this.decksArray  = [];
         this.assets      = {};
         this.mouse       = {};
+        this.cardData        = cardData; //data
     
     }
 
-    static create(canvas,context){
+    static create(canvas, context, cardData){ //data
         
-        return new Game(canvas,context);
+        return new Game(canvas,context, cardData); //data
     }
 
     initGame(){ ////static que lo coge en game.js
-        console.log(cardData);
+        //console.log(cardData);
         
-        this.assets = new Assets(cardData); 
+        this.assets = new Assets(this.cardData);  ////dataa
         //console.log(this.assets);
 
         this.assets.loadassets();
@@ -46,7 +47,7 @@ export default class Game {
         
         this.board = Board.create()
         //console.log(this.board.grids.Grid[9]);
-        this.decksArray = DeckContainer.createDecks(cardData); ///create an array of objects deck
+        this.decksArray = DeckContainer.createDecks(this.cardData); ///create an array of objects deck
 
         console.log(this.decksArray[0][0].deck[0]);
 
