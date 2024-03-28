@@ -366,16 +366,40 @@ export default class Game {
                      break;
             
             case CardStates.BACK:
-                
-                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + offset, card.yPos + offset, card.xSize - offset, card.ySize - offset);
-                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
-
+            this.context.save();
+            this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , card.xSize * 6, card.ySize * 6);
+            this.context.font = "30px Arial";
+            this.context.fillStyle = "black";
+            this.printText(card);
+            this.context.restore();
                      break;
         }
 
 
 
                         
+    }
+    printText(card){
+        var maxWidth = 340; // Ancho máximo de la línea
+        var lineHeight = 40; // Altura de línea
+        var x = this.canvas.width/2.4 + 40; // Posición x del texto
+        var y = this.canvas.height/3; // Posición y del texto
+        var text = card.cardDescriptionEn; // Texto a dibujar
+        var words = text.split(' ');
+        var line = '';
+        for (var i = 0; i < words.length; i++) {
+        var testLine = line + words[i] + ' ';
+        var metrics = this.context.measureText(testLine);
+        var testWidth = metrics.width;
+        if (testWidth > maxWidth && i > 0) {
+            this.context.fillText(line, x, y);
+            line = words[i] + ' ';
+            y += lineHeight;
+        } else {
+            line = testLine;
+        }
+}
+this.context.fillText(line, x, y);
     }
 
     drawCardBorder(rarity,imgType){
