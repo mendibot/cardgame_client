@@ -1,23 +1,26 @@
 import globals from "./globals.js";
 import Game from "./Game.js";
 import { State } from "./Constants.js";
-import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
+import { cardData1 } from "../fakeDataBase/cardData.js"; //fake dataBase
+//import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm'; // DESCOMENTA PARA AXIOS
 window.onload = btn();
 
 let canvas;
 let ctx;
 let play;
-let timeStamp = 0;  
-let cardData;
+let timeStamp = 0;
+let cardData = cardData1; ///fake data base  
+
+//let cardData;  //DESCOMENTA PARA AXIOS
 
 ///variable play fuera y quita global asi
 function init(){
     console.log("init");
     initHTMLelements();
 
-    //const axios = require('axios');
+    ////////////////////AXIO REAL DATA BASE ////////////////// DESCOMENTA
 
-    axios.get('http://localhost:3000/cards')
+    /*axios.get('http://localhost:3000/cards')
         .then(function (response) {
             // handle success
             console.log(response);
@@ -29,7 +32,7 @@ function init(){
             console.log(error);
         })
         .finally(function () {
-            console.log(cardData);
+        */  console.log(cardData);
             play = Game.create(canvas, ctx, cardData);
             play.initGame();
             console.log("init");
@@ -37,7 +40,7 @@ function init(){
             window.requestAnimationFrame(gameLoop);
             //console.log("correcto");
             
-        });
+        //}); //axxios DESCOMENTA
     
    
   
