@@ -16,6 +16,8 @@ export const Grids = {
     MINION_GRID2:   9,
     PLAYER_GRID1:   10,
     PLAYER_GRID2:   11,
+    PLAYER_CHARACTER1: 12,
+    PLAYER_CHARACTER2: 13,
 }
 export const CardImg = {
     LEÑADOR:         0,
@@ -50,6 +52,7 @@ export const CardStates ={
     PREPARED:       8,
     INACTIVE:      9,
 }
+
 export const Players ={
     PLAYER1: 0,
     PLAYER2: 1,

@@ -70,7 +70,7 @@ export default class Deck {
 
         for(let i = 0;i < this.deck.length ;i++){  
 
-            if (this.deck[i].state === SELECTED)
+            if (this.deck[i].state === CardStates.SELECTED)
             {
                 cardSelected = this.deck[i];
             }
@@ -87,11 +87,12 @@ export default class Deck {
         let isCardSelected = false;
 
         for(let i = 0;i < this.deck.length ;i++){  
-
+            
             if (this.deck[i].state === CardStates.SELECTED)
             {
                 
                 isCardSelected = true;
+                console.log("yes");
                 break;
 
             }

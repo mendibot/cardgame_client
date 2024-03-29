@@ -61,9 +61,12 @@ export default class Game {
 
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
+    
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
         this.currentTurn = this.turns[0];
+
+        
         //console.log("deck:" + this.decksArray[0][0].nameEu);
         this.asingCards();
         // console.log(this.currentTurn);
@@ -530,6 +533,7 @@ this.context.fillText(line, x, y);
  
         let deck  = this.decksArray[2][0].deck;
         let deck2  = this.decksArray[2][1].deck;
+        let startingMinions = this.decksArray[4][1].deck;
 
         for(let i = 0; i< this.board.grids.Grid[6][0].length;i++){
           
@@ -546,6 +550,16 @@ this.context.fillText(line, x, y);
             deck2[i].yPos  = this.board.grids.Grid[7][0][i].yPos;
             deck2[i].ySize = this.board.grids.Grid[7][0][i].ySize;
             deck2[i].xSize = this.board.grids.Grid[7][0][i].xSize;
+            //console.log( this.board.grids.Grid[6][0][i].card);
+            
+        }
+
+        for(let i = 0; i< this.board.grids.Grid[1][0].length;i++){
+          
+            startingMinions[i].xPos  = this.board.grids.Grid[1][0][i].xPos;
+            startingMinions[i].yPos  = this.board.grids.Grid[1][0][i].yPos;
+            startingMinions[i].ySize = this.board.grids.Grid[1][0][i].ySize;
+            startingMinions[i].xSize = this.board.grids.Grid[1][0][i].xSize;
             //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
