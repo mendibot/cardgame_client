@@ -1,5 +1,6 @@
 import PreparePhase from "./PreparePhase.js";
 import {Phases} from "./Constants.js";
+import Move from "./Move.js";
 
 
 export default class Turn{
@@ -16,9 +17,12 @@ export default class Turn{
         this.minionDecks        = [];
         this.tableMinionsDeck   = [];
 
+
         this.gridsHand          = [];
         this.gridPreparation    = [];
+        this.playingGrid        = [];
 
+        
     }
     static create(currentTurn, decksArray, gridsArray, player){
 
@@ -27,23 +31,28 @@ export default class Turn{
         this.deckEvents = decksArray[0];
         this.playableCharactersDeck = decksArray[1];
         this.hands      = decksArray[2];
+        this.playingMinion = decksArray[0];
         // console.log(this.hands);
         this.minionDecks = decksArray[3];
         this.tableMinionsDeck = decksArray[4];
 
         this.gridHand = gridsArray.Grid[1];
         this.gridPreparation = gridsArray.Grid[2];
+        this.playingGrid = gridsArray.Grid[0];
+
+        
 
        // let reinicio = Reinicio.create();
         let preparePhase = new PreparePhase ("Preparation phase", 0, this.hands[currentTurn].deck, this.gridHand[currentTurn], this.gridPreparation[currentTurn]);
-        console.log(preparePhase);
+       
         //this.phases.push(preparePhase);
         //let movePhase = Move.create(this.minionDecks[currentTurn], this.tableMinionsDeck[currentTurn]); ///estos luego seria una factoria de phase que se le envia que fase quieres y te lo saca
         //let play_event = PlayEvents.create();
         //let attack = Attack.create(tableMinionsDeck);
         
-        const phases =[/*reinicio*/preparePhase/*,movePhase, play_event, attack*/];
-        console.log(phases)
+        let movePhase = Move.create(gridsArray,this.tableMinionsDeck);
+        let phases =[/*reinicio*/preparePhase,movePhase,/* play_event, attack*/];
+       
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases);
     }
@@ -64,7 +73,8 @@ export default class Turn{
 
     updateTurn(/*phase*/){
 
-        let phase = 1;
+        let phase = 2;
+        
 
         switch(phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
@@ -78,7 +88,10 @@ export default class Turn{
                 break;
             
             case Phases.MOVE:
-                phases[phase].execute();
+                console.log("move");
+                
+                this.phases[1].execute();
+                
                 phase ++;
                 break;
 
