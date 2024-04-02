@@ -8,10 +8,10 @@ export default class Move extends Phase {
     }
 
 
-    static create(grid,minion){
+    //static create(grid,minion){
         
-        return new Move("Move",grid,minion);
-    }
+        //return new Move("Move",grid,minion);
+    //}
     execute() {
       
         console.log("Select card");

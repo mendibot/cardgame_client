@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 export default class PreparePhase extends Phase {
-    constructor(name, actionsAllowed, deckHands, gridHand, gridPrepareEvent) {
-        super(name, actionsAllowed);
+    constructor(name, /*actionsAllowed,*/ deckHands, gridHand, gridPrepareEvent) {
+        super(name, /*actionsAllowed*/);
         this.deckHands = deckHands; //hazlo como dijo oskar saber que player es desde turno ya.
         this.gridHand = gridHand;
         this.gridPrepareEvent = gridPrepareEvent;

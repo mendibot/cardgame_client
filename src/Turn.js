@@ -50,7 +50,7 @@ export default class Turn{
         //let play_event = PlayEvents.create();
         //let attack = Attack.create(tableMinionsDeck);
         
-        let movePhase = Move.create(gridsArray,this.tableMinionsDeck);
+        let movePhase = new Move ("Move", gridsArray,this.tableMinionsDeck);
         let phases =[/*reinicio*/preparePhase,movePhase,/* play_event, attack*/];
        
         
@@ -61,13 +61,13 @@ export default class Turn{
 
     }
 
-    init()
-    {
-        for (temporalEvents) ////////////eventos temporales
-        {
-            temporalEvents[i].execute;
-        }
-    }
+    //init()
+   // {
+       // for (temporalEvents) ////////////eventos temporales
+       // {
+       //     temporalEvents[i].execute;
+        //}
+    //}
 
 
 
@@ -130,7 +130,7 @@ export default class Turn{
 
 
     //////////////////create los events y luego ejecuta segun condicion
-    create event cooldDown() ///ponemos en turno porque al empezar turno es cuando se baja turn of use o esta preparado
+    /*create event cooldDown() ///ponemos en turno porque al empezar turno es cuando se baja turn of use o esta preparado
     if (event.coolDown > 0)
     {
         event.execute
@@ -139,6 +139,6 @@ export default class Turn{
     else{
         cardData.setPerpared() ///pasa cardState= PREPARED
     }
-
+    */
     
 }
