@@ -29,25 +29,19 @@ export default class Assets
             this.imgSmall.src = ImgRoutes.SMALLIMG + this.cardData[i].img_small; //La ruta es relativa al HTML no al JS
             this.ImageSmallArray.push(this.imgSmall);
             this.asssetsToLoad.push(this.imgSmall);
-        }
 
-        for(let i = 0; i < this.cardData.length; i++){
             this.cardBig = new Image();
             this.cardBig.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.cardBig.src = ImgRoutes.BIGIMG + this.cardData[i].img_big; //La ruta es relativa al HTML no al JS
             this.ImageBigArray.push(this.cardBig);
             this.asssetsToLoad.push(this.cardBig);
-        }
-        console.log(ImgRoutes.SMALLBORDER + this.cardData[1].border_small);
-        for(let i = 0; i < this.cardData.length; i++){
+
             this.cardSmallBorder = new Image();
             this.cardSmallBorder.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.cardSmallBorder.src = ImgRoutes.SMALLBORDER + this.cardData[i].border_small; //La ruta es relativa al HTML no al JS
             this.borderImgSmallArray.push(this.cardSmallBorder);
             this.asssetsToLoad.push(this.cardSmallBorder);
-        }
 
-        for(let i = 0; i < this.cardData.length; i++){
             this.cardBigBorder = new Image();
             this.cardBigBorder.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.cardBigBorder.src = ImgRoutes.BIGBORDER + this.cardData[i].border_big; //La ruta es relativa al HTML no al JS
@@ -55,7 +49,7 @@ export default class Assets
             this.asssetsToLoad.push(this.cardBigBorder);
         }
 
-        for(let i = 0; i < this.cardData.length; i++){
+        for(let i = 0; i < this.iconsImgName.length; i++){
             this.icon = new Image();
             this.icon.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.icon.src = ImgRoutes.ICONS + this.iconsImgName[i]; //La ruta es relativa al HTML no al JS
