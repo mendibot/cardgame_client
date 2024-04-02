@@ -29,7 +29,7 @@ export default class DeckContainer
 
         const tableMinions1 = [];
         const tableMinions2 = [];
-        const tableMinionsDeck = [];
+        let tableMinionsDeck = [];
 
         const hands = [];
 
