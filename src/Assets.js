@@ -60,7 +60,7 @@ export default class Assets
 
         this.boardimgbk = new Image();
         this.boardimgbk.addEventListener("load", this.loadHandler.bind(this), false);
-        this.boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
+        this.boardimgbk.src = "./img/background.jpg"; //La ruta es relativa al HTML no al JS
         this.boardimg = this.boardimgbk;
         this.asssetsToLoad.push(this.boardimgbk);
 
@@ -76,9 +76,17 @@ export default class Assets
         this.cellsImg = this.cellsImg;
         this.asssetsToLoad.push(this.cellsImg);
 
-        
+        this.cellsHoverImg = new Image();
+        this.cellsHoverImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsHoverImg.src = "./img/huecos_hover.png"; //La ruta es relativa al HTML no al JS
+        this.cellsHoverImg = this.cellsHoverImg;
+        this.asssetsToLoad.push(this.cellsHoverImg);
     
-    
+        this.cellsSelectedImg = new Image();
+        this.cellsSelectedImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsSelectedImg.src = "./img/huecos_selected.png"; //La ruta es relativa al HTML no al JS
+        this.cellsSelectedImg = this.cellsSelectedImg;
+        this.asssetsToLoad.push(this.cellsSelectedImg);
         }  
 
 
