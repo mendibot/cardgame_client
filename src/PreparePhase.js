@@ -289,31 +289,5 @@ export default class PreparePhase extends Phase {
     }
 
 
-    takeOutTurnForUse()
-    {
-       
-
-        if (timeForUse_modifies === false)
-        {
-
-
-            for (let i = 0; i < deckPreparedEvents.length; ++i) ///si es zero ya no se puede mass
-
-            {
-                        
-                
-                deckPreparedEvents[i].turnForUse--;
-
-                    
-                
-            }
-
-            this.timeForUse_modifies = true;
-
-        }
-
-
-        }
-
 
 }

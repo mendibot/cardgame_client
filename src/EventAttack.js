@@ -1,10 +1,15 @@
-export default EventAttack 
+
+
+export default class EventAttack extends Events
 {
-    constructor(myMinion, foeMinion, weaponSelected)
+    constructor(name, myMinion, foeMinion, weaponSelected) 
     {
+    super (name);
+
+    
         this.myMinion = myMinion;
         this.foeMinion = foeMinion;
-        this.weaponSelected = weaponSelected
+        this.weaponSelected = weaponSelected;
     }
 
 
