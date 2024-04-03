@@ -174,8 +174,7 @@ export default class Game {
                 const w1 = grid[j][u].xSize;
                 const h1 = grid[j][u].ySize;
 
-                this.context.fillStyle = "blue";
-                this.context.fillRect(x1, y1, w1, h1);
+                this.context.drawImage(this.assets.cellsImg, x1, y1, w1, h1);
 
                 if(grid[j][u].state === CellStates.HOVER){
                     this.context.fillStyle = "red";
