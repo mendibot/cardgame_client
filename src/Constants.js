@@ -25,8 +25,8 @@ export const CardImg = {
 }
 
 export const Phases={
-    REINICIO: -1,
-    PREPARATION: 0,
+    REINICIO: 0,
+    PREPARATION: 1,
     MOVE: 2,
     PLAY_EVENT: 3,
     ATTACK: 4,

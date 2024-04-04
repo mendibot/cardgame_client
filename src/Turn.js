@@ -16,6 +16,7 @@ export default class Turn{
         this.hands              = [];
         this.minionDecks        = [];
         this.tableMinionsDeck   = [];
+        this.preparationDeck    = [];
 
 
         this.gridsHand          = [];
@@ -35,15 +36,16 @@ export default class Turn{
         // console.log(this.hands);
         this.minionDecks = decksArray[3];
         this.tableMinionsDeck = decksArray[4];
+        this.preparationDeck = decksArray[5];
 
-        this.gridHand = gridsArray.Grid[1];
-        this.gridPreparation = gridsArray.Grid[2];
+        this.gridHandCurrentTurn = gridsArray.Grid[6]; //en las fases vamos a poner de que + currentTurn 
+        this.gridPreparationCurrentTurn = gridsArray.Grid[2];
         this.playingGrid = gridsArray.Grid[0];
 
         
 
        // let reinicio = Reinicio.create();
-        let preparePhase = new PreparePhase ("Preparation phase", 0, this.hands[currentTurn].deck, this.gridHand[currentTurn], this.gridPreparation[currentTurn]);
+        let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn], gridsArray);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
         //this.phases.push(preparePhase);
         //let movePhase = Move.create(this.minionDecks[currentTurn], this.tableMinionsDeck[currentTurn]); ///estos luego seria una factoria de phase que se le envia que fase quieres y te lo saca
@@ -73,22 +75,23 @@ export default class Turn{
 
     updateTurn(/*phase*/){
 
-        let phase = 2;
+        let phase = 1;
         
 
         switch(phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
-                phases[phase].execute;
+               // this.phases[phase].execute;
                 phase ++; //por ahora haremos secuencial
                 break;
                 
             case Phases.PREPARATION:
-                phases[phase].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
+                console.log("prepare");
+               this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
                 phase ++;
                 break;
             
             case Phases.MOVE:
-                console.log("move");
+                //console.log("move");
                 
                 this.phases[1].execute();
                 
@@ -96,12 +99,12 @@ export default class Turn{
                 break;
 
             case Phases.PLAY_EVENT:
-                phases[phase].execute();
+               // this.phases[phase].execute();
                 phase ++
                 break;
 
             case Phases.ATTACK:
-                phases[phase].execute();
+               // this.phases[phase].execute();
                 phase ++
                 break;
 

@@ -14,6 +14,8 @@ export default class DeckContainer
         this.boardMinionsDeck2;
         this.minionPlayer1;
         this.minionPlayer2;
+        this.prepareEventDeck1;
+        this.prepareEventDeck2;
     }
 
     static createDecks (cardData) ////la funcion splice cuando se utiliza???? y STATIC porque no hay objetos creados de antes
@@ -37,6 +39,8 @@ export default class DeckContainer
         const hand2 = [];
 
         const playableCharactersDeck = [];
+
+        const prepDeck = [];
 
     
         //const deckCommon = []
@@ -275,7 +279,45 @@ export default class DeckContainer
         //////////////////////////////////////////////////////
 
         charactersDeck.push(this.characterObjectDeck); 
-           
+
+
+        ///////////////create 2 decks of event preparation Deck//////////////////////
+
+        let preparationDeck = [];
+
+
+        /////prepareDeck1
+
+        this.prepareEventDeck1 = new Deck (prepDeck);
+
+         /////////assign parentDeck////////////////////////////////
+         for (let i = 0; i < this.prepareEventDeck1.deck.length; i++)
+         {
+             this.prepareEventDeck1.deck[i].setParentDeck(this.prepareEventDeck1);
+             
+          
+         }
+         //////////////////////////////////////////////////////
+
+        preparationDeck.push(this.prepareEventDeck1);
+
+        ///////prepareDeck2
+
+
+        this.prepareEventDeck2 = new Deck (prepDeck); //prepDeck2???
+
+
+        /////////assign parentDeck////////////////////////////////
+         for (let i = 0; i < this.prepareEventDeck2.deck.length; i++)
+         {
+             this.prepareEventDeck2.deck[i].setParentDeck(this.prepareEventDeck2);
+             
+          
+         }
+         //////////////////////////////////////////////////////
+
+        preparationDeck.push(this.prepareEventDeck2);
+   
           
 
 
@@ -291,12 +333,14 @@ export default class DeckContainer
 
 
 
-        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, tableMinionsDeck]; ////////const??????? //en los calculos no cojas deckEvent
+        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, tableMinionsDeck, preparationDeck]; ////////const??????? //en los calculos no cojas deckEvent
         //this.arrayDecks???????????
 
         //this.setAllParentDeck.bind(this);
+        let hola = [];
+        //console.log(hola[0]);
         
-        console.log(this.arrayDecks[0][0].deck[0]);     
+        console.log(this.arrayDecks[5][1].deck);//deck[0] no se puede porque daria error    
         
         return this.arrayDecks;
        

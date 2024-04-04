@@ -1,10 +1,12 @@
 import Phase from "./Phase.js"
 export default class PreparePhase extends Phase {
-    constructor(name, /*actionsAllowed,*/ deckHands, gridHand, gridPrepareEvent) {
+    constructor(name, /*actionsAllowed,*/ deckHands, preparationDeck, gridArrays){//, gridPrepareEvent) {
         super(name, /*actionsAllowed*/);
         this.deckHands = deckHands; //hazlo como dijo oskar saber que player es desde turno ya.
-        this.gridHand = gridHand;
-        this.gridPrepareEvent = gridPrepareEvent;
+        this.preparationDeck = preparationDeck;
+        this.gridArrays = gridArrays;
+        //this.gridHand = gridHand;
+        //this.gridPrepareEvent = gridPrepareEvent;
         //this.minions = minions;
         this.deckPrepareEvent = [];
         this.timeForUse_modifies = false;
@@ -17,6 +19,36 @@ export default class PreparePhase extends Phase {
 
     execute() {
 
+        let selectedCard;
+        let cell;
+
+        console.log(this.deckHands);
+
+        if (this.deckHands.isAnyCardSelected())
+        {
+            selectedCard = this.deckHands.getCardSelected();
+        }
+
+        if (this.gridArrays.isAnyCellSelected())
+        {
+            cell = this.gridArrays.getCellSelected();
+            if (cell.id >= 48 && cell.id <=51)
+            
+
+                    selectedCard.xPos = cell.xPos;
+                    selectedCard.yPos = cell.yPos;
+                    selectedCard.xSize = cell.xSize;
+                    selectedCard.ySize = cell.ySize;
+        }
+
+    }
+
+}
+
+
+        //if (deckHands.isAnyCardSelected())
+
+        /*
         // Implementar ejecución de eventos
 
         this.takeOutTurnForUse() // quita turn for use lo primero de todo al
@@ -90,9 +122,9 @@ export default class PreparePhase extends Phase {
                 //console.log(grid[j][u]);
                 //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
                 //Colision raton y celdas
-                if( grid[i][j].xPos <= globals.mouse.x && this.gridHand[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 */){
+                if( grid[i][j].xPos <= globals.mouse.x && this.gridHand[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 ){*/
 
-                    grid[i][j].collisioned = true;
+                    //grid[i][j].collisioned = true; //esto descomenta
 
             
            /*         
@@ -112,6 +144,8 @@ export default class PreparePhase extends Phase {
                 grid[j][u].state = 0;
 
                 } */
+
+                /*
                 
                  }
 
@@ -218,7 +252,7 @@ export default class PreparePhase extends Phase {
     }*/
 
 
-
+/*
 
     giveSelectedCard()
     {
@@ -288,6 +322,4 @@ export default class PreparePhase extends Phase {
         return emptyCell;
     }
 
-
-
-}
+*/
