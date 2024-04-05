@@ -167,23 +167,20 @@ export default class Game {
             
             for(let u = 0;u < grid[0].length;u++){
                 //console.log("i " + i +"j "+ j);
-                
+            
                 // console.log(grid[j][u]);
-                const x1 = grid[j][u].xPos;
+                const x1 = grid[j][u].xPos - 20;
                 const y1 = grid[j][u].yPos;
-                const w1 = grid[j][u].xSize;
+                const w1 = grid[j][u].xSize * 1.6;
                 const h1 = grid[j][u].ySize;
 
-                this.context.fillStyle = "blue";
-                this.context.fillRect(x1, y1, w1, h1);
+                this.context.drawImage(this.assets.cellsImg, x1, y1, w1, h1);
 
                 if(grid[j][u].state === CellStates.HOVER){
-                    this.context.fillStyle = "red";
-                    this.context.fillRect(x1, y1, w1, h1);
+                    this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
                 }
                 if(grid[j][u].state === CellStates.SELECTED){
-                    this.context.fillStyle = "green";
-                    this.context.fillRect(x1, y1, w1, h1);
+                    this.context.drawImage(this.assets.cellsSelectedImg, x1, y1, w1, h1);
                 }
             }
 
