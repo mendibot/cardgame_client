@@ -19,12 +19,11 @@ class Attack extends Phase {
 
             if(tableMinionDeck[currentTurn].anyArrayMinionSelected() && tableMinionDeck[contrary].isAnyFoeSelected() && tableMinionDeck[currentTurn].isInRange())
             {
-                let minionAttacker = tabelMinionDeck[currentTurn].giveSelectedMinion();
-                let minionDefender = tableMinionDeck[currentTurn].giveSelectedMinion();
-                let weaponToEqquip = eventPreparation[currentTurn].giveSelectedWeapon();
                 
-                eventAttack = new EventAttack(minionAttacker, minionDefender, weaponToEqquip)
-
+                //eventAttack = new EventAttack(minionAttacker, minionDefender, weaponToEqquip)
+                
+                let factoryEvent = new EventFactory (arrayDecks);
+                let eventAttack = factoryEvent.create("attack", currentTurn); //"attack" lo utilizamos mediante constantes???
                 eventAttack.execute();
             }
         }

@@ -75,7 +75,7 @@ export default class Turn{
 
     updateTurn(/*phase*/){
 
-        let phase = 1;
+        let phase = 2; ///
         
 
         switch(phase){
