@@ -541,7 +541,9 @@ this.context.fillText(line, x, y);
  
         let deck  = this.decksArray[2][0].deck;
         let deck2  = this.decksArray[2][1].deck;
-        let startingMinions = this.decksArray[4][1].deck;
+        let startingMinions = this.decksArray[4][0].deck;
+
+        let character1 = this.decksArray[1][0].deck;
 
         console.log(this.board.grids[3][0].grid[0][0]);
 
@@ -578,10 +580,33 @@ this.context.fillText(line, x, y);
             
         }
 
+        for(let i = 0; i< this.board.grids[1][1].grid[0].length;i++){
+            //cartas del minion de entrada de player 1
+          
+            startingMinions[i].xPos  = this.board.grids[1][0].grid[0][i].xPos;
+            startingMinions[i].yPos  = this.board.grids[1][0].grid[0][i].yPos;
+            startingMinions[i].ySize = this.board.grids[1][0].grid[0][i].ySize;
+            startingMinions[i].xSize = this.board.grids[1][0].grid[0][i].xSize;
+            //console.log( this.board.grids.Grid[6][0][i].card);
+            
+        }
+
+        
+
+
+        /*character1[0].xPos   = this.board.grids[4][0].grid[0].xPos;
+        character1[0].yPos   = this.board.grids[4][0].grid[0].yPos;
+        character1[0].xSize   = this.board.grids[4][0].grid[0].xSize;
+        character1[0].ySize   = this.board.grids[4][0].grid[0].ySize;
+
+        */
+       
 
     this.board.grids[4][0].grid[0].card =  this.decksArray[1][0].deck; //character 1
     this.board.grids[4][1].grid[0].card =  this.decksArray[1][0].deck; //cahracter 2
     //console.log(this.board.grids.Grid[8][0][0]);
+
+    
     }
 
 

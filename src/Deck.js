@@ -80,6 +80,13 @@ export default class Deck {
         return cardSelected; 
     }
 
+    setDeck(deck) ////para la modificacion de los deck en cada fase
+    {
+        this.deck = deck
+    }
+
+   
+
     isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
 

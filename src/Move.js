@@ -1,9 +1,11 @@
 import Phase from "./Phase.js";
 export default class Move extends Phase {
-    constructor(name, grid1, minionDeck) {
+    constructor(name, boardGrid, startMinionDeck, boardMinionDeck) {
         super(name);
-        this.grid1 = grid1;
-        this.minionDeck = minionDeck;
+        this.boardGrid = boardGrid;
+        this.startMinionDeck = startMinionDeck;
+        this.boardMinionDeck = boardMinionDeck;
+        console.log(this.boardMinionDeck.deck)
         // this.currentTurn = currentTurn;
     }
 
@@ -13,17 +15,19 @@ export default class Move extends Phase {
         //return new Move("Move",grid,minion);
     //}
     execute() {
+
+        let card;
       
         //console.log("Select card");
-        if(this.minionDeck[1].isAnyCardSelected()){
+        if(this.startMinionDeck.isAnyCardSelected()){
             //console.log("Select cell");
 
-            console.log(this.grid1.isAnyCellSelected());
+            console.log(this.boardGrid.isAnyCellSelected());
             //console.log(this.grid.isAnyCardSelected());
            
-            if (this.grid1.isAnyCellSelected()) {
-                let card = this.minionDeck[1].getCardSelected(); 
-                let cell = this.grid1.getCellSelected();
+            if (this.boardGrid.isAnyCellSelected()) {
+                card = this.startMinionDeck.getCardSelected(); 
+                let cell = this.boardGrid.getCellSelected();
 
                 if(this.isPosibleToMove(card,cell)){
                     console.log("moving");
@@ -31,6 +35,12 @@ export default class Move extends Phase {
                     card.yPos = cell.yPos;
                     card.xSize = cell.xSize;
                     card.ySize = cell.ySize;
+
+
+                    console.log(this.boardMinionDeck);
+
+                    this.boardMinionDeck.deck.push(card);
+                    this.boardMinionDeck.setDeck(this.boardMinionDeck); ///pasa la carta a la nueva deck de raiz
                     
                 }
             }
@@ -53,4 +63,10 @@ export default class Move extends Phase {
             return false;
         }
     }
+
+    
+
+   // setGrids(cell)
+
+    //con esta funcion modifica el grid de antes la propiedad de si tiene carta o si esta ocupada o lo que sea. Es neesario?????? //cuando pasamos los cells a state.OCCUPIED??
 }

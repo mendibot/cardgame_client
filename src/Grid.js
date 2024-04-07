@@ -44,7 +44,7 @@ export default class Grid{
         for(let i = 0;i < this.grid.length ;i++){  
             for (let index = 0; index < this.grid[i].length; index++) {
 
-                console.log(this.grid[i][index]);
+                //console.log(this.grid[i][index]);
                     
                     //console.log(this.Grid[i][index][j]);
                 if (this.grid[i][index].state === CellStates.SELECTED)

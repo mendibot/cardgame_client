@@ -25,11 +25,11 @@ export const CardImg = {
 }
 
 export const Phases={
-    REINICIO: 0,
-    PREPARATION: 1,
-    MOVE: 2,
-    PLAY_EVENT: 3,
-    ATTACK: 4,
+    REINICIO: -1, //es -1 porque no cuenta como fase 
+    PREPARATION: 0,
+    MOVE: 1,
+    PLAY_EVENT: 2,
+    ATTACK: 3,
 
 }
 

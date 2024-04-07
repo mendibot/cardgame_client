@@ -10,6 +10,8 @@ export default class DeckContainer
         this.characterObjectDeck;
         this.handPlayer1;
         this.handPlayer2;
+        this.startMinionDeck1;
+        this.startMinionDecks2;
         this.boardMinionsDeck1;
         this.boardMinionsDeck2;
         this.minionPlayer1;
@@ -31,7 +33,7 @@ export default class DeckContainer
 
         const tableMinions1 = [];
         const tableMinions2 = [];
-        let tableMinionsDeck = [];
+        let startMinionsDeck = [];
 
         const hands = [];
 
@@ -41,6 +43,8 @@ export default class DeckContainer
         const playableCharactersDeck = [];
 
         const prepDeck = [];
+
+        const boardDeck = [];
 
     
         //const deckCommon = []
@@ -185,32 +189,32 @@ export default class DeckContainer
         }
 
         //tableMinionsDeck.push(tableMinions1);
-        this.boardMinionDeck1 = new Deck (tableMinions1);
+        this.startMinionDeck1= new Deck (tableMinions1);
 
         /////////assign parentDeck////////////////////////////////
-        for (let i = 0; i < this.boardMinionDeck1.deck.length; i++)
+        for (let i = 0; i < this.startMinionDeck1.deck.length; i++)
         {
-            this.boardMinionDeck1.deck[i].setParentDeck(this.boardMinionDeck1);
+            this.startMinionDeck1.deck[i].setParentDeck(this.startMinionDeck1);
             
          
         }
         //////////////////////////////////////////////////////
 
-        tableMinionsDeck.push(this.boardMinionDeck1);
+        startMinionsDeck.push(this.startMinionDeck1);
         
         //tableMinionsDeck.push(tableMinions2);
-        this.boardMinionDeck2 = new Deck (tableMinions2);
+        this.startMinionDeck2 = new Deck (tableMinions2);
 
         /////////assign parentDeck////////////////////////////////
-        for (let i = 0; i < this.boardMinionDeck2.deck.length; i++)
+        for (let i = 0; i < this.startMinionDeck2.deck.length; i++)
         {
-            this.boardMinionDeck2.deck[i].setParentDeck(this.boardMinionDeck2);
+            this.startMinionDeck2.deck[i].setParentDeck(this.startMinionDeck2);
             
          
         }
         //////////////////////////////////////////////////////
 
-        tableMinionsDeck.push(this.boardMinionDeck2);
+        startMinionsDeck.push(this.startMinionDeck2);
 
         //create the minions decks
 
@@ -318,6 +322,45 @@ export default class DeckContainer
 
         preparationDeck.push(this.prepareEventDeck2);
    
+
+
+        /////////////////////CREATE PLAYING IN ACTION BOARD MINIONS///////////////////////////////////
+
+
+        let boardMinionDeck = [];
+
+
+        /////prepareDeck1
+
+        this.boardMinionDeck1 = new Deck (boardDeck);
+
+         /////////assign parentDeck////////////////////////////////
+         for (let i = 0; i < this.boardMinionDeck1.deck.length; i++)
+         {
+             this.boardMinionDeck1.deck[i].setParentDeck(this.boardMinionDeck1);
+             
+          
+         }
+         //////////////////////////////////////////////////////
+
+        boardMinionDeck.push(this.boardMinionDeck1);
+
+        ///////boardMinion2
+
+
+        this.boardMinionDeck2 = new Deck (boardDeck); //prepDeck2???
+
+
+        /////////assign parentDeck////////////////////////////////
+         for (let i = 0; i < this.boardMinionDeck2.deck.length; i++)
+         {
+             this.boardMinionDeck2.deck[i].setParentDeck(this.boardMinionDeck2);
+             
+          
+         }
+         //////////////////////////////////////////////////////
+
+        boardMinionDeck.push(this.boardMinionDeck2);
           
 
 
@@ -333,14 +376,14 @@ export default class DeckContainer
 
 
 
-        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, tableMinionsDeck, preparationDeck]; ////////const??????? //en los calculos no cojas deckEvent
+        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck]; ////////const??????? //en los calculos no cojas deckEvent
         //this.arrayDecks???????????
 
         //this.setAllParentDeck.bind(this);
         let hola = [];
         //console.log(hola[0]);
         
-        console.log(this.arrayDecks[5][1].deck);//deck[0] no se puede porque daria error    
+        console.log(this.arrayDecks);//deck[0] no se puede porque daria error    
         
         return this.arrayDecks;
        
