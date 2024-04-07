@@ -201,12 +201,13 @@ export default class Game {
               
                 for(let u = 0;u < this.decksArray[j].length;u++){
 
-               
-                    for (let index = 0; index < this.decksArray[j][u].deck.length; index++) {
                    
+                    for (let index = 0; index < this.decksArray[j][u].deck.length; index++) {
+                        
                         if( this.decksArray[j][u].deck[index] != undefined ){
-                            //console.log( grid[j][u]);
+                            
                             this.renderCard(this.decksArray[j][u].deck[index]);
+                            console.log(this.decksArray[4][0].deck[0].xPos);
                            }
 
                     }
@@ -541,7 +542,8 @@ this.context.fillText(line, x, y);
  
         let deck  = this.decksArray[2][0].deck;
         let deck2  = this.decksArray[2][1].deck;
-        let startingMinions = this.decksArray[4][0].deck;
+        let startingMinions1 = this.decksArray[4][0].deck;
+        let startingMinions2 = this.decksArray[4][1].deck;
 
         let character1 = this.decksArray[1][0].deck;
 
@@ -565,17 +567,17 @@ this.context.fillText(line, x, y);
             deck2[i].yPos  = this.board.grids[3][1].grid[0][i].yPos;
             deck2[i].ySize = this.board.grids[3][1].grid[0][i].ySize;
             deck2[i].xSize = this.board.grids[3][1].grid[0][i].xSize;
-            //console.log( this.board.grids.Grid[6][0][i].card);
+            
             
         }
 
         for(let i = 0; i< this.board.grids[1][0].grid[0].length;i++){
             //cartas del minion de entrada de player 1
           
-            startingMinions[i].xPos  = this.board.grids[1][0].grid[0][i].xPos;
-            startingMinions[i].yPos  = this.board.grids[1][0].grid[0][i].yPos;
-            startingMinions[i].ySize = this.board.grids[1][0].grid[0][i].ySize;
-            startingMinions[i].xSize = this.board.grids[1][0].grid[0][i].xSize;
+            startingMinions1[i].xPos  = this.board.grids[1][0].grid[0][i].xPos;
+            startingMinions1[i].yPos  = this.board.grids[1][0].grid[0][i].yPos;
+            startingMinions1[i].ySize = this.board.grids[1][0].grid[0][i].ySize;
+            startingMinions1[i].xSize = this.board.grids[1][0].grid[0][i].xSize;
             //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
@@ -583,10 +585,10 @@ this.context.fillText(line, x, y);
         for(let i = 0; i< this.board.grids[1][1].grid[0].length;i++){
             //cartas del minion de entrada de player 1
           
-            startingMinions[i].xPos  = this.board.grids[1][0].grid[0][i].xPos;
-            startingMinions[i].yPos  = this.board.grids[1][0].grid[0][i].yPos;
-            startingMinions[i].ySize = this.board.grids[1][0].grid[0][i].ySize;
-            startingMinions[i].xSize = this.board.grids[1][0].grid[0][i].xSize;
+            startingMinions2[i].xPos  = this.board.grids[1][1].grid[0][i].xPos;
+            startingMinions2[i].yPos  = this.board.grids[1][1].grid[0][i].yPos;
+            startingMinions2[i].ySize = this.board.grids[1][1].grid[0][i].ySize;
+            startingMinions2[i].xSize = this.board.grids[1][1].grid[0][i].xSize;
             //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
