@@ -260,6 +260,10 @@ export default class Game {
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
+
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
+                    this.context.fillText(card.turnForUse, card.xPos + card.xSize + 7, card.yPos + card.ySize - 50);
+                    
                     if (card.type === "range"){
                         this.context.drawImage(this.assets.icons[2], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
                     }
@@ -308,6 +312,10 @@ export default class Game {
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
+
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
+                    this.context.fillText(card.turnForUse, card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
+                    
                     if (card.type === "range"){
                         this.context.drawImage(this.assets.icons[2], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     }
@@ -363,6 +371,10 @@ export default class Game {
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
+
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
+                    this.context.fillText(card.turnForUse, card.xPos + card.xSize + 14, card.yPos + card.ySize - 44);
+
                     if (card.type === "range"){
                         this.context.drawImage(this.assets.icons[2], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     }
