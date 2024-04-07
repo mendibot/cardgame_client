@@ -82,7 +82,7 @@ export default class Deck {
 
     setDeck(card,deck) ////para la modificacion de los deck en cada fase
     {
-        this.parentDeck = deck;
+        card.parentDeck = deck;
     }
 
    
