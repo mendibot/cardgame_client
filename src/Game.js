@@ -239,7 +239,13 @@ export default class Game {
         switch(card.zoomState){
             case CardStates.NOT_SELECTED:
                 
-                this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, 54, 58);
+                if (card.category != "character"){
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, 54, 58);
+                }
+                else{
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, 124, 134); 
+                }
+                
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
 
 
@@ -283,7 +289,12 @@ export default class Game {
                 }
                 break;
             case CardStates.HOVER:
-                this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, 54 * 1.3, 58 * 1.3);
+                if (card.category != "character"){
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, 54 * 1.3, 58 * 1.3);
+                }
+                else{
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, 124 * 1.3, 134 * 1.3); 
+                }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
 
                  //pintar los iconos
@@ -328,12 +339,18 @@ export default class Game {
             case CardStates.ZOOM:
                // console.log(card);
                 this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width/2.5 + 55, this.canvas.height/2.5  - 50,  54 * 6, 58 * 6);
-                this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width/2.5 + 40, this.canvas.height/3.5 , card.xSize * 6, card.ySize * 6);
+                this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
                 break;
 
             case CardStates.SELECTED:
                     // console.log(card);
-                this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, 54 * 1.4, 58 * 1.4);
+
+                    if (card.category != "character"){
+                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, 54 * 1.4, 58 * 1.4);
+                    }
+                    else{
+                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, 124 * 1.4, 134 * 1.4); 
+                    }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
 
                 if (card.category === "minion" || card.category === "weapon"){//corculos
@@ -377,7 +394,7 @@ export default class Game {
             
             case CardStates.BACK:
             this.context.save();
-            this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , card.xSize * 6, card.ySize * 6);
+            this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
             this.context.font = "30px Arial";
             this.context.fillStyle = "black";
             this.printText(card);
