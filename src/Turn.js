@@ -38,21 +38,20 @@ export default class Turn{
         this.tableMinionsDeck = decksArray[4];
         this.preparationDeck = decksArray[5];
 
-        this.gridHandCurrentTurn = gridsArray.Grid[6]; //en las fases vamos a poner de que + currentTurn 
-        this.gridPreparationCurrentTurn = gridsArray.Grid[2];
-        this.playingGrid = gridsArray.Grid[0];
+        this.gridHandCurrentTurn = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
+        this.playingGrid = gridsArray[0];
 
         
-
+        console.log(this.gridHandCurrentTurn[0]);
        // let reinicio = Reinicio.create();
-        let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn], gridsArray);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
+        let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn], this.gridHandCurrentTurn[currentTurn]);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
         //this.phases.push(preparePhase);
         //let movePhase = Move.create(this.minionDecks[currentTurn], this.tableMinionsDeck[currentTurn]); ///estos luego seria una factoria de phase que se le envia que fase quieres y te lo saca
         //let play_event = PlayEvents.create();
         //let attack = Attack.create(tableMinionsDeck);
         
-        let movePhase = new Move ("Move", gridsArray,this.tableMinionsDeck);
+        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.tableMinionsDeck);
         let phases =[/*reinicio*/preparePhase,movePhase,/* play_event, attack*/];
        
         

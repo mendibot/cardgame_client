@@ -1,8 +1,8 @@
 import Phase from "./Phase.js";
 export default class Move extends Phase {
-    constructor(name, grid, minionDeck) {
+    constructor(name, grid1, minionDeck) {
         super(name);
-        this.grid = grid;
+        this.grid1 = grid1;
         this.minionDeck = minionDeck;
         // this.currentTurn = currentTurn;
     }
@@ -14,13 +14,17 @@ export default class Move extends Phase {
     //}
     execute() {
       
-        console.log("Select card");
+        //console.log("Select card");
         if(this.minionDeck[1].isAnyCardSelected()){
-            console.log("Select cell");
+            //console.log("Select cell");
+
+            console.log(this.grid1.isAnyCellSelected());
+            //console.log(this.grid.isAnyCardSelected());
            
-            if (this.grid.isAnyCellSelected()) {
-                let card = this.minionDeck[1].getCardSelected();
-                let cell = this.grid.getCellSelected();
+            if (this.grid1.isAnyCellSelected()) {
+                let card = this.minionDeck[1].getCardSelected(); 
+                let cell = this.grid1.getCellSelected();
+
                 if(this.isPosibleToMove(card,cell)){
                     console.log("moving");
                     card.xPos = cell.xPos;

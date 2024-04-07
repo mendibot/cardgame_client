@@ -57,7 +57,7 @@ export default class Deck {
 
         //console.log(generalDeck[5].id)
         // console.log(generalDeck);
-        this.generalDeck = generalDeck;
+        //this.generalDeck = generalDeck;
         return generalDeck;
 
     }

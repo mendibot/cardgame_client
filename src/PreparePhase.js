@@ -1,10 +1,10 @@
 import Phase from "./Phase.js"
 export default class PreparePhase extends Phase {
-    constructor(name, /*actionsAllowed,*/ deckHands, preparationDeck, gridArrays){//, gridPrepareEvent) {
+    constructor(name, /*actionsAllowed,*/ deckHands, preparationDeck, gridEvent){//, gridPrepareEvent) {
         super(name, /*actionsAllowed*/);
         this.deckHands = deckHands; //hazlo como dijo oskar saber que player es desde turno ya.
         this.preparationDeck = preparationDeck;
-        this.gridArrays = gridArrays;
+        this.gridEvent = gridEvent;
         //this.gridHand = gridHand;
         //this.gridPrepareEvent = gridPrepareEvent;
         //this.minions = minions;

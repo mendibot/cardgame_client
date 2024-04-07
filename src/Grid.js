@@ -2,8 +2,8 @@ import Cell from "./Cell.js";
 import globals from "./globals.js";
 import { Grids,CardStates,Players,CellStates } from "./Constants.js";
 export default class Grid{
-    constructor(Grid){
-        this.Grid   = Grid;
+    constructor(grid){
+        this.grid   = grid;
        
     }
     getBlankCell(){
@@ -41,14 +41,15 @@ export default class Grid{
         {
         let isCellSelected = false;
 
-        for(let i = 0;i < this.Grid.length ;i++){  
-            for (let index = 0; index < this.Grid[i].length; index++) {
-                for (let j = 0; j < this.Grid[i][index].length; j++) {
+        for(let i = 0;i < this.grid.length ;i++){  
+            for (let index = 0; index < this.grid[i].length; index++) {
+
+                console.log(this.grid[i][index]);
                     
                     //console.log(this.Grid[i][index][j]);
-                if (this.Grid[i][index][j].state === CellStates.SELECTED)
+                if (this.grid[i][index].state === CellStates.SELECTED)
                 {
-                    isCellSelected = this.Grid[i];
+                    isCellSelected = true;
                     
                 }
                 }
@@ -57,7 +58,7 @@ export default class Grid{
             }
            
             
-        }
+        
 
         return isCellSelected; 
     }
@@ -65,16 +66,17 @@ export default class Grid{
     getCellSelected() ///los decks serian deckMiononFoe, deckMinionCurrent.....
     {
 
-        let isCellSelected = false;
+        let cellSelected;
 
-        for(let i = 0;i < this.Grid.length ;i++){  
-            for (let index = 0; index < this.Grid[i].length; index++) {
-                for (let j = 0; j < this.Grid[i][index].length; j++) {
+        for(let i = 0;i < this.grid.length ;i++){  
+            for (let index = 0; index < this.grid[i].length; index++) {
+
+                console.log(this.grid[i][index]);
                     
                     //console.log(this.Grid[i][index][j]);
-                if (this.Grid[i][index][j].state === CellStates.SELECTED)
+                if (this.grid[i][index].state === CellStates.SELECTED)
                 {
-                    return this.Grid[i][index][j];
+                    cellSelected = this.grid[i][index];
                     
                 }
                 }
@@ -83,12 +85,15 @@ export default class Grid{
             }
            
             
-        }
+        
+
+        return cellSelected; 
 
     
     }
 
-    static create(){
+    static createAllGrids(){ //returns an array of object grids
+
         
         let arraycells= []; 
         let id = 0;
@@ -102,6 +107,7 @@ export default class Grid{
             }
         }
 
+
         let arraycells2= []; 
         for(let i = 0;i < 3;i++){
             arraycells2[i] = []; // Initialize as empty array
@@ -113,6 +119,7 @@ export default class Grid{
             }
         }
 
+
         let array3cells= [];
     for(let i = 0;i< 1;i++){
         array3cells[i] = []; // Initialize as empty array
@@ -122,6 +129,7 @@ export default class Grid{
         }
     } 
 
+
     let array3cells2= [];
     for(let i = 0;i< 1;i++){
         array3cells2[i] = []; // Initialize as empty array
@@ -130,10 +138,7 @@ export default class Grid{
             id++;
         }
     } 
-
-
-        
-      
+     
 
         let eventcells= []; 
         for(let i = 0;i < 2;i++){
@@ -144,6 +149,7 @@ export default class Grid{
             }
         }
 
+
         let eventcells2= []; 
         for(let i = 0;i < 2;i++){
             eventcells2[i] = []; // Initialize as empty array
@@ -152,6 +158,7 @@ export default class Grid{
                 id++;
             }
         }
+
 
         let hand1= []; 
         for(let i = 0;i < 1;i++){
@@ -163,6 +170,7 @@ export default class Grid{
         }
 
 
+
         let hand2= []; 
         for(let i = 0;i < 1;i++){
             hand2[i] = []; // Initialize as empty array
@@ -172,6 +180,7 @@ export default class Grid{
             }
         }
 
+
         let character1 = []; 
         for(let i = 0;i < 1;i++){
             character1[i] = []; // Initialize as empty array
@@ -180,6 +189,7 @@ export default class Grid{
                 id++;
             }
         }
+
 
         let character2 = []; 
         for(let i = 0;i < 1;i++){
@@ -191,9 +201,14 @@ export default class Grid{
         }
 
 
+
     //     let josephGrid = Cell.create(id,false,20,20,30,30);
         
-        return new Grid([arraycells,array3cells,eventcells,eventcells2,arraycells2,array3cells2,hand1,hand2,character1,character2]);
+        const allGrids = [arraycells,arraycells2,eventcells,eventcells2,array3cells,array3cells2,hand1,hand2,character1,character2];
+
+        return allGrids;
+        
+        //return new Grid([arraycells,array3cells,eventcells,eventcells2,arraycells2,array3cells2,hand1,hand2,character1,character2]);
     }
 
 
