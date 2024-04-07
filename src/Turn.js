@@ -92,11 +92,11 @@ export default class Turn{
             case Phases.PREPARATION:
                 console.log("prepare");
               done =  this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
-               this.phase ++;
+               if(done ){this.phase ++;}
                 break;
             
             case Phases.MOVE:
-                //console.log("move");
+                console.log("move");
                 
                  done = this.phases[1].execute();
                 if(done){
