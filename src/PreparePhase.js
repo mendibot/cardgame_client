@@ -29,9 +29,9 @@ export default class PreparePhase extends Phase {
             selectedCard = this.deckHands.getCardSelected();
         }
 
-        if (this.gridArrays.isAnyCellSelected())
+        if (this.gridEvent.isAnyCellSelected())
         {
-            cell = this.gridArrays.getCellSelected();
+            cell = this.gridEvent.getCellSelected();
             if (cell.id >= 48 && cell.id <=51)
             
 

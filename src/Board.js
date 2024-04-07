@@ -20,13 +20,13 @@ export default class Board{
         const tableMinion2 =  new Grid (allGrids[1]);
         const tableMinions = [tableMinion1, tableMinion2];
 
-        const eventCells1 =    new Grid (allGrids[2]);
-        const eventCells2 =   new Grid (allGrids[3]);
-        const eventCells = [eventCells1, eventCells2];
-
-        const startMinions1 = new Grid (allGrids[4]);
-        const startMinions2 = new Grid (allGrids[5]);
+        const startMinions1 = new Grid (allGrids[2]);
+        const startMinions2 = new Grid (allGrids[3]);
         const startMinions = [startMinions1, startMinions2];
+
+        const eventCells1 =    new Grid (allGrids[4]);
+        const eventCells2 =   new Grid (allGrids[5]);
+        const eventCells = [eventCells1, eventCells2];
 
         const handPlayer1 =   new Grid (allGrids[6]);
         const handPlayer2 =   new Grid (allGrids[7]);
