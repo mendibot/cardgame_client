@@ -37,6 +37,7 @@ export const CellStates ={
     NOT_SELECTED: -1,
     HOVER: 0,
     SELECTED: 1,
+    OCCUPIED: 2,
 }
 
 export const CardStates ={

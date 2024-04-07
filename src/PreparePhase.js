@@ -1,4 +1,6 @@
 import Phase from "./Phase.js"
+import { CardStates, CellStates } from "./Constants.js";
+
 export default class PreparePhase extends Phase {
     constructor(name, /*actionsAllowed,*/ deckHands, preparationDeck, gridEvent){//, gridPrepareEvent) {
         super(name, /*actionsAllowed*/);
@@ -32,13 +34,24 @@ export default class PreparePhase extends Phase {
         if (this.gridEvent.isAnyCellSelected())
         {
             cell = this.gridEvent.getCellSelected();
-            if (cell.id >= 48 && cell.id <=51)
+            //if (cell.id >= 48 && cell.id <=51)
             
 
                     selectedCard.xPos = cell.xPos;
                     selectedCard.yPos = cell.yPos;
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
+
+                    selectedCard.state = CardStates.PREPARING;
+                    cell.state = CellStates.OCCUPIED;
+
+                    console.log(this.deckPrepareEvent);
+
+                    this.deckPrepareEvent.push(selectedCard);
+                    //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
+                    //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
+
+
         }
 
     }

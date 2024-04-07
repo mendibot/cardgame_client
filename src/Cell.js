@@ -52,6 +52,13 @@ export default class Cell{
 
 
                 break;
+
+            case CellStates.OCCUPIED:
+
+            
+            {
+
+            } ///si alguna carta tiene la misma pos que alguna celda, esta ocupda
             default:
                 break;
         } 

@@ -38,9 +38,9 @@ export default class Turn{
         this.startMinionsDeck = decksArray[4];
         this.preparationDeck = decksArray[5];
 
-        this.gridHandCurrentTurn = gridsArray[2]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
+        this.gridHandCurrentTurn = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
         this.playingGrid = gridsArray[0];
-        this.gridPreparation = gridsArray[3]
+        this.gridPreparation = gridsArray[2];
 
         
         //console.log(this.startMinionsDeck[0]);
