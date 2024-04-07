@@ -52,7 +52,8 @@ export default class Turn{
         //let attack = Attack.create(tableMinionsDeck);
 
         console.log(this.boardMinionDeck[currentTurn].deck);
-        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]); //porque es uno
+        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
+        console.log(this.boardMinionDeck[currentTurn]); //porque es uno
         let phases =[/*reinicio*/preparePhase,movePhase,/* play_event, attack*/];
        
         

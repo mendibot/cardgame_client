@@ -80,9 +80,9 @@ export default class Deck {
         return cardSelected; 
     }
 
-    setDeck(deck) ////para la modificacion de los deck en cada fase
+    setDeck(card,deck) ////para la modificacion de los deck en cada fase
     {
-        this.deck = deck
+        this.parentDeck = deck;
     }
 
    

@@ -33,7 +33,7 @@ export default class Board{
         const handPlayers = [handPlayer1, handPlayer2];
 
         const characterOne =  new Grid (allGrids[8]);
-        const characterTwo =  new Grid (allGrids[9 ]);
+        const characterTwo =  new Grid (allGrids[9]);
         const characters = [characterOne, characterTwo];
 
 

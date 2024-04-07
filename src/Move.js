@@ -1,4 +1,5 @@
 import Phase from "./Phase.js";
+import { CardStates } from "./Constants.js";
 export default class Move extends Phase {
     constructor(name, boardGrid, startMinionDeck, boardMinionDeck) {
         super(name);
@@ -22,7 +23,7 @@ export default class Move extends Phase {
         if(this.startMinionDeck.isAnyCardSelected()){
             //console.log("Select cell");
 
-            console.log(this.boardGrid.isAnyCellSelected());
+            //console.log(this.boardGrid.isAnyCellSelected());
             //console.log(this.grid.isAnyCardSelected());
            
             if (this.boardGrid.isAnyCellSelected()) {
@@ -36,11 +37,14 @@ export default class Move extends Phase {
                     card.xSize = cell.xSize;
                     card.ySize = cell.ySize;
 
+                    card.state = CardStates.NOT_SELECTED;
 
+
+                   
+
+                   this.boardMinionDeck.deck.push(card);
+                    this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
                     console.log(this.boardMinionDeck);
-
-                    this.boardMinionDeck.deck.push(card);
-                    this.boardMinionDeck.setDeck(this.boardMinionDeck); ///pasa la carta a la nueva deck de raiz
                     
                 }
             }
