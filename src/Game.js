@@ -207,7 +207,7 @@ export default class Game {
                         if( this.decksArray[j][u].deck[index] != undefined ){
                             
                             this.renderCard(this.decksArray[j][u].deck[index]);
-                            console.log(this.decksArray[4][0].deck[0].xPos);
+                            //console.log(this.decksArray[4][0].deck[0].xPos);
                            }
 
                     }
@@ -545,9 +545,11 @@ this.context.fillText(line, x, y);
         let startingMinions1 = this.decksArray[4][0].deck;
         let startingMinions2 = this.decksArray[4][1].deck;
 
-        let character1 = this.decksArray[1][0].deck;
+        let character1 = this.decksArray[1][0].deck[0];
+        let character2 = this.decksArray[1][0].deck[1];
+        
 
-        console.log(this.board.grids[3][0].grid[0][0]);
+        //console.log(this.board.grids[3][0].grid[0][0]);
 
         for(let i = 0; i< this.board.grids[3][0].grid[0].length;i++){  //this.board.grids[que grupo de grid][que turno].grid[que cell]
             ///cartas de la mano player 1
@@ -596,12 +598,18 @@ this.context.fillText(line, x, y);
         
 
 
-        /*character1[0].xPos   = this.board.grids[4][0].grid[0].xPos;
-        character1[0].yPos   = this.board.grids[4][0].grid[0].yPos;
-        character1[0].xSize   = this.board.grids[4][0].grid[0].xSize;
-        character1[0].ySize   = this.board.grids[4][0].grid[0].ySize;
+        character1.xPos    = this.board.grids[4][0].grid[0][0].xPos;
+        character1.yPos    = this.board.grids[4][0].grid[0][0].yPos;
+        character1.xSize   = this.board.grids[4][0].grid[0][0].xSize;
+        character1.ySize   = this.board.grids[4][0].grid[0][0].ySize;
 
-        */
+        character2.xPos    = this.board.grids[4][1].grid[0][0].xPos;
+        character2.yPos    = this.board.grids[4][1].grid[0][0].yPos;
+        character2.xSize   = this.board.grids[4][1].grid[0][0].xSize;
+        character2.ySize   = this.board.grids[4][1].grid[0][0].ySize;
+
+
+        
        
 
     this.board.grids[4][0].grid[0].card =  this.decksArray[1][0].deck; //character 1
