@@ -44,12 +44,15 @@ export default class Move extends Phase {
 
                     this.boardMinionDeck.deck.push(card);
                     this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
-                    console.log(this.boardMinionDeck);
+                   // console.log(this.boardMinionDeck);
                     
+                   return true;
                 }
             }
         } 
+    return false;
     }
+
 
     isPosibleToMove(card,cell){
 

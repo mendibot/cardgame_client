@@ -23,6 +23,8 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
+        this.phase = -1;
+
         
     }
     static create(currentTurn, decksArray, gridsArray, player){
@@ -75,39 +77,43 @@ export default class Turn{
 
 
 
-    updateTurn(/*phase*/){
+    updateTurn(){
 
-        let phase = 0; ///
+        let done = false;
         
 
-        switch(phase){
+        switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                // this.phases[phase].execute;
-                phase ++; //por ahora haremos secuencial
+               console.log("reinicio");
+                this.phase ++; //por ahora haremos secuencial
                 break;
                 
             case Phases.PREPARATION:
                 console.log("prepare");
-               this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
-                phase ++;
+              done =  this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
+               this.phase ++;
                 break;
             
             case Phases.MOVE:
                 //console.log("move");
                 
-                this.phases[1].execute();
+                 done = this.phases[1].execute();
+                if(done){
+                    this.phase ++;
+                }
                 
-                phase ++;
                 break;
 
             case Phases.PLAY_EVENT:
                // this.phases[phase].execute();
-                phase ++
+               this.phase ++
                 break;
 
             case Phases.ATTACK:
+                console.log("attack");
                // this.phases[phase].execute();
-                phase ++
+               this.phase = -1;
                 break;
 
             //case Phases.CHOOSE:
