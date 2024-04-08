@@ -616,6 +616,8 @@ this.context.fillText(line, x, y);
 
         let character1 = this.decksArray[1][0].deck[0];
         let character2 = this.decksArray[1][0].deck[1];
+
+        let prepareDeck = this.decksArray[5][0].deck[0];
         
 
         //console.log(this.board.grids[3][0].grid[0][0]);
@@ -685,13 +687,20 @@ this.context.fillText(line, x, y);
         character2.xSize   = this.board.grids[4][1].grid[0][0].xSize;
         character2.ySize   = this.board.grids[4][1].grid[0][0].ySize;
 
-
+        
+        prepareDeck.xPos    = this.board.grids[2][0].grid[0][0].xPos;
+        prepareDeck.yPos    = this.board.grids[2][0].grid[0][0].yPos;
+        prepareDeck.xSize   = this.board.grids[2][0].grid[0][0].xSize;
+        prepareDeck.ySize   = this.board.grids[2][0].grid[0][0].ySize;
         
        
 
     this.board.grids[4][0].grid[0].card =  this.decksArray[1][0].deck; //character 1
     this.board.grids[4][1].grid[0].card =  this.decksArray[1][0].deck; //cahracter 2
     //console.log(this.board.grids.Grid[8][0][0]);
+
+
+    
 
     
     }

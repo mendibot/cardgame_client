@@ -39,7 +39,7 @@ export default class Card{
                 
                 break;
             case CardStates.HOVER:
-
+                    console.log(this.parentDeck.isAnyCardSelected());
                     if(this.isPressedLeft && !this.parentDeck.isAnyCardSelected()){
                         this.state = CardStates.SELECTED;
                         //console.log(this.parentDeck.isAnyCardSelected());

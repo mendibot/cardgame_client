@@ -34,7 +34,6 @@ export default class Cell{
                 
                 break;
             case CellStates.HOVER:
-                    
                     if(this.isPressedLeft){
                         this.state = CellStates.SELECTED;
                     }
@@ -55,7 +54,6 @@ export default class Cell{
                 break;
 
             case CellStates.OCCUPIED:
-
             
             {
 

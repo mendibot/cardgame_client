@@ -46,7 +46,7 @@ export default class PreparePhase extends Phase {
                     selectedCard.ySize = cell.ySize;
 
                     selectedCard.state = CardStates.PREPARED;
-                    cell.state = CellStates.OCCUPIED;
+                    //cell.state = CellStates.OCCUPIED;
 
                     //this.deckPrepareEvent.push(selectedCard);
                     //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz

@@ -42,7 +42,7 @@ export default class DeckContainer
 
         const playableCharactersDeck = [];
 
-        const prepDeck = [];
+        let prepDeck = [];
 
         const boardDeck = [];
 
@@ -291,6 +291,7 @@ export default class DeckContainer
 
 
         /////prepareDeck1
+        prepDeck = [playableCharactersDeck[0]];
 
         this.prepareEventDeck1 = new Deck (prepDeck);
 

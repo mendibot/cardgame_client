@@ -1,11 +1,12 @@
 import { CardStates } from "./Constants.js";
 import Phase from "./Phase.js"
 export default class PlayEvents extends Phase {
-    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard) {
+    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard, gridPreparation) {
         super(name /*actionsAllowed*/);
         this.gridBoard = gridBoard;
         this.boardDeck = boardDeck;
         this.preparationDeck = preparationDeck;
+        this.gridPreparation = gridPreparation;
     }
 
     execute() {
@@ -16,12 +17,17 @@ export default class PlayEvents extends Phase {
             let selectedCard;
             let preparedCard;
 
-            this.preparationDeck.deck[0].state = CardStates.SELECTED;
+
+            //this.preparationDeck.deck[0].state = CardStates.SELECTED;
 
            // console.log(this.preparationDeck.isAnyCardSelected());
-
-
-    
+           console.log(this.preparationDeck);
+           console.log(this.preparationDeck.deck[0].xPos);
+           console.log(this.preparationDeck.isAnyCardSelected());
+            console.log(this.gridPreparation.grid[0][0].state);
+            //console.log(this.gridPreparation.isAnyCellSelecte);
+            
+            //console.log(this.preparationDeck.isAnyCardSelected());
             if (this.preparationDeck.isAnyCardSelected())
             {
                 //console.log("is selected");
