@@ -58,7 +58,7 @@ export default class Turn{
         //let attack = Attack.create(tableMinionsDeck);
 
         console.log(this.boardMinionDeck[currentTurn].deck);
-        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn]);
+        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.startMinionsDeck[currentTurn], this.playingGrid[currentTurn]);
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
         let attackPhase;
 
@@ -104,7 +104,7 @@ export default class Turn{
                 break;
                 
             case Phases.PREPARATION:
-                console.log("prepare");
+                //console.log("prepare");
               done =  this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
                if(done ){
                 this.resetCards();

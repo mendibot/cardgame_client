@@ -9,48 +9,63 @@ export default class PlayEvents extends Phase {
     }
 
     execute() {
-        
-        let selectedCard;
-        let preparedCard;
-        let cell;
+       
 
-        if (this.preparationDeck.isAnyCardSelected())
-        {
-            selectedCard = this.preparationDeck.getCardSelected();
-
-            if (selectedCard.state === CardStates.PREPARED)
-            {
-                preparedCard = selectedCard;
-            }
-        }
-
-        if (this.gridBoard.isAnyCellSelected())
-        {
-            cell = this.gridBoard.getCellSelected();
-            //if (cell.id >= 48 && cell.id <=51)
+            //console.log(this.preparationDeck); 
             
+            let selectedCard;
+            let preparedCard;
 
-                    preparedCard.xPos = cell.xPos;
-                    preparedCard.yPos = cell.yPos;
-                    preparedCard.xSize = cell.xSize;
-                    preparedCard.ySize = cell.ySize;
+            this.preparationDeck.deck[0].state = CardStates.SELECTED;
 
-                    selectedCard.state = CardStates.EQUIPPED;
-                    //cell.state = CellStates.OCCUPIED;
-
-                    //this.deckPrepareEvent.push(selectedCard);
-                    //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
-                    //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
-                    
-                    selectedCard.setDeck(selectedCard, this.boardDeck);
+           // console.log(this.preparationDeck.isAnyCardSelected());
 
 
-                    return true;
+    
+            if (this.preparationDeck.isAnyCardSelected())
+            {
+                //console.log("is selected");
+                selectedCard = this.preparationDeck.getCardSelected();
+    
+                if (selectedCard.state === CardStates.SELECTED)
+                {
+                    preparedCard = selectedCard;
+                }
+            }
+    
+            if (this.boardDeck.isAnyCardSelected())
+            {
+                //console.log("lo coge");
+                //console.log(this.boardDeck.getCardSelected());
+                let card = this.boardDeck.getCardSelected();
+                //if (cell.id >= 48 && cell.id <=51)
+                
+    
+                        
+                        card.weapon = preparedCard;
+    
+                        //card.state = CardStates.EQUIPPED;
+                        //cell.state = CellStates.OCCUPIED;
+    
+                        //this.deckPrepareEvent.push(selectedCard);
+                        //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
+                        //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
+    
+                        
+                        const index = this.preparationDeck.deck.indexOf(selectedCard);
+                        this.preparationDeck.deck.splice(index,1);
 
-
-        }
-
-        return false;
-
+                        console.log(card);
+    
+    
+                        return true;
+    
+    
+            }
+    
+            return false;
+    
+        
+        
     }
 }

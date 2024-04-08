@@ -99,7 +99,6 @@ export default class Deck {
             {
                 
                 isCardSelected = true;
-                console.log("yes");
                 break;
 
             }
