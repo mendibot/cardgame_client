@@ -23,6 +23,7 @@ export default class Game {
         this.assets      = {};
         this.mouse       = {};
         this.cardData        = cardData; //data
+        this.turnCounter = 0;
     
     }
 
@@ -95,6 +96,7 @@ export default class Game {
                 this.updateCells();
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
+                this.updateTurn();
 
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -596,50 +598,19 @@ this.context.fillText(line, x, y);
         }
     
     }
-    /*loadassets(){
-  
-    let common_card = new Image();
-    common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(common_card);
-    
-    let rare_card = new Image();
-    rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(rare_card);
+    updateTurn(){
+        if(this.currentTurn.finished){
+            this.turnCounter++;
+            this.currentTurn.finished = false;
 
-    let epic_card = new Image();
-    epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(epic_card);
-
-    let joseph_card = new Image();
-    joseph_card.src = "./img/bordes_pequeños/carta_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(joseph_card);
-
-    let common_card_img = new Image();
-    common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(common_card_img);
-
-    let rare_weapon_img = new Image();
-    rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(rare_weapon_img);
-
-    let grasebarrel_img = new Image();
-    grasebarrel_img.src = "./img/imagenes_pequeñas/img_barril_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(grasebarrel_img);
-
-    let joseph_img = new Image();
-    joseph_img.src = "./img/imagenes_pequeñas/img_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(joseph_img);
-
-    let XG = new Image();
-    XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(XG);
-
-    let boardimgbk = new Image();
-    boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
-    this.boardimg = boardimgbk;
-    
-
-    }*/
+        }
+        if(this.turnCounter % 2 === 0){
+            this.currentTurn = this.turns[0]
+        }
+        else{
+            this.currentTurn = this.turns[1]
+        }
+    }
 
     asingCards(){
         //console.log(this.decksArray[0][0].deck);

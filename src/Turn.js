@@ -30,6 +30,7 @@ export default class Turn{
         this.skipButton         = Button.create(1500, 100,200, 100);
 
         this.phase = -1;
+        this.finished = false;
 
         
     }
@@ -170,6 +171,7 @@ export default class Turn{
             this.phase++;
             this.resetCards();
             if(this.phase === 4){
+                this.finished = true;
                 this.phase = 0;
             }
         }
