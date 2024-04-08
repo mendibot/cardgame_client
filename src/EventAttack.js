@@ -34,13 +34,13 @@ export default class EventAttack extends Events
               
                 case "melee":
                     if (D20 <= 3){
-                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) / 2;
+                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * (this.attackerMinion.weapon.turnForUse^1.1) - this.defenderMinion.defense) / 2;
                     }
                     else if (D20 >= 18){
-                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) * 1.5;
+                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * (this.attackerMinion.weapon.turnForUse^1.1) - this.defenderMinion.defense) * 1.5;
                     }
                     else{
-                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense);
+                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * (this.attackerMinion.weapon.turnForUse^1.1) - this.defenderMinion.defense);
                     }
     
                     console.log(damage);
@@ -48,13 +48,13 @@ export default class EventAttack extends Events
     
                 case "range":
                     if (D20 <= 3){
-                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) / 2;
+                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * (this.attackerMinion.weapon.turnForUse^1.1) - this.defenderMinion.defense) / 2;
                     }
                     else if (D20 >= 18){
-                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.urnForUse - this.defenderMinion.defense) * 1.5;
+                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * (this.attackerMinion.weapon.turnForUse^1.1) - this.defenderMinion.defense) * 1.5;
                     }
                     else{
-                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense);
+                        damage = -Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * (this.attackerMinion.weapon.turnForUse^1.1) - this.defenderMinion.defense);
                     }
                     console.log(damage);
                     break;

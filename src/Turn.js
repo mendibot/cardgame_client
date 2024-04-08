@@ -137,6 +137,14 @@ export default class Turn{
                 done = this.phases[3].execute();
                 if(done){
                     this.phase = -1;
+
+                    if (this.currentTurn === 1){
+                        this.currentTurn = 0;
+                    }
+                    else{
+                        this.currentTurn = 1;
+                    }
+                    
                 }
                 break;
 
