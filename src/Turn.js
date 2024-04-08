@@ -98,6 +98,7 @@ export default class Turn{
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                // this.phases[phase].execute;
+               this.resetCards();
                console.log("reinicio");
                 this.phase ++; //por ahora haremos secuencial
                 break;
@@ -105,7 +106,9 @@ export default class Turn{
             case Phases.PREPARATION:
                 console.log("prepare");
               done =  this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
-               if(done ){this.phase ++;}
+               if(done ){
+                this.resetCards();
+                this.phase ++;}
                 break;
             
             case Phases.MOVE:
@@ -113,6 +116,7 @@ export default class Turn{
                 
                 done = this.phases[1].execute();
                if(done){
+                this.resetCards();
                  this.phase ++;
                 }
                 
@@ -140,9 +144,18 @@ export default class Turn{
 
                 
 
-                break; 
+            
         }
 
+    }
+    resetCards(){
+        for(let i = 0;i<this.decksArray.length;i++){
+            for (let index = 0; index < this.decksArray[i].length; index++) {
+                this.decksArray[i][index].setAllCardsNotSelected()
+                
+            }
+            
+           }
     }
     changeTurn(){
 
