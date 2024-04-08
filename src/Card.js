@@ -176,7 +176,7 @@ export default class Card{
 
         const index = this.parentDeck.deck.indexOf(card);
         
-        this.parentDeck.deck.splice(index);
+        this.parentDeck.deck.splice(index,1);
         
         this.parentDeck = newDeck;
         this.parentDeck.deck.push(card);

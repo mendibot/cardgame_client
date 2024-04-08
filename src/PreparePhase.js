@@ -27,7 +27,7 @@ export default class PreparePhase extends Phase {
         let cell;
         
 
-        console.log(this.deckHands);
+        //console.log(this.deckHands);
 
         if (this.deckHands.isAnyCardSelected())
         {
@@ -45,7 +45,7 @@ export default class PreparePhase extends Phase {
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
 
-                    selectedCard.state = CardStates.PREPARING;
+                    selectedCard.state = CardStates.PREPARED;
                     cell.state = CellStates.OCCUPIED;
 
                     //this.deckPrepareEvent.push(selectedCard);
@@ -66,7 +66,7 @@ export default class PreparePhase extends Phase {
 
         }
 
-        console.log(this.deckHands);
+        //console.log(this.deckHands);
 
         return false;
 
