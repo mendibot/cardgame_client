@@ -1,4 +1,4 @@
-import { CellStates, State } from "./Constants.js";
+import { ButtonStates, CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
@@ -23,6 +23,7 @@ export default class Game {
         this.assets      = {};
         this.mouse       = {};
         this.cardData        = cardData; //data
+        this.turnCounter = 0;
     
     }
 
@@ -66,6 +67,7 @@ export default class Game {
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
         this.currentTurn = this.turns[0];
+        
 
         
         //console.log("deck:" + this.decksArray[0][0].nameEu);
@@ -87,11 +89,14 @@ export default class Game {
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
+                this.mouse.collisionButton(this.currentTurn.skipButton);
+                this.currentTurn.skipButton.update();
                
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
+                this.updateTurn();
 
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -147,6 +152,7 @@ export default class Game {
 
                 this.drawgrids()
                 this.RenderCardsGrid();
+                this.renderSkipButton()
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -458,6 +464,38 @@ export default class Game {
 
                         
     }
+    renderSkipButton(){
+
+      
+        const x1 = this.currentTurn.skipButton.xPos
+        const y1 = this.currentTurn.skipButton.yPos
+        const w1 = this.currentTurn.skipButton.xSize
+        const h1 = this.currentTurn.skipButton.ySize
+        const text = this.currentTurn.skipButton.text
+
+        
+        
+
+
+        switch (this.currentTurn.skipButton.state) {
+            case ButtonStates.HOVER:
+                this.context.fillStyle = "orange"
+                break;
+             case ButtonStates.SELECTED:
+                this.context.fillStyle = "green"
+                break;
+        
+            default:
+                this.context.fillStyle = "yellow"
+                break;
+        }
+        this.context.fillRect(x1,y1,w1,h1);
+
+        this.context.fillStyle = "black"
+        this.context.fillText(text,x1 + 80,y1 +50)
+        
+
+    }
     printText(card){
         var maxWidth = 340; // Ancho máximo de la línea
         var lineHeight = 40; // Altura de línea
@@ -560,50 +598,19 @@ this.context.fillText(line, x, y);
         }
     
     }
-    /*loadassets(){
-  
-    let common_card = new Image();
-    common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(common_card);
-    
-    let rare_card = new Image();
-    rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(rare_card);
+    updateTurn(){
+        if(this.currentTurn.finished){
+            this.turnCounter++;
+            this.currentTurn.finished = false;
 
-    let epic_card = new Image();
-    epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(epic_card);
-
-    let joseph_card = new Image();
-    joseph_card.src = "./img/bordes_pequeños/carta_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(joseph_card);
-
-    let common_card_img = new Image();
-    common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(common_card_img);
-
-    let rare_weapon_img = new Image();
-    rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(rare_weapon_img);
-
-    let grasebarrel_img = new Image();
-    grasebarrel_img.src = "./img/imagenes_pequeñas/img_barril_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(grasebarrel_img);
-
-    let joseph_img = new Image();
-    joseph_img.src = "./img/imagenes_pequeñas/img_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(joseph_img);
-
-    let XG = new Image();
-    XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(XG);
-
-    let boardimgbk = new Image();
-    boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
-    this.boardimg = boardimgbk;
-    
-
-    }*/
+        }
+        if(this.turnCounter % 2 === 0){
+            this.currentTurn = this.turns[0]
+        }
+        else{
+            this.currentTurn = this.turns[1]
+        }
+    }
 
     asingCards(){
         //console.log(this.decksArray[0][0].deck);

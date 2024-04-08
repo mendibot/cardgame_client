@@ -4,6 +4,7 @@ import Move from "./Move.js";
 import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
+import Button from "./Button.js";
 
 
 export default class Turn{
@@ -26,7 +27,10 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
+        this.skipButton         = Button.create(1500, 100,200, 100);
+
         this.phase = -1;
+        this.finished = false;
 
         
     }
@@ -46,6 +50,8 @@ export default class Turn{
         this.gridHandCurrentTurn = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
         this.playingGrid = gridsArray[0];
         this.gridPreparation = gridsArray[2];
+       
+        
 
         
         //console.log(this.startMinionsDeck[0]);
@@ -59,6 +65,8 @@ export default class Turn{
 
         console.log(this.boardMinionDeck[currentTurn].deck);
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn], this.gridPreparation[currentTurn]);
+        //let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.startMinionsDeck[currentTurn], this.playingGrid[currentTurn]);
+        
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
         let attackPhase;
 
@@ -150,6 +158,8 @@ export default class Turn{
                 }
                 break;
 
+               
+
             //case Phases.CHOOSE:
                 //ChoosePhase.execute();
 
@@ -158,6 +168,15 @@ export default class Turn{
                 
 
             
+        }
+
+        if(this.skipButton.isPressed){
+            this.phase++;
+            this.resetCards();
+            if(this.phase === 4){
+                this.finished = true;
+                this.phase = 0;
+            }
         }
 
     }
@@ -170,6 +189,8 @@ export default class Turn{
             
            }
     }
+
+
 
     changeTurn(){
 
