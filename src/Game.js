@@ -91,6 +91,7 @@ export default class Game {
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
+                this.board.isAnyCellOcupated(this.decksArray);
 
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -182,10 +183,22 @@ export default class Game {
                 this.context.drawImage(this.assets.cellsImg, x1, y1, w1, h1);
 
                 if(grid[j][u].state === CellStates.HOVER){
-                    this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                   // this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                   this.context.fillStyle = "green"
+                   this.context.fillRect(x1, y1, w1, h1);
+                  
                 }
+
                 if(grid[j][u].state === CellStates.SELECTED){
                     this.context.drawImage(this.assets.cellsSelectedImg, x1, y1, w1, h1);
+                }
+                if(grid[j][u].state === CellStates.NOT_SELECTED){
+                    this.context.fillStyle = "blue"
+                    this.context.fillRect(x1, y1, w1, h1);
+                }
+                if(grid[j][u].state === CellStates.OCCUPIED){
+                    this.context.fillStyle = "red"
+                    this.context.fillRect(x1, y1, w1, h1);
                 }
             }
 

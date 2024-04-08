@@ -55,7 +55,7 @@ export default class PlayEvents extends Phase {
                         const index = this.preparationDeck.deck.indexOf(selectedCard);
                         this.preparationDeck.deck.splice(index,1);
 
-                        console.log(card);
+                        //console.log(card);
     
     
                         return true;

@@ -62,6 +62,25 @@ export default class Grid{
 
         return isCellSelected; 
     }
+    isAnyCellocupated(decks) 
+        {
+       
+
+        for(let i = 0;i < this.grid.length ;i++){  
+            for (let index = 0; index < this.grid[i].length; index++) {
+
+              this.grid[i][index].isOccupied(decks);
+  
+                }
+                
+                
+            }
+           
+            
+        
+
+    
+    }
 
     getCellSelected() ///los decks serian deckMiononFoe, deckMinionCurrent.....
     {
@@ -210,6 +229,8 @@ export default class Grid{
         
         //return new Grid([arraycells,array3cells,eventcells,eventcells2,arraycells2,array3cells2,hand1,hand2,character1,character2]);
     }
+
+    
 
 
 }
