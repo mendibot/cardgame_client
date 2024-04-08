@@ -26,6 +26,10 @@ export default class Attack extends Phase {
 
                 console.log(this.defenderMinions.deck.length);
 
+                
+
+                eventAttack.execute();
+
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
                     if (this.defenderMinions.deck[i].hp <= 0){
@@ -33,12 +37,11 @@ export default class Attack extends Phase {
                     }
                 }
 
-                eventAttack.execute();
-
-                
+                return true;
                 
             // }
         }
+        return false;
     }
 
     isPosibleToAttack(attackerMinion, defenderMinion){
