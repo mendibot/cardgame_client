@@ -258,6 +258,16 @@ export default class Game {
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
+
+                    if (card.weapon != undefined){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
+                        if (card.weapon.type === "melee"){
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize, card.yPos + card.ySize - 65, 20, 20);
+                        }
+                        else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize, card.yPos + card.ySize - 65, 20, 20);
+                        }
+                    }
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
 
@@ -310,6 +320,16 @@ export default class Game {
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
+
+                    if (card.weapon != undefined){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
+                        if (card.weapon.type === "melee"){
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 3, card.yPos + card.ySize - 62, 20 * 1.3, 20 * 1.3);
+                        }
+                        else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 3, card.yPos + card.ySize - 62, 20 * 1.3, 20 * 1.3);
+                        }
+                    }
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
 
@@ -369,6 +389,16 @@ export default class Game {
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
+
+                    if (card.weapon != undefined){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
+                        if (card.weapon.type === "melee"){
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 8, card.yPos + card.ySize - 62, 20 * 1.4, 20 * 1.4);
+                        }
+                        else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 8, card.yPos + card.ySize - 62, 20 * 1.4, 20 * 1.4);
+                        }
+                    }
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
 
