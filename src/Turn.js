@@ -4,6 +4,7 @@ import Move from "./Move.js";
 import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
+import Button from "./Button.js";
 
 
 export default class Turn{
@@ -167,6 +168,10 @@ export default class Turn{
             }
             
            }
+    }
+
+    skipButton(){
+        const skipbutton = Button.create(400, 200, 100, 40);
     }
 
     changeTurn(){
