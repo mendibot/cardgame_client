@@ -40,6 +40,12 @@ export const CellStates ={
     OCCUPIED: 2,
 }
 
+export const ButtonStates ={
+    NOT_SELECTED: -1,
+    HOVER: 0,
+    SELECTED: 1
+}
+
 export const CardStates ={
     NOT_SELECTED: -1,
     HOVER: 0,
