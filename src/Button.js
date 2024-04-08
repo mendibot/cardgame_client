@@ -1,5 +1,6 @@
 import { ButtonStates } from "./Constants.js";
 
+
 ButtonStates
 
 export default class Button{
@@ -8,17 +9,22 @@ export default class Button{
         this.yPos                 = yPos;
         this.xSize                = xSize;
         this.ySize                = ySize;
+        this.text                 = "SKIP"
         this.isCollidingWithMouse = false;
+        this.isPressed            = false;
+        this.state                = ButtonStates.NOT_SELECTED;
     }
 
     static create(xPos,yPos,xSize,ySize){
-        return new Cell(xPos,yPos,xSize,ySize);
+        console.log("button created");
+        return new Button(xPos,yPos,xSize,ySize);
     }
+
 
     update(){
         switch (this.state) {  
 
-            case CellStates.NOT_SELECTED:
+            case ButtonStates.NOT_SELECTED:
                 
                     if (this.isCollidingWithMouse) {
                         this.state = ButtonStates.HOVER
@@ -27,9 +33,10 @@ export default class Button{
                     }
                 
                 break;
-            case CellStates.HOVER:
+            case ButtonStates.HOVER:
                     
-                    if(this.isPressedLeft){
+                    if(this.isPressed){
+                        
                         this.state = ButtonStates.SELECTED;
                     }
                     else if(!this.isCollidingWithMouse){
@@ -38,7 +45,8 @@ export default class Button{
                     }
                 
                 break;
-            case CellStates.SELECTED:
+            case ButtonStates.SELECTED:
+
 
                     if(!this.isCollidingWithMouse){
                                 

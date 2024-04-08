@@ -1,4 +1,4 @@
-import { CellStates, State } from "./Constants.js";
+import { ButtonStates, CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
@@ -66,6 +66,7 @@ export default class Game {
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
         this.currentTurn = this.turns[0];
+        
 
         
         //console.log("deck:" + this.decksArray[0][0].nameEu);
@@ -87,6 +88,8 @@ export default class Game {
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
+                this.mouse.collisionButton(this.currentTurn.skipButton);
+                this.currentTurn.skipButton.update();
                
                 this.updateCards();
                 this.updateCells();
@@ -147,6 +150,7 @@ export default class Game {
 
                 this.drawgrids()
                 this.RenderCardsGrid();
+                this.renderSkipButton()
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -457,6 +461,38 @@ export default class Game {
 
 
                         
+    }
+    renderSkipButton(){
+
+      
+        const x1 = this.currentTurn.skipButton.xPos
+        const y1 = this.currentTurn.skipButton.yPos
+        const w1 = this.currentTurn.skipButton.xSize
+        const h1 = this.currentTurn.skipButton.ySize
+        const text = this.currentTurn.skipButton.text
+
+        
+        
+
+
+        switch (this.currentTurn.skipButton.state) {
+            case ButtonStates.HOVER:
+                this.context.fillStyle = "orange"
+                break;
+             case ButtonStates.SELECTED:
+                this.context.fillStyle = "green"
+                break;
+        
+            default:
+                this.context.fillStyle = "yellow"
+                break;
+        }
+        this.context.fillRect(x1,y1,w1,h1);
+
+        this.context.fillStyle = "black"
+        this.context.fillText(text,x1 + 80,y1 +50)
+        
+
     }
     printText(card){
         var maxWidth = 340; // Ancho máximo de la línea

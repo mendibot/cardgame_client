@@ -27,6 +27,8 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
+        this.skipButton         = Button.create(1500, 100,200, 100);
+
         this.phase = -1;
 
         
@@ -47,6 +49,8 @@ export default class Turn{
         this.gridHandCurrentTurn = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
         this.playingGrid = gridsArray[0];
         this.gridPreparation = gridsArray[2];
+       
+        
 
         
         //console.log(this.startMinionsDeck[0]);
@@ -149,6 +153,8 @@ export default class Turn{
                 }
                 break;
 
+               
+
             //case Phases.CHOOSE:
                 //ChoosePhase.execute();
 
@@ -157,6 +163,10 @@ export default class Turn{
                 
 
             
+        }
+
+        if(this.skipButton.isPressed){
+            this.phase++;
         }
 
     }
@@ -170,9 +180,7 @@ export default class Turn{
            }
     }
 
-    skipButton(){
-        const skipbutton = Button.create(400, 200, 100, 40);
-    }
+
 
     changeTurn(){
 
