@@ -167,6 +167,10 @@ export default class Turn{
 
         if(this.skipButton.isPressed){
             this.phase++;
+            this.resetCards();
+            if(this.phase === 4){
+                this.phase = 0;
+            }
         }
 
     }

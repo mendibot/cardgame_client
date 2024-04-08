@@ -19,7 +19,7 @@ export default class Move extends Phase {
 
         let card;
       
-        //console.log("Select card");
+        console.log(this.boardMinionDeck);
         if(this.startMinionDeck.isAnyCardSelected() || this.boardMinionDeck.isAnyCardSelected()){
             //console.log("Select cell");
 
@@ -28,7 +28,9 @@ export default class Move extends Phase {
            
             if (this.boardGrid.isAnyCellSelected()) {
                 card = this.startMinionDeck.getCardSelected(); 
+                
                 if(card === undefined){
+
                     card = this.boardMinionDeck.getCardSelected();
                 }
                 let cell = this.boardGrid.getCellSelected();
