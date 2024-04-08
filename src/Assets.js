@@ -17,6 +17,7 @@ export default class Assets
         this.back_card;
         this.cellsImg;
         this.imgToLoad;
+        this.back_img;
 
     }
 
@@ -87,6 +88,12 @@ export default class Assets
         this.cellsSelectedImg.src = "./img/huecos_selected.png"; //La ruta es relativa al HTML no al JS
         this.cellsSelectedImg = this.cellsSelectedImg;
         this.asssetsToLoad.push(this.cellsSelectedImg);
+
+        this.back_img = new Image();
+        this.back_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.back_img.src = "./img/bordes_pequeños/img_dorso_carta.png"; //La ruta es relativa al HTML no al JS
+        this.back_img = this.back_img;
+        this.asssetsToLoad.push(this.back_img);
         }  
 
 

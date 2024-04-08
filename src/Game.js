@@ -451,13 +451,17 @@ export default class Game {
                      break;
             
             case CardStates.BACK:
-            this.context.save();
-            this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
-            this.context.font = "30px Arial";
-            this.context.fillStyle = "black";
-            this.printText(card);
-            this.context.restore();
+                this.context.save();
+                this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
+                this.context.font = "30px Arial";
+                this.context.fillStyle = "black";
+                this.printText(card);
+                this.context.restore();
                      break;
+
+            case CardStates.HIDDEN:
+                this.context.drawImage(this.assets.back_img, card.xPos, card.yPos, card.xSize, card.ySize);
+                             break;
         }
 
 

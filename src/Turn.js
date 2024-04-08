@@ -1,5 +1,5 @@
 import PreparePhase from "./PreparePhase.js";
-import {Phases} from "./Constants.js";
+import {CardStates, Phases} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
@@ -101,7 +101,7 @@ export default class Turn{
 
         let done = false;
         
-
+        this.hideEnemyCard();
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                // this.phases[phase].execute;
@@ -238,10 +238,38 @@ export default class Turn{
         }
 
         else {
-            decPreparedEvents.deck[i].state = CardState.PREPARED;
+            decPreparedEvents.deck[i].state = CardStates.PREPARED;
         }
     }
 
+}
+
+hideEnemyCard(){
+    if(this.currentTurn === 0){
+        
+        for(let i =  0; i < this.decksArray[2].length;i++){
+            
+            for (let index = 0; index < this.decksArray[2][1].deck.length; index++) {
+                
+                this.decksArray[2][1].deck[index].zoomState = CardStates.HIDDEN;
+                //console.log(this.decksArray[2][i].deck[index]);
+            }
+            
+            
+        }
+    }
+    else{
+        for(let i =  0; i < this.decksArray[2].length;i++){
+            
+            for (let index = 0; index < this.decksArray[2][0].deck.length; index++) {
+                
+                this.decksArray[2][0].deck[index].zoomState = CardStates.HIDDEN;
+                //console.log(this.decksArray[2][i].deck[index]);
+            }
+            
+            
+        }
+    }
 }
        
 
