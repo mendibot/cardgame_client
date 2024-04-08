@@ -1,6 +1,7 @@
 import PreparePhase from "./PreparePhase.js";
 import {Phases} from "./Constants.js";
 import Move from "./Move.js";
+import Attack from "./Attack.js";
 
 
 export default class Turn{
@@ -56,8 +57,17 @@ export default class Turn{
 
         console.log(this.boardMinionDeck[currentTurn].deck);
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
+        let attackPhase;
+
+        if (currentTurn === 1){
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.startMinionsDeck[currentTurn], this.startMinionsDeck[0])
+        }
+        else{
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.startMinionsDeck[currentTurn], this.startMinionsDeck[1])
+        }
+
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
-        let phases =[/*reinicio*/preparePhase,movePhase,/* play_event, attack*/];
+        let phases =[/*reinicio*/preparePhase,movePhase,/* play_event,*/ attackPhase];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases);

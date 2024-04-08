@@ -625,7 +625,15 @@ this.context.fillText(line, x, y);
         }
 
         
+        startingMinions2[0].xPos  = this.board.grids[0][1].grid[2][2].xPos;
+        startingMinions2[0].yPos  = this.board.grids[0][1].grid[2][2].yPos;
+        startingMinions2[0].ySize = this.board.grids[0][1].grid[2][2].ySize;
+        startingMinions2[0].xSize = this.board.grids[0][1].grid[2][2].xSize;
 
+        startingMinions1[0].xPos  = this.board.grids[0][0].grid[0][2].xPos;
+        startingMinions1[0].yPos  = this.board.grids[0][0].grid[0][2].yPos;
+        startingMinions1[0].ySize = this.board.grids[0][0].grid[0][2].ySize;
+        startingMinions1[0].xSize = this.board.grids[0][0].grid[0][2].xSize;
 
         character1.xPos    = this.board.grids[4][0].grid[0][0].xPos;
         character1.yPos    = this.board.grids[4][0].grid[0][0].yPos;
