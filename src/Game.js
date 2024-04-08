@@ -275,7 +275,7 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 1, card.yPos + card.ySize - 3, 15, 15);
                     if (card.category === "minion"){
-                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
+                        this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
                     }
                     if (card.category === "weapon"){
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
@@ -327,7 +327,7 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 7, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     if (card.category === "minion"){
-                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
+                        this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
                     } 
                     if (card.category === "weapon"){
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
@@ -386,7 +386,7 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 2, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     if (card.category === "minion"){
-                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
+                        this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
                     } 
                     if (card.category === "weapon"){
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);

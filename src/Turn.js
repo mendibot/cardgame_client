@@ -70,7 +70,7 @@ export default class Turn{
         }
 
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
-        let phases =[/*reinicio*/preparePhase,movePhase, playEvent/* play_event, attack*/];
+        let phases =[/*reinicio*/preparePhase,movePhase, playEvent, attackPhase];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases);
@@ -112,8 +112,8 @@ export default class Turn{
                 console.log("move");
                 
                 done = this.phases[1].execute();
-               if(done){
-                 this.phase ++;
+                if(done){
+                    this.phase ++;
                 }
                 
                 break;
@@ -122,15 +122,18 @@ export default class Turn{
                console.log("play_event");
 
                done = this.phases[2].execute();
-               if(done){
-                this.phase ++;
-            }
+                if(done){
+                    this.phase ++;
+                }
                 break;
 
             case Phases.ATTACK:
+
                 console.log("attack");
-               // this.phases[phase].execute();
-               this.phase = -1;
+                done = this.phases[3].execute();
+                if(done){
+                    this.phase ++;
+                }
                 break;
 
             //case Phases.CHOOSE:

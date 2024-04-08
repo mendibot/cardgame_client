@@ -15,7 +15,6 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let event;
             let minionAttacker;
             let minionDefender;
-            let weaponToEquip;
             let tableMinionDeck = this.arrayDeck[3] ///es el 3????
             let eventPreparation = this.arrayDeck[0] //crealo???
             let weaponsInPreparation = [];
@@ -32,9 +31,8 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
     
                         minionAttacker = tableMinionDeck[currentTurn].giveSelectedMinion();
                         minionDefender = tableMinionDeck[currentTurn].giveSelectedMinion();
-                        weaponToEquip = eventPreparation[currentTurn].giveSelectedWeapon();
                         
-                        eventAttack = new EventAttack(name, minionAttacker, minionDefender, weaponToEqquip); //mejor desde factory esto
+                        eventAttack = new EventAttack(name, minionAttacker, minionDefender); //mejor desde factory esto
             
                             break;
 

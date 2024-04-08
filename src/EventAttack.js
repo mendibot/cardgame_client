@@ -1,5 +1,4 @@
-
-
+import Events from "./Events.js";
 export default class EventAttack extends Events
 {
     constructor(name, attackerMinion, defenderMinion) 
@@ -15,7 +14,7 @@ export default class EventAttack extends Events
 
         let D20 = Math.floor(Math.random() * 20) + 1;
         let damage;
-        switch(this.attackerMinion.weapon.type){
+        switch(this.attackerMinion.weapon){
             case undefined:
                 if (D20 <= 3){
                     damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense) / 2;
@@ -27,6 +26,8 @@ export default class EventAttack extends Events
                     damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense);
                 }
                 break;
+
+                
 
             case melee:
                 if (D20 <= 3){
@@ -98,7 +99,10 @@ export default class EventAttack extends Events
 
     execute()
     { 
-        let damage = damageCalculation();
+        let damage = this.damageCalculation();
+
+        
+        
         this.defenderMinion.hp -= damage;
     }
 
