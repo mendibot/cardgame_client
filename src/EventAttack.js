@@ -2,20 +2,105 @@
 
 export default class EventAttack extends Events
 {
-    constructor(name, myMinion, foeMinion, weaponSelected) 
+    constructor(name, attackerMinion, defenderMinion) 
     {
     super (name);
 
-    
-        this.myMinion = myMinion;
-        this.foeMinion = foeMinion;
-        this.weaponSelected = weaponSelected;
+        this.attackerMinion = attackerMinion;
+        this.defenderMinion = defenderMinion;
     }
 
+    damageCalculation() {
+        // Implementar cálculo de daño
+
+        let D20 = Math.floor(Math.random() * 20) + 1;
+        let damage;
+        switch(this.attackerMinion.weapon.type){
+            case undefined:
+                if (D20 <= 3){
+                    damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense) / 2;
+                }
+                else if (D20 >= 18){
+                    damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense) * 1.5;
+                }
+                else{
+                    damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense);
+                }
+                break;
+
+            case melee:
+                if (D20 <= 3){
+                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) / 2;
+                }
+                else if (D20 >= 18){
+                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) * 1.5;
+                }
+                else{
+                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense);
+                }
+                break;
+
+            case range:
+                if (D20 <= 3){
+                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) / 2;
+                }
+                else if (D20 >= 18){
+                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.urnForUse - this.defenderMinion.defense) * 1.5;
+                }
+                else{
+                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense);
+                }
+                break;
+        }
+        return damage;
+    }
+
+    attackerWeaponDurabilityReduction() {
+        // Implementar reducción de durabilidad de arma
+        let D20 = Math.floor(Math.random() * 20) + 1;
+        let durReduction;
+        let amounReduction;
+        switch(this.attackerMinion.weapon.amount){
+            case null:
+                if (D20 <= 3){
+                    durReduction = 2;
+                }
+                else if (D20 >= 18){
+                    durReduction = 0;
+                }
+                else{
+                    durReduction = 1;
+                }
+
+                return durReduction;
+
+            default:
+                if (D20 <= 3){
+                    amounReduction  = 2;
+                }
+                else if (D20 >= 18){
+                    durReduction = 0;
+                    let luck = Math.floor(Math.random() * 2) + 1;
+                    if (luck === 1){
+                        amounReduction  = 1;
+                    }
+                    else{
+                        amounReduction  = 0
+                    }
+                }
+                else{
+                    amounReduction  = 1;
+                }
+
+                return amounReduction;
+        }
+    }
 
     execute()
     { 
-        this.myMinion.attack = this.myMinion.atk + this.weaponSelected.atk ///cambia valor minion atk
-        this.foeMinion.life = this.foeMinion.life - (this.myMinion.atk + this.weaponSelected.atk);
+        let damage = damageCalculation();
+        this.defenderMinion.hp -= damage;
     }
+
+
 }

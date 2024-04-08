@@ -1,120 +1,56 @@
-import Minion from "./Minion.js";
 import Phase from "./Phase.js"
-class Attack extends Phase {
-    constructor(name, actionsAllowed, attackerMinion, defenderMinion) {
-        super(name, actionsAllowed);
-        this.attackerMinion = attackerMinion;
-        this.defenderMinion = defenderMinion;
+export default class Attack extends Phase {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions) {
+        super(name);
+
+        this.attackerGrid = attackerGrid;
+        this.defenderGrid = defenderGrid;
+        this.attackerMinions = attackerMinions;
+        this.defenderMinions = defenderMinions;
     }
 
+    execute() {      
+        console.log("asdasdasd");
+        if(this.attackerMinions.isAnyCardSelected() && this.defenderMinions.isAnyCardSelected()){
+          
+            if (this.grid.isAnyCellSelected()) {
+                let attackerMinion = this.attackerMinions.getCardSelected();
+                let defenderMinion = this.defenderMinions.getCardSelected();
+                let attackerCell = this.attackerGrid.getCellSelected();
+                let defenderCell = this.attackerGrid.getCellSelected();
+                if(this.isPosibleToAttack(attackerMinion, attackerCell)){
+                    console.log("Attacking");
+                    let factoryEvent = new EventFactory (arrayDecks);
+                    let eventAttack = factoryEvent.create("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???
+                    eventAttack.execute();
+                }
+            }
+        } 
+    }
 
-    execute()
-    {
-        update()
-        {
-            updateX;
-            updateCards();
-            //...............
-        
+    isPosibleToAttack(attackerMinion, cell){
 
-            if(tableMinionDeck[currentTurn].anyArrayMinionSelected() && tableMinionDeck[contrary].isAnyFoeSelected() && tableMinionDeck[currentTurn].isInRange())
-            {
-                
-                //eventAttack = new EventAttack(minionAttacker, minionDefender, weaponToEqquip)
-                
-                let factoryEvent = new EventFactory (arrayDecks);
-                let eventAttack = factoryEvent.create("attack", currentTurn); //"attack" lo utilizamos mediante constantes???
-                eventAttack.execute();
+        let distanceX = (card.xPos + card.xSize) - (cell.xPos + cell.xSize); 
+        let distanceY = (card.yPos + card.ySize) - (cell.yPos + cell.ySize); 
+
+        if (attackerMinion.weapon.type === null || attackerMinion.weapon.type === melee){
+
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 200 && distanceY > - 200 ){
+                console.log("posible");
+                return true;
             }
         }
-    }
-
-    damageCalculation() {
-        // Implementar cálculo de daño
-
-        let D20 = Math.floor(Math.random() * 20) + 1;
-        let damage;
-        switch(this.attackerMinion.weapon.type){
-            case undefined:
-                if (D20 <= 3){
-                    damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense) / 2;
-                }
-                else if (D20 >= 18){
-                    damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense) * 1.5;
-                }
-                else{
-                    damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense);
-                }
-                break;
-
-            case melee:
-                if (D20 <= 3){
-                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) / 2;
-                }
-                else if (D20 >= 18){
-                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) * 1.5;
-                }
-                else{
-                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense);
-                }
-                break;
-
-            case range:
-                if (D20 <= 3){
-                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense) / 2;
-                }
-                else if (D20 >= 18){
-                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.urnForUse - this.defenderMinion.defense) * 1.5;
-                }
-                else{
-                    damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * 1.1^this.attackerMinion.weapon.turnForUse - this.defenderMinion.defense);
-                }
-                break;
-
+        else if (attackerMinion.weapon.type === range){
+            if(distanceX < 200 && distanceX > - 200 && distanceY < 400 && distanceY > - 400 ){
+                console.log("posible");
+                return true;
+            }
         }
-        return damage;
-        
-
-    }
-
-    attackerWeaponDurabilityReduction() {
-        // Implementar reducción de durabilidad de arma
-        let D20 = Math.floor(Math.random() * 20) + 1;
-        let durReduction;
-        let amounReduction;
-        switch(this.attackerMinion.weapon.amount){
-            case null:
-                if (D20 <= 3){
-                    durReduction = 2;
-                }
-                else if (D20 >= 18){
-                    durReduction = 0;
-                }
-                else{
-                    durReduction = 1;
-                }
-
-                return durReduction;
-
-            default:
-                if (D20 <= 3){
-                    amounReduction  = 2;
-                }
-                else if (D20 >= 18){
-                    durReduction = 0;
-                    let luck = Math.floor(Math.random() * 2) + 1;
-                    if (luck === 1){
-                        amounReduction  = 1;
-                    }
-                    else{
-                        amounReduction  = 0
-                    }
-                }
-                else{
-                    amounReduction  = 1;
-                }
-
-                return amounReduction;
+        else{
+            console.log("distance x" + distanceX);
+            console.log("distance y" + distanceY);
+            console.log("not posible");
+            return false;
         }
     }
 }
