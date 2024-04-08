@@ -9,6 +9,7 @@ import { CardStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
+import Texts from "./Texts.js";
 
 
 
@@ -22,7 +23,8 @@ export default class Game {
         this.decksArray  = [];
         this.assets      = {};
         this.mouse       = {};
-        this.cardData        = cardData; //data
+        this.texts       = [];
+        this.cardData        = cardData; //data;
     
     }
 
@@ -72,6 +74,9 @@ export default class Game {
         this.asingCards();
         // console.log(this.currentTurn);
         // console.log(this.currentTurn.player);
+
+        let textos = new Texts();
+        this.texts = textos.texts;
        
     }
     updateGame(){
@@ -91,6 +96,9 @@ export default class Game {
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
+
+                this.texts = Texts.updateTexts(); ///modificando en cada fase con nuevos push y splice
+                console.log(this.texts);
 
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -146,6 +154,7 @@ export default class Game {
 
                 this.drawgrids()
                 this.RenderCardsGrid();
+                this.renderTextos();
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -155,7 +164,15 @@ export default class Game {
 
 
     }
-
+    renderTextos(){
+        console.log(this.texts);
+        for (let i = 0; i < this.texts.length; i++)
+        {
+            //this.context.font = '25px emulogic';
+            this.context.fillStyle = 'black';
+            this.context.fillText(this.texts[i].texto, this.texts[i].xPos, this.texts[i].yPos);
+        }
+    }
 
     drawgrids(){
         for(let i = 0;i < this.board.grids.length ;i++){

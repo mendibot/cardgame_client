@@ -1,4 +1,5 @@
-import Phase from "./Phase.js"
+import Phase from "./Phase.js";
+import Texts from "./Texts.js";
 import { CardStates, CellStates } from "./Constants.js";
 
 export default class PreparePhase extends Phase {
@@ -22,6 +23,10 @@ export default class PreparePhase extends Phase {
     execute() {
 
         
+        let mensajeTexto = Texts.createText(0); //utiliza constante
+
+        console.log(mensajeTexto);
+
 
         let selectedCard;
         let cell;
@@ -29,10 +34,17 @@ export default class PreparePhase extends Phase {
 
         //console.log(this.deckHands);
 
+        console.log(this.deckHands.isAnyCardSelected())
+
         if (this.deckHands.isAnyCardSelected())
         {
             selectedCard = this.deckHands.getCardSelected();
+            
+            
+            //mensajes.texts.splice()
         }
+
+        console.log(this.gridEvent.isAnyCellSelected());
 
         if (this.gridEvent.isAnyCellSelected())
         {
@@ -40,6 +52,7 @@ export default class PreparePhase extends Phase {
             //if (cell.id >= 48 && cell.id <=51)
             
 
+           // console.log(sele)
                     selectedCard.xPos = cell.xPos;
                     selectedCard.yPos = cell.yPos;
                     selectedCard.xSize = cell.xSize;
@@ -56,7 +69,8 @@ export default class PreparePhase extends Phase {
                         selectedCard.setDeck(selectedCard, this.preparationDeck);
                         
                     
-                    
+                    mensajeTexto.delete(mensajeTexto);
+                    console.log(mensajeTexto.parentTextArray);
 
 
                     return true;
