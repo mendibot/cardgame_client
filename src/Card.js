@@ -172,8 +172,12 @@ export default class Card{
 
     setDeck(card, newDeck)
     {
-    
-        this.parentDeck.deck.splice(card);
+        console.log("splice");
+
+        const index = this.parentDeck.deck.indexOf(card);
+        
+        this.parentDeck.deck.splice(index);
+        
         this.parentDeck = newDeck;
         this.parentDeck.deck.push(card);
         console.log("parentDeck changed");

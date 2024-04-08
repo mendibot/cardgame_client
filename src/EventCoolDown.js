@@ -1,3 +1,4 @@
+import { CardStates } from "./Constants";
 
 export default class EventCoolDown extends Events
 {
@@ -16,7 +17,7 @@ export default class EventCoolDown extends Events
         {
             if (this.weaponInPreparation[i].turnOfUse === 0)
             {
-                this.weaponInPreparation[i] = 0;
+                this.weaponInPreparation[i].state = CardStates.PREPARED;
             }
 
             else 

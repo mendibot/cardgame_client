@@ -1,6 +1,8 @@
 import PreparePhase from "./PreparePhase.js";
 import {Phases} from "./Constants.js";
 import Move from "./Move.js";
+import EventFactory from "./EventFactory.js";
+import PlayEvents from "./PlayEvents.js";
 
 
 export default class Turn{
@@ -55,9 +57,10 @@ export default class Turn{
         //let attack = Attack.create(tableMinionsDeck);
 
         console.log(this.boardMinionDeck[currentTurn].deck);
+        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn]);
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
-        let phases =[/*reinicio*/preparePhase,movePhase,/* play_event, attack*/];
+        let phases =[/*reinicio*/preparePhase,movePhase, playEvent/* play_event, attack*/];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases);
@@ -98,16 +101,20 @@ export default class Turn{
             case Phases.MOVE:
                 console.log("move");
                 
-                 done = this.phases[1].execute();
-                if(done){
-                    this.phase ++;
+                done = this.phases[1].execute();
+               if(done){
+                 this.phase ++;
                 }
                 
                 break;
 
             case Phases.PLAY_EVENT:
-               // this.phases[phase].execute();
-               this.phase ++
+               console.log("play_event");
+
+               done = this.phases[2].execute();
+               if(done){
+                this.phase ++;
+            }
                 break;
 
             case Phases.ATTACK:
@@ -151,5 +158,38 @@ export default class Turn{
         cardData.setPerpared() ///pasa cardState= PREPARED
     }
     */
+   preparationEvents()
+   {
+    let factory = new EventFactory(this.decksArray);
+
+    let coolDownEvent = factory.createEvent("coolDown", this.preparationDeck);
+
+    coolDownEvent.execute();
+
+   }
+
+    
+
+   preparationEvents()
+   {
+
+
+    for (let i = 0; i < decPreparedEvents.deck.length; ++i)
+    {
+        if ( deckPreparedEvents.deck[i].turnOfUse > 0)
+        {
+            let eventFactory = new eventFactory("cool down", deckPrepared)
+           eventCoolDown.execute(deckPrepareEvents.deck[i]);
+        }
+
+        else {
+            decPreparedEvents.deck[i].state = CardState.PREPARED;
+        }
+    }
+
+}
+       
+
+
     
 }

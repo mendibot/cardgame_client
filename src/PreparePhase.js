@@ -25,6 +25,7 @@ export default class PreparePhase extends Phase {
 
         let selectedCard;
         let cell;
+        
 
         console.log(this.deckHands);
 
@@ -51,10 +52,16 @@ export default class PreparePhase extends Phase {
                     //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
                     //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
                     
-                    selectedCard.setDeck(selectedCard, this.preparationDeck);
+                    
+                        selectedCard.setDeck(selectedCard, this.preparationDeck);
+                        
+                    
+                    
 
 
                     return true;
+
+                    
 
 
         }

@@ -34,7 +34,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         minionDefender = tableMinionDeck[currentTurn].giveSelectedMinion();
                         weaponToEquip = eventPreparation[currentTurn].giveSelectedWeapon();
                         
-                        eventAttack = new EventAttack(minionAttacker, minionDefender, weaponToEqquip); //mejor desde factory esto
+                        eventAttack = new EventAttack(name, minionAttacker, minionDefender, weaponToEqquip); //mejor desde factory esto
             
                             break;
 
@@ -44,11 +44,11 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         {
                             if (eventPreparation[i].category === weapon)
                             {
-                                weaponsInPreparation.push(eventPreparation[i])
+                                weaponsInPreparation.push(eventPreparation[i]);
                             }
                         }
 
-                        eventCoolDown = new eventCoolDown(weaponsInPreparation); //en vez de new haz desde factory
+                        eventCoolDown = new eventCoolDown(name, weaponsInPreparation); //en vez de new haz desde factory
 
                         //haz un for del eventPreparation deck y coge todos los que son weapon y bajale un turno de uso (los que se pueda eeee if 0 already then no)  
                             
