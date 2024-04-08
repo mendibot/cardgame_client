@@ -14,19 +14,14 @@ export default class Attack extends Phase {
     execute() {      
   
         if(this.attackerMinions.isAnyCardSelected() && this.defenderMinions.isAnyCardSelected()){
-            console.log("a");
             let attackerMinion = this.attackerMinions.getCardSelected();
             let defenderMinion = this.defenderMinions.getCardSelected();
             // let attackerCell = this.attackerGrid.getCellSelected();
             // let defenderCell = this.attackerGrid.getCellSelected();
-            // if(this.isPosibleToAttack(attackerMinion, defenderMinion)){
+            if(this.isPosibleToAttack(attackerMinion, defenderMinion)){
                 console.log("Attacking");
                 // let factoryEvent = new EventFactory (arrayDecks);
-                let eventAttack = new EventAttack("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???
-
-                console.log(this.defenderMinions.deck.length);
-
-                
+                let eventAttack = new EventAttack("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???               
 
                 eventAttack.execute();
 
@@ -39,34 +34,34 @@ export default class Attack extends Phase {
 
                 return true;
                 
-            // }
+             }
         }
         return false;
     }
 
     isPosibleToAttack(attackerMinion, defenderMinion){
 
-        let distanceX = (attackerMinion.xPos + attackerMinion.xSize); 
-        let distanceY = (attackerMinion.yPos + attackerMinion.ySize); 
+        let distanceX = (attackerMinion.xPos + attackerMinion.xSize) - (defenderMinion.xPos + defenderMinion.xSize); 
+        let distanceY = (attackerMinion.yPos + attackerMinion.ySize) - (defenderMinion.yPos + defenderMinion.ySize); 
 
 
         if (attackerMinion.weapon === undefined){
 
-            if(distanceX < 100 && distanceX > - 100 && distanceY < 200 && distanceY > - 200 ){
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
                 console.log("posible");
                 return true;
             }
         }
 
-        else if (attackerMinion.weapon.type === melee){
-            if(distanceX < 100 && distanceX > - 100 && distanceY < 200 && distanceY > - 200 ){
+        else if (attackerMinion.weapon.type === "melee"){
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
                 console.log("posible");
                 return true;
             }
         }
 
-        else if (attackerMinion.weapon.type === range){
-            if(distanceX < 200 && distanceX > - 200 && distanceY < 400 && distanceY > - 400 ){
+        else if (attackerMinion.weapon.type === "range"){
+            if(distanceX < 200 && distanceX > - 200 && distanceY < 500 && distanceY > - 500 ){
                 console.log("posible");
                 return true;
             }
