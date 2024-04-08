@@ -64,6 +64,7 @@ export default class Turn{
 
         console.log(this.boardMinionDeck[currentTurn].deck);
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.startMinionsDeck[currentTurn], this.playingGrid[currentTurn]);
+        
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
         let attackPhase;
 

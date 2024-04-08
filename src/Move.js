@@ -19,18 +19,18 @@ export default class Move extends Phase {
 
         let card;
       
-        console.log(this.boardMinionDeck);
+       // console.log(this.boardMinionDeck);
         if(this.startMinionDeck.isAnyCardSelected() || this.boardMinionDeck.isAnyCardSelected()){
-            //console.log("Select cell");
+            console.log("Select cell");
 
             //console.log(this.boardGrid.isAnyCellSelected());
             //console.log(this.grid.isAnyCardSelected());
            
             if (this.boardGrid.isAnyCellSelected()) {
                 card = this.startMinionDeck.getCardSelected(); 
-                
+                console.log(card);
                 if(card === undefined){
-
+                    console.log("baordminiondeck");
                     card = this.boardMinionDeck.getCardSelected();
                 }
                 let cell = this.boardGrid.getCellSelected();
@@ -42,14 +42,16 @@ export default class Move extends Phase {
                     card.xSize = cell.xSize;
                     card.ySize = cell.ySize;
 
-                    card.state = CardStates.NOT_SELECTED;
+                   // card.state = CardStates.NOT_SELECTED;
 
 
                    
 
-                    this.boardMinionDeck.deck.push(card);
-                    this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
-                   // console.log(this.boardMinionDeck);
+                //     this.boardMinionDeck.deck.push(card);
+                //     this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
+                //    console.log(card);
+                //     const index = this.startMinionDeck.deck.indexOf(card);
+                //     this.startMinionDeck.deck.splice(index,1);
                     
                    return true;
                 }
