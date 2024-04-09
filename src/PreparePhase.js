@@ -50,11 +50,11 @@ export default class PreparePhase extends Phase {
                     //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
                     console.log(this.preparationDeck);
                         //selectedCard.setParentDeck(this.preparationDeck);
-                        this.setParentDeck(selectedCard, this.preparationDeck[0]);
+                        this.setParentDeck(selectedCard, this.preparationDeck);
                         //console.log(selectedCard.parentDeck);
                         
                     
-                        this.preparationDeck[0].deck.push(selectedCard);
+                        this.preparationDeck.deck.push(selectedCard);
                         console.log(this.preparationDeck);
                         let index = this.deckHands.deck.indexOf(selectedCard);
                         this.deckHands.deck.splice(index,1);
