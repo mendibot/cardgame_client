@@ -16,9 +16,15 @@ export default class PlayEvents extends Phase {
             let selectedCard;
             let preparedCard;
 
-            this.preparationDeck.deck[0].state = CardStates.SELECTED;
+            if (!this.preparationDeck.deck.length <= 0)
+            {
+                this.preparationDeck.deck[0].state = CardStates.SELECTED;
 
-           // console.log(this.preparationDeck.isAnyCardSelected());
+                // console.log(this.preparationDeck.isAnyCardSelected());
+
+            }
+
+           
 
 
     
