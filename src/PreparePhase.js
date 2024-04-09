@@ -27,7 +27,7 @@ export default class PreparePhase extends Phase {
         let cell;
         
 
-        //console.log(this.deckHands);
+        console.log("prepare");
 
         if (this.deckHands.isAnyCardSelected())
         {
@@ -44,20 +44,25 @@ export default class PreparePhase extends Phase {
                     selectedCard.yPos = cell.yPos;
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
-
-                    selectedCard.state = CardStates.PREPARED;
-                    cell.state = CellStates.OCCUPIED;
-
+                    console.log("no hay nada");
                     //this.deckPrepareEvent.push(selectedCard);
                     //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
                     //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
-                    
-                    
-                        selectedCard.setDeck(selectedCard, this.preparationDeck);
+                    console.log(this.preparationDeck);
+                        //selectedCard.setParentDeck(this.preparationDeck);
+                        this.setParentDeck(selectedCard, this.preparationDeck[0]);
+                        //console.log(selectedCard.parentDeck);
                         
                     
-                    
-
+                        this.preparationDeck[0].deck.push(selectedCard);
+                        console.log(this.preparationDeck);
+                        let index = this.deckHands.deck.indexOf(selectedCard);
+                        this.deckHands.deck.splice(index,1);
+                       
+                        // index = this.preparationDeck[0].deck.indexOf(selectedCard)
+                        
+                        // this.preparationDeck[1].deck.splice(index,1);
+                        console.log(this.preparationDeck);
 
                     return true;
 
@@ -73,6 +78,7 @@ export default class PreparePhase extends Phase {
     }
 
 }
+
 
 
         //if (deckHands.isAnyCardSelected())

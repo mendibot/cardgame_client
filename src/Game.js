@@ -97,7 +97,7 @@ export default class Game {
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
-
+                //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
             case State.LOADING_MENU:

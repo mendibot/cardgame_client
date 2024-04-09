@@ -52,6 +52,7 @@ export default class Move extends Phase {
                 //    console.log(card);
                 //     const index = this.startMinionDeck.deck.indexOf(card);
                 //     this.startMinionDeck.deck.splice(index,1);
+                this.setParentDeck(card,this.boardMinionDeck);
                     
                    return true;
                 }

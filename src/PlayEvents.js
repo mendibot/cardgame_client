@@ -18,7 +18,7 @@ export default class PlayEvents extends Phase {
 
             if (!this.preparationDeck.deck.length <= 0)
             {
-                this.preparationDeck.deck[0].state = CardStates.SELECTED;
+                //this.preparationDeck.deck[0].state = CardStates.SELECTED;
 
                 // console.log(this.preparationDeck.isAnyCardSelected());
 
@@ -30,7 +30,7 @@ export default class PlayEvents extends Phase {
     
             if (this.preparationDeck.isAnyCardSelected())
             {
-                //console.log("is selected");
+                console.log("is selected");
                 selectedCard = this.preparationDeck.getCardSelected();
     
                 if (selectedCard.state === CardStates.SELECTED)
@@ -62,7 +62,7 @@ export default class PlayEvents extends Phase {
                         this.preparationDeck.deck.splice(index,1);
 
                         //console.log(card);
-    
+                        console.log(card);
     
                         return true;
     
