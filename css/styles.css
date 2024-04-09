@@ -27,6 +27,16 @@ html,body{
     overflow: hidden;
     background-image: url("../img/background.jpg");
 }
+.singup{
+    background: #eceeee;
+    border: 1px solid #42464b;
+    border-radius: 6px;
+    height: 297px;
+    margin: 200px auto 0;
+    width: 298px;
+    display: none;
+  }
+
 
 html { height: 100% }
 ::-moz-selection { background: #fe57a1; color: #fff; text-shadow: none; }
@@ -40,7 +50,7 @@ body { background-image: radial-gradient( cover, rgba(92,100,111,1) 0%,rgba(31,3
   margin: 200px auto 0;
   width: 298px;
 }
-.login h1 {
+.login h1,.singup h1 {
   background-image: linear-gradient(top, #f1f3f3, #d4dae0);
   border-bottom: 1px solid #a6abaf;
   border-radius: 6px 6px 0 0;

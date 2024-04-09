@@ -67,6 +67,21 @@ function btn(){
         const canvasDiv = document.getElementById("gameScreen");
         const btnDiv = document.getElementById("btn");
         const toggleButton = document.getElementById("toggleButton");
+        
+
+        document.getElementById("noAccountLink").addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent the default behavior of the link
+    
+            document.querySelector(".login").style.display = "none"; // Hide login div
+            document.querySelector(".singup").style.display = "block"; // Show signup div
+        });
+    
+        document.getElementById("haveAccountLink").addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent the default behavior of the link
+    
+            document.querySelector(".singup").style.display = "none"; // Hide signup div
+            document.querySelector(".login").style.display = "block"; // Show login div
+        });
 
         // Agregar evento de clic al botón
         toggleButton.addEventListener("click", function() {
