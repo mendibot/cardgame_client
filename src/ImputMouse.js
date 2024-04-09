@@ -124,30 +124,25 @@ export default class ImputMouse {
 
     collisionButton(button){
        
-
-                    if(button.xPos <= this.x && button.xPos + button.xSize > this.x && button.yPos <= this.y && button.yPos + button.ySize >  this.y ){
-                        button.isCollidingWithMouse = true;
-                        
-                        
-                        if(this.leftButtomPressed === false && this.previusleftButtomPressed){
-                            
-                            button.isPressed = true;
-                            
-                        }
-                        else{
-                            button.isPressed = false;
-                        }
+        for (let i = 0; i < button.length; i++) {
+            if(button[i].xPos <= this.x && button[i].xPos + button[i].xSize > this.x && button[i].yPos <= this.y && button[i].yPos + button[i].ySize >  this.y ){
+                button[i].isCollidingWithMouse = true;
+                
+                
+                if(this.leftButtomPressed === false && this.previusleftButtomPressed){
                     
-                        }
-                        else{
-                            button.isCollidingWithMouse = false;
-                           
-                            
-                        }
-             
-    
-               
+                    button[i].isPressed = true;
+                    
+                }
+                else{
+                    button[i].isPressed = false;
+                }
             }
+            else{
+                button[i].isCollidingWithMouse = false;  
+            } 
+        }          
+    }
             
     
 
