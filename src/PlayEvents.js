@@ -38,10 +38,10 @@ export default class PlayEvents extends Phase {
                     preparedCard = selectedCard;
                 }
             }
-    
+            console.log(this.boardDeck);
             if (this.boardDeck.isAnyCardSelected())
             {
-                //console.log("lo coge");
+                console.log();
                 //console.log(this.boardDeck.getCardSelected());
                 let card = this.boardDeck.getCardSelected();
                 //if (cell.id >= 48 && cell.id <=51)

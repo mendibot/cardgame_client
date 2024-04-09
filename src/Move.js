@@ -46,13 +46,15 @@ export default class Move extends Phase {
 
 
                    
+                    if(card.parentDeck === this.startMinionDeck){
+                        this.boardMinionDeck.deck.push(card);
+                        this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
+                       //console.log(card);
+                        const index = this.startMinionDeck.deck.indexOf(card);
+                        this.startMinionDeck.deck.splice(index,1);
+                        this.setParentDeck(card,this.boardMinionDeck);
+                    }
 
-                //     this.boardMinionDeck.deck.push(card);
-                //     this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
-                //    console.log(card);
-                //     const index = this.startMinionDeck.deck.indexOf(card);
-                //     this.startMinionDeck.deck.splice(index,1);
-                this.setParentDeck(card,this.boardMinionDeck);
                     
                    return true;
                 }
