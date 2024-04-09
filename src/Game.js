@@ -152,7 +152,8 @@ export default class Game {
 
                 this.drawgrids()
                 this.RenderCardsGrid();
-                this.renderSkipButton()
+                this.renderSkipButton();
+                this.renderDamageNumber();
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -162,6 +163,17 @@ export default class Game {
 
 
     }
+
+    renderDamageNumber(){
+
+        this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected();
+        console.log(this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected());
+    
+        // damage = this.currentTurn;
+
+        // this.context.fillText(damage, card.xPos, card.yPos);
+    }
+
 
 
     drawgrids(){
