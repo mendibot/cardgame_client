@@ -63,7 +63,7 @@ export default class Turn{
         //let play_event = PlayEvents.create();
         //let attack = Attack.create(tableMinionsDeck);
 
-        console.log(this.boardMinionDeck[currentTurn].deck);
+        //console.log(this.boardMinionDeck[currentTurn].deck);
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.startMinionsDeck[currentTurn], this.playingGrid[currentTurn]);
         
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
@@ -170,10 +170,12 @@ export default class Turn{
         if(this.skipButton.isPressed){
             this.phase++;
             this.resetCards();
-            if(this.phase === 4){
-                this.finished = true;
-                this.phase = 0;
-            }
+            
+        }
+
+        if(this.phase === 4){
+            this.finished = true;
+            this.phase = 0;
         }
 
     }
