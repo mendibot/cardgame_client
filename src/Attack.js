@@ -61,7 +61,7 @@ export default class Attack extends Phase {
         }
 
         else if (attackerMinion.weapon.type === "range"){
-            if(distanceX < 200 && distanceX > - 200 && distanceY < 500 && distanceY > - 500 ){
+            if(distanceX < 300 && distanceX > - 300 && distanceY < 500 && distanceY > - 500 ){
                 console.log("posible");
                 return true;
             }

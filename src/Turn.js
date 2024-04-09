@@ -145,12 +145,12 @@ export default class Turn{
                 if(done){
                     this.phase = -1;
 
-                    if (this.currentTurn === 1){
-                        this.currentTurn = 0;
-                    }
-                    else{
-                        this.currentTurn = 1;
-                    }
+                    // if (this.currentTurn === 1){
+                    //     this.currentTurn = 0;
+                    // }
+                    // else{
+                    //     this.currentTurn = 1;
+                    // }
                     
                 }
                 break;
