@@ -73,7 +73,7 @@ export default class Turn{
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.startMinionsDeck[currentTurn], this.startMinionsDeck[0])
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1])
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.startMinionsDeck[currentTurn], this.startMinionsDeck[1])
         }
 
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
@@ -143,15 +143,7 @@ export default class Turn{
                 console.log("attack");
                 done = this.phases[3].execute();
                 if(done){
-                    this.phase = -1;
-
-                    if (this.currentTurn === 1){
-                        this.currentTurn = 0;
-                    }
-                    else{
-                        this.currentTurn = 1;
-                    }
-                    
+                    this.phase ++;
                 }
                 break;
 
