@@ -169,7 +169,15 @@ export default class Game {
 
     renderDamageNumber(){
 
-        card = this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected();
+        let card;
+
+        if (this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected() === undefined){
+            card = undefined;
+        }
+        else{
+            card = this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected()
+        }
+
 
         console.log(card)
     
