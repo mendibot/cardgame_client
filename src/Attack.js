@@ -9,6 +9,8 @@ export default class Attack extends Phase {
         this.defenderGrid = defenderGrid;
         this.attackerMinions = attackerMinions;
         this.defenderMinions = defenderMinions;
+
+        this.damageDealed;
     }
 
     execute() {      
@@ -23,7 +25,9 @@ export default class Attack extends Phase {
                 // let factoryEvent = new EventFactory (arrayDecks);
                 let eventAttack = new EventAttack("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???               
 
-                eventAttack.execute();
+                this.damageDealed = eventAttack.execute();
+
+                defenderMinion.hp -= this.damageDealed;
 
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
@@ -37,6 +41,10 @@ export default class Attack extends Phase {
              }
         }
         return false;
+    }
+
+    returnDamageDealed(){
+        return this.damageDealed;
     }
 
     isPosibleToAttack(attackerMinion, defenderMinion){

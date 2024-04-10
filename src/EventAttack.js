@@ -112,9 +112,7 @@ export default class EventAttack extends Events
     { 
         let damage = this.damageCalculation();
 
-        
-        
-        this.defenderMinion.hp -= damage;
+        return damage;
     }
 
 

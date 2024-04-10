@@ -180,11 +180,11 @@ export default class Game {
 
         let card;
 
-        if (this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected() === undefined){
+        if (this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected() === undefined){
             card = undefined;
         }
         else{
-            card = this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected()
+            card = this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected()
         }
 
 
@@ -192,7 +192,7 @@ export default class Game {
     
         // damage = this.currentTurn.phases[3].getDamageDealed();
 
-        // this.context.fillText(damage, card.xPos, card.yPos);
+        // this.context.fillText("waza", card.xPos, card.yPos);
     }
 
 
