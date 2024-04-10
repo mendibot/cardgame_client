@@ -89,15 +89,18 @@ export default class Game {
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
-                this.mouse.collisionButton(this.currentTurn.skipButton);
-                this.currentTurn.skipButton.update();
+                this.mouse.collisionButton(this.currentTurn.buttons);
+                for (let index = 0; index < this.currentTurn.buttons.length; index++) {
+                    this.currentTurn.buttons[index].update();
+                }
+                
                
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
-
+                //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
             case State.LOADING_MENU:
@@ -483,34 +486,35 @@ export default class Game {
     }
     renderSkipButton(){
 
-      
-        const x1 = this.currentTurn.skipButton.xPos
-        const y1 = this.currentTurn.skipButton.yPos
-        const w1 = this.currentTurn.skipButton.xSize
-        const h1 = this.currentTurn.skipButton.ySize
-        const text = this.currentTurn.skipButton.text
+        for (let i = 0; i < this.currentTurn.buttons.length; i++){
 
-        
-        
+            const x1 = this.currentTurn.buttons[i].xPos
+            const y1 = this.currentTurn.buttons[i].yPos
+            const w1 = this.currentTurn.buttons[i].xSize
+            const h1 = this.currentTurn.buttons[i].ySize
+            const text = this.currentTurn.buttons[i].text
+
+            
+            
 
 
-        switch (this.currentTurn.skipButton.state) {
-            case ButtonStates.HOVER:
-                this.context.fillStyle = "orange"
-                break;
-             case ButtonStates.SELECTED:
-                this.context.fillStyle = "green"
-                break;
-        
-            default:
-                this.context.fillStyle = "yellow"
-                break;
+            switch (this.currentTurn.buttons[i].state) {
+                case ButtonStates.HOVER:
+                    this.context.fillStyle = "orange"
+                    break;
+                case ButtonStates.SELECTED:
+                    this.context.fillStyle = "green"
+                    break;
+            
+                default:
+                    this.context.fillStyle = "yellow"
+                    break;
+            }
+            this.context.fillRect(x1,y1,w1,h1);
+
+            this.context.fillStyle = "black"
+            this.context.fillText(text,x1 + 10,y1 + h1 / 2)
         }
-        this.context.fillRect(x1,y1,w1,h1);
-
-        this.context.fillStyle = "black"
-        this.context.fillText(text,x1 + 80,y1 +50)
-        
 
     }
     printText(card){

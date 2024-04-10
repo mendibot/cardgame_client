@@ -4,20 +4,20 @@ import { ButtonStates } from "./Constants.js";
 ButtonStates
 
 export default class Button{
-    constructor(xPos,yPos,xSize,ySize){
+    constructor(xPos,yPos,xSize,ySize,text){
         this.xPos                 = xPos;
         this.yPos                 = yPos;
         this.xSize                = xSize;
         this.ySize                = ySize;
-        this.text                 = "SKIP"
+        this.text                 = text;
         this.isCollidingWithMouse = false;
         this.isPressed            = false;
         this.state                = ButtonStates.NOT_SELECTED;
     }
 
-    static create(xPos,yPos,xSize,ySize){
+    static create(xPos,yPos,xSize,ySize, text){
         console.log("button created");
-        return new Button(xPos,yPos,xSize,ySize);
+        return new Button(xPos,yPos,xSize,ySize,text);
     }
 
 
@@ -48,9 +48,10 @@ export default class Button{
             case ButtonStates.SELECTED:
 
 
-                    if(!this.isCollidingWithMouse){
+                    if(this.isPressed){
                                 
                         this.state = ButtonStates.NOT_SELECTED;
+
                     }
 
 
