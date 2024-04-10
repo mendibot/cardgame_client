@@ -73,24 +73,38 @@ function btn(){
         const botonSingin = document.getElementById("loginButton");
         botonSingin.addEventListener("click", function(event){
             event.preventDefault();
+ 
 
-            axios.get('http://localhost:3000/users')
-        .then(function (response) {
-            // handle success
-            console.log(response);
-            console.log(response.data);
-            users = response.data;
-        })
-        .catch(function (error) {
-            // handle error
+           // Realizar solicitud GET para obtener los usuarios del servidor
+            axios.get('http://localhost:3000/getusers')
+            .then(function (response) {
+            // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
+            const formusername = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            console.log("user: "+ formusername);
+            console.log("PSWD: " + password);
+            const userData = {
+                username: formusername,
+                password: password
+            };
+            console.log(userData);
+            
+            // Realizar solicitud POST con los datos del usuario
+            axios.post('http://localhost:3000/user', userData, {
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(function (response) {
+                console.log(response);
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
+            })
+            .catch(function (error) {
             console.log(error);
-        })
-        .finally(function () {
-           let DBusers = createUsers(users);
-            verifyifexist(DBusers);
-        
-        
-    }); //axxios DESCOMENTA
+            });
 
         });
 
@@ -169,37 +183,4 @@ function gameLoop(){
 
 
 }
-function createUsers(users){
-    const createdUsers = []; // Array para almacenar los objetos User creados
-    
-    for (let i = 0; i < users.length; i++) {
-        const { id, username, email, password } = users[i]; // Desestructurar el objeto user
-        
-        // Crear un nuevo objeto User y agregarlo al array createdUsers
-        const newUser = new User(id, username, email, password);
-        createdUsers.push(newUser);
-    }
-    console.log(createdUsers);
-    return createdUsers; // Devolver el array de objetos User creados
-}
-function verifyifexist(DBusers) {
-    const username = document.getElementById('loginUsername').value;
-    const password = document.getElementById('loginPassword').value;
-
-    // Itera sobre todos los usuarios de la base de datos
-    for (let i = 0; i < DBusers.length; i++) {
-        const user = DBusers[i];
-
-        // Compara el nombre de usuario y la contraseña
-        if (user.username === username && user.password === password) {
-            // Si se encuentra una coincidencia, devuelve verdadero
-            console.log("existe");
-            return true;
-        }
-
-    }
-
-    // Si no se encuentra ninguna coincidencia, devuelve falso
-    console.log("No existe");
-    return false;
-}
+   
