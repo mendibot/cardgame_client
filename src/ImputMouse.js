@@ -122,6 +122,29 @@ export default class ImputMouse {
             }
     }
 
+    collisionButton(button){
+       
+        for (let i = 0; i < button.length; i++) {
+            if(button[i].xPos <= this.x && button[i].xPos + button[i].xSize > this.x && button[i].yPos <= this.y && button[i].yPos + button[i].ySize >  this.y ){
+                button[i].isCollidingWithMouse = true;
+                
+                
+                if(this.leftButtomPressed === false && this.previusleftButtomPressed){
+                    
+                    button[i].isPressed = true;
+                    
+                }
+                else{
+                    button[i].isPressed = false;
+                }
+            }
+            else{
+                button[i].isCollidingWithMouse = false;  
+            } 
+        }          
+    }
+            
+    
 
     getMousePositionOnCard(decks){
         

@@ -19,4 +19,9 @@ export default class Phase{
     init(){
 
     }
+    setParentDeck(card,objectDeck)
+    {
+        card.parentDeck = objectDeck; 
+                                                   
+    }
 }

@@ -28,12 +28,13 @@ export default class Cell{
                 
                     if (this.isCollidingWithMouse) {
                         this.state = CellStates.HOVER
+                        console.log("hover");
     
                     }
                 
                 break;
             case CellStates.HOVER:
-
+                    
                     if(this.isPressedLeft){
                         this.state = CellStates.SELECTED;
                     }
@@ -62,6 +63,34 @@ export default class Cell{
             default:
                 break;
         } 
+    }
+    isOccupied(decksArray){
+        for(let j = 0;j < decksArray.length ;j++){
+
+              
+            for(let u = 0;u < decksArray[j].length;u++){
+
+               
+                for (let index = 0; index <decksArray[j][u].deck.length; index++) {
+                    
+                    if( decksArray[j][u].deck[index].xPos === this.xPos && decksArray[j][u].deck[index].yPos === this.yPos){
+                        
+                        this.state = CellStates.OCCUPIED;
+                        //console.log("ocupada");
+                       return;
+                       }
+                       else if (this.state != CellStates.HOVER && this.state != CellStates.SELECTED){
+                        this.state = CellStates.NOT_SELECTED;
+                       }
+  
+
+
+                }
+            }         //console.log( this.decksArray[j][u]);
+           
+    }
+
+
     }
 
     setParentGrid(objectGrid)

@@ -43,8 +43,10 @@ export default class DeckContainer
         const playableCharactersDeck = [];
 
         const prepDeck = [];
+        const prepDeck2 = [];
 
         const boardDeck = [];
+        const boardDeck2 = [];
 
     
         //const deckCommon = []
@@ -308,7 +310,7 @@ export default class DeckContainer
         ///////prepareDeck2
 
 
-        this.prepareEventDeck2 = new Deck (prepDeck); //prepDeck2???
+        this.prepareEventDeck2 = new Deck (prepDeck2); 
 
 
         /////////assign parentDeck////////////////////////////////
@@ -348,7 +350,7 @@ export default class DeckContainer
         ///////boardMinion2
 
 
-        this.boardMinionDeck2 = new Deck (boardDeck); //prepDeck2???
+        this.boardMinionDeck2 = new Deck (boardDeck2); 
 
 
         /////////assign parentDeck////////////////////////////////

@@ -19,15 +19,20 @@ export default class Move extends Phase {
 
         let card;
       
-        //console.log("Select card");
-        if(this.startMinionDeck.isAnyCardSelected()){
-            //console.log("Select cell");
+       // console.log(this.boardMinionDeck);
+        if(this.startMinionDeck.isAnyCardSelected() || this.boardMinionDeck.isAnyCardSelected()){
+            console.log("Select cell");
 
             //console.log(this.boardGrid.isAnyCellSelected());
             //console.log(this.grid.isAnyCardSelected());
            
             if (this.boardGrid.isAnyCellSelected()) {
                 card = this.startMinionDeck.getCardSelected(); 
+                console.log(card);
+                if(card === undefined){
+                    console.log("baordminiondeck");
+                    card = this.boardMinionDeck.getCardSelected();
+                }
                 let cell = this.boardGrid.getCellSelected();
 
                 if(this.isPosibleToMove(card,cell)){
@@ -37,14 +42,19 @@ export default class Move extends Phase {
                     card.xSize = cell.xSize;
                     card.ySize = cell.ySize;
 
-                    card.state = CardStates.NOT_SELECTED;
+                   // card.state = CardStates.NOT_SELECTED;
 
 
                    
+                    if(card.parentDeck === this.startMinionDeck){
+                        this.boardMinionDeck.deck.push(card);
+                        this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
+                       //console.log(card);
+                        const index = this.startMinionDeck.deck.indexOf(card);
+                        this.startMinionDeck.deck.splice(index,1);
+                        this.setParentDeck(card,this.boardMinionDeck);
+                    }
 
-                    this.boardMinionDeck.deck.push(card);
-                    this.boardMinionDeck.setDeck(card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
-                   // console.log(this.boardMinionDeck);
                     
                    return true;
                 }

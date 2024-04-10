@@ -121,6 +121,7 @@ export default class Card{
                 //console.log(this.parentDeck.isAnyCardSelected());
                     if(this.isPressedLeft  && !this.parentDeck.isAnyCardSelected()){
                         this.zoomState = CardStates.SELECTED;
+                        
                     }
                     else if(this.isPressedRight && !this.parentDeck.isAnyCardZoom()){
                         this.zoomState = CardStates.ZOOM;
@@ -170,19 +171,7 @@ export default class Card{
         this.parentDeck = objectDeck;                                            
     }
 
-    setDeck(card, newDeck)
-    {
-        //console.log("splice");
 
-        const index = this.parentDeck.deck.indexOf(card);
-        
-        this.parentDeck.deck.splice(index,1);
-        
-        this.parentDeck = newDeck;
-        this.parentDeck.deck.push(card);
-        console.log("parentDeck changed");
-        console.log(this.parentDeck);
-    }
 
    
 }

@@ -76,5 +76,16 @@ export default class Board{
         return arrayObjetGrids;
     }
 
+    isAnyCellOcupated(decks){
+        for (let index = 0; index < this.grids.length; index++) {
+           for (let i = 0; i < this.grids[index].length; i++) {
+           
+            this.grids[index][i].isAnyCellocupated(decks);
+           } 
+            
+            
+        }
+    }
+
 
 }

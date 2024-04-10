@@ -1,4 +1,4 @@
-import { CellStates, State } from "./Constants.js";
+import { ButtonStates, CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
@@ -24,7 +24,8 @@ export default class Game {
         this.assets      = {};
         this.mouse       = {};
         this.texts       = [];
-        this.cardData        = cardData; //data;
+        this.cardData        = cardData; //data
+        this.turnCounter = 0;
     
     }
 
@@ -68,6 +69,7 @@ export default class Game {
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
         this.currentTurn = this.turns[0];
+        
 
         
         //console.log("deck:" + this.decksArray[0][0].nameEu);
@@ -92,6 +94,11 @@ export default class Game {
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
+                this.mouse.collisionButton(this.currentTurn.buttons);
+                for (let index = 0; index < this.currentTurn.buttons.length; index++) {
+                    this.currentTurn.buttons[index].update();
+                }
+                
                
                 this.updateCards();
                 this.updateCells();
@@ -100,6 +107,9 @@ export default class Game {
                 this.texts = Texts.updateTexts(); ///modificando en cada fase con nuevos push y splice
                 console.log(this.texts);
 
+                this.board.isAnyCellOcupated(this.decksArray);
+                this.updateTurn();
+                //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
             case State.LOADING_MENU:
@@ -155,6 +165,7 @@ export default class Game {
                 this.drawgrids()
                 this.RenderCardsGrid();
                 this.renderTextos();
+                this.renderSkipButton()
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -200,9 +211,18 @@ export default class Game {
 
                 if(grid[j][u].state === CellStates.HOVER){
                     this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                   
+                  
                 }
+
                 if(grid[j][u].state === CellStates.SELECTED){
                     this.context.drawImage(this.assets.cellsSelectedImg, x1, y1, w1, h1);
+                }
+                if(grid[j][u].state === CellStates.NOT_SELECTED){
+                    
+                }
+                if(grid[j][u].state === CellStates.OCCUPIED){
+  
                 }
             }
 
@@ -275,6 +295,16 @@ export default class Game {
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
+
+                    if (card.weapon != undefined){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
+                        if (card.weapon.type === "melee"){
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize, card.yPos + card.ySize - 65, 20, 20);
+                        }
+                        else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize, card.yPos + card.ySize - 65, 20, 20);
+                        }
+                    }
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
 
@@ -292,7 +322,7 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 1, card.yPos + card.ySize - 3, 15, 15);
                     if (card.category === "minion"){
-                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
+                        this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
                     }
                     if (card.category === "weapon"){
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
@@ -327,6 +357,16 @@ export default class Game {
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
+
+                    if (card.weapon != undefined){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
+                        if (card.weapon.type === "melee"){
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 3, card.yPos + card.ySize - 62, 20 * 1.3, 20 * 1.3);
+                        }
+                        else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 3, card.yPos + card.ySize - 62, 20 * 1.3, 20 * 1.3);
+                        }
+                    }
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
 
@@ -344,7 +384,7 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 7, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     if (card.category === "minion"){
-                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
+                        this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
                     } 
                     if (card.category === "weapon"){
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
@@ -386,6 +426,16 @@ export default class Game {
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
+
+                    if (card.weapon != undefined){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
+                        if (card.weapon.type === "melee"){
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 8, card.yPos + card.ySize - 62, 20 * 1.4, 20 * 1.4);
+                        }
+                        else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 8, card.yPos + card.ySize - 62, 20 * 1.4, 20 * 1.4);
+                        }
+                    }
                 }
                 if (card.category === "weapon"){// pintar el ataque weapon
 
@@ -403,7 +453,7 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 2, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     if (card.category === "minion"){
-                        this.context.fillText(card.defend, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
+                        this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
                     } 
                     if (card.category === "weapon"){
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
@@ -422,18 +472,55 @@ export default class Game {
                      break;
             
             case CardStates.BACK:
-            this.context.save();
-            this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
-            this.context.font = "30px Arial";
-            this.context.fillStyle = "black";
-            this.printText(card);
-            this.context.restore();
+                this.context.save();
+                this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
+                this.context.font = "30px Arial";
+                this.context.fillStyle = "black";
+                this.printText(card);
+                this.context.restore();
                      break;
+
+            case CardStates.HIDDEN:
+                this.context.drawImage(this.assets.back_img, card.xPos, card.yPos, card.xSize, card.ySize);
+                             break;
         }
 
 
 
                         
+    }
+    renderSkipButton(){
+
+        for (let i = 0; i < this.currentTurn.buttons.length; i++){
+
+            const x1 = this.currentTurn.buttons[i].xPos
+            const y1 = this.currentTurn.buttons[i].yPos
+            const w1 = this.currentTurn.buttons[i].xSize
+            const h1 = this.currentTurn.buttons[i].ySize
+            const text = this.currentTurn.buttons[i].text
+
+            
+            
+
+
+            switch (this.currentTurn.buttons[i].state) {
+                case ButtonStates.HOVER:
+                    this.context.fillStyle = "orange"
+                    break;
+                case ButtonStates.SELECTED:
+                    this.context.fillStyle = "green"
+                    break;
+            
+                default:
+                    this.context.fillStyle = "yellow"
+                    break;
+            }
+            this.context.fillRect(x1,y1,w1,h1);
+
+            this.context.fillStyle = "black"
+            this.context.fillText(text,x1 + 10,y1 + h1 / 2)
+        }
+
     }
     printText(card){
         var maxWidth = 340; // Ancho máximo de la línea
@@ -537,50 +624,19 @@ this.context.fillText(line, x, y);
         }
     
     }
-    /*loadassets(){
-  
-    let common_card = new Image();
-    common_card.src = "./img/bordes_pequeños/carta_comun_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(common_card);
-    
-    let rare_card = new Image();
-    rare_card.src = "./img/bordes_pequeños/carta_rara_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(rare_card);
+    updateTurn(){
+        if(this.currentTurn.finished){
+            this.turnCounter++;
+            this.currentTurn.finished = false;
 
-    let epic_card = new Image();
-    epic_card.src = "./img/bordes_pequeños/carta_epica_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(epic_card);
-
-    let joseph_card = new Image();
-    joseph_card.src = "./img/bordes_pequeños/carta_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.borderImg.push(joseph_card);
-
-    let common_card_img = new Image();
-    common_card_img.src = "./img/imagenes_pequeñas/img_leñador_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(common_card_img);
-
-    let rare_weapon_img = new Image();
-    rare_weapon_img.src = "./img/imagenes_pequeñas/img_cubieros_metal_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(rare_weapon_img);
-
-    let grasebarrel_img = new Image();
-    grasebarrel_img.src = "./img/imagenes_pequeñas/img_barril_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(grasebarrel_img);
-
-    let joseph_img = new Image();
-    joseph_img.src = "./img/imagenes_pequeñas/img_joseph_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(joseph_img);
-
-    let XG = new Image();
-    XG.src = "./img/imagenes_pequeñas/img_erudito_pequeña.png"; //La ruta es relativa al HTML no al JS
-    this.Image.push(XG);
-
-    let boardimgbk = new Image();
-    boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
-    this.boardimg = boardimgbk;
-    
-
-    }*/
+        }
+        if(this.turnCounter % 2 === 0){
+            this.currentTurn = this.turns[0]
+        }
+        else{
+            this.currentTurn = this.turns[1]
+        }
+    }
 
     asingCards(){
         //console.log(this.decksArray[0][0].deck);
@@ -642,15 +698,15 @@ this.context.fillText(line, x, y);
         }
 
         
-        startingMinions2[0].xPos  = this.board.grids[0][1].grid[2][2].xPos;
-        startingMinions2[0].yPos  = this.board.grids[0][1].grid[2][2].yPos;
-        startingMinions2[0].ySize = this.board.grids[0][1].grid[2][2].ySize;
-        startingMinions2[0].xSize = this.board.grids[0][1].grid[2][2].xSize;
+        // startingMinions2[0].xPos  = this.board.grids[0][1].grid[2][2].xPos;
+        // startingMinions2[0].yPos  = this.board.grids[0][1].grid[2][2].yPos;
+        // startingMinions2[0].ySize = this.board.grids[0][1].grid[2][2].ySize;
+        // startingMinions2[0].xSize = this.board.grids[0][1].grid[2][2].xSize;
 
-        startingMinions1[0].xPos  = this.board.grids[0][0].grid[0][2].xPos;
-        startingMinions1[0].yPos  = this.board.grids[0][0].grid[0][2].yPos;
-        startingMinions1[0].ySize = this.board.grids[0][0].grid[0][2].ySize;
-        startingMinions1[0].xSize = this.board.grids[0][0].grid[0][2].xSize;
+        // startingMinions1[0].xPos  = this.board.grids[0][0].grid[0][2].xPos;
+        // startingMinions1[0].yPos  = this.board.grids[0][0].grid[0][2].yPos;
+        // startingMinions1[0].ySize = this.board.grids[0][0].grid[0][2].ySize;
+        // startingMinions1[0].xSize = this.board.grids[0][0].grid[0][2].xSize;
 
         character1.xPos    = this.board.grids[4][0].grid[0][0].xPos;
         character1.yPos    = this.board.grids[4][0].grid[0][0].yPos;
