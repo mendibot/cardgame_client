@@ -8,7 +8,7 @@ window.onload = btn();
 let canvas;
 let ctx;
 let play;
-let timeStamp = 0;
+// let timeStamp = 0;
 let cardData = cardData1; ///fake data base  
 
 //let cardData;  //DESCOMENTA PARA AXIOS
@@ -97,7 +97,7 @@ function btn(){
 
 
 
-function gameLoop(){
+function gameLoop(timeStamp){
     
 
  window.requestAnimationFrame(gameLoop);
@@ -110,8 +110,7 @@ function gameLoop(){
 
  //Variable que corrige el tiempo de frame debido a retrasos con respecto al tiempo objetivo (frameTimeObj)
  globals.deltaTime += elapsedCycleSeconds;
-
- // console.log(globals.deltaTime);
+ 
  // console.log("elapsed: " + elapsedCycleSeconds);
  // console.log("frame time object: " + globals.frameTimeObj);
 
