@@ -1,5 +1,5 @@
 import PreparePhase from "./PreparePhase.js";
-import {CardStates, Phases} from "./Constants.js";
+import {CardStates, Phases, ButtonStates} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
@@ -27,7 +27,11 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
-        this.skipButton         = Button.create(1500, 100,200, 100);
+        this.buttons            =  [Button.create(1500, 175, 100, 50, "SKIP"),
+                                    Button.create(1500, 250, 100, 50, "PREPARE EVENT"),
+                                    Button.create(1500, 325, 100, 50, "MOVE"),
+                                    Button.create(1500, 400, 100, 50, "PALY EVENT"),
+                                    Button.create(1500, 475, 100, 50, "ATTACK")];
 
         this.phase = -1;
         this.finished = false;
@@ -70,10 +74,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.startMinionsDeck[currentTurn], this.startMinionsDeck[0])
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0])
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.startMinionsDeck[currentTurn], this.startMinionsDeck[1])
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1])
         }
 
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
@@ -110,40 +114,44 @@ export default class Turn{
                 this.phase ++; //por ahora haremos secuencial
                 break;
                 
-            case Phases.PREPARATION:
-                //console.log("prepare");
-              done =  this.phases[0/*phase*/].execute(); //// cartas de eventos pasarlos al grid de preparacion de eventos
-               if(done ){
-                this.resetCards();
-                this.phase ++;}
-                break;
-            
-            case Phases.MOVE:
-                console.log("move");
+            case Phases.PHASE_1:
                 
-                done = this.phases[1].execute();
+                done = this.selecPhase();
                 if(done){
                     this.resetCards();
-                this.phase ++;
+                    this.phase ++;
+                    this.deselectButton()
+                }
+                break;
+            
+            case Phases.PHASE_2:
+                
+                done = this.selecPhase();
+                if(done){
+                    this.resetCards();
+                    this.phase ++;
+                    this.deselectButton()
                 }
                 
                 break;
 
-            case Phases.PLAY_EVENT:
-               console.log("play_event");
-
-               done = this.phases[2].execute();
+            case Phases.PHASE_3:
+            
+               done = this.selecPhase();
                 if(done){
+                    this.resetCards();
                     this.phase ++;
+                    this.deselectButton()
                 }
                 break;
 
-            case Phases.ATTACK:
-
-                console.log("attack");
-                done = this.phases[3].execute();
+            case Phases.PHASE_4:
+                
+                done = this.selecPhase();
                 if(done){
+                    this.resetCards();
                     this.phase ++;
+                    this.deselectButton()
                 }
                 break;
 
@@ -159,10 +167,10 @@ export default class Turn{
             
         }
 
-        if(this.skipButton.isPressed){
+        if(this.buttons[0].isPressed){
+            this.deselectButton();
             this.phase++;
-            this.resetCards();
-            
+            this.resetCards();  
         }
 
         if(this.phase === 4){
@@ -181,7 +189,38 @@ export default class Turn{
            }
     }
 
+    selecPhase(){
 
+        let done;
+
+        if(this.buttons[1].state === ButtonStates.SELECTED){
+            console.log("prepare");
+            done = this.phases[0].execute();  
+        }
+        if(this.buttons[2].state === ButtonStates.SELECTED){
+            console.log("move");
+            done = this.phases[1].execute();
+        }
+        if(this.buttons[3].state === ButtonStates.SELECTED){
+            console.log("play_event");
+            done = this.phases[2].execute();  
+        }
+        if(this.buttons[4].state === ButtonStates.SELECTED){
+            console.log("attack");
+            done = this.phases[3].execute();
+        }
+
+        return done
+    }
+
+
+    deselectButton(){
+        this.buttons[0].state = ButtonStates.NOT_SELECTED;
+        this.buttons[1].state = ButtonStates.NOT_SELECTED;
+        this.buttons[2].state = ButtonStates.NOT_SELECTED;
+        this.buttons[3].state = ButtonStates.NOT_SELECTED;
+        this.buttons[4].state = ButtonStates.NOT_SELECTED;
+    }
 
     changeTurn(){
 
@@ -216,8 +255,6 @@ export default class Turn{
     coolDownEvent.execute();
 
    }
-
-    
 
    preparationEvents()
    {
