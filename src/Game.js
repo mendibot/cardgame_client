@@ -166,10 +166,11 @@ export default class Game {
 
     renderDamageNumber(){
 
-        this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected();
-        console.log(this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected());
+        card = this.decksArray[4][this.currentTurn.getOtherTurn()].getCardSelected();
+
+        console.log(card)
     
-        // damage = this.currentTurn;
+        // damage = this.currentTurn.phases[3].getDamageDealed();
 
         // this.context.fillText(damage, card.xPos, card.yPos);
     }
