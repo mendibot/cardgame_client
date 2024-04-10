@@ -3,15 +3,16 @@ import Game from "./Game.js";
 import { State } from "./Constants.js";
 import { cardData1 } from "../fakeDataBase/cardData.js"; //fake dataBase
 import User from "./User.js";
-//import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm'; // DESCOMENTA PARA AXIOS
-window.onload = btn();
+import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm'; // DESCOMENTA PARA AXIOS
+window.onload = onload();
 
 let canvas;
 let ctx;
 let play;
 let timeStamp = 0;
 let cardData = cardData1;
-let users = []; ///fake data base  
+let users = []; ///fake data base 
+const storedUsername = localStorage.getItem('username'); 
 
 //let cardData;  //DESCOMENTA PARA AXIOS
 
@@ -63,13 +64,41 @@ export function HTMLelements(){
     
 }
 
-function btn(){
+function onload(){
     document.addEventListener("DOMContentLoaded", function() {
   
 
+        window.addEventListener('load', function() {
+            // Comprobar si hay algún dato almacenado en localStorage
+           
+            console.log(storedUsername);
+            if (storedUsername) {
+              // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
+              console.log('Nombre de usuario almacenado:', storedUsername);
+              
+                init();
+            // Ocultar el div del botón
+            btnDiv.style.display = "none";
+            // Mostrar el div del canvas
+            canvasDiv.style.display = "block";
+            // Hide login div
+            document.querySelector(".login").style.display = "none"; 
 
+
+              axios.post('http://localhost:3000/user', { username: storedUsername })
+                .then(function (response) {
+                  console.log(response.data);
+                })
+                .catch(function (error) {
+                  console.log(error);
+                });
+            } else {
+              console.log('No hay nombre de usuario almacenado en localStorage.');
+            }
+          });
+          
         
-        //botones de formulario
+        //botones de formulario log in primero hace get y luego post
         const botonSingin = document.getElementById("loginButton");
         botonSingin.addEventListener("click", function(event){
             event.preventDefault();
@@ -83,9 +112,11 @@ function btn(){
             const password = document.getElementById('loginPassword').value;
             console.log("user: "+ formusername);
             console.log("PSWD: " + password);
+            console.log("local: " + storedUsername);
             const userData = {
                 username: formusername,
-                password: password
+                password: password,
+                localStorage: storedUsername
             };
             console.log(userData);
             
@@ -96,7 +127,15 @@ function btn(){
                 }
             })
             .then(function (response) {
-                console.log(response);
+                console.log(response.data);
+                if(response.data){
+                    // Ocultar el div del botón
+                    btnDiv.style.display = "none";
+                    // Mostrar el div del canvas
+                    canvasDiv.style.display = "block";
+                    document.querySelector(".login").style.display = "none"; // Hide login div
+                    init();
+                }
             })
             .catch(function (error) {
                 console.log(error);
@@ -107,6 +146,76 @@ function btn(){
             });
 
         });
+
+
+
+        //boton singup
+        const botonSingup = document.getElementById("singupButton");
+        botonSingup.addEventListener("click", function(event){
+            console.log("singup");
+            event.preventDefault();
+        
+            // Realizar solicitud GET para obtener los usuarios del servidor
+            axios.get('http://localhost:3000/getusers')
+            .then(function (response) {
+                // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
+                const formusername = document.getElementById('singupUsername').value;
+                const password = document.getElementById('singupPassword').value;
+                const email = document.getElementById('singupEmail').value;
+                console.log("user: "+ formusername);
+                console.log("PSWD: " + password);
+                const userData = {
+                    username: formusername,
+                    password: password,
+                    email: email
+                };
+                console.log(userData);
+                
+                // Realizar solicitud POST con los datos del usuario
+                axios.post('http://localhost:3000/register', userData, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(function (response) {
+                    console.log(response);
+                })
+                .catch(function (error) {
+                    console.log(error);
+                });
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
+        
+        });
+        
+        // Evento de click para el botón de inicio de sesión
+        const loginButton = document.getElementById("loginButton");
+        loginButton.addEventListener("click", function(event){
+            event.preventDefault();
+        
+            // Obtener nombre de usuario y contraseña del formulario de inicio de sesión
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+        
+            // Realizar solicitud POST con los datos de inicio de sesión
+            axios.post('http://localhost:3000/user', { username, password }, {
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(function (response) {
+                // Si el inicio de sesión es exitoso, almacenar el nombre de usuario en localStorage
+                localStorage.setItem('username', username);
+                console.log(response.data);
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
+        });
+        
+        
 
 
         document.getElementById("noAccountLink").addEventListener("click", function(event) {
