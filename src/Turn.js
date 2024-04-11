@@ -5,6 +5,7 @@ import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
 import Button from "./Button.js";
+import Restart from "./Restart.js";
 
 
 export default class Turn{
@@ -60,6 +61,9 @@ export default class Turn{
         
         //console.log(this.startMinionsDeck[0]);
        // let reinicio = Reinicio.create();
+
+
+        let restart = new Restart ("Restart", decksArray, currentTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn]);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
         //this.phases.push(preparePhase);
@@ -81,7 +85,7 @@ export default class Turn{
         }
 
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
-        let phases =[/*reinicio*/preparePhase,movePhase, playEvent, attackPhase];
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases);
@@ -108,7 +112,8 @@ export default class Turn{
         this.hideEnemyCard();
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
-               // this.phases[phase].execute;
+                console.log(this.phases[0]);
+               this.phases[0].execute();
                this.resetCards();
                console.log("reinicio");
                 this.phase ++; //por ahora haremos secuencial
@@ -195,19 +200,19 @@ export default class Turn{
 
         if(this.buttons[1].state === ButtonStates.SELECTED){
             console.log("prepare");
-            done = this.phases[0].execute();  
+            done = this.phases[1].execute();  
         }
         if(this.buttons[2].state === ButtonStates.SELECTED){
             console.log("move");
-            done = this.phases[1].execute();
+            done = this.phases[2].execute();
         }
         if(this.buttons[3].state === ButtonStates.SELECTED){
             console.log("play_event");
-            done = this.phases[2].execute();  
+            done = this.phases[3].execute();  
         }
         if(this.buttons[4].state === ButtonStates.SELECTED){
             console.log("attack");
-            done = this.phases[3].execute();
+            done = this.phases[4].execute();
         }
 
         return done

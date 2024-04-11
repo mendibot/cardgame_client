@@ -90,6 +90,14 @@ export default class Card{
             case CardStates.INACTIVE:
 
             break;
+
+            case CardStates.PREPARED:
+                if(this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardSelected())
+                {
+                    this.state = CardStates.SELECTED;
+                }
+
+            break;
             default:
                 break;
         } 

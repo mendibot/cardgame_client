@@ -16,35 +16,27 @@ export default class PlayEvents extends Phase {
             let selectedCard;
             let preparedCard;
 
-            if (!this.preparationDeck.deck.length <= 0)
-            {
-                //this.preparationDeck.deck[0].state = CardStates.SELECTED;
-
-                // console.log(this.preparationDeck.isAnyCardSelected());
-
-            }
-
-           
-
+            console.log(this.preparationDeck); ////aqui y esta en no selected porque la funcion esa de pasae todo a no selected asi qwue modifica la funcion y di qfue coja SOLO las cartas selected y que SOLO pase aquellas a NO SELECTED (las demas no)
 
     
             if (this.preparationDeck.isAnyCardSelected())
             {
                 console.log("is selected");
                 selectedCard = this.preparationDeck.getCardSelected();
-    
-                if (selectedCard.state === CardStates.SELECTED)
+                
+                console.log(selectedCard.state);
+                if (selectedCard.state === CardStates.PREPARED)
                 {
                     preparedCard = selectedCard;
-                }
-            }
-            console.log(this.boardDeck);
-            if (this.boardDeck.isAnyCardSelected())
-            {
-                console.log();
-                //console.log(this.boardDeck.getCardSelected());
-                let card = this.boardDeck.getCardSelected();
-                //if (cell.id >= 48 && cell.id <=51)
+
+
+                    console.log(this.boardDeck);
+                    if (this.boardDeck.isAnyCardSelected())
+                    {
+                        console.log();
+                        //console.log(this.boardDeck.getCardSelected());
+                        let card = this.boardDeck.getCardSelected();
+                        //if (cell.id >= 48 && cell.id <=51)
                 
     
                         
@@ -63,6 +55,9 @@ export default class PlayEvents extends Phase {
 
                         //console.log(card);
                         console.log(card);
+                    }
+                }
+            
     
                         return true;
     

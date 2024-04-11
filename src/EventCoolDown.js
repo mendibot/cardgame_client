@@ -1,4 +1,5 @@
-import { CardStates } from "./Constants";
+import { CardStates } from "./Constants.js";
+import Events from "./Events.js";
 
 export default class EventCoolDown extends Events
 {
@@ -13,6 +14,8 @@ export default class EventCoolDown extends Events
 
     execute()
     {
+
+
         for (let i = 0; i < this.weaponInPreparation.length; i++)
         {
             if (this.weaponInPreparation[i].turnOfUse === 0)

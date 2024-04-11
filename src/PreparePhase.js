@@ -38,6 +38,8 @@ export default class PreparePhase extends Phase {
         {
             cell = this.gridEvent.getCellSelected();
             //if (cell.id >= 48 && cell.id <=51)
+
+            console.log(selectedCard);
             
 
                     selectedCard.xPos = cell.xPos;
@@ -60,9 +62,14 @@ export default class PreparePhase extends Phase {
                         this.deckHands.deck.splice(index,1);
                        
                         // index = this.preparationDeck[0].deck.indexOf(selectedCard)
+
+                        console.log(selectedCard.state);
+
+                        selectedCard.state = CardStates.PREPARING;
+
+                        console.log(selectedCard.state);
                         
                         // this.preparationDeck[1].deck.splice(index,1);
-                        console.log(this.preparationDeck);
 
                     return true;
 
