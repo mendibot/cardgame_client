@@ -1,17 +1,39 @@
 import Phase from "./Phase.js"
 import EventFactory from "./EventFactory.js";
 import EventAttack from "./EventAttack.js";
+import MessagePhases from "./MessagePhases.js";
+import MessageAttack from "./MessageAttack.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages) {
         super(name);
 
         this.attackerGrid = attackerGrid;
         this.defenderGrid = defenderGrid;
         this.attackerMinions = attackerMinions;
         this.defenderMinions = defenderMinions;
+        this.messages = messages;
+        this.countdownTexts = -1;
     }
 
-    execute() {      
+    execute() {
+        
+        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
+        {
+            this.messages.splice(0);
+            this.countdownTexts ++;
+        }
+
+        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+        {
+            let texto = MessagePhases.create("Select one of your minions and next, select foe minion to attack"); ////hay que hacer un split en x word
+
+            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+
+            this.messages.push(texto);
+
+            this.countdownTexts ++; 
+     
+        }
   
         if(this.attackerMinions.isAnyCardSelected() && this.defenderMinions.isAnyCardSelected()){
             let attackerMinion = this.attackerMinions.getCardSelected();
@@ -23,7 +45,23 @@ export default class Attack extends Phase {
                 // let factoryEvent = new EventFactory (arrayDecks);
                 let eventAttack = new EventAttack("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???               
 
-                eventAttack.execute();
+                let damage = eventAttack.execute();
+
+                //////////////////creacion texto events////////////////////////////////////////////////////
+                // if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+                // {
+                //     let attack = MessageAttack.create("Damage is ", damage, attackerMinion, defenderMinion);
+        
+                //     attack.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+        
+                //     this.messages.push(attack);
+        
+                //     this.countdownTexts ++; 
+             
+                // }
+
+                /////////////////////////////////////////////////////////////////////////////////////////
+
 
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
@@ -31,6 +69,12 @@ export default class Attack extends Phase {
                     this.defenderMinions.deck.splice(i,1)
                     }
                 }
+
+
+                //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
+                       
+                this.countdownTexts = -1; //reinicia contador de textos
+  
 
                 return true;
                 
