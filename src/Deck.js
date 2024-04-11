@@ -145,4 +145,10 @@ export default class Deck {
 
         return isCardZoom; 
     }
+
+    getRandomCard(){
+        let random = (Math.random() * this.deck.length);
+
+        return this.deck[random];
+    }
 }

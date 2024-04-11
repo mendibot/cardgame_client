@@ -72,3 +72,8 @@ export const ImgRoutes ={
     BIGBORDER: "./img/bordes_grandes/",
     ICONS: "./img/iconos/",
 }
+export const StealStates ={
+    COMPROBATION: -1,
+    STEAL_CARD: 0,
+    FINISH: 1
+}
