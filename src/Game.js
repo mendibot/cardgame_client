@@ -64,6 +64,8 @@ export default class Game {
 
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
+
+        console.log(this.messages);
     
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages);
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages);
@@ -86,6 +88,7 @@ export default class Game {
     
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+                
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);

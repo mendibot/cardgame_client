@@ -35,7 +35,9 @@ export default class Turn{
 
         this.phase = -1;
         this.finished = false;
+        console.log(messages);
         this.messages = messages;
+        console.log(this.messages);
 
         
     }
@@ -89,7 +91,7 @@ export default class Turn{
         let phases =[/*reinicio*/preparePhase,movePhase, playEvent, attackPhase];
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages);
     }
     
     nextPhase(){
@@ -109,6 +111,8 @@ export default class Turn{
     updateTurn(){
 
         let done = false;
+
+        this.deleteTextInStandBy();
         
         this.hideEnemyCard();
         switch(this.phase){
@@ -125,7 +129,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton()
+                    this.deselectButton();
                 }
                 break;
             
@@ -135,7 +139,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton()
+                    this.deselectButton();
                 }
                 
                 break;
@@ -146,7 +150,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton()
+                    this.deselectButton();
                 }
                 break;
 
@@ -156,7 +160,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton()
+                    this.deselectButton();
                 }
                 break;
 
@@ -219,12 +223,46 @@ export default class Turn{
     }
 
 
+    //////////////  para eleminar textos si no hay ninguna fase seleccionada
+    deleteTextInStandBy()
+    {
+        console.log(this.buttons[1].state);
+        console.log(this.messages);
+        let isSelected = false;
+
+        for (let i = 0 ; i < this.buttons.length; ++i)
+        {
+            if (this.buttons[i].state === ButtonStates.SELECTED)
+            {
+                isSelected = true;
+            }
+
+    
+        }
+
+        console.log(this.messages);
+
+        if (isSelected === false && this.messages.length > 0)
+        {
+            console.log("pasa el splice");
+            this.messages.splice(0);
+
+        }
+
+    }
+   
+
+
+    /////////////
+
+
     deselectButton(){
-        this.buttons[0].state = ButtonStates.NOT_SELECTED;
-        this.buttons[1].state = ButtonStates.NOT_SELECTED;
-        this.buttons[2].state = ButtonStates.NOT_SELECTED;
-        this.buttons[3].state = ButtonStates.NOT_SELECTED;
-        this.buttons[4].state = ButtonStates.NOT_SELECTED;
+        this.buttons[0].state = ButtonStates.NOT_SELECTED; //skijp
+        this.buttons[1].state = ButtonStates.NOT_SELECTED; //prepare event
+        this.buttons[2].state = ButtonStates.NOT_SELECTED; //mobe
+        this.buttons[3].state = ButtonStates.NOT_SELECTED; //play event
+        this.buttons[4].state = ButtonStates.NOT_SELECTED; //attack
+
     }
 
     changeTurn(){
