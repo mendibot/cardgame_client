@@ -4,11 +4,10 @@ import Move from "./Move.js";
 import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
-import Button from "./Button.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, buttons){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -27,18 +26,14 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
-        this.buttons            =  [Button.create(1500, 175, 100, 50, "SKIP"),
-                                    Button.create(1500, 250, 100, 50, "PREPARE EVENT"),
-                                    Button.create(1500, 325, 100, 50, "MOVE"),
-                                    Button.create(1500, 400, 100, 50, "PALY EVENT"),
-                                    Button.create(1500, 475, 100, 50, "ATTACK")];
+        this.buttons            = buttons;
 
         this.phase = -1;
         this.finished = false;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player){
+    static create(currentTurn, decksArray, gridsArray, player, buttons){
 
         
 
@@ -54,8 +49,6 @@ export default class Turn{
         this.gridHandCurrentTurn = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
         this.playingGrid = gridsArray[0];
         this.gridPreparation = gridsArray[2];
-       
-        
 
         
         //console.log(this.startMinionsDeck[0]);
@@ -84,7 +77,7 @@ export default class Turn{
         let phases =[/*reinicio*/preparePhase,movePhase, playEvent, attackPhase];
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, buttons);
     }
     
     nextPhase(){
@@ -166,7 +159,7 @@ export default class Turn{
 
             
         }
-
+        console.log(this.buttons[0  ]);
         if(this.buttons[0].isPressed){
             this.deselectButton();
             this.phase++;

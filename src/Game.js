@@ -9,8 +9,8 @@ import { CardStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
-import Timer from "./Timer.js";
 import TimerContainer from "./TimerContainer.js";
+import ButtonContainer from "./ButtonContainer.js";
 
 
 
@@ -27,6 +27,7 @@ export default class Game {
         this.cardData        = cardData; //data
         this.turnCounter = 0;
         this.timers      = [];
+        this.buttons     = [];
     }
 
     static create(canvas, context, cardData){ //data
@@ -54,6 +55,7 @@ export default class Game {
         this.decksArray = DeckContainer.createDecks(this.cardData); ///create an array of objects deck
 
         this.timers = TimerContainer.createTimers();
+        this.buttons = ButtonContainer.createButtons();
 
         console.log(this.timers);
 
@@ -70,8 +72,8 @@ export default class Game {
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
     
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.buttons[0]);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.buttons[0]);
         this.currentTurn = this.turns[0];
         
 
@@ -95,9 +97,12 @@ export default class Game {
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
-                this.mouse.collisionButton(this.currentTurn.buttons);
-                for (let index = 0; index < this.currentTurn.buttons.length; index++) {
-                    this.currentTurn.buttons[index].update();
+                
+                for (let index = 0; index < this.buttons.length; index++) {
+                    for (let index2 = 0; index2 < this.buttons[index].length; index2++) {
+                        this.buttons[index][index2].update();
+                    }
+                    this.mouse.collisionButton(this.buttons[index]);
                 }
                 
                
@@ -500,34 +505,38 @@ export default class Game {
     }
     renderSkipButton(){
 
-        for (let i = 0; i < this.currentTurn.buttons.length; i++){
+        console.log(this.buttons);
+        for (let i = 0; i < this.buttons.length; i++){
 
-            const x1 = this.currentTurn.buttons[i].xPos
-            const y1 = this.currentTurn.buttons[i].yPos
-            const w1 = this.currentTurn.buttons[i].xSize
-            const h1 = this.currentTurn.buttons[i].ySize
-            const text = this.currentTurn.buttons[i].text
+            for (let j = 0; j < this.buttons[i].length; j++){
 
-            
-            
-
-
-            switch (this.currentTurn.buttons[i].state) {
-                case ButtonStates.HOVER:
-                    this.context.fillStyle = "orange"
-                    break;
-                case ButtonStates.SELECTED:
-                    this.context.fillStyle = "green"
-                    break;
-            
-                default:
-                    this.context.fillStyle = "yellow"
-                    break;
+                const x1 = this.buttons[i][j].xPos
+                const y1 = this.buttons[i][j].yPos
+                const w1 = this.buttons[i][j].xSize
+                const h1 = this.buttons[i][j].ySize
+                const text = this.buttons[i][j].text
+    
+                
+                
+    
+    
+                switch (this.buttons[i][j].state) {
+                    case ButtonStates.HOVER:
+                        this.context.fillStyle = "orange"
+                        break;
+                    case ButtonStates.SELECTED:
+                        this.context.fillStyle = "green"
+                        break;
+                
+                    default:
+                        this.context.fillStyle = "yellow"
+                        break;
+                }
+                this.context.fillRect(x1,y1,w1,h1);
+    
+                this.context.fillStyle = "black"
+                this.context.fillText(text,x1 + 10,y1 + h1 / 2)
             }
-            this.context.fillRect(x1,y1,w1,h1);
-
-            this.context.fillStyle = "black"
-            this.context.fillText(text,x1 + 10,y1 + h1 / 2)
         }
 
     }
