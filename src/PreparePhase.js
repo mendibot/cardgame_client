@@ -75,14 +75,14 @@ export default class PreparePhase extends Phase {
                     //this.deckPrepareEvent.push(selectedCard);
                     //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
                     //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
-                    console.log(this.preparationDeck);
+                   
                         //selectedCard.setParentDeck(this.preparationDeck);
                         this.setParentDeck(selectedCard, this.preparationDeck);
                         //console.log(selectedCard.parentDeck);
                         
                     
                         this.preparationDeck.deck.push(selectedCard);
-                        console.log(this.preparationDeck);
+                        
                         let index = this.deckHands.deck.indexOf(selectedCard);
                         this.deckHands.deck.splice(index,1);
                        
@@ -92,6 +92,7 @@ export default class PreparePhase extends Phase {
 
                         //splice(0,countdown) (cada vez que creas añades el countdown a más)
                         console.log(this.preparationDeck);
+                        console.log(this.deckHands.deck)
 
                         console.log(this.countdownTexts);
 
@@ -407,7 +408,3 @@ export default class PreparePhase extends Phase {
     }
 
 */
-
-
-
-
