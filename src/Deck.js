@@ -147,8 +147,31 @@ export default class Deck {
     }
 
     getRandomCard(){
-        let random = (Math.random() * this.deck.length);
-
+        let random = Math.floor((Math.random() * this.deck.length - 1)) + 1;
+        console.log("card: "+random);
         return this.deck[random];
+    }
+
+    isNecesariToSteal(){
+        console.log("is necesary to steal");
+        console.log("length:" + this.deck.length);
+        console.dir(this.deck);
+
+
+        if(this.deck.length < 5){
+            return true
+        }
+        else{return false;}
+    }
+
+    howMuchCardsNeeded(){
+        console.log("length:" + this.deck.length);
+        console.dir(this.deck);
+
+        let howMuch = 5 - this.deck.length;
+        console.log( "Cantidad: " + howMuch);
+        
+        return howMuch;
+
     }
 }

@@ -28,7 +28,7 @@ export default class Cell{
                 
                     if (this.isCollidingWithMouse) {
                         this.state = CellStates.HOVER
-                        console.log("hover");
+                        //console.log("hover");
     
                     }
                 

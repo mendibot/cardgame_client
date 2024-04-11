@@ -93,10 +93,15 @@ export default class DeckContainer
 
         // console.log(deckEvents);
         for (let i = 0; i < 5; i++){
+
             let random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
+
             hand1.push(deckEvents[random]);
             deckEvents.splice(random,1);
+            console.log(deckEvents[random]);
+            
             random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
+            console.log(deckEvents[random]);
             hand2.push(deckEvents[random]);
             deckEvents.splice(random,1);
 
@@ -115,28 +120,10 @@ export default class DeckContainer
          
         }
 
-        ////////////////////////////////////////////////////////////////
+   
         
         deckEvent.push(this.objectEvent);
 
-        /////add origin Deck to the cards////////////////////
-        /*for (let i = 0; i < this.deckObjectEvent.deck.length; i++)
-        {
-            card = this.deckObjectEvent.deck[i];
-            card.setParentDeck(this.deckObjectDeck) //añadir de argumento this porque los objetos todavia no estan creados
-         
-        }*/
-
-        ///////////////////////////
-
-
-          /*/////add origin Deck to the cards////////////////////
-          for (let i = 0; i < hand1.length; i++)
-          {
-              hand1[i].parentDeck = hand1;
-          }*/
-
-        //hands.push(hand1);
         this.handPlayer1 = new Deck (hand1);
         
         /////add origin Deck to the cards////////////////////
@@ -146,7 +133,7 @@ export default class DeckContainer
             
          
         }
-        //////////////////////////////////////////////////////
+
 
         //this.parentDeck.bind(handPlayer1);
         hands.push(this.handPlayer1);

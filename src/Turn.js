@@ -5,6 +5,7 @@ import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
 import Button from "./Button.js";
+import StealCard from "./StealCard.js";
 
 
 export default class Turn{
@@ -33,7 +34,7 @@ export default class Turn{
                                     Button.create(1500, 400, 100, 50, "PALY EVENT"),
                                     Button.create(1500, 475, 100, 50, "ATTACK")];
 
-        this.phase = -1;
+        this.phase = -2;
         this.finished = false;
 
         
@@ -51,23 +52,15 @@ export default class Turn{
         this.startMinionsDeck = decksArray[4];
         this.preparationDeck = decksArray[5];
 
-        this.gridHandCurrentTurn = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
+        this.gridHand = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
         this.playingGrid = gridsArray[0];
         this.gridPreparation = gridsArray[2];
        
         
 
-        
-        //console.log(this.startMinionsDeck[0]);
-       // let reinicio = Reinicio.create();
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn]);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
-        //this.phases.push(preparePhase);
-        //let movePhase = Move.create(this.minionDecks[currentTurn], this.tableMinionsDeck[currentTurn]); ///estos luego seria una factoria de phase que se le envia que fase quieres y te lo saca
-        //let play_event = PlayEvents.create();
-        //let attack = Attack.create(tableMinionsDeck);
-
-        //console.log(this.boardMinionDeck[currentTurn].deck);
+       
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn]);
         
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn]);
@@ -80,8 +73,9 @@ export default class Turn{
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1])
         }
 
-        console.log(this.boardMinionDeck[currentTurn]); //porque es uno
-        let phases =[/*reinicio*/preparePhase,movePhase, playEvent, attackPhase];
+        let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn])
+        console.log(this.hands[currentTurn]);
+        let phases =[preparePhase,movePhase, playEvent, attackPhase,stealPhase];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases);
@@ -106,17 +100,32 @@ export default class Turn{
         let done = false;
         
         this.hideEnemyCard();
+        
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                // this.phases[phase].execute;
                this.resetCards();
                console.log("reinicio");
-                this.phase ++; //por ahora haremos secuencial
+                this.phase = -1; //por ahora haremos secuencial
+                break;
+            case Phases.PHASE_STEAL_CARD:
+                
+                done = this.phases[4].execute();
+                if(done){
+                    this.resetCards();
+                    this.phase ++;
+                    this.deselectButton()
+                }
+                else{
+                    console.log("not done");
+                   
+                }
                 break;
                 
             case Phases.PHASE_1:
                 
-                done = this.selecPhase();
+                 done = this.selecPhase();
+
                 if(done){
                     this.resetCards();
                     this.phase ++;
@@ -154,18 +163,11 @@ export default class Turn{
                     this.deselectButton()
                 }
                 break;
-
-               
-
-            //case Phases.CHOOSE:
-                //ChoosePhase.execute();
-
-            //un counter que cuenta las fases que se han hecho y ha llegar a x cantidad, se cambia de turno y actualiza valores
-
                 
-
+                
             
         }
+    
 
         if(this.buttons[0].isPressed){
             this.deselectButton();
@@ -175,7 +177,7 @@ export default class Turn{
 
         if(this.phase === 4){
             this.finished = true;
-            this.phase = 0;
+            this.phase = -1;
         }
 
     }

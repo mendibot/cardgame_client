@@ -107,7 +107,6 @@ export default class Game {
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
                 this.updateTime();
-                console.log(this.timers[0].value);
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
