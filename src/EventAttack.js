@@ -65,6 +65,8 @@ export default class EventAttack extends Events
             return damage;
         }
         }
+
+
         
 
     attackerWeaponDurabilityReduction() {
@@ -113,9 +115,10 @@ export default class EventAttack extends Events
     execute()
     { 
         let damage = this.damageCalculation();
-        this.attackerWeaponDurabilityReduction();
 
-        return damage;
+        
+        
+        this.defenderMinion.hp -= damage;
     }
 
 
