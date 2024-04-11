@@ -13,6 +13,8 @@ export default class Attack extends Phase {
         this.defenderMinions = defenderMinions;
         this.messages = messages;
         this.countdownTexts = -1;
+
+        this.damageDealed;
     }
 
     execute() {
@@ -45,12 +47,15 @@ export default class Attack extends Phase {
                 // let factoryEvent = new EventFactory (arrayDecks);
                 let eventAttack = new EventAttack("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???               
 
-                let damage = eventAttack.execute();
+
+                this.damageDealed = eventAttack.execute();
+
+                defenderMinion.hp -= this.damageDealed;
 
                 //////////////////creacion texto events////////////////////////////////////////////////////
                 if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
                 {
-                    let attack = MessageAttack.create("Damage is ", damage, attackerMinion, defenderMinion);
+                    let attack = MessageAttack.create("Damage is ", this.damageDealed, attackerMinion, defenderMinion);
 
                     //create time or start time or wahtever
         
@@ -66,6 +71,7 @@ export default class Attack extends Phase {
 
                 /////////////////////////////////////////////////////////////////////////////////////////
 
+                
 
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
@@ -79,6 +85,10 @@ export default class Attack extends Phase {
                        
                 this.countdownTexts = -1; //reinicia contador de textos
   
+                    if (attackerMinion.weapon.durability <= 0 || attackerMinion.weapon.amount <= 0){
+                        attackerMinion.weapon = undefined;
+                    }
+                
 
                 return true;
                 
@@ -87,6 +97,10 @@ export default class Attack extends Phase {
 
         this.countdownTexts = -1; ///REINICIA CONTADOR AQUI TAMBIEN !!!!!!!
         return false;
+    }
+
+    returnDamageDealed(){
+        return this.damageDealed;
     }
 
     isPosibleToAttack(attackerMinion, defenderMinion){

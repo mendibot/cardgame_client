@@ -280,7 +280,16 @@ export default class Turn{
         return this.minions;
     }
 
-
+    getOtherTurn(){
+        let other;
+        if (this.currentTurn === 0){
+            other = 1;
+        }
+        else{
+            other = 0;
+        }
+        return other;
+    }
 
     //////////////////create los events y luego ejecuta segun condicion
     /*create event cooldDown() ///ponemos en turno porque al empezar turno es cuando se baja turn of use o esta preparado

@@ -9,6 +9,8 @@ import { CardStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
+import Timer from "./Timer.js";
+import TimerContainer from "./TimerContainer.js";
 
 
 
@@ -24,8 +26,8 @@ export default class Game {
         this.mouse       = {};
         this.cardData        = cardData; //data
         this.turnCounter = 0;
-        this.messages   = []; //esta vacio al principio y se va creando desde el update de cada fase o evento
-    
+        this.messages   = []; //esta vacio al principio y se va creando desde el update de cada fase o evento  
+        this.timers      = [];
     }
 
     static create(canvas, context, cardData){ //data
@@ -51,6 +53,10 @@ export default class Game {
         //console.log(this.board.grids[4][0]);  
         //console.log(this.board.grids.Grid[9]);
         this.decksArray = DeckContainer.createDecks(this.cardData); ///create an array of objects deck
+
+        this.timers = TimerContainer.createTimers();
+
+        console.log(this.timers);
 
         console.log(this.decksArray[0][0].deck[0]);
 
@@ -126,8 +132,8 @@ export default class Game {
                 this.board.isAnyCellOcupated(this.decksArray);
                 
                 this.updateTurn();
+                this.updateTime();
 
-                
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -185,6 +191,7 @@ export default class Game {
                 this.RenderCardsGrid();
                 this.renderSkipButton();
                 this.renderTextos();
+                this.renderDamageNumber();
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -194,6 +201,24 @@ export default class Game {
 
 
     }
+    
+
+    renderDamageNumber(){
+
+        let card;
+
+        if (this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected() === undefined){
+            card = undefined;
+        }
+        else{
+            card = this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected()
+        }
+
+        // damage = this.currentTurn.phases[3].getDamageDealed();
+
+        // this.context.fillText("waza", card.xPos, card.yPos);
+    }
+
 
     renderTextos(){
         console.log(this.messages);
@@ -717,6 +742,17 @@ this.context.fillText(line, x, y);
         }
         else{
             this.currentTurn = this.turns[1]
+        }
+    }
+
+    updateTime(){
+
+        this.timers[0].timeChangeCounter += globals.deltaTime;
+
+        if (this.timers[0].timeChangeCounter > this.timers[0].timeChangeValue)
+        {
+            this.timers[0].value--;
+            this.timers[0].timeChangeCounter = 0;
         }
     }
 
