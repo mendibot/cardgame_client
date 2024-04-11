@@ -24,6 +24,7 @@ export default class PreparePhase extends Phase {
 
     execute() {
 
+        console.log(this.countdownTexts);
 
         if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
         {
@@ -31,8 +32,11 @@ export default class PreparePhase extends Phase {
             this.countdownTexts ++;
         }
 
+        console.log(this.countdownTexts);
+
         if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
         {
+            console.log("ejecutado");
             let texto = MessagePhases.create("Select a card from your hand and place it in preparation spot"); ////hay que hacer un split en x word
 
             texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
@@ -91,7 +95,9 @@ export default class PreparePhase extends Phase {
 
                         console.log(this.countdownTexts);
 
-                        this.messages.splice(0,this.countdownTexts);
+                        //this.messages.mode = "OFF";
+
+                        //this.messages.splice(0,this.countdownTexts);
                         console.log(this.messages);
 
                        // this.messagesCreated = true;
@@ -111,6 +117,7 @@ export default class PreparePhase extends Phase {
     //    this.countdownTexts = 0; ///al terminar fase , reinicia el countDown de textos
 
         //console.log(this.deckHands);
+        this.countdownTexts = -1; ///////MUY IMPORTANTE PONER EL -1 AQUI
 
         return false;
 

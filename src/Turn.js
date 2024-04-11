@@ -112,7 +112,7 @@ export default class Turn{
 
         let done = false;
 
-        this.deleteTextInStandBy();
+        //this.deleteTextInStandBy();
         
         this.hideEnemyCard();
         switch(this.phase){
@@ -244,8 +244,12 @@ export default class Turn{
 
         if (isSelected === false && this.messages.length > 0)
         {
-            console.log("pasa el splice");
-            this.messages.splice(0);
+            for (let i = 0; i < this.messages.length; ++i)
+            {
+                this.messages[i].mode = "OFF"; ///LUEGO EN GAME HACE SPLICE A LOS DE OFF
+            }
+            // console.log("pasa el splice");
+            // this.messages.splice(0);
 
         }
 

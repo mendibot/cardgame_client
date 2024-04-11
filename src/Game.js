@@ -88,8 +88,28 @@ export default class Game {
     
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+
+
+                for (let i = 0; i < this.messages.length; ++i)
+                {
+                    if (this.messages[i].mode === "OFF")
+                    {
+                        let index = this.messages.indexOf(this.messages[i]);
+                        this.messages.splice(index, 1);
+
+                        i = i - 1;
+
+                    }
+                }
+
+                
+
+                console.log(this.messages);
+
                 
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
+
+                
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
@@ -98,12 +118,16 @@ export default class Game {
                     this.currentTurn.buttons[index].update();
                 }
                 
+                this.currentTurn.deleteTextInStandBy();
                
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
+                
                 this.updateTurn();
+
+                
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;

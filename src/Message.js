@@ -7,6 +7,7 @@ export default class Message
         this.xPos = 700; //misma posicion siempre
         this.yPos = 480; //misma posicion simpre
         this.parentTextArray;
+        this.mode = "ON";
         
     }
 

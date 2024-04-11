@@ -81,7 +81,7 @@ export default class Move extends Phase {
                         this.setParentDeck(card,this.boardMinionDeck);
                     }
 
-                    this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
+                    //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
                        
                     this.countdownTexts = -1; //reinicia contador de textos
   
@@ -91,7 +91,9 @@ export default class Move extends Phase {
                 }
             }
         } 
-    return false;
+
+        this.countdownTexts = -1; //reinicia contador de textos
+        return false;
     }
 
 

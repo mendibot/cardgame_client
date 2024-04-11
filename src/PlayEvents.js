@@ -86,7 +86,7 @@ export default class PlayEvents extends Phase {
                         //console.log(card);
                         console.log(card);
 
-                        this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
+                        //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
                        
                         this.countdownTexts = -1; //reinicia contador de textos
   
@@ -95,6 +95,7 @@ export default class PlayEvents extends Phase {
     
     
             }
+            this.countdownTexts = -1;
     
             return false;
     

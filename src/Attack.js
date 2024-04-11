@@ -48,17 +48,21 @@ export default class Attack extends Phase {
                 let damage = eventAttack.execute();
 
                 //////////////////creacion texto events////////////////////////////////////////////////////
-                // if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-                // {
-                //     let attack = MessageAttack.create("Damage is ", damage, attackerMinion, defenderMinion);
+                if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+                {
+                    let attack = MessageAttack.create("Damage is ", damage, attackerMinion, defenderMinion);
+
+                    //create time or start time or wahtever
         
-                //     attack.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+                    attack.cutInHalf(35); ///si el texto es muy largo corta por la mitad
         
-                //     this.messages.push(attack);
+                    this.messages.push(attack);
         
-                //     this.countdownTexts ++; 
+                    this.countdownTexts ++; 
              
-                // }
+                }
+
+                ////do splice when x Time comes
 
                 /////////////////////////////////////////////////////////////////////////////////////////
 
@@ -80,6 +84,8 @@ export default class Attack extends Phase {
                 
              }
         }
+
+        this.countdownTexts = -1; ///REINICIA CONTADOR AQUI TAMBIEN !!!!!!!
         return false;
     }
 
