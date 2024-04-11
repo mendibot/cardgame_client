@@ -107,7 +107,7 @@ export default class Game {
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
                 this.updateTime();
-                console.log(this.timers[0].value);
+
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -187,9 +187,6 @@ export default class Game {
             card = this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected()
         }
 
-
-        console.log(card)
-    
         // damage = this.currentTurn.phases[3].getDamageDealed();
 
         // this.context.fillText("waza", card.xPos, card.yPos);

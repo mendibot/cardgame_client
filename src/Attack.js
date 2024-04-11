@@ -36,6 +36,11 @@ export default class Attack extends Phase {
                     }
                 }
 
+                    if (attackerMinion.weapon.durability <= 0 || attackerMinion.weapon.amount <= 0){
+                        attackerMinion.weapon = undefined;
+                    }
+                
+
                 return true;
                 
              }
