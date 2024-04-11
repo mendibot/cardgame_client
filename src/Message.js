@@ -8,6 +8,7 @@ export default class Message
         this.yPos = 480; //misma posicion simpre
         this.parentTextArray;
         this.mode = "ON";
+        this.timing = false;
         
     }
 

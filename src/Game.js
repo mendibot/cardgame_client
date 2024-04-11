@@ -73,8 +73,8 @@ export default class Game {
 
         console.log(this.messages);
     
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers);
         this.currentTurn = this.turns[0];
         
 
@@ -124,7 +124,7 @@ export default class Game {
                     this.currentTurn.buttons[index].update();
                 }
                 
-                this.currentTurn.deleteTextInStandBy();
+                this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 
                
                 this.updateCards();
                 this.updateCells();
@@ -751,9 +751,11 @@ this.context.fillText(line, x, y);
 
         if (this.timers[0].timeChangeCounter > this.timers[0].timeChangeValue)
         {
-            this.timers[0].value--;
+            this.timers[0].value++;
             this.timers[0].timeChangeCounter = 0;
         }
+
+        console.log(this.timers);
     }
 
     asingCards(){

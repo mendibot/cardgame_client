@@ -8,7 +8,7 @@ import Button from "./Button.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -38,10 +38,11 @@ export default class Turn{
         console.log(messages);
         this.messages = messages;
         console.log(this.messages);
+        this.timers = timers;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timers){
 
         
 
@@ -59,6 +60,7 @@ export default class Turn{
         this.gridPreparation = gridsArray[2];
 
         this.messages = messages;
+        this.timers = timers;
 
         
        
@@ -81,17 +83,17 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timers)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers)
         }
 
         console.log(this.boardMinionDeck[currentTurn]); //porque es uno
         let phases =[/*reinicio*/preparePhase,movePhase, playEvent, attackPhase];
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers);
     }
     
     nextPhase(){
@@ -246,7 +248,19 @@ export default class Turn{
         {
             for (let i = 0; i < this.messages.length; ++i)
             {
-                this.messages[i].mode = "OFF"; ///LUEGO EN GAME HACE SPLICE A LOS DE OFF
+                if (this.messages[i].timing === false)
+                {
+                    this.messages[i].mode = "OFF"; ///LUEGO EN GAME HACE SPLICE A LOS DE OFF
+                }
+
+                if (this.messages[i].timing === true)
+                {
+                    if (this.timers[0].value === 10)
+                    {
+                        this.messages[i].mode = "OFF";
+                    }
+                }
+                
             }
             // console.log("pasa el splice");
             // this.messages.splice(0);

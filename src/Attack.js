@@ -4,7 +4,7 @@ import EventAttack from "./EventAttack.js";
 import MessagePhases from "./MessagePhases.js";
 import MessageAttack from "./MessageAttack.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -13,6 +13,7 @@ export default class Attack extends Phase {
         this.defenderMinions = defenderMinions;
         this.messages = messages;
         this.countdownTexts = -1;
+        this.timers = timers;
 
         this.damageDealed;
     }
@@ -55,7 +56,13 @@ export default class Attack extends Phase {
                 //////////////////creacion texto events////////////////////////////////////////////////////
                 if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
                 {
+                    this.timers[0].value = 0;
+
+                    console.log(this.timers[0].value);
+
                     let attack = MessageAttack.create("Damage is ", this.damageDealed, attackerMinion, defenderMinion);
+
+                    attack.timing = true;
 
                     //create time or start time or wahtever
         
