@@ -122,7 +122,7 @@ export default class Game {
                 for (let index = 0; index < this.buttons.arrayButtons.length; index++) {
                     for (let index2 = 0; index2 < this.buttons.arrayButtons[index].length; index2++) {
                         this.buttons.arrayButtons[index][index2].update();
-                        this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons.arrayButtons);
+                        this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons);
                     }
                     this.mouse.collisionButton(this.buttons.arrayButtons[index]);
                 }                

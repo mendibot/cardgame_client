@@ -33,7 +33,7 @@ export default class Button{
             case ButtonStates.HOVER:
                 console.log(this.buttonContainer);        
 
-                    if(this.isPressed && this.buttonContainer.arrayButtons.isAnyButtonSelected()){
+                    if(this.isPressed && this.buttonContainer.isAnyButtonSelected()){
                         
                         this.state = ButtonStates.SELECTED;
                     }
@@ -62,6 +62,7 @@ export default class Button{
 
     setButtonContainer(buttonContainer){
         this.buttonContainer = buttonContainer;
+
     }
 
     

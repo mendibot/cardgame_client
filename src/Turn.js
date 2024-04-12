@@ -9,7 +9,7 @@ import StealCard from "./StealCard.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -28,11 +28,7 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
-        this.buttons            =  [Button.create(1500, 175, 100, 50, "SKIP"),
-                                    Button.create(1500, 250, 100, 50, "PREPARE EVENT"),
-                                    Button.create(1500, 325, 100, 50, "MOVE"),
-                                    Button.create(1500, 400, 100, 50, "PALY EVENT"),
-                                    Button.create(1500, 475, 100, 50, "ATTACK")];
+        this.buttons            = buttons;
 
         this.phase = -2;
         this.finished = false;
@@ -43,7 +39,7 @@ export default class Turn{
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timers){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons){
 
         
 
@@ -87,7 +83,7 @@ export default class Turn{
         let phases =[preparePhase,movePhase, playEvent, attackPhase,stealPhase];
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
     }
     
     nextPhase(){
