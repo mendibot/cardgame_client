@@ -91,8 +91,9 @@ export default class Attack extends Phase {
                 //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
                        
                 this.countdownTexts = -1; //reinicia contador de textos
-  
-                    if (attackerMinion.weapon.durability <= 0 || attackerMinion.weapon.amount <= 0){
+                
+                    console.log(attackerMinion.weapon);
+                    if (attackerMinion.weapon.durability <= 0 || (attackerMinion.weapon.amount <= 0 && attackerMinion.weapon.amount != null)){
                         attackerMinion.weapon = undefined;
                     }
                 

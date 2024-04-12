@@ -173,8 +173,7 @@ export default class Turn{
                 
             
         }
-
-        console.log(this.buttons[0]);
+        
         if(this.buttons[0].isPressed){
             this.deselectButton();
             this.phase++;
@@ -225,8 +224,6 @@ export default class Turn{
     //////////////  para eleminar textos si no hay ninguna fase seleccionada
     deleteTextInStandBy()
     {
-        console.log(this.buttons[1].state);
-        console.log(this.messages);
         let isSelected = false;
 
         for (let i = 0 ; i < this.buttons.length; ++i)
@@ -238,8 +235,6 @@ export default class Turn{
 
     
         }
-
-        console.log(this.messages);
 
         if (isSelected === false && this.messages.length > 0)
         {

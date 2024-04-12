@@ -85,9 +85,11 @@ export default class EventAttack extends Events
                 else{
                     durReduction = 1;
                 }
-
+                
                 this.attackerMinion.weapon.durability -= durReduction;
                 console.log(durReduction);
+
+                break;
 
             default:
                 if (D20 <= 3){
@@ -109,6 +111,8 @@ export default class EventAttack extends Events
 
                 this.attackerMinion.weapon.amount -= amounReduction;
                 console.log(amounReduction);
+
+                break;
         }
     }
 

@@ -111,9 +111,7 @@ export default class Game {
                     }
                 }
 
-                
-
-                console.log(this.messages);
+                console.log(null <= 0);
 
                 
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
@@ -227,7 +225,6 @@ export default class Game {
 
 
     renderTextos(){
-        console.log(this.messages);
         let add = 20;
         for (let i = 0; i < this.messages.length; i++)
         {
@@ -604,7 +601,6 @@ export default class Game {
     }
     renderSkipButton(){
 
-        console.log(this.buttons);
         for (let i = 0; i < this.buttons.length; i++){
 
             for (let j = 0; j < this.buttons[i].length; j++){
@@ -765,7 +761,6 @@ this.context.fillText(line, x, y);
             this.timers[0].timeChangeCounter = 0;
         }
 
-        console.log(this.timers);
     }
 
     asingCards(){

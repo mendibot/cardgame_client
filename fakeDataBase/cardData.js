@@ -169,7 +169,7 @@ const jsonData = `
     "card_descriptioneu": "Tabernako abeslariaren ukelelea lapurtu, eta aurkariari jo. Ukelea hausten denez, ez du kalte handirik eragiten.",
     "rarity": "common",
     "type": "melee",
-    "quantity": 8,
+    "quantity": 8 ,
     "border_small": "carta_comun_pequeña.png",
     "border_big": "carta_comun_con_nombre_grande.png",
     "img_small": "img_ukelele_pequeña.png",
