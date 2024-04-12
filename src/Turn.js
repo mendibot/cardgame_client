@@ -9,7 +9,7 @@ import StealCard from "./StealCard.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -28,7 +28,11 @@ export default class Turn{
         this.gridPreparation    = [];
         this.playingGrid        = [];
 
-        this.buttons            = buttons;
+        this.buttons            =  [Button.create(1500, 175, 100, 50, "SKIP"),
+                                    Button.create(1500, 250, 100, 50, "PREPARE EVENT"),
+                                    Button.create(1500, 325, 100, 50, "MOVE"),
+                                    Button.create(1500, 400, 100, 50, "PALY EVENT"),
+                                    Button.create(1500, 475, 100, 50, "ATTACK")];
 
         this.phase = -2;
         this.finished = false;
@@ -39,8 +43,8 @@ export default class Turn{
 
         
     }
+    static create(currentTurn, decksArray, gridsArray, player, messages, timers){
 
-    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons){
         
 
         this.deckEvents = decksArray[0];
@@ -59,6 +63,9 @@ export default class Turn{
         this.messages = messages;
         this.timers = timers;
 
+        
+       
+        
 
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
@@ -80,9 +87,7 @@ export default class Turn{
         let phases =[preparePhase,movePhase, playEvent, attackPhase,stealPhase];
        
         
-
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
-
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers);
     }
     
     nextPhase(){
@@ -173,7 +178,8 @@ export default class Turn{
                 
             
         }
-        
+    
+
         if(this.buttons[0].isPressed){
             this.deselectButton();
             this.phase++;
@@ -224,6 +230,8 @@ export default class Turn{
     //////////////  para eleminar textos si no hay ninguna fase seleccionada
     deleteTextInStandBy()
     {
+        console.log(this.buttons[1].state);
+        console.log(this.messages);
         let isSelected = false;
 
         for (let i = 0 ; i < this.buttons.length; ++i)
@@ -235,6 +243,8 @@ export default class Turn{
 
     
         }
+
+        console.log(this.messages);
 
         if (isSelected === false && this.messages.length > 0)
         {

@@ -1,8 +1,4 @@
 import { ButtonStates } from "./Constants.js";
-
-
-ButtonStates
-
 export default class Button{
     constructor(xPos,yPos,xSize,ySize,text){
         this.xPos                 = xPos;
@@ -13,13 +9,14 @@ export default class Button{
         this.isCollidingWithMouse = false;
         this.isPressed            = false;
         this.state                = ButtonStates.NOT_SELECTED;
+
+        this.buttonContainer;
     }
 
     static create(xPos,yPos,xSize,ySize, text){
         console.log("button created");
         return new Button(xPos,yPos,xSize,ySize,text);
     }
-
 
     update(){
         switch (this.state) {  
@@ -34,8 +31,9 @@ export default class Button{
                 
                 break;
             case ButtonStates.HOVER:
-                    
-                    if(this.isPressed){
+                console.log(this.buttonContainer);        
+
+                    if(this.isPressed && this.buttonContainer.arrayButtons.isAnyButtonSelected()){
                         
                         this.state = ButtonStates.SELECTED;
                     }
@@ -61,4 +59,11 @@ export default class Button{
                 break;
         } 
     }
+
+    setButtonContainer(buttonContainer){
+        this.buttonContainer = buttonContainer;
+    }
+
+    
+    
 }

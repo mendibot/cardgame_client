@@ -76,8 +76,8 @@ export default class Game {
         console.log(this.messages);
     
 
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons[0]);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons[0]);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons[0]);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons[0]);
         this.currentTurn = this.turns[0];
         
 
@@ -111,8 +111,6 @@ export default class Game {
                     }
                 }
 
-                console.log(null <= 0);
-
                 
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
@@ -121,12 +119,13 @@ export default class Game {
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
                 
-                for (let index = 0; index < this.buttons.length; index++) {
-                    for (let index2 = 0; index2 < this.buttons[index].length; index2++) {
-                        this.buttons[index][index2].update();
+                for (let index = 0; index < this.buttons.arrayButtons.length; index++) {
+                    for (let index2 = 0; index2 < this.buttons.arrayButtons[index].length; index2++) {
+                        this.buttons.arrayButtons[index][index2].update();
+                        this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons.arrayButtons);
                     }
-                    this.mouse.collisionButton(this.buttons[index]);
-                }
+                    this.mouse.collisionButton(this.buttons.arrayButtons[index]);
+                }                
                 
                 this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 
                
@@ -601,21 +600,21 @@ export default class Game {
     }
     renderSkipButton(){
 
-        for (let i = 0; i < this.buttons.length; i++){
+        for (let i = 0; i < this.buttons.arrayButtons.length; i++){
 
-            for (let j = 0; j < this.buttons[i].length; j++){
+            for (let j = 0; j < this.buttons.arrayButtons[i].length; j++){
 
-                const x1 = this.buttons[i][j].xPos
-                const y1 = this.buttons[i][j].yPos
-                const w1 = this.buttons[i][j].xSize
-                const h1 = this.buttons[i][j].ySize
-                const text = this.buttons[i][j].text
+                const x1 = this.buttons.arrayButtons[i][j].xPos
+                const y1 = this.buttons.arrayButtons[i][j].yPos
+                const w1 = this.buttons.arrayButtons[i][j].xSize
+                const h1 = this.buttons.arrayButtons[i][j].ySize
+                const text = this.buttons.arrayButtons[i][j].text
     
                 
                 
     
     
-                switch (this.buttons[i][j].state) {
+                switch (this.buttons.arrayButtons[i][j].state) {
                     case ButtonStates.HOVER:
                         this.context.fillStyle = "orange"
                         break;

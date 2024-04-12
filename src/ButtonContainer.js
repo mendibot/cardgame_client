@@ -1,11 +1,12 @@
 import Button from "./Button.js";
+import { ButtonStates } from "./Constants.js";
 
 export default class ButtonContainer 
 {
 
-    constructor ()
+    constructor (arrayButtons)
     {
-        this.arrayButtons;
+        this.arrayButtons = arrayButtons;
 
         this.phaseButons;
     }
@@ -22,9 +23,26 @@ export default class ButtonContainer
 
         this.arrayButtons = [this.phaseButons]
 
-        return this.arrayButtons;
+        return new ButtonContainer (this.arrayButtons);
     }
 
+    isAnyButtonSelected(){
 
+        let isAnyButtonSelected = false;
+        
+        for(let i = 0; i < this.arrayButtons.length; i++){
+            for(let j = 0; j < this.arrayButtons[i].length; j++){
+                if (this.arrayButtons[i][j].state = ButtonStates.SELECTED){
+                    isAnyButtonSelected = true;
+                    break;
+                }
+            }
+            if (isAnyButtonSelected = true){
+                break;
+            }
+        }
+
+        return isAnyButtonSelected;
+    } 
 
 }
