@@ -12,7 +12,7 @@ let play;
 
 let cardData = cardData1;
 let users = []; ///fake data base 
-const storedUsername = localStorage.getItem('username'); 
+
 
 
 //let cardData;  //DESCOMENTA PARA AXIOS
@@ -73,6 +73,9 @@ function onload(){
    const toggleButton = document.getElementById("toggleButton");
    const lobby = document.getElementById("lobby");
    const login = document.getElementById("login");
+   const username = document.getElementById("username") 
+   const storedUsername = localStorage.getItem('username'); 
+   console.log(storedUsername);
 
         window.addEventListener('load', function() {
             // Comprobar si hay algún dato almacenado en localStorage
@@ -83,12 +86,16 @@ function onload(){
               console.log('Nombre de usuario almacenado:', storedUsername);
               
                
-            // Ocultar el div del botón
-            btnDiv.style.display = "none";
-            // Mostrar el div del canvas
-            canvasDiv.style.display = "block";
-            // Hide login div
-            document.querySelector(".login").style.display = "none"; 
+                    // Ocultar el div del botón
+                    btnDiv.style.display = "none";
+                    
+                    // Mostrar el div del canvas
+                    lobby.style.display = "block";
+                    
+                   
+                    login.style.display = "none";
+
+                    username.textContent = storedUsername;
 
 
               axios.post('http://localhost:3000/user', { username: storedUsername })
@@ -144,7 +151,9 @@ function onload(){
                    
                     login.style.display = "none";
                     
-                    localStorage.setItem('username', username);
+                    localStorage.setItem('username', userData.username);
+                    username.textContent = userData.username;
+                    
                 }
             })
             .catch(function (error) {
@@ -230,30 +239,46 @@ function onload(){
             init();
 
         });
+     createLobby();
+
     });
 
-    createLobby();
+
 }
-function createLobby(){
-  var username = localStorage.getItem('username');
-  var usernameElement = document.getElementById('username');
-  if (username) {
-    usernameElement.textContent = 'Username: ' + username;
-  } else {
-    usernameElement.textContent = 'Username: Unknown';
+function createLobby() {
+    const btnDiv = document.getElementById("btn");
+    var username = localStorage.getItem('username');
+    var usernameElement = document.getElementById('username');
+    if (username) {
+      usernameElement.textContent = 'Username: ' + username;
+    } else {
+      usernameElement.textContent = 'Username: Unknown';
+    }
+  
+    // Agregar jugadores a la lista
+    var playerList = document.getElementById('playerList');
+    // Ejemplo de cómo agregar jugadores dinámicamente
+    var players = [];
+  
+    for (let i = 1; i <= 100; i++) {
+      players.push('Player ' + i);
+    }
+  
+    players.forEach(function(player) {
+      var li = document.createElement('li');
+      li.textContent = player;
+      // Agregar evento de clic para seleccionar el jugador
+      li.addEventListener('click', function() {
+        // Lógica para manejar la selección del jugador
+        console.log('Jugador seleccionado:', player);
+        btnDiv.style.display = "block";
+        // Aquí puedes realizar acciones adicionales al seleccionar el jugador
+      });
+      playerList.appendChild(li);
+      return false;
+    });
   }
-
-  // Agregar jugadores a la lista
-  var playerList = document.getElementById('playerList');
-  // Ejemplo de cómo agregar jugadores dinámicamente
-  var players = ['Player 1', 'Player 2', 'Player 3'];
-  players.forEach(function(player) {
-    var li = document.createElement('li');
-    li.textContent = player;
-    playerList.appendChild(li);
-  });
-
-}
+  
 
 
 

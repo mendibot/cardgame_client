@@ -180,13 +180,34 @@ input[type="submit"]:active {
   }
 
   .username{
-    background: #eceeee;
+  background: #eceeee;
   border: 1px solid #42464b;
   border-radius: 6px;
-  height: 20px;
-  margin: 200px auto 0;
-  width: 298px;
+  height: 100px;
+  margin-left: 10%;
+  width: 80%;
+  font-size: 100px;
+ 
   }
+
+  .scroll-box {
+    background: #eceeee;
+    border: 1px solid #42464b;
+    border-radius: 6px;
+    height: 300px; /* Altura deseada de la caja con scroll */
+    margin-left: 10%;
+    margin-top: 2%;
+    width: 80%;
+    overflow-y: auto; /* Agrega una barra de desplazamiento vertical cuando sea necesario */
+  }
+  
+  .players {
+    list-style-type: none; /* Elimina los puntos de la lista */
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+  }
+  
 
 
 
