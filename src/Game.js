@@ -123,8 +123,9 @@ export default class Game {
                     for (let index2 = 0; index2 < this.buttons.arrayButtons[index].length; index2++) {
                         this.buttons.arrayButtons[index][index2].update();
                         this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons);
+                        this.mouse.collisionButton(this.buttons.arrayButtons[index][index2]);
                     }
-                    this.mouse.collisionButton(this.buttons.arrayButtons[index]);
+                    
                 }                
                 
                 this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 

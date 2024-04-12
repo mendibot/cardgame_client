@@ -206,15 +206,15 @@ export default class Turn{
             console.log("prepare");
             done = this.phases[0].execute();  
         }
-        if(this.buttons[2].state === ButtonStates.SELECTED){
+        else if(this.buttons[2].state === ButtonStates.SELECTED){
             console.log("move");
             done = this.phases[1].execute();
         }
-        if(this.buttons[3].state === ButtonStates.SELECTED){
+        else if(this.buttons[3].state === ButtonStates.SELECTED){
             console.log("play_event");
             done = this.phases[2].execute();  
         }
-        if(this.buttons[4].state === ButtonStates.SELECTED){
+        else if(this.buttons[4].state === ButtonStates.SELECTED){
             console.log("attack");
             done = this.phases[3].execute();
         }

@@ -32,13 +32,10 @@ export default class ButtonContainer
         
         for(let i = 0; i < this.arrayButtons.length; i++){
             for(let j = 0; j < this.arrayButtons[i].length; j++){
-                if (this.arrayButtons[i][j].state = ButtonStates.SELECTED){
+                if (this.arrayButtons[i][j].state === ButtonStates.SELECTED){
                     isAnyButtonSelected = true;
                     break;
                 }
-            }
-            if (isAnyButtonSelected = true){
-                break;
             }
         }
 
