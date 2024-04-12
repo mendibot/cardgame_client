@@ -114,9 +114,13 @@ export default class Deck {
 
         for(let i = 0;i < this.deck.length ;i++){  
             
-           this.deck[i].state = CardStates.NOT_SELECTED;
-           this.deck[i].zoomState = CardStates.NOT_SELECTED;
-            
+            if (this.deck[i].zoomState === CardStates.HIDDEN){
+                this.deck[i].zoomState = CardStates.HIDDEN;
+            }
+            else{
+                this.deck[i].state = CardStates.NOT_SELECTED;
+                this.deck[i].zoomState = CardStates.NOT_SELECTED;
+            }
             
         }
 

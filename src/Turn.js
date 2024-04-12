@@ -132,11 +132,10 @@ export default class Turn{
             case Phases.PHASE_1:
                 
                  done = this.selecPhase();
-
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton();
+                    this.deselectButtonAtTheEndOfThePhase();
                 }
                 break;
             
@@ -146,7 +145,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton();
+                    this.deselectButtonAtTheEndOfThePhase();
                 }
                 
                 break;
@@ -157,7 +156,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton();
+                    this.deselectButtonAtTheEndOfThePhase();
                 }
                 break;
 
@@ -167,7 +166,7 @@ export default class Turn{
                 if(done){
                     this.resetCards();
                     this.phase ++;
-                    this.deselectButton();
+                    this.deselectButtonAtTheEndOfThePhase();
                 }
                 break;
                 
@@ -175,9 +174,12 @@ export default class Turn{
             
         }
     
+        if (!this.isAnyButtonSelected()){
+            this.resetCards();
+        }
 
         if(this.buttons[0].isPressed){
-            this.deselectButton();
+            this.deselectButtonAtTheEndOfThePhase();
             this.phase++;
             this.resetCards();
         }
@@ -191,11 +193,9 @@ export default class Turn{
     resetCards(){
         for(let i = 0;i<this.decksArray.length;i++){
             for (let index = 0; index < this.decksArray[i].length; index++) {
-                this.decksArray[i][index].setAllCardsNotSelected()
-                
+                this.decksArray[i][index].setAllCardsNotSelected()   
             }
-            
-           }
+        }
     }
 
     selecPhase(){
@@ -220,6 +220,16 @@ export default class Turn{
         }
 
         return done
+    }
+
+    isAnyButtonSelected(){
+
+        for (let i = 0; i < this.buttons.length; i++) {
+            if(this.buttons[i].state === ButtonStates.SELECTED){
+                return true;
+            }
+        }
+        return false
     }
 
 
@@ -272,13 +282,12 @@ export default class Turn{
     /////////////
 
 
-    deselectButton(){
-        this.buttons[0].state = ButtonStates.NOT_SELECTED; //skijp
-        this.buttons[1].state = ButtonStates.NOT_SELECTED; //prepare event
-        this.buttons[2].state = ButtonStates.NOT_SELECTED; //mobe
-        this.buttons[3].state = ButtonStates.NOT_SELECTED; //play event
-        this.buttons[4].state = ButtonStates.NOT_SELECTED; //attack
+    deselectButtonAtTheEndOfThePhase(){
 
+        for (let i = 0; i < this.buttons.length; i++) {
+            this.buttons[i].state = ButtonStates.NOT_SELECTED;
+            
+        }
     }
 
     changeTurn(){
