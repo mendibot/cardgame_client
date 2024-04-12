@@ -161,55 +161,7 @@ input[type="submit"]:active {
   box-shadow: inset 0px 1px 0px #2ab7ec, 0px 2px 0px 0px #31524d, 0px 5px 3px #999;
 }
 
-/* Estilo para el botón */
-.dropbtn {
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px;
-  font-size: 16px;
-  border: none;
-}
 
-/* Estilo para el contenedor del menú desplegable */
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-/* Estilo para el contenido del menú desplegable */
-.dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 1;
-}
-
-/* Estilo para el botón */
-.dropbtn {
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px;
-  font-size: 16px;
-  border: none;
-}
-
-/* Estilo para el contenedor del menú desplegable */
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-/* Estilo para el contenido del menú desplegable */
-.dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 1;
-}
 
 #language {
   position: fixed;
@@ -221,6 +173,19 @@ input[type="submit"]:active {
   width: 40px;
   height: auto;
   z-index: 99;
+  }
+
+  .lobby{
+    display: none;
+  }
+
+  .username{
+    background: #eceeee;
+  border: 1px solid #42464b;
+  border-radius: 6px;
+  height: 20px;
+  margin: 200px auto 0;
+  width: 298px;
   }
 
 
