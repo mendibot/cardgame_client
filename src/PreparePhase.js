@@ -65,7 +65,7 @@ export default class PreparePhase extends Phase {
 
                         console.log(selectedCard.state);
 
-                        selectedCard.state = CardStates.PREPARING;
+                        //selectedCard.state = CardStates.PREPARING;
 
                         console.log(selectedCard.state);
                         

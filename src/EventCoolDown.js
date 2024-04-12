@@ -15,17 +15,27 @@ export default class EventCoolDown extends Events
     execute()
     {
 
+        console.log("ejecuta cool down");
+
+        if (this.weaponInPreparation.deck.length > 0)
+        {
+            console.log(this.weaponInPreparation.deck[0].turnForUse);
+        }
+
+        
+
 
         for (let i = 0; i < this.weaponInPreparation.length; i++)
         {
-            if (this.weaponInPreparation[i].turnOfUse === 0)
+            if (this.weaponInPreparation.deck[i].turnForUse === 0)
             {
-                this.weaponInPreparation[i].state = CardStates.PREPARED;
+                this.weaponInPreparation.deck[i].state = CardStates.PREPARED;
             }
 
-            else 
+            if (this.weaponInPreparation.deck[i].turnOfUse > 0)
             {
-                this.weaponInPreparation[i].turnOfUse --;
+                console.log("bajado de turno");
+                this.weaponInPreparation.deck[i].turnForUse --;
             }
             
         }

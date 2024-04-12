@@ -58,6 +58,8 @@ export const CardStates ={
     PREPARING_HOVER : 7,
     PREPARED:       8,
     INACTIVE:      9,
+    EQUIPPING:     10,
+
 }
 
 export const Players ={

@@ -10,6 +10,7 @@ export default class Restart extends Phase{
         super (name);
 
         this.arrayDeck = arrayDeck;
+        console.log(this.arrayDeck[5]);
         this.currentTurn = currentTurn;
     }
 

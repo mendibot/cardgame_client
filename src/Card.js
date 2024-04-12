@@ -92,12 +92,18 @@ export default class Card{
             break;
 
             case CardStates.PREPARED:
-                if(this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardSelected())
+                if(this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping())
                 {
-                    this.state = CardStates.SELECTED;
+                    this.state = CardStates.EQUIPPING;
                 }
 
             break;
+
+            case CardStates.EQUIPPING:
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.state = CardStates.PREPARED;
+                }
+                break;
             default:
                 break;
         } 
