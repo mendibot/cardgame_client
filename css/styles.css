@@ -161,3 +161,33 @@ input[type="submit"]:active {
   box-shadow: inset 0px 1px 0px #2ab7ec, 0px 2px 0px 0px #31524d, 0px 5px 3px #999;
 }
 
+
+
+#language {
+  position: fixed;
+  top: 0px;
+  right: 0px;
+  padding: 0.5em 0.7em;
+  background: #ccc;
+  display: block;
+  width: 40px;
+  height: auto;
+  z-index: 99;
+  }
+
+  .lobby{
+    display: none;
+  }
+
+  .username{
+    background: #eceeee;
+  border: 1px solid #42464b;
+  border-radius: 6px;
+  height: 20px;
+  margin: 200px auto 0;
+  width: 298px;
+  }
+
+
+
+
