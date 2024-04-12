@@ -25,11 +25,13 @@ export const CardImg = {
 }
 
 export const Phases={
-    REINICIO: -1, //es -1 porque no cuenta como fase 
+    REINICIO: -2, 
+    PHASE_STEAL_CARD: -1,
     PHASE_1: 0,
     PHASE_2: 1,
     PHASE_3: 2,
     PHASE_4: 3,
+    
 
 }
 
@@ -71,4 +73,9 @@ export const ImgRoutes ={
     SMALLBORDER: "./img/bordes_pequeños/",
     BIGBORDER: "./img/bordes_grandes/",
     ICONS: "./img/iconos/",
+}
+export const StealStates ={
+    COMPROBATION: -1,
+    STEAL_CARD: 0,
+    FINISH: 1
 }

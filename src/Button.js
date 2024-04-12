@@ -28,7 +28,7 @@ export default class Button{
                 
                     if (this.isCollidingWithMouse) {
                         this.state = ButtonStates.HOVER
-                        console.log("hover");
+                        
     
                     }
                 

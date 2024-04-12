@@ -111,6 +111,31 @@ export default class Grid{
     
     }
 
+    getEmptyCell(){
+        let cellSelected;
+
+        for(let i = 0;i < this.grid.length ;i++){  
+            for (let index = 0; index < this.grid[i].length; index++) {
+
+               // console.log(this.grid[i][index]);
+                    
+                    //console.log(this.Grid[i][index][j]);
+                if (this.grid[i][index].state === CellStates.NOT_SELECTED)
+                {
+                    cellSelected = this.grid[i][index];
+                    
+                }
+                }
+                
+                
+            }
+           
+            
+        
+
+        return cellSelected; 
+    }
+
     static createAllGrids(){ //returns an array of object grids
 
         

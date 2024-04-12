@@ -65,6 +65,8 @@ export default class EventAttack extends Events
             return damage;
         }
         }
+
+
         
 
     attackerWeaponDurabilityReduction() {
