@@ -61,7 +61,7 @@ export default class PlayEvents extends Phase {
                 }
             }
             console.log(this.boardDeck);
-            if (this.boardDeck.isAnyCardSelected())
+            if (this.boardDeck.isAnyCardSelected() && this.preparationDeck.isAnyCardSelected())
             {
                 console.log();
                 //console.log(this.boardDeck.getCardSelected());
