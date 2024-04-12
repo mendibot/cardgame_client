@@ -111,7 +111,7 @@ export default class Turn{
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                // this.phases[phase].execute;
-               this.resetCards();
+               this.resetCardsInPhase();
                console.log("reinicio");
                 this.phase = -1; //por ahora haremos secuencial
                 break;
@@ -119,9 +119,9 @@ export default class Turn{
                 
                 done = this.phases[4].execute();
                 if(done){
-                    this.resetCards();
+                    this.resetCardsInPhase();
                     this.phase ++;
-                    this.deselectButton()
+                    this.deselectButtonAtTheEndOfThePhase()
                 }
                 else{
                     console.log("not done");
@@ -133,7 +133,7 @@ export default class Turn{
                 
                  done = this.selecPhase();
                 if(done){
-                    this.resetCards();
+                    this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                 }
@@ -143,7 +143,7 @@ export default class Turn{
                 
                 done = this.selecPhase();
                 if(done){
-                    this.resetCards();
+                    this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                 }
@@ -154,7 +154,7 @@ export default class Turn{
             
                done = this.selecPhase();
                 if(done){
-                    this.resetCards();
+                    this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                 }
@@ -164,7 +164,7 @@ export default class Turn{
                 
                 done = this.selecPhase();
                 if(done){
-                    this.resetCards();
+                    this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                 }
@@ -175,25 +175,34 @@ export default class Turn{
         }
     
         if (!this.isAnyButtonSelected()){
-            this.resetCards();
+            this.resetCardsInPhase();
         }
 
         if(this.buttons[0].isPressed){
             this.deselectButtonAtTheEndOfThePhase();
             this.phase++;
-            this.resetCards();
+            this.resetCardsInPhase();
         }
 
         if(this.phase === 4){
             this.finished = true;
             this.phase = -1;
+            this.resetCardsAtEnd();
         }
 
     }
-    resetCards(){
+    resetCardsInPhase(){
         for(let i = 0;i<this.decksArray.length;i++){
-            for (let index = 0; index < this.decksArray[i].length; index++) {
-                this.decksArray[i][index].setAllCardsNotSelected()   
+            for (let j = 0; j < this.decksArray[i].length; j++) {
+                this.decksArray[i][j].setAllCardsNotSelectedInPhase()   
+            }
+        }
+    }
+
+    resetCardsAtEnd(){
+        for(let i = 0;i<this.decksArray.length;i++){
+            for (let j = 0; j < this.decksArray[i].length; j++) {
+                this.decksArray[i][j].setAllCardsNotSelectedEndOfTurn()   
             }
         }
     }

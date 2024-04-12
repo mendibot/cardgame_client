@@ -109,7 +109,7 @@ export default class Deck {
         return isCardSelected; 
     }
 
-    setAllCardsNotSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
+    setAllCardsNotSelectedInPhase() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
 
         for(let i = 0;i < this.deck.length ;i++){  
@@ -122,6 +122,18 @@ export default class Deck {
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
             }
             
+        }
+
+     
+    }
+
+    setAllCardsNotSelectedEndOfTurn() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
+    {
+
+        for(let i = 0;i < this.deck.length ;i++){  
+        
+            this.deck[i].state = CardStates.NOT_SELECTED;
+            this.deck[i].zoomState = CardStates.NOT_SELECTED;            
         }
 
      
