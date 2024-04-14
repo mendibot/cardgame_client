@@ -11,11 +11,11 @@ let ctx;
 let play;
 
 let cardData = cardData1;
+//let enemyRow; ///// para el enemy row 
 let users = []; ///fake data base 
-
 const storedUsername = localStorage.getItem('username'); 
 
-//let enemyRow; ///// para el enemy row 
+
 
 //let cardData;  //DESCOMENTA PARA AXIOS
 
