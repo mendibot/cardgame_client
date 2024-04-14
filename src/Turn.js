@@ -1,11 +1,13 @@
 import PreparePhase from "./PreparePhase.js";
-import {CardStates, Phases, ButtonStates} from "./Constants.js";
+import {CardStates, Phases, ButtonStates, State} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
 import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
 import Button from "./Button.js";
 import StealCard from "./StealCard.js";
+import Game from "./Game.js";
+import globals from "./globals.js";
 
 
 export default class Turn{
@@ -27,6 +29,8 @@ export default class Turn{
         this.gridsHand          = [];
         this.gridPreparation    = [];
         this.playingGrid        = [];
+        this.boardMinionDeck    = [];
+        this.startMinionsDeck   = [];
 
         this.buttons            = buttons;
 
@@ -173,6 +177,8 @@ export default class Turn{
                 
             
         }
+
+        this.gameOver()
     
         if (!this.isAnyButtonSelected()){
             this.resetCardsInPhase();
@@ -191,6 +197,16 @@ export default class Turn{
         }
 
     }
+
+    gameOver(){
+
+        console.log();
+
+        if (this.decksArray[4][this.getOtherTurn()].deck.length === 0 && this.decksArray[6][this.getOtherTurn()].deck.length === 0){
+            globals.gameState = State.GAMEOVER;
+        }       
+    }
+
     resetCardsInPhase(){
         for(let i = 0;i<this.decksArray.length;i++){
             for (let j = 0; j < this.decksArray[i].length; j++) {

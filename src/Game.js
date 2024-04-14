@@ -92,7 +92,7 @@ export default class Game {
         switch(globals.gameState){
 
             case State.LOADING:
-                 loading();
+                loading();
                 break;
     
             case State.PLAYING:
@@ -164,14 +164,16 @@ export default class Game {
                    
                      break; 
             case State.CONTROLS:
-               controls();
-            break;
+                    controls();
+                break;
+
             case State.LOADING_GAMEOVER:
-                   loadinggameover();
-            break;
+                loadingGameOver();
+                break;
+
             case State.GAMEOVER:
-            gameoverlogic();
-            break;
+                this.renderGame();
+                break;
         
     
             default:
@@ -198,7 +200,15 @@ export default class Game {
                 this.renderDamageNumber();
                // console.log(this.decksArray[1][0]);
                 break;
-    
+
+            case State.GAMEOVER:
+                this.context.font = '60 emulogic';
+                this.context.fillStyle = 'white';
+                this.context.fillText("GAME OVER ", 800, 500);  
+                this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn + " WIN", 760, 550);
+                
+                break;
+
             default:
                 console.error("Error: Game State invalid");
         }
@@ -252,6 +262,7 @@ export default class Game {
         ///card.messageOrigin.texto /// igual un for de todas las cartas y solo coge los de atributo textEquipped = true;
     }
 
+    
 
     drawgrids(){
         for(let i = 0;i < this.board.grids.length ;i++){
@@ -326,7 +337,6 @@ export default class Game {
     
     renderCard(card)
     {
-
          
         // cell = this.board.grids.Grid[0][0][2];
         

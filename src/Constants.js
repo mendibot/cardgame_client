@@ -2,6 +2,7 @@ export const State = {
     INVALID:     -1,
     LOADING:      0,
     PLAYING:      1,
+    GAMEOVER:     2,
 }
 
 export const Grids = {
