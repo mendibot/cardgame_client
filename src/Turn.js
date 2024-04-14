@@ -180,7 +180,7 @@ export default class Turn{
 
         if(this.phase === 4){
             this.finished = true;
-            this.phase = 0;
+            this.phase = -1;
         }
 
     }

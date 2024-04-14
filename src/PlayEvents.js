@@ -17,12 +17,18 @@ export default class PlayEvents extends Phase {
             let preparedCard;
 
             console.log(this.preparationDeck); ////aqui y esta en no selected porque la funcion esa de pasae todo a no selected asi qwue modifica la funcion y di qfue coja SOLO las cartas selected y que SOLO pase aquellas a NO SELECTED (las demas no)
+            if (this.preparationDeck.deck.length > 0)
+            {
+                console.log(this.preparationDeck.deck[0].state);
 
+            }
+            
     
             if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
             {
                 console.log("is selected");
                 selectedCard = this.preparationDeck.getCardEquipping();
+                console.log(selectedCard);
                 
                 // console.log(selectedCard.state);
                 // if (selectedCard.state === CardStates.PREPARED)
@@ -55,10 +61,11 @@ export default class PlayEvents extends Phase {
 
                         //console.log(card);
                         console.log(card);
+                        return true;
                     }
 
 
-                    return true;
+                    
                 }
         
     
