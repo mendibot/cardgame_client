@@ -202,6 +202,8 @@ export default class Game {
                 break;
 
             case State.GAMEOVER:
+
+                this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
                 this.context.font = '60 emulogic';
                 this.context.fillStyle = 'white';
                 this.context.fillText("GAME OVER ", 800, 500);  
