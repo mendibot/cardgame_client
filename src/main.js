@@ -153,6 +153,17 @@ function onload(){
                     
                     localStorage.setItem('username', userData.username);
                     username.textContent = userData.username;
+
+                    //////////////////////GET ENEMY ROW////////////////
+                    axios.get('http://localhost:3000/getEnemies')
+                    .then(function (response) {
+                    // handle success
+                    console.log(response);
+                    console.log(response.data);
+                    //enemyRow = response.data;
+                    })
+
+                    //////////////////////
                     
                 }
             })
