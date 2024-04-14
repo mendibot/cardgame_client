@@ -103,7 +103,9 @@ function onload(){
 
               axios.post('http://localhost:3000/user', { username: storedUsername })
                 .then(function (response) {
-                  console.log(response.data);
+                 
+
+                  createLobby();
                 })
                 .catch(function (error) {
                   console.log(error);
@@ -159,12 +161,15 @@ function onload(){
                     localStorage.setItem('username', userData.username);
                     username.textContent = userData.username;
 
+                    
                     //////////////////////GET ENEMY ROW////////////////
                     axios.get('http://localhost:3000/getEnemies')
                     .then(function (response) {
                     // handle success
                     console.log(response);
                     console.log(response.data);
+
+                    createLobby();
                     //enemyRow = response.data;
                     })
 
@@ -263,46 +268,47 @@ function onload(){
             init();
 
         });
-     createLobby();
+    
 
     });
 
 
 }
-function createLobby() {
+async function createLobby() {
     const btnDiv = document.getElementById("btn");
     var username = localStorage.getItem('username');
     var usernameElement = document.getElementById('username');
     if (username) {
-      usernameElement.textContent = 'Username: ' + username;
+        usernameElement.textContent = 'Username: ' + username;
     } else {
-      usernameElement.textContent = 'Username: Unknown';
+        usernameElement.textContent = 'Username: Unknown';
     }
-  
-    // Agregar jugadores a la lista
-    var playerList = document.getElementById('playerList');
-    // Ejemplo de cómo agregar jugadores dinámicamente
-    var players = [];
-  
-    for (let i = 1; i <= 100; i++) {
-      players.push('Player ' + i);
+
+    // Obtener datos de jugadores del servidor JSON usando Axios
+    try {
+        const response = await axios.get('http://localhost:3000/getEnemies');
+        const players = response.data;
+
+        var playerList = document.getElementById('playerList');
+        playerList.innerHTML = ''; // Limpiar la lista antes de agregar nuevos elementos
+
+        players.forEach(function(player) {
+            var li = document.createElement('li');
+            li.textContent = player.username;
+            // Agregar evento de clic para seleccionar el jugador
+            li.addEventListener('click', function() {
+                // Lógica para manejar la selección del jugador
+                console.log('Jugador seleccionado:', player.username);
+                btnDiv.style.display = "block";
+                // Aquí puedes realizar acciones adicionales al seleccionar el jugador
+            });
+            playerList.appendChild(li);
+        });
+    } catch (error) {
+        console.error("Error al obtener jugadores:", error);
     }
-  
-    players.forEach(function(player) {
-      var li = document.createElement('li');
-      li.textContent = player;
-      // Agregar evento de clic para seleccionar el jugador
-      li.addEventListener('click', function() {
-        // Lógica para manejar la selección del jugador
-        console.log('Jugador seleccionado:', player);
-        btnDiv.style.display = "block";
-        // Aquí puedes realizar acciones adicionales al seleccionar el jugador
-      });
-      playerList.appendChild(li);
-      return false;
-    });
-  }
-  
+}
+
 
 
 
