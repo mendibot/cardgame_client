@@ -12,8 +12,10 @@ let play;
 
 let cardData = cardData1;
 let users = []; ///fake data base 
+
 const storedUsername = localStorage.getItem('username'); 
 
+//let enemyRow; ///// para el enemy row 
 
 //let cardData;  //DESCOMENTA PARA AXIOS
 
@@ -210,6 +212,17 @@ function onload(){
                 // Si el inicio de sesión es exitoso, almacenar el nombre de usuario en localStorage
                 localStorage.setItem('username', username);
                 console.log(response.data);
+
+                /////////////////GET ENEMIES excludin the username you sent in post /////////////////////
+                axios.get('http://localhost:3000/getEnemies')
+                .then(function (response) {
+                // handle success
+                console.log(response);
+                console.log(response.data);
+                //enemyRow = response.data;
+                })
+                /////////////////////////////////////////////////////////////////////////////////////////
+                
             })
             .catch(function (error) {
                 console.log(error);
