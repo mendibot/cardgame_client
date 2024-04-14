@@ -75,6 +75,7 @@ function onload(){
    const login = document.getElementById("login");
    const username = document.getElementById("username") 
    const storedUsername = localStorage.getItem('username'); 
+   const botonlogout =  document.getElementById("btnLogOut");
    console.log(storedUsername);
 
         window.addEventListener('load', function() {
@@ -94,6 +95,8 @@ function onload(){
                     
                    
                     login.style.display = "none";
+
+                    botonlogout.style.display = "block";
 
                     username.textContent = storedUsername;
 
@@ -150,6 +153,8 @@ function onload(){
                     
                    
                     login.style.display = "none";
+
+                    botonlogout.style.display = "block";
                     
                     localStorage.setItem('username', userData.username);
                     username.textContent = userData.username;
@@ -238,6 +243,14 @@ function onload(){
             document.querySelector(".singup").style.display = "none"; // Hide signup div
             document.querySelector(".login").style.display = "block"; // Show login div
         });
+
+        document.getElementById("Buttonlogout").addEventListener("click", function() {
+            // Eliminar la clave 'username' del localStorage
+            localStorage.removeItem('username');
+
+            window.location.reload();
+          });
+          
 
        
 
