@@ -14,7 +14,10 @@ export default class Assets
         this.asssetsToLoad = [];
         this.assetsLoaded;  ///reinicia los assetsLoaded en algun lado???
         this.boardimgbk;
+        this.back_card;
+        this.cellsImg;
         this.imgToLoad;
+        this.back_img;
 
     }
 
@@ -28,25 +31,19 @@ export default class Assets
             this.imgSmall.src = ImgRoutes.SMALLIMG + this.cardData[i].img_small; //La ruta es relativa al HTML no al JS
             this.ImageSmallArray.push(this.imgSmall);
             this.asssetsToLoad.push(this.imgSmall);
-        }
 
-        for(let i = 0; i < this.cardData.length; i++){
             this.cardBig = new Image();
             this.cardBig.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.cardBig.src = ImgRoutes.BIGIMG + this.cardData[i].img_big; //La ruta es relativa al HTML no al JS
             this.ImageBigArray.push(this.cardBig);
             this.asssetsToLoad.push(this.cardBig);
-        }
-        console.log(ImgRoutes.SMALLBORDER + this.cardData[1].border_small);
-        for(let i = 0; i < this.cardData.length; i++){
+
             this.cardSmallBorder = new Image();
             this.cardSmallBorder.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.cardSmallBorder.src = ImgRoutes.SMALLBORDER + this.cardData[i].border_small; //La ruta es relativa al HTML no al JS
             this.borderImgSmallArray.push(this.cardSmallBorder);
             this.asssetsToLoad.push(this.cardSmallBorder);
-        }
 
-        for(let i = 0; i < this.cardData.length; i++){
             this.cardBigBorder = new Image();
             this.cardBigBorder.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.cardBigBorder.src = ImgRoutes.BIGBORDER + this.cardData[i].border_big; //La ruta es relativa al HTML no al JS
@@ -54,7 +51,7 @@ export default class Assets
             this.asssetsToLoad.push(this.cardBigBorder);
         }
 
-        for(let i = 0; i < this.cardData.length; i++){
+        for(let i = 0; i < this.iconsImgName.length; i++){
             this.icon = new Image();
             this.icon.addEventListener("load", this.loadHandler.bind(this), false);/// 
             this.icon.src = ImgRoutes.ICONS + this.iconsImgName[i]; //La ruta es relativa al HTML no al JS
@@ -64,13 +61,39 @@ export default class Assets
 
         this.boardimgbk = new Image();
         this.boardimgbk.addEventListener("load", this.loadHandler.bind(this), false);
-        this.boardimgbk.src = "./img/background.png"; //La ruta es relativa al HTML no al JS
+        this.boardimgbk.src = "./img/background.jpg"; //La ruta es relativa al HTML no al JS
         this.boardimg = this.boardimgbk;
         this.asssetsToLoad.push(this.boardimgbk);
 
-        
-        console.log(this.ImageSmallArray);
+        this.back_card = new Image();
+        this.back_card.addEventListener("load", this.loadHandler.bind(this), false);
+        this.back_card.src = "./img/bordes_grandes/carta_para_texto_grande.png"; //La ruta es relativa al HTML no al JS
+        this.back_card = this.back_card;
+        this.asssetsToLoad.push(this.back_card);
+
+        this.cellsImg = new Image();
+        this.cellsImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsImg.src = "./img/huecos.png"; //La ruta es relativa al HTML no al JS
+        this.cellsImg = this.cellsImg;
+        this.asssetsToLoad.push(this.cellsImg);
+
+        this.cellsHoverImg = new Image();
+        this.cellsHoverImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsHoverImg.src = "./img/huecos_hover.png"; //La ruta es relativa al HTML no al JS
+        this.cellsHoverImg = this.cellsHoverImg;
+        this.asssetsToLoad.push(this.cellsHoverImg);
     
+        this.cellsSelectedImg = new Image();
+        this.cellsSelectedImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsSelectedImg.src = "./img/huecos_selected.png"; //La ruta es relativa al HTML no al JS
+        this.cellsSelectedImg = this.cellsSelectedImg;
+        this.asssetsToLoad.push(this.cellsSelectedImg);
+
+        this.back_img = new Image();
+        this.back_img.addEventListener("load", this.loadHandler.bind(this), false);
+        this.back_img.src = "./img/bordes_pequeños/img_dorso_carta.png"; //La ruta es relativa al HTML no al JS
+        this.back_img = this.back_img;
+        this.asssetsToLoad.push(this.back_img);
         }  
 
 

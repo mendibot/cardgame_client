@@ -18,7 +18,48 @@
  
     </div>
 
+    <div id="btnLogOut">
+        <button id="Buttonlogout">LogOut</button> <!-- Botón para mostrar el canvas -->
+ 
+    </div>
+
+    <div id="login" class="login">
+        <input type="text" placeholder="Username" id="loginUsername">  
+        <input type="password" placeholder="Password" id="loginPassword">  
+        <a href="#" class="forgot" id="noAccountLink">No Account?</a>
+        <input type="submit" value="Sign In" id="loginButton">
+    </div>
+    
+    <div class="shadow"></div>
+    
+    <div class="singup">
+        <input type="text" placeholder="Username" id="singupUsername">  
+        <input type="text" placeholder="Email" id="singupEmail">
+        <input type="password" placeholder="Password" id="singupPassword">  
+        <a href="#" class="forgot" id="haveAccountLink">You already have an account?</a>
+        <input type="submit" value="Sign Up" id="singupButton">
+    </div>
+    
+    <div class="shadow"></div>
+
+    <div class="lobby" id ="lobby">
+        <div class="username" id="username"></div>
+        <div class="scroll-box" ><ul class="players" id="playerList"></ul></div>
+      </div>
+      
+    
+    <div class="shadow"></div>
+
+    <div id="language">
+        <a  class ="languageimg" href="#" title="English"><img src="http://upload.wikimedia.org/wikipedia/commons/0/07/Icons-flag-uk.png" alt="English" /></a>
+        <a  class ="languageimg" href="#" title="Euskera"><img src="/img/ikurrina.png" alt="Euskera" /></a>
+      </div>
+
+      
+
 <script type = "module" src = "./src/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     
 </body>
 </html>
+

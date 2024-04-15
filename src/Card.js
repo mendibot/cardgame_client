@@ -121,6 +121,7 @@ export default class Card{
                 //console.log(this.parentDeck.isAnyCardSelected());
                     if(this.isPressedLeft  && !this.parentDeck.isAnyCardSelected()){
                         this.zoomState = CardStates.SELECTED;
+                        
                     }
                     else if(this.isPressedRight && !this.parentDeck.isAnyCardZoom()){
                         this.zoomState = CardStates.ZOOM;
@@ -169,6 +170,8 @@ export default class Card{
     {
         this.parentDeck = objectDeck;                                            
     }
+
+
 
    
 }

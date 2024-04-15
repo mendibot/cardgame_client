@@ -72,54 +72,79 @@ export default class ImputMouse {
         event.preventDefault(); // Evitar que se muestre el menú contextual del navegador
     }
 
-    getMousePositionOnCell(currentTurn,Grid){
+    getMousePositionOnCell(currentTurn,grid){
          
          
-        for(let i = 0;i < Grid.length ;i++){
+        for(let i = 0;i < grid.length ;i++){
             
-            this.colisionCells(Grid[i],currentTurn);
+                this.collisionCells(grid[i][currentTurn.player].grid, currentTurn) //en vez de j poner current player?
+            
             
         }
+        
     }
-    colisionCells(grid,currentTurn){
-        for(let j = 0;j < grid.length ;j++){
+    collisionCells(grid,currentTurn){
+        for(let k = 0;k < grid.length ;k++){
             
             for(let u = 0;u < grid[0].length;u++){
-                // console.log(currentTurn);
-                if(currentTurn.player === grid[j][u].player){   
+                //console.log(currentTurn);
+                //if(currentTurn.player === grid[k][u].player){   
                     //console.log(grid[j][u]);
-                    if(grid[j][u].xPos <= this.x && grid[j][u].xPos + grid[j][u].xSize > this.x && grid[j][u].yPos <= this.y && grid[j][u].yPos + grid[j][u].ySize >  this.y ){
-                        grid[j][u].isCollidingWithMouse = true;
+                    if(grid[k][u].xPos <= this.x && grid[k][u].xPos + grid[k][u].xSize > this.x && grid[k][u].yPos <= this.y && grid[k][u].yPos + grid[k][u].ySize >  this.y ){
+                        grid[k][u].isCollidingWithMouse = true;
                         
                         if(this.leftButtomPressed === false && this.previusleftButtomPressed){
                             
-                            grid[j][u].isPressedLeft = true;
+                            grid[k][u].isPressedLeft = true;
                             
                         }
                         else{
-                            grid[j][u].isPressedLeft = false;
+                            grid[k][u].isPressedLeft = false;
                         }
                          if(this.rigthButtomPressed === false && this.previusRigthButtomPressed){
                           
-                            grid[j][u].isPressedRight = true;
+                            grid[k][u].isPressedRight = true;
                         }
                         else{
-                            grid[j][u].isPressedRight = false;
+                            grid[k][u].isPressedRight = false;
                         }
                     
                         }
                         else{
-                            grid[j][u].isCollidingWithMouse = false;
+                            grid[k][u].isCollidingWithMouse = false;
                            
                             
                         }
-                }
+                //}
     
                
             }
             }
     }
 
+    collisionButton(button){
+       
+       
+            if(button.xPos <= this.x && button.xPos + button.xSize > this.x && button.yPos <= this.y && button.yPos + button.ySize >  this.y ){
+                button.isCollidingWithMouse = true;
+                
+                
+                if(this.leftButtomPressed === false && this.previusleftButtomPressed){
+                    
+                    button.isPressed = true;
+                    
+                }
+                else{
+                    button.isPressed = false;
+                }
+            }
+            else{
+                button.isCollidingWithMouse = false;  
+            } 
+                 
+    }
+            
+    
 
     getMousePositionOnCard(decks){
         

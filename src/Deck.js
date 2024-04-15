@@ -57,7 +57,7 @@ export default class Deck {
 
         //console.log(generalDeck[5].id)
         // console.log(generalDeck);
-        this.generalDeck = generalDeck;
+        //this.generalDeck = generalDeck;
         return generalDeck;
 
     }
@@ -70,7 +70,7 @@ export default class Deck {
 
         for(let i = 0;i < this.deck.length ;i++){  
 
-            if (this.deck[i].state === SELECTED)
+            if (this.deck[i].state === CardStates.SELECTED)
             {
                 cardSelected = this.deck[i];
             }
@@ -80,6 +80,13 @@ export default class Deck {
         return cardSelected; 
     }
 
+    setDeck(card,deck) ////para la modificacion de los deck en cada fase
+    {
+        card.parentDeck = deck;
+    }
+
+   
+
     isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
 
@@ -87,7 +94,7 @@ export default class Deck {
         let isCardSelected = false;
 
         for(let i = 0;i < this.deck.length ;i++){  
-
+            
             if (this.deck[i].state === CardStates.SELECTED)
             {
                 
@@ -101,6 +108,37 @@ export default class Deck {
 
         return isCardSelected; 
     }
+
+    setAllCardsNotSelectedInPhase() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
+    {
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].zoomState === CardStates.HIDDEN){
+                this.deck[i].zoomState = CardStates.HIDDEN;
+            }
+            else{
+                this.deck[i].state = CardStates.NOT_SELECTED;
+                this.deck[i].zoomState = CardStates.NOT_SELECTED;
+            }
+            
+        }
+
+     
+    }
+
+    setAllCardsNotSelectedEndOfTurn() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
+    {
+
+        for(let i = 0;i < this.deck.length ;i++){  
+        
+            this.deck[i].state = CardStates.NOT_SELECTED;
+            this.deck[i].zoomState = CardStates.NOT_SELECTED;            
+        }
+
+     
+    }
+
 
     isAnyCardZoom() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
@@ -122,5 +160,34 @@ export default class Deck {
         }
 
         return isCardZoom; 
+    }
+
+    getRandomCard(){
+        let random = Math.floor((Math.random() * this.deck.length - 1)) + 1;
+        console.log("card: "+random);
+        return this.deck[random];
+    }
+
+    isNecesariToSteal(){
+        console.log("is necesary to steal");
+        console.log("length:" + this.deck.length);
+        console.dir(this.deck);
+
+
+        if(this.deck.length < 5){
+            return true
+        }
+        else{return false;}
+    }
+
+    howMuchCardsNeeded(){
+        console.log("length:" + this.deck.length);
+        console.dir(this.deck);
+
+        let howMuch = 5 - this.deck.length;
+        console.log( "Cantidad: " + howMuch);
+        
+        return howMuch;
+
     }
 }

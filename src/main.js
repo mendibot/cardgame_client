@@ -1,23 +1,52 @@
 import globals from "./globals.js";
 import Game from "./Game.js";
 import { State } from "./Constants.js";
-window.onload = btn();
+import { cardData1 } from "../fakeDataBase/cardData.js"; //fake dataBase
+import User from "./User.js";
+import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm'; // DESCOMENTA PARA AXIOS
+window.onload = onload();
 
 let canvas;
 let ctx;
 let play;
-let timeStamp = 0;  
+
+let cardData = cardData1;
+let users = []; ///fake data base 
+
+
+
+//let cardData;  //DESCOMENTA PARA AXIOS
 
 ///variable play fuera y quita global asi
 function init(){
     console.log("init");
     initHTMLelements();
-    play = Game.create(canvas, ctx);
-    play.initGame();
-    console.log("init");
-    globals.gameState = State.PLAYING;
-    window.requestAnimationFrame(gameLoop);
-    //console.log("correcto");
+
+    ////////////////////AXIO REAL DATA BASE ////////////////// DESCOMENTA
+
+    /*axios.get('http://localhost:3000/cards')
+        .then(function (response) {
+            // handle success
+            console.log(response);
+            console.log(response.data);
+            cardData = response.data;
+        })
+        .catch(function (error) {
+            // handle error
+            console.log(error);
+        })
+        .finally(function () {
+        */  console.log(cardData);
+            play = Game.create(canvas, ctx, cardData);
+            play.initGame();
+            console.log("init");
+            globals.gameState = State.PLAYING;
+            window.requestAnimationFrame(gameLoop);
+            //console.log("correcto");
+            
+        //}); //axxios DESCOMENTA
+    
+   
   
 }
 
@@ -36,12 +65,199 @@ export function HTMLelements(){
     
 }
 
-function btn(){
+function onload(){
     document.addEventListener("DOMContentLoaded", function() {
-        // Obtener referencias a los elementos HTML
-        const canvasDiv = document.getElementById("gameScreen");
-        const btnDiv = document.getElementById("btn");
-        const toggleButton = document.getElementById("toggleButton");
+   //boton start
+   const canvasDiv = document.getElementById("gameScreen");
+   const btnDiv = document.getElementById("btn");
+   const toggleButton = document.getElementById("toggleButton");
+   const lobby = document.getElementById("lobby");
+   const login = document.getElementById("login");
+   const username = document.getElementById("username") 
+   const storedUsername = localStorage.getItem('username'); 
+   const botonlogout =  document.getElementById("btnLogOut");
+   console.log(storedUsername);
+
+        window.addEventListener('load', function() {
+            // Comprobar si hay algún dato almacenado en localStorage
+           
+            console.log(storedUsername);
+            if (storedUsername) {
+              // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
+              console.log('Nombre de usuario almacenado:', storedUsername);
+              
+               
+                    // Ocultar el div del botón
+                    btnDiv.style.display = "none";
+                    
+                    // Mostrar el div del canvas
+                    lobby.style.display = "block";
+                    
+                   
+                    login.style.display = "none";
+
+                    botonlogout.style.display = "block";
+
+                    username.textContent = storedUsername;
+
+
+              axios.post('http://localhost:3000/user', { username: storedUsername })
+                .then(function (response) {
+                 
+
+                  createLobby();
+                })
+                .catch(function (error) {
+                  console.log(error);
+                });
+            } else {
+              console.log('No hay nombre de usuario almacenado en localStorage.');
+            }
+          });
+          
+        
+        //botones de formulario log in primero hace get y luego post
+        const botonSingin = document.getElementById("loginButton");
+        botonSingin.addEventListener("click", function(event){
+            event.preventDefault();
+ 
+
+           // Realizar solicitud GET para obtener los usuarios del servidor
+            axios.get('http://localhost:3000/getusers')
+            .then(function (response) {
+            // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
+            const formusername = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            console.log("user: "+ formusername);
+            console.log("PSWD: " + password);
+            console.log("local: " + storedUsername);
+            const userData = {
+                username: formusername,
+                password: password,
+                localStorage: storedUsername
+            };
+            console.log(userData);
+            
+            // Realizar solicitud POST con los datos del usuario
+            axios.post('http://localhost:3000/user', userData, {
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(function (response) {
+                console.log(response.data);
+                if(response.data){
+                    // Ocultar el div del botón
+                    btnDiv.style.display = "none";
+                    
+                    // Mostrar el div del canvas
+                    lobby.style.display = "block";
+                    
+                   
+                    login.style.display = "none";
+
+                    botonlogout.style.display = "block";
+                    
+                    localStorage.setItem('username', userData.username);
+                    username.textContent = userData.username;
+
+                    
+                    //////////////////////GET ENEMY ROW////////////////
+                    axios.get('http://localhost:3000/getEnemies')
+                    .then(function (response) {
+                    // handle success
+                    console.log(response);
+                    console.log(response.data);
+
+                    createLobby();
+                    //enemyRow = response.data;
+                    })
+
+                    //////////////////////
+                    
+                }
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
+            })
+            .catch(function (error) {
+            console.log(error);
+            });
+
+        });
+
+
+
+        //boton singup
+        const botonSingup = document.getElementById("singupButton");
+        botonSingup.addEventListener("click", function(event){
+            console.log("singup");
+            event.preventDefault();
+        
+            // Realizar solicitud GET para obtener los usuarios del servidor
+            axios.get('http://localhost:3000/getusers')
+            .then(function (response) {
+                // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
+                const formusername = document.getElementById('singupUsername').value;
+                const password = document.getElementById('singupPassword').value;
+                const email = document.getElementById('singupEmail').value;
+                console.log("user: "+ formusername);
+                console.log("PSWD: " + password);
+                const userData = {
+                    username: formusername,
+                    password: password,
+                    email: email
+                };
+                console.log(userData);
+                
+                // Realizar solicitud POST con los datos del usuario
+                axios.post('http://localhost:3000/register', userData, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(function (response) {
+                    console.log(response);
+                })
+                .catch(function (error) {
+                    console.log(error);
+                });
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
+        
+        });
+        
+
+        
+        
+
+
+        document.getElementById("noAccountLink").addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent the default behavior of the link
+    
+            document.querySelector(".login").style.display = "none"; // Hide login div
+            document.querySelector(".singup").style.display = "block"; // Show signup div
+        });
+    
+        document.getElementById("haveAccountLink").addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent the default behavior of the link
+    
+            document.querySelector(".singup").style.display = "none"; // Hide signup div
+            document.querySelector(".login").style.display = "block"; // Show login div
+        });
+
+        document.getElementById("Buttonlogout").addEventListener("click", function() {
+            // Eliminar la clave 'username' del localStorage
+            localStorage.removeItem('username');
+
+            window.location.reload();
+          });
+          
+
+       
 
         // Agregar evento de clic al botón
         toggleButton.addEventListener("click", function() {
@@ -52,12 +268,51 @@ function btn(){
             init();
 
         });
+    
+
     });
+
+
+}
+async function createLobby() {
+    const btnDiv = document.getElementById("btn");
+    var username = localStorage.getItem('username');
+    var usernameElement = document.getElementById('username');
+    if (username) {
+        usernameElement.textContent = 'Username: ' + username;
+    } else {
+        usernameElement.textContent = 'Username: Unknown';
+    }
+
+    // Obtener datos de jugadores del servidor JSON usando Axios
+    try {
+        const response = await axios.get('http://localhost:3000/getEnemies');
+        const players = response.data;
+
+        var playerList = document.getElementById('playerList');
+        playerList.innerHTML = ''; // Limpiar la lista antes de agregar nuevos elementos
+
+        players.forEach(function(player) {
+            var li = document.createElement('li');
+            li.textContent = player.username;
+            // Agregar evento de clic para seleccionar el jugador
+            li.addEventListener('click', function() {
+                // Lógica para manejar la selección del jugador
+                console.log('Jugador seleccionado:', player.username);
+                btnDiv.style.display = "block";
+                // Aquí puedes realizar acciones adicionales al seleccionar el jugador
+            });
+            playerList.appendChild(li);
+        });
+    } catch (error) {
+        console.error("Error al obtener jugadores:", error);
+    }
 }
 
 
 
-function gameLoop(){
+
+function gameLoop(timeStamp){
     
 
  window.requestAnimationFrame(gameLoop);
@@ -70,8 +325,7 @@ function gameLoop(){
 
  //Variable que corrige el tiempo de frame debido a retrasos con respecto al tiempo objetivo (frameTimeObj)
  globals.deltaTime += elapsedCycleSeconds;
-
- // console.log(globals.deltaTime);
+ 
  // console.log("elapsed: " + elapsedCycleSeconds);
  // console.log("frame time object: " + globals.frameTimeObj);
 
@@ -96,4 +350,6 @@ function gameLoop(){
      
  }
 
+
 }
+   

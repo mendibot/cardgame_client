@@ -1,14 +1,21 @@
-import Phase from "./Phase.js"
+import Phase from "./Phase.js";
+import MessagePhases from "./MessagePhases.js";
+import { CardStates, CellStates } from "./Constants.js";
+
 export default class PreparePhase extends Phase {
-    constructor(name, actionsAllowed, deckHands, gridHand, gridPrepareEvent) {
-        super(name, actionsAllowed);
+    constructor(name, /*actionsAllowed,*/ deckHands, preparationDeck, gridEvent, messages){//, gridPrepareEvent) {
+        super(name, /*actionsAllowed*/);
         this.deckHands = deckHands; //hazlo como dijo oskar saber que player es desde turno ya.
-        this.gridHand = gridHand;
-        this.gridPrepareEvent = gridPrepareEvent;
+        this.preparationDeck = preparationDeck;
+        this.gridEvent = gridEvent;
+        //this.gridHand = gridHand;
+        //this.gridPrepareEvent = gridPrepareEvent;
         //this.minions = minions;
         this.deckPrepareEvent = [];
         this.timeForUse_modifies = false;
-
+        this.messages = messages;
+        this.countdownTexts = -1;
+        
         ///calculate collsiion mouse
         ///
     }
@@ -17,6 +24,116 @@ export default class PreparePhase extends Phase {
 
     execute() {
 
+        console.log(this.countdownTexts);
+
+        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
+        {
+            this.messages.splice(0);
+            this.countdownTexts ++;
+        }
+
+        console.log(this.countdownTexts);
+
+        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+        {
+            console.log("ejecutado");
+            let texto = MessagePhases.create("Select a card from your hand and place it in preparation spot"); ////hay que hacer un split en x word
+
+            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+
+            this.messages.push(texto);
+
+            console.log(this.messages);
+
+            this.countdownTexts ++; 
+     
+        }
+       
+        let selectedCard;
+        let cell;
+        
+
+        console.log("prepare");
+
+        if (this.deckHands.isAnyCardSelected())
+        {
+            selectedCard = this.deckHands.getCardSelected();
+
+
+
+            if (this.gridEvent.isAnyCellSelected())
+            {
+                cell = this.gridEvent.getCellSelected();
+                 //if (cell.id >= 48 && cell.id <=51)
+            
+
+                    selectedCard.xPos = cell.xPos;
+                    selectedCard.yPos = cell.yPos;
+                    selectedCard.xSize = cell.xSize;
+                    selectedCard.ySize = cell.ySize;
+                    console.log("no hay nada");
+                    //this.deckPrepareEvent.push(selectedCard);
+                    //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
+                    //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
+                   
+                        //selectedCard.setParentDeck(this.preparationDeck);
+                        this.setParentDeck(selectedCard, this.preparationDeck);
+                        //console.log(selectedCard.parentDeck);
+                        
+                    
+                        this.preparationDeck.deck.push(selectedCard);
+                        
+                        let index = this.deckHands.deck.indexOf(selectedCard);
+                        this.deckHands.deck.splice(index,1);
+                       
+                        // index = this.preparationDeck[0].deck.indexOf(selectedCard)
+                        
+                        // this.preparationDeck[1].deck.splice(index,1);
+
+                        //splice(0,countdown) (cada vez que creas añades el countdown a más)
+                        console.log(this.preparationDeck);
+                        console.log(this.deckHands.deck)
+
+                        console.log(this.countdownTexts);
+
+                        //this.messages.mode = "OFF";
+
+                        //this.messages.splice(0,this.countdownTexts);
+                        console.log(this.messages);
+
+                       // this.messagesCreated = true;
+                       this.countdownTexts = -1; ///al terminar fase , reinicia el countDown de textos
+  
+
+                    return true;
+            }
+ 
+
+        }
+
+    //     this.messages.splice(0,this.countdownTexts);
+    //     console.log(this.messages);
+
+    //    // this.messagesCreated = true;
+    //    this.countdownTexts = 0; ///al terminar fase , reinicia el countDown de textos
+
+        //console.log(this.deckHands);
+        this.countdownTexts = -1; ///////MUY IMPORTANTE PONER EL -1 AQUI
+
+        return false;
+
+    }
+
+
+}
+
+
+
+
+
+        //if (deckHands.isAnyCardSelected())
+
+        /*
         // Implementar ejecución de eventos
 
         this.takeOutTurnForUse() // quita turn for use lo primero de todo al
@@ -90,9 +207,9 @@ export default class PreparePhase extends Phase {
                 //console.log(grid[j][u]);
                 //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
                 //Colision raton y celdas
-                if( grid[i][j].xPos <= globals.mouse.x && this.gridHand[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 */){
+                if( grid[i][j].xPos <= globals.mouse.x && this.gridHand[i][j].xPos + grid[i][j].xSize > globals.mouse.x && grid[i][j].yPos <= globals.mouse.y && grid[i][j].yPos + grid[i][j].ySize >  globals.mouse.y /*&& grid[i][j].state != 2 ){*/
 
-                    grid[i][j].collisioned = true;
+                    //grid[i][j].collisioned = true; //esto descomenta
 
             
            /*         
@@ -112,6 +229,8 @@ export default class PreparePhase extends Phase {
                 grid[j][u].state = 0;
 
                 } */
+
+                /*
                 
                  }
 
@@ -218,7 +337,7 @@ export default class PreparePhase extends Phase {
     }*/
 
 
-
+/*
 
     giveSelectedCard()
     {
@@ -288,32 +407,4 @@ export default class PreparePhase extends Phase {
         return emptyCell;
     }
 
-
-    takeOutTurnForUse()
-    {
-       
-
-        if (timeForUse_modifies === false)
-        {
-
-
-            for (let i = 0; i < deckPreparedEvents.length; ++i) ///si es zero ya no se puede mass
-
-            {
-                        
-                
-                deckPreparedEvents[i].turnForUse--;
-
-                    
-                
-            }
-
-            this.timeForUse_modifies = true;
-
-        }
-
-
-        }
-
-
-}
+*/

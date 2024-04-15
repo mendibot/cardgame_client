@@ -2,6 +2,7 @@ export const State = {
     INVALID:     -1,
     LOADING:      0,
     PLAYING:      1,
+    GAMEOVER:     2,
 }
 
 export const Grids = {
@@ -16,6 +17,8 @@ export const Grids = {
     MINION_GRID2:   9,
     PLAYER_GRID1:   10,
     PLAYER_GRID2:   11,
+    PLAYER_CHARACTER1: 12,
+    PLAYER_CHARACTER2: 13,
 }
 export const CardImg = {
     LEÑADOR:         0,
@@ -23,11 +26,13 @@ export const CardImg = {
 }
 
 export const Phases={
-    REINICIO: -1,
-    PREPARATION: 0,
-    MOVE: 2,
-    PLAY_EVENT: 3,
-    ATTACK: 4,
+    REINICIO: -2, 
+    PHASE_STEAL_CARD: -1,
+    PHASE_1: 0,
+    PHASE_2: 1,
+    PHASE_3: 2,
+    PHASE_4: 3,
+    
 
 }
 
@@ -35,6 +40,13 @@ export const CellStates ={
     NOT_SELECTED: -1,
     HOVER: 0,
     SELECTED: 1,
+    OCCUPIED: 2,
+}
+
+export const ButtonStates ={
+    NOT_SELECTED: -1,
+    HOVER: 0,
+    SELECTED: 1
 }
 
 export const CardStates ={
@@ -50,6 +62,7 @@ export const CardStates ={
     PREPARED:       8,
     INACTIVE:      9,
 }
+
 export const Players ={
     PLAYER1: 0,
     PLAYER2: 1,
@@ -61,4 +74,9 @@ export const ImgRoutes ={
     SMALLBORDER: "./img/bordes_pequeños/",
     BIGBORDER: "./img/bordes_grandes/",
     ICONS: "./img/iconos/",
+}
+export const StealStates ={
+    COMPROBATION: -1,
+    STEAL_CARD: 0,
+    FINISH: 1
 }
