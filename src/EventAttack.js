@@ -65,6 +65,8 @@ export default class EventAttack extends Events
             return damage;
         }
         }
+
+
         
 
     attackerWeaponDurabilityReduction() {
@@ -83,8 +85,11 @@ export default class EventAttack extends Events
                 else{
                     durReduction = 1;
                 }
+                
+                this.attackerMinion.weapon.durability -= durReduction;
+                console.log(durReduction);
 
-                return durReduction;
+                break;
 
             default:
                 if (D20 <= 3){
@@ -104,17 +109,19 @@ export default class EventAttack extends Events
                     amounReduction  = 1;
                 }
 
-                return amounReduction;
+                this.attackerMinion.weapon.amount -= amounReduction;
+                console.log(amounReduction);
+
+                break;
         }
     }
 
     execute()
     { 
         let damage = this.damageCalculation();
+        this.attackerWeaponDurabilityReduction();
 
-        
-        
-        this.defenderMinion.hp -= damage;
+        return damage;
     }
 
 

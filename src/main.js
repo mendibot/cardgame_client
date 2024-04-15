@@ -12,7 +12,7 @@ let play;
 
 let cardData = cardData1;
 let users = []; ///fake data base 
-const storedUsername = localStorage.getItem('username'); 
+
 
 
 //let cardData;  //DESCOMENTA PARA AXIOS
@@ -67,7 +67,15 @@ export function HTMLelements(){
 
 function onload(){
     document.addEventListener("DOMContentLoaded", function() {
-  
+   //boton start
+   const canvasDiv = document.getElementById("gameScreen");
+   const btnDiv = document.getElementById("btn");
+   const toggleButton = document.getElementById("toggleButton");
+   const lobby = document.getElementById("lobby");
+   const login = document.getElementById("login");
+   const username = document.getElementById("username") 
+   const storedUsername = localStorage.getItem('username'); 
+   console.log(storedUsername);
 
         window.addEventListener('load', function() {
             // Comprobar si hay algún dato almacenado en localStorage
@@ -77,13 +85,17 @@ function onload(){
               // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
               console.log('Nombre de usuario almacenado:', storedUsername);
               
-                init();
-            // Ocultar el div del botón
-            btnDiv.style.display = "none";
-            // Mostrar el div del canvas
-            canvasDiv.style.display = "block";
-            // Hide login div
-            document.querySelector(".login").style.display = "none"; 
+               
+                    // Ocultar el div del botón
+                    btnDiv.style.display = "none";
+                    
+                    // Mostrar el div del canvas
+                    lobby.style.display = "block";
+                    
+                   
+                    login.style.display = "none";
+
+                    username.textContent = storedUsername;
 
 
               axios.post('http://localhost:3000/user', { username: storedUsername })
@@ -132,10 +144,27 @@ function onload(){
                 if(response.data){
                     // Ocultar el div del botón
                     btnDiv.style.display = "none";
+                    
                     // Mostrar el div del canvas
-                    canvasDiv.style.display = "block";
-                    document.querySelector(".login").style.display = "none"; // Hide login div
-                    init();
+                    lobby.style.display = "block";
+                    
+                   
+                    login.style.display = "none";
+                    
+                    localStorage.setItem('username', userData.username);
+                    username.textContent = userData.username;
+
+                    //////////////////////GET ENEMY ROW////////////////
+                    axios.get('http://localhost:3000/getEnemies')
+                    .then(function (response) {
+                    // handle success
+                    console.log(response);
+                    console.log(response.data);
+                    //enemyRow = response.data;
+                    })
+
+                    //////////////////////
+                    
                 }
             })
             .catch(function (error) {
@@ -191,30 +220,7 @@ function onload(){
         
         });
         
-        // Evento de click para el botón de inicio de sesión
-        const loginButton = document.getElementById("loginButton");
-        loginButton.addEventListener("click", function(event){
-            event.preventDefault();
-        
-            // Obtener nombre de usuario y contraseña del formulario de inicio de sesión
-            const username = document.getElementById('loginUsername').value;
-            const password = document.getElementById('loginPassword').value;
-        
-            // Realizar solicitud POST con los datos de inicio de sesión
-            axios.post('http://localhost:3000/user', { username, password }, {
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            })
-            .then(function (response) {
-                // Si el inicio de sesión es exitoso, almacenar el nombre de usuario en localStorage
-                localStorage.setItem('username', username);
-                console.log(response.data);
-            })
-            .catch(function (error) {
-                console.log(error);
-            });
-        });
+
         
         
 
@@ -233,10 +239,7 @@ function onload(){
             document.querySelector(".login").style.display = "block"; // Show login div
         });
 
-        //boton start
-        const canvasDiv = document.getElementById("gameScreen");
-        const btnDiv = document.getElementById("btn");
-        const toggleButton = document.getElementById("toggleButton");
+       
 
         // Agregar evento de clic al botón
         toggleButton.addEventListener("click", function() {
@@ -247,8 +250,46 @@ function onload(){
             init();
 
         });
+     createLobby();
+
     });
+
+
 }
+function createLobby() {
+    const btnDiv = document.getElementById("btn");
+    var username = localStorage.getItem('username');
+    var usernameElement = document.getElementById('username');
+    if (username) {
+      usernameElement.textContent = 'Username: ' + username;
+    } else {
+      usernameElement.textContent = 'Username: Unknown';
+    }
+  
+    // Agregar jugadores a la lista
+    var playerList = document.getElementById('playerList');
+    // Ejemplo de cómo agregar jugadores dinámicamente
+    var players = [];
+  
+    for (let i = 1; i <= 100; i++) {
+      players.push('Player ' + i);
+    }
+  
+    players.forEach(function(player) {
+      var li = document.createElement('li');
+      li.textContent = player;
+      // Agregar evento de clic para seleccionar el jugador
+      li.addEventListener('click', function() {
+        // Lógica para manejar la selección del jugador
+        console.log('Jugador seleccionado:', player);
+        btnDiv.style.display = "block";
+        // Aquí puedes realizar acciones adicionales al seleccionar el jugador
+      });
+      playerList.appendChild(li);
+      return false;
+    });
+  }
+  
 
 
 

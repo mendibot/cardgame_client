@@ -1,11 +1,15 @@
 import Phase from "./Phase.js";
 import { CardStates } from "./Constants.js";
+import MessagePhases from "./MessagePhases.js";
 export default class Move extends Phase {
-    constructor(name, boardGrid, startMinionDeck, boardMinionDeck) {
+    constructor(name, boardGrid, startMinionDeck, boardMinionDeck, messages) {
         super(name);
         this.boardGrid = boardGrid;
         this.startMinionDeck = startMinionDeck;
         this.boardMinionDeck = boardMinionDeck;
+        this.messages = messages;
+        this.countdownTexts = -1;
+        console.log(this.messages);
         console.log(this.boardMinionDeck.deck)
         // this.currentTurn = currentTurn;
     }
@@ -16,6 +20,28 @@ export default class Move extends Phase {
         //return new Move("Move",grid,minion);
     //}
     execute() {
+
+        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
+        {
+            this.messages.splice(0);
+            this.countdownTexts ++;
+        }
+
+        
+
+        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+        {
+            let texto = MessagePhases.create("Select a minion and move one spot"); ////hay que hacer un split en x word
+
+            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+
+            this.messages.push(texto);
+
+            console.log(this.messages);
+
+            this.countdownTexts ++; 
+     
+        }
 
         let card;
       
@@ -55,12 +81,19 @@ export default class Move extends Phase {
                         this.setParentDeck(card,this.boardMinionDeck);
                     }
 
+                    //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
+                       
+                    this.countdownTexts = -1; //reinicia contador de textos
+  
+
                     
                    return true;
                 }
             }
         } 
-    return false;
+
+        this.countdownTexts = -1; //reinicia contador de textos
+        return false;
     }
 
 

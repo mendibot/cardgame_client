@@ -9,8 +9,8 @@ import { CardStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
-import Timer from "./Timer.js";
 import TimerContainer from "./TimerContainer.js";
+import ButtonContainer from "./ButtonContainer.js";
 
 
 
@@ -26,7 +26,9 @@ export default class Game {
         this.mouse       = {};
         this.cardData        = cardData; //data
         this.turnCounter = 0;
+        this.messages   = []; //esta vacio al principio y se va creando desde el update de cada fase o evento  
         this.timers      = [];
+        this.buttons     = [];
     }
 
     static create(canvas, context, cardData){ //data
@@ -54,6 +56,7 @@ export default class Game {
         this.decksArray = DeckContainer.createDecks(this.cardData); ///create an array of objects deck
 
         this.timers = TimerContainer.createTimers();
+        this.buttons = ButtonContainer.createButtons();
 
         console.log(this.timers);
 
@@ -69,9 +72,12 @@ export default class Game {
 
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
+
+        console.log(this.messages);
     
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2);
+
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons[0]);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons[0]);
         this.currentTurn = this.turns[0];
         
 
@@ -91,23 +97,47 @@ export default class Game {
     
             case State.PLAYING:
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
+
+
+                for (let i = 0; i < this.messages.length; ++i)
+                {
+                    if (this.messages[i].mode === "OFF")
+                    {
+                        let index = this.messages.indexOf(this.messages[i]);
+                        this.messages.splice(index, 1);
+
+                        i = i - 1;
+
+                    }
+                }
+
+                console.log
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
+
+                
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
-                this.mouse.collisionButton(this.currentTurn.buttons);
-                for (let index = 0; index < this.currentTurn.buttons.length; index++) {
-                    this.currentTurn.buttons[index].update();
-                }
                 
+                for (let index = 0; index < this.buttons.arrayButtons.length; index++) {
+                    for (let index2 = 0; index2 < this.buttons.arrayButtons[index].length; index2++) {
+                        this.buttons.arrayButtons[index][index2].update();
+                        this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons);
+                        this.mouse.collisionButton(this.buttons.arrayButtons[index][index2]);
+                    }
+                    
+                }                
+                
+                this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 
                
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
+                
                 this.updateTurn();
                 this.updateTime();
-                console.log(this.timers[0].value);
+
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
                 break;
@@ -163,7 +193,9 @@ export default class Game {
 
                 this.drawgrids()
                 this.RenderCardsGrid();
-                this.renderSkipButton()
+                this.renderSkipButton();
+                this.renderTextos();
+                this.renderDamageNumber();
                // console.log(this.decksArray[1][0]);
                 break;
     
@@ -174,6 +206,51 @@ export default class Game {
 
     }
     
+
+    renderDamageNumber(){
+
+        let card;
+
+        if (this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected() === undefined){
+            card = undefined;
+        }
+        else{
+            card = this.decksArray[6][this.currentTurn.getOtherTurn()].getCardSelected()
+        }
+
+        // damage = this.currentTurn.phases[3].getDamageDealed();
+
+        // this.context.fillText("waza", card.xPos, card.yPos);
+    }
+
+
+    renderTextos(){
+        let add = 20;
+        for (let i = 0; i < this.messages.length; i++)
+        {
+            this.context.font = '30px emulogic';
+            this.context.fillStyle = "rgba(0,0,0,0.40)";
+            this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , 600, 100);
+            this.context.fillStyle = 'white';
+            // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
+            console.log(this.messages[0].texto[0]);
+            for (let i = 0; i < this.messages.length; ++i)
+            {
+                for (let j = 0; j < this.messages[i].texto.length; ++j){
+                    add = add + 30;
+                    console.log(add);
+                    console.log(this.messages[i].xPos);
+                    this.context.fillText(this.messages[i].texto[j], this.messages[i].xPos, this.messages[i].yPos + add);
+                }
+
+            }
+            
+            
+            //this.context.fillText("hoila \n hola", 500, 500 );
+        }
+
+        ///card.messageOrigin.texto /// igual un for de todas las cartas y solo coge los de atributo textEquipped = true;
+    }
 
 
     drawgrids(){
@@ -285,6 +362,8 @@ export default class Game {
                 }
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
 
                     if (card.weapon != undefined){
@@ -300,6 +379,8 @@ export default class Game {
                 if (card.category === "weapon"){// pintar el ataque weapon
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.turnForUse, card.xPos + card.xSize + 7, card.yPos + card.ySize - 50);
                     
                     if (card.type === "range"){
@@ -308,14 +389,20 @@ export default class Game {
                     else if (card.type === "melee"){
                         this.context.drawImage(this.assets.icons[1], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
                     }
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
                 }
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 1, card.yPos + card.ySize - 3, 15, 15);
                     if (card.category === "minion"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
                     }
                     if (card.category === "weapon"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
                     }
                     
@@ -323,9 +410,13 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
                     this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize - 3, card.yPos + card.ySize - 3, 15, 15);
                     if (card.category === "minion"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.hp, card.xPos + card.xSize - 13, card.yPos + card.ySize + 8);
                     }
                     if (card.category === "weapon"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.durability, card.xPos + card.xSize - 13, card.yPos + card.ySize + 8);
                     }
                 }
@@ -347,6 +438,8 @@ export default class Game {
                 }
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
 
                     if (card.weapon != undefined){
@@ -362,6 +455,8 @@ export default class Game {
                 if (card.category === "weapon"){// pintar el ataque weapon
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.turnForUse, card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
                     
                     if (card.type === "range"){
@@ -370,14 +465,20 @@ export default class Game {
                     else if (card.type === "melee"){
                         this.context.drawImage(this.assets.icons[1], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     }
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
                 }
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 7, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     if (card.category === "minion"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
                     } 
                     if (card.category === "weapon"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
                     }
                     
@@ -385,9 +486,13 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
                     this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize + 2, card.yPos + card.ySize +10, 15 * 1.3, 15 * 1.3);
                     if (card.category === "minion"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.hp, card.xPos + card.xSize - 13, card.yPos + card.ySize + 22);
                     }
                     if (card.category === "weapon"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.durability, card.xPos + card.xSize - 13, card.yPos + card.ySize + 22);
                     }
                 }
@@ -416,6 +521,8 @@ export default class Game {
                 }
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
 
                     if (card.weapon != undefined){
@@ -431,6 +538,8 @@ export default class Game {
                 if (card.category === "weapon"){// pintar el ataque weapon
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.turnForUse, card.xPos + card.xSize + 14, card.yPos + card.ySize - 44);
 
                     if (card.type === "range"){
@@ -439,14 +548,20 @@ export default class Game {
                     else if (card.type === "melee"){
                         this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     }
+                    this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
                 }
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 2, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     if (card.category === "minion"){
+                        this.context.font = '15px emulogic';
+                    this.context.fillStyle = 'black';
                         this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
                     } 
                     if (card.category === "weapon"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
                     }
                     
@@ -454,9 +569,13 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
                     this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize + 5, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     if (card.category === "minion"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.hp, card.xPos + card.xSize - 9, card.yPos + card.ySize + 28);
                     }
                     if (card.category === "weapon"){
+                        this.context.font = '15px emulogic';
+                        this.context.fillStyle = 'black';
                         this.context.fillText(card.durability, card.xPos + card.xSize - 9, card.yPos + card.ySize + 28);
                     }
                 }
@@ -482,34 +601,37 @@ export default class Game {
     }
     renderSkipButton(){
 
-        for (let i = 0; i < this.currentTurn.buttons.length; i++){
+        for (let i = 0; i < this.buttons.arrayButtons.length; i++){
 
-            const x1 = this.currentTurn.buttons[i].xPos
-            const y1 = this.currentTurn.buttons[i].yPos
-            const w1 = this.currentTurn.buttons[i].xSize
-            const h1 = this.currentTurn.buttons[i].ySize
-            const text = this.currentTurn.buttons[i].text
+            for (let j = 0; j < this.buttons.arrayButtons[i].length; j++){
 
-            
-            
-
-
-            switch (this.currentTurn.buttons[i].state) {
-                case ButtonStates.HOVER:
-                    this.context.fillStyle = "orange"
-                    break;
-                case ButtonStates.SELECTED:
-                    this.context.fillStyle = "green"
-                    break;
-            
-                default:
-                    this.context.fillStyle = "yellow"
-                    break;
+                const x1 = this.buttons.arrayButtons[i][j].xPos
+                const y1 = this.buttons.arrayButtons[i][j].yPos
+                const w1 = this.buttons.arrayButtons[i][j].xSize
+                const h1 = this.buttons.arrayButtons[i][j].ySize
+                const text = this.buttons.arrayButtons[i][j].text
+    
+                
+                
+    
+    
+                switch (this.buttons.arrayButtons[i][j].state) {
+                    case ButtonStates.HOVER:
+                        this.context.fillStyle = "orange"
+                        break;
+                    case ButtonStates.SELECTED:
+                        this.context.fillStyle = "green"
+                        break;
+                
+                    default:
+                        this.context.fillStyle = "yellow"
+                        break;
+                }
+                this.context.fillRect(x1,y1,w1,h1);
+    
+                this.context.fillStyle = "black"
+                this.context.fillText(text,x1 + 10,y1 + h1 / 2)
             }
-            this.context.fillRect(x1,y1,w1,h1);
-
-            this.context.fillStyle = "black"
-            this.context.fillText(text,x1 + 10,y1 + h1 / 2)
         }
 
     }
@@ -635,9 +757,10 @@ this.context.fillText(line, x, y);
 
         if (this.timers[0].timeChangeCounter > this.timers[0].timeChangeValue)
         {
-            this.timers[0].value--;
+            this.timers[0].value++;
             this.timers[0].timeChangeCounter = 0;
         }
+
     }
 
     asingCards(){
