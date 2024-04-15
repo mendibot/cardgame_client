@@ -9,6 +9,8 @@ import StealCard from "./StealCard.js";
 import Game from "./Game.js";
 import globals from "./globals.js";
 import Restart from "./Restart.js";
+import DiscardPhase from "./discardPhase.js";
+
 
 
 export default class Turn{
@@ -48,10 +50,10 @@ export default class Turn{
 
         
 
-        this.deckEvents = decksArray[0];
+        this.deckEvents             = decksArray[0];
         this.playableCharactersDeck = decksArray[1];
-        this.hands      = decksArray[2];
-        this.playingMinion = decksArray[0];
+        this.hands                  = decksArray[2];
+        this.playingMinion          = decksArray[0];
         // console.log(this.hands);
         this.boardMinionDeck = decksArray[6];
         this.startMinionsDeck = decksArray[4];
@@ -65,6 +67,7 @@ export default class Turn{
         this.timers = timers;
 
         
+        console.log(this.deckEvents);
        
         
         let restart = new Restart ("Restart", decksArray, currentTurn);
@@ -82,10 +85,11 @@ export default class Turn{
         else{
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers)
         }
+        let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents)
 
         let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn])
-        console.log(this.hands[currentTurn]);
-        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase];
+
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
@@ -168,12 +172,27 @@ export default class Turn{
             case Phases.PHASE_4:
                 
                 done = this.selecPhase();
+
                 if(done){
                     this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                 }
                 break;
+
+
+            case Phases.PHASE_DISCARD:
+
+                done = this.phases[6].execute();
+                console.log(done);
+                
+                if(done){
+                    this.resetCardsInPhase();
+                    this.phase ++;
+                    this.deselectButtonAtTheEndOfThePhase();
+                }
+                break;
+
                 
                 
             
@@ -181,17 +200,17 @@ export default class Turn{
 
         this.gameOver()
     
-        if (!this.isAnyButtonSelected()){
-            this.resetCardsInPhase();
-        }
+        // if (!this.isAnyButtonSelected()){
+        //     this.resetCardsInPhase();
+        // }
 
-        if(this.buttons[0].isPressed){
+        if(this.buttons[0].isPressed && this.phase != Phases.PHASE_DISCARD){
             this.deselectButtonAtTheEndOfThePhase();
             this.phase++;
             this.resetCardsInPhase();
         }
 
-        if(this.phase === 4){
+        if(this.phase === 5){
             this.finished = true;
             this.phase = -2;
             this.resetCardsAtEnd();
