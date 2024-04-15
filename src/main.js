@@ -101,7 +101,7 @@ function onload(){
                     username.textContent = storedUsername;
 
 
-              axios.post('http://localhost:3000/user', { username: storedUsername })
+              axios.post('https://server-cards.onrender.com/user', { username: storedUsername })
                 .then(function (response) {
                  
 
@@ -123,7 +123,7 @@ function onload(){
  
 
            // Realizar solicitud GET para obtener los usuarios del servidor
-            axios.get('http://localhost:3000/getusers')
+            axios.get('https://server-cards.onrender.com/getusers')
             .then(function (response) {
             // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
             const formusername = document.getElementById('loginUsername').value;
@@ -139,7 +139,7 @@ function onload(){
             console.log(userData);
             
             // Realizar solicitud POST con los datos del usuario
-            axios.post('http://localhost:3000/user', userData, {
+            axios.post('https://server-cards.onrender.com/user', userData, {
                 headers: {
                     'Content-Type': 'application/json'
                 }
@@ -163,7 +163,7 @@ function onload(){
 
                     
                     //////////////////////GET ENEMY ROW////////////////
-                    axios.get('http://localhost:3000/getEnemies')
+                    axios.get('https://server-cards.onrender.com/getEnemies')
                     .then(function (response) {
                     // handle success
                     console.log(response);
@@ -196,7 +196,7 @@ function onload(){
             event.preventDefault();
         
             // Realizar solicitud GET para obtener los usuarios del servidor
-            axios.get('http://localhost:3000/getusers')
+            axios.get('https://server-cards.onrender.com/getusers')
             .then(function (response) {
                 // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
                 const formusername = document.getElementById('singupUsername').value;
@@ -212,7 +212,7 @@ function onload(){
                 console.log(userData);
                 
                 // Realizar solicitud POST con los datos del usuario
-                axios.post('http://localhost:3000/register', userData, {
+                axios.post('https://server-cards.onrender.com/register', userData, {
                     headers: {
                         'Content-Type': 'application/json'
                     }
@@ -286,7 +286,7 @@ async function createLobby() {
 
     // Obtener datos de jugadores del servidor JSON usando Axios
     try {
-        const response = await axios.get('http://localhost:3000/getEnemies');
+        const response = await axios.get('https://server-cards.onrender.com/getEnemies');
         const players = response.data;
 
         var playerList = document.getElementById('playerList');
