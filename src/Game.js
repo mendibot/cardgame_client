@@ -207,7 +207,7 @@ export default class Game {
                 this.context.font = '60 emulogic';
                 this.context.fillStyle = 'white';
                 this.context.fillText("GAME OVER ", 800, 500);  
-                this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn + " WIN", 760, 550);
+                this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn + " WINS", 760, 550);
                 
                 break;
 

@@ -50,18 +50,15 @@ export default class PlayEvents extends Phase {
 
 
     
-            if (this.preparationDeck.isAnyCardSelected())
+            if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
             {
                 console.log("is selected");
-                selectedCard = this.preparationDeck.getCardSelected();
-    
-                if (selectedCard.state === CardStates.SELECTED)
-                {
-                    preparedCard = selectedCard;
-                }
-            }
-            console.log(this.boardDeck);
-            if (this.boardDeck.isAnyCardSelected() && this.preparationDeck.isAnyCardSelected())
+                selectedCard = this.preparationDeck.getCardEquipping();
+                console.log(selectedCard);
+
+
+                console.log(this.boardDeck);
+            if (this.boardDeck.isAnyCardSelected())
             {
                 console.log();
                 //console.log(this.boardDeck.getCardSelected());
@@ -70,7 +67,7 @@ export default class PlayEvents extends Phase {
                 
     
                         
-                        card.weapon = preparedCard;
+                        card.weapon = selectedCard;
     
                         //card.state = CardStates.EQUIPPED;
                         //cell.state = CellStates.OCCUPIED;
@@ -94,6 +91,8 @@ export default class PlayEvents extends Phase {
                         return true;
     
     
+            }
+
             }
             this.countdownTexts = -1;
     

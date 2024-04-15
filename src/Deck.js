@@ -111,15 +111,18 @@ export default class Deck {
 
     setAllCardsNotSelectedInPhase() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
-
+       
         for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].zoomState === CardStates.HIDDEN){
-                this.deck[i].zoomState = CardStates.HIDDEN;
-            }
-            else{
-                this.deck[i].state = CardStates.NOT_SELECTED;
-                this.deck[i].zoomState = CardStates.NOT_SELECTED;
+            if (this.deck[i].state != CardStates.PREPARED)
+            {
+                if (this.deck[i].zoomState === CardStates.HIDDEN){
+                    this.deck[i].zoomState = CardStates.HIDDEN;
+                }
+                else{
+                    this.deck[i].state = CardStates.NOT_SELECTED;
+                    this.deck[i].zoomState = CardStates.NOT_SELECTED;
+                }
+                
             }
             
         }
@@ -131,9 +134,12 @@ export default class Deck {
     {
 
         for(let i = 0;i < this.deck.length ;i++){  
+            if (this.deck[i].state != CardStates.PREPARED)
+            {
         
             this.deck[i].state = CardStates.NOT_SELECTED;
-            this.deck[i].zoomState = CardStates.NOT_SELECTED;            
+            this.deck[i].zoomState = CardStates.NOT_SELECTED;
+            }            
         }
 
      
@@ -189,5 +195,51 @@ export default class Deck {
         
         return howMuch;
 
+    }
+
+    isAnyCardEquipping()
+    {
+
+        //console.log(this.deck);
+        let isCardEquipping = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.EQUIPPING)
+            {
+                
+                isCardEquipping = true;
+                break;
+
+            }
+            
+            
+        }
+
+        return isCardEquipping; 
+    }
+
+    
+
+    
+
+    getCardEquipping()
+    {
+        let cardEquipping;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.EQUIPPING)
+            {
+                
+                cardEquipping = this.deck[i];
+                break;
+
+            }
+            
+            
+        }
+
+        return cardEquipping; 
     }
 }

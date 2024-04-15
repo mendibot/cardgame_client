@@ -1,4 +1,4 @@
-
+import EventCoolDown from "./EventCoolDown.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
@@ -15,8 +15,9 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let event;
             let minionAttacker;
             let minionDefender;
-            let tableMinionDeck = this.arrayDeck[3] ///es el 3????
-            let eventPreparation = this.arrayDeck[0] //crealo???
+            let tableMinionDeck = this.arrayDeck[6]; 
+            let eventPreparation = this.arrayDeck[5][currentTurn];
+            console.log(eventPreparation);
             let weaponsInPreparation = [];
             
     
@@ -32,21 +33,21 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         minionAttacker = tableMinionDeck[currentTurn].giveSelectedMinion();
                         minionDefender = tableMinionDeck[currentTurn].giveSelectedMinion();
                         
-                        eventAttack = new EventAttack(name, minionAttacker, minionDefender); //mejor desde factory esto
+                        event = new EventAttack(name, minionAttacker, minionDefender); //mejor desde factory esto
             
                             break;
 
                         case "coolDown":
 
-                        for (let i = 0; i < eventPreparation[currentTurn].length; ++i) //esto en la factory
-                        {
-                            if (eventPreparation[i].category === weapon)
-                            {
-                                weaponsInPreparation.push(eventPreparation[i]);
-                            }
-                        }
+                        // for (let i = 0; i < this.eventPreparation.deck.length; ++i) //esto en la factory
+                        // {
+                        //     if (eventPreparation[i].category === weapon)
+                        //     {
+                        //         weaponsInPreparation.push(eventPreparation[i]);
+                        //     }
+                        // }
 
-                        eventCoolDown = new eventCoolDown(name, weaponsInPreparation); //en vez de new haz desde factory
+                        event = new EventCoolDown(name, eventPreparation); //en vez de new haz desde factory
 
                         //haz un for del eventPreparation deck y coge todos los que son weapon y bajale un turno de uso (los que se pueda eeee if 0 already then no)  
                             

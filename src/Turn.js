@@ -8,6 +8,7 @@ import Button from "./Button.js";
 import StealCard from "./StealCard.js";
 import Game from "./Game.js";
 import globals from "./globals.js";
+import Restart from "./Restart.js";
 
 
 export default class Turn{
@@ -66,7 +67,7 @@ export default class Turn{
         
        
         
-
+        let restart = new Restart ("Restart", decksArray, currentTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
        
@@ -84,7 +85,7 @@ export default class Turn{
 
         let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn])
         console.log(this.hands[currentTurn]);
-        let phases =[preparePhase,movePhase, playEvent, attackPhase,stealPhase];
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase];
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
@@ -114,14 +115,14 @@ export default class Turn{
         
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
-               // this.phases[phase].execute;
+               this.phases[0].execute();
                this.resetCardsInPhase();
                console.log("reinicio");
-                this.phase = -1; //por ahora haremos secuencial
+               this.phase ++; //por ahora haremos secuencial
                 break;
             case Phases.PHASE_STEAL_CARD:
                 
-                done = this.phases[4].execute();
+                done = this.phases[5].execute();
                 if(done){
                     this.resetCardsInPhase();
                     this.phase ++;
@@ -192,7 +193,7 @@ export default class Turn{
 
         if(this.phase === 4){
             this.finished = true;
-            this.phase = -1;
+            this.phase = -2;
             this.resetCardsAtEnd();
         }
 
@@ -229,19 +230,19 @@ export default class Turn{
 
         if(this.buttons[1].state === ButtonStates.SELECTED){
             console.log("prepare");
-            done = this.phases[0].execute();  
+            done = this.phases[1].execute();  
         }
         else if(this.buttons[2].state === ButtonStates.SELECTED){
             console.log("move");
-            done = this.phases[1].execute();
+            done = this.phases[2].execute();
         }
         else if(this.buttons[3].state === ButtonStates.SELECTED){
             console.log("play_event");
-            done = this.phases[2].execute();  
+            done = this.phases[3].execute();  
         }
         else if(this.buttons[4].state === ButtonStates.SELECTED){
             console.log("attack");
-            done = this.phases[3].execute();
+            done = this.phases[4].execute();
         }
 
         return done
