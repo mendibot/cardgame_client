@@ -10,12 +10,12 @@ let canvas;
 let ctx;
 let play;
 
-let cardData = cardData1;
-let users = []; ///fake data base 
+//let cardData = cardData1;
 
 
 
-//let cardData;  //DESCOMENTA PARA AXIOS
+
+let cardData;  //DESCOMENTA PARA AXIOS
 
 ///variable play fuera y quita global asi
 function init(){
@@ -24,7 +24,7 @@ function init(){
 
     ////////////////////AXIO REAL DATA BASE ////////////////// DESCOMENTA
 
-    /*axios.get('http://localhost:3000/cards')
+    axios.get('https://server-cards.onrender.com/cards')
         .then(function (response) {
             // handle success
             console.log(response);
@@ -36,7 +36,7 @@ function init(){
             console.log(error);
         })
         .finally(function () {
-        */  console.log(cardData);
+          console.log(cardData);
             play = Game.create(canvas, ctx, cardData);
             play.initGame();
             console.log("init");
@@ -44,7 +44,7 @@ function init(){
             window.requestAnimationFrame(gameLoop);
             //console.log("correcto");
             
-        //}); //axxios DESCOMENTA
+        }); //axxios DESCOMENTA
     
    
   
@@ -101,7 +101,7 @@ function onload(){
                     username.textContent = storedUsername;
 
 
-              axios.post('http://localhost:3000/user', { username: storedUsername })
+              axios.post('https://server-cards.onrender.com/user', { username: storedUsername })
                 .then(function (response) {
                  
 
@@ -123,7 +123,7 @@ function onload(){
  
 
            // Realizar solicitud GET para obtener los usuarios del servidor
-            axios.get('http://localhost:3000/getusers')
+            axios.get('https://server-cards.onrender.com/getusers')
             .then(function (response) {
             // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
             const formusername = document.getElementById('loginUsername').value;
@@ -139,7 +139,7 @@ function onload(){
             console.log(userData);
             
             // Realizar solicitud POST con los datos del usuario
-            axios.post('http://localhost:3000/user', userData, {
+            axios.post('https://server-cards.onrender.com/user', userData, {
                 headers: {
                     'Content-Type': 'application/json'
                 }
@@ -163,7 +163,7 @@ function onload(){
 
                     
                     //////////////////////GET ENEMY ROW////////////////
-                    axios.get('http://localhost:3000/getEnemies')
+                    axios.get('https://server-cards.onrender.com/getEnemies')
                     .then(function (response) {
                     // handle success
                     console.log(response);
@@ -196,7 +196,7 @@ function onload(){
             event.preventDefault();
         
             // Realizar solicitud GET para obtener los usuarios del servidor
-            axios.get('http://localhost:3000/getusers')
+            axios.get('https://server-cards.onrender.com/getusers')
             .then(function (response) {
                 // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
                 const formusername = document.getElementById('singupUsername').value;
@@ -212,7 +212,7 @@ function onload(){
                 console.log(userData);
                 
                 // Realizar solicitud POST con los datos del usuario
-                axios.post('http://localhost:3000/register', userData, {
+                axios.post('https://server-cards.onrender.com/register', userData, {
                     headers: {
                         'Content-Type': 'application/json'
                     }
@@ -286,7 +286,7 @@ async function createLobby() {
 
     // Obtener datos de jugadores del servidor JSON usando Axios
     try {
-        const response = await axios.get('http://localhost:3000/getEnemies');
+        const response = await axios.get('https://server-cards.onrender.com/getEnemies');
         const players = response.data;
 
         var playerList = document.getElementById('playerList');
