@@ -98,10 +98,10 @@ export default class DeckContainer
 
             hand1.push(deckEvents[random]);
             deckEvents.splice(random,1);
-            console.log(deckEvents[random]);
+            //console.log(deckEvents[random]);
             
             random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
-            console.log(deckEvents[random]);
+            //console.log(deckEvents[random]);
             hand2.push(deckEvents[random]);
             deckEvents.splice(random,1);
 
@@ -372,7 +372,7 @@ export default class DeckContainer
         let hola = [];
         //console.log(hola[0]);
         
-        console.log(this.arrayDecks);//deck[0] no se puede porque daria error    
+        //console.log(this.arrayDecks);//deck[0] no se puede porque daria error    
         
         return this.arrayDecks;
        

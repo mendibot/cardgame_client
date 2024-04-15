@@ -58,9 +58,9 @@ export default class Game {
         this.timers = TimerContainer.createTimers();
         this.buttons = ButtonContainer.createButtons();
 
-        console.log(this.timers);
+        // console.log(this.timers);
 
-        console.log(this.decksArray[0][0].deck[0]);
+        // console.log(this.decksArray[0][0].deck[0]);
 
        // console.log(this.decksArray[1].getCardSelected());
 
@@ -73,7 +73,7 @@ export default class Game {
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
 
-        console.log(this.messages);
+        //console.log(this.messages);
     
 
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons[0]);
@@ -245,13 +245,13 @@ export default class Game {
             this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , 600, 100);
             this.context.fillStyle = 'white';
             // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
-            console.log(this.messages[0].texto[0]);
+            // console.log(this.messages[0].texto[0]);
             for (let i = 0; i < this.messages.length; ++i)
             {
                 for (let j = 0; j < this.messages[i].texto.length; ++j){
                     add = add + 30;
-                    console.log(add);
-                    console.log(this.messages[i].xPos);
+                    // console.log(add);
+                    // (this.messages[i].xPos);
                     this.context.fillText(this.messages[i].texto[j], this.messages[i].xPos, this.messages[i].yPos + add);
                 }
 
@@ -329,7 +329,7 @@ export default class Game {
                            }
 
                     }
-                }         //console.log( this.decksArray[j][u]);
+                }         //( this.decksArray[j][u]);
                
         }
 
@@ -348,7 +348,7 @@ export default class Game {
         let offset = 12;
 
         //this.board.grids.Grid[0][0][0].card = card;
-        //console.log(this.board.grids.Grid[0][0].card);
+        //(this.board.grids.Grid[0][0].card);
         
         // console.log(card);
         
@@ -777,7 +777,7 @@ this.context.fillText(line, x, y);
 
     asingCards(){
         //console.log(this.decksArray[0][0].deck);
-        //console.log( this.board.grids.Grid[6][0].length);
+        //( this.board.grids.Grid[6][0].length);
  
         let deck  = this.decksArray[2][0].deck;
         let deck2  = this.decksArray[2][1].deck;

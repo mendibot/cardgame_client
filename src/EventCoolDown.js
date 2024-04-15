@@ -9,18 +9,18 @@ export default class EventCoolDown extends Events
 
     
         this.weaponInPreparation = weaponInPreparation;
-        console.log(this.weaponInPreparation);
+        // console.log(this.weaponInPreparation);
     }
 
 
     execute()
     {
 
-        console.log("ejecuta cool down");
+        // console.log("ejecuta cool down");
 
         if (this.weaponInPreparation.deck.length > 0)
         {
-            console.log(this.weaponInPreparation.deck[0].turnForUse);
+            // console.log(this.weaponInPreparation.deck[0].turnForUse);
         }
 
     
@@ -34,7 +34,7 @@ export default class EventCoolDown extends Events
 
             if (this.weaponInPreparation.deck[i].turnForUse > 0)
             {
-                console.log("bajado de turno");
+                // console.log("bajado de turno");
                 this.weaponInPreparation.deck[i].turnForUse --;
 
                 
@@ -50,8 +50,8 @@ export default class EventCoolDown extends Events
 
         if (this.weaponInPreparation.deck.length > 0)
         {
-            console.log(this.weaponInPreparation.deck[0].turnForUse);
-            console.log(this.weaponInPreparation.deck[0].state);
+            // console.log(this.weaponInPreparation.deck[0].turnForUse);
+            // console.log(this.weaponInPreparation.deck[0].state);
         }
     }
 }

@@ -24,7 +24,7 @@ export default class Message
     {
         let correctIndex = this.findSpace(indexMax);
 
-        console.log(correctIndex);
+        //console.log(correctIndex);
 
         let texto1 = this.texto[0].substring(0, correctIndex + 1)
         let texto2 = this.texto[0].substring(correctIndex +1)
@@ -34,7 +34,7 @@ export default class Message
         // let textoWithSpaces = texto1 + "\n" + texto2; 
         // console.log(textoWithSpaces);
 
-        console.log(this.texto);
+        //console.log(this.texto);
         
     }
 

@@ -44,7 +44,7 @@ export default class Attack extends Phase {
             // let attackerCell = this.attackerGrid.getCellSelected();
             // let defenderCell = this.attackerGrid.getCellSelected();
             if(this.isPosibleToAttack(attackerMinion, defenderMinion)){
-                console.log("Attacking");
+                //console.log("Attacking");
                 // let factoryEvent = new EventFactory (arrayDecks);
                 let eventAttack = new EventAttack("attack", attackerMinion, defenderMinion); //"attack" lo utilizamos mediante constantes???               
 
@@ -58,7 +58,7 @@ export default class Attack extends Phase {
                 {
                     this.timers[0].value = 0;
 
-                    console.log(this.timers[0].value);
+                    //console.log(this.timers[0].value);
 
                     let attack = MessageAttack.create("Damage is ", this.damageDealed, attackerMinion, defenderMinion);
 
@@ -92,8 +92,7 @@ export default class Attack extends Phase {
                        
                 this.countdownTexts = -1; //reinicia contador de textos
                 
-                    console.log(attackerMinion.weapon);
-                    if (!attackerMinion.weapon === undefined && (attackerMinion.weapon.durability <= 0 || (attackerMinion.weapon.amount <= 0 && attackerMinion.weapon.amount != null))){
+                    if (attackerMinion.weapon != undefined && (attackerMinion.weapon.durability <= 0 || (attackerMinion.weapon.amount <= 0 && attackerMinion.weapon.amount != null))){
                         attackerMinion.weapon = undefined;
                     }
                 
@@ -120,28 +119,28 @@ export default class Attack extends Phase {
         if (attackerMinion.weapon === undefined){
 
             if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
-                console.log("posible");
+                //console.log("posible");
                 return true;
             }
         }
 
         else if (attackerMinion.weapon.type === "melee"){
             if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
-                console.log("posible");
+                //("posible");
                 return true;
             }
         }
 
         else if (attackerMinion.weapon.type === "range"){
             if(distanceX < 200 && distanceX > - 200 && distanceY < 400 && distanceY > - 400 ){
-                console.log("posible");
+                //console.log("posible");
                 return true;
             }
         }
         else{
-            console.log("distance x" + distanceX);
-            console.log("distance y" + distanceY);
-            console.log("not posible");
+            // console.log("distance x" + distanceX);
+            // console.log("distance y" + distanceY);
+            //console.log("not posible");
             return false;
         }
     }

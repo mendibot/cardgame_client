@@ -9,8 +9,8 @@ export default class Move extends Phase {
         this.boardMinionDeck = boardMinionDeck;
         this.messages = messages;
         this.countdownTexts = -1;
-        console.log(this.messages);
-        console.log(this.boardMinionDeck.deck)
+        //console.log(this.messages);
+       // console.log(this.boardMinionDeck.deck)
         // this.currentTurn = currentTurn;
     }
 
@@ -37,7 +37,7 @@ export default class Move extends Phase {
 
             this.messages.push(texto);
 
-            console.log(this.messages);
+            //console.log(this.messages);
 
             this.countdownTexts ++; 
      
@@ -47,22 +47,22 @@ export default class Move extends Phase {
       
        // console.log(this.boardMinionDeck);
         if(this.startMinionDeck.isAnyCardSelected() || this.boardMinionDeck.isAnyCardSelected()){
-            console.log("Select cell");
+            //console.log("Select cell");
 
             //console.log(this.boardGrid.isAnyCellSelected());
             //console.log(this.grid.isAnyCardSelected());
            
             if (this.boardGrid.isAnyCellSelected()) {
                 card = this.startMinionDeck.getCardSelected(); 
-                console.log(card);
+                //console.log(card);
                 if(card === undefined){
-                    console.log("baordminiondeck");
+                    //console.log("baordminiondeck");
                     card = this.boardMinionDeck.getCardSelected();
                 }
                 let cell = this.boardGrid.getCellSelected();
 
                 if(this.isPosibleToMove(card,cell)){
-                    console.log("moving");
+                    //console.log("moving");
                     card.xPos = cell.xPos;
                     card.yPos = cell.yPos;
                     card.xSize = cell.xSize;
@@ -102,14 +102,14 @@ export default class Move extends Phase {
         let distancex = (card.xPos + card.xSize) - (cell.xPos + cell.xSize); 
         let distancey = (card.yPos + card.ySize) - (cell.yPos + cell.ySize); 
         if(distancex < 100 && distancex > - 100 && distancey < 200 && distancey > - 200 ){
-            console.log("posible");
+            //console.log("posible");
             return true;
 
         }
         else{
-            console.log("distance x" + distancex);
-            console.log("distance y" + distancey);
-            console.log("not posible");
+            //console.log("distance x" + distancex);
+            //console.log("distance y" + distancey);
+            //console.log("not posible");
             return false;
         }
     }

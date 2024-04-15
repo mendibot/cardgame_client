@@ -23,7 +23,7 @@ export default class Assets
 
     loadassets(){
   
-        console.log("CARGANDO ASSETS");
+        //console.log("CARGANDO ASSETS");
         // imagen de las cartas pequeñas
         for(let i = 0; i < this.cardData.length; i++){
             this.imgSmall = new Image();
@@ -101,7 +101,7 @@ export default class Assets
         {
             this.assetsLoaded++;
 
-            console.log("loadhandler");
+            //console.log("loadhandler");
             //Una vez se han cargado todos los acttivos pasamos 
             if(this.assetsLoaded === this.asssetsToLoad.length)
             {
@@ -124,7 +124,7 @@ export default class Assets
                 }
 
 
-                console.log("Assets finished loading");
+                //console.log("Assets finished loading");
         
                 //Start the game
                 globals.gameState = State.PLAYING;
