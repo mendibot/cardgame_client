@@ -12,12 +12,38 @@ export default class DiscardPhase extends Phase {
 
     execute(){
         let selectedCard;
+        let index;
 
         if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
         {
-            this.messages.splice(0);
-            this.countdownTexts ++;
+
+            if (this.messages.length === 0)
+            {
+                this.messages.splice(0);
+                this.countdownTexts ++;
+            }
+
+            if (this.messages.length > 0)
+            {
+                for (let i = 0; i < this.messages.length; ++i)
+                {
+                    if (this.messages[i].timing === false)
+                    {
+                        index = this.messages.indexOf(this.messages[i]);
+                        this.messages.splice(index, 1);
+
+                    }
+
+                }
+                
+                
+                   
+                    //this.countdownTexts ++;
+                
+            }
+
         }
+            
 
         
 
