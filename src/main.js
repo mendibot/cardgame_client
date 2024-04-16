@@ -41,11 +41,8 @@ function init(){
             const storedUsername = localStorage.getItem('username');
             const enemy = localStorage.getItem('enemy');
           console.log(storedUsername);
+          console.log(enemy);
             play = Game.create(canvas, ctx, cardData,enemy,storedUsername);
-
-        //   console.log(cardData);
-            play = Game.create(canvas, ctx, cardData);
-
             play.initGame();
             // console.log("init");
             globals.gameState = State.PLAYING;

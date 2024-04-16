@@ -34,6 +34,7 @@ export default class Game {
     }
 
     static create(canvas, context, cardData,contrincant,playername){ //data
+       
         
         return new Game(canvas,context, cardData,contrincant,playername); //data
     }
