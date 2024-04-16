@@ -7,8 +7,8 @@ export default class MessageAttack extends Message{
 
         this.texto = [texto + damage];
         this.damage = damage;
-        this.xPos = attacker.xPos
-        this.yPos = attacker.yPos -20;
+        this.xPos = defender.xPos +20
+        this.yPos = defender.yPos +20;
         this.defender = defender;
     }
 

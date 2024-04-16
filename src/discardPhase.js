@@ -1,14 +1,39 @@
 import Phase from "./Phase.js";
+import MessagePhases from "./MessagePhases.js";
 export default class DiscardPhase extends Phase {
-    constructor(name, hand, eventDeck) {
+    constructor(name, hand, eventDeck, messages) {
         super(name);
 
         this.hand       = hand;
         this.eventDeck  = eventDeck;
+        this.messages   = messages;
+        this.countdownTexts = -1;
     }
 
     execute(){
         let selectedCard;
+
+        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
+        {
+            this.messages.splice(0);
+            this.countdownTexts ++;
+        }
+
+        
+
+        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+        {
+            let texto = MessagePhases.create("Discard a card from your hand"); ////hay que hacer un split en x word
+
+            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+
+            this.messages.push(texto);
+
+            console.log(this.messages);
+
+            this.countdownTexts ++; 
+     
+        }
 
         if(this.hand.deck.length <= 4){
             return true;
@@ -24,9 +49,13 @@ export default class DiscardPhase extends Phase {
             console.log(this.hand.deck);
             this.hand.deck.splice(index, 1);
 
+            this.countdownTexts = -1;
+
             return true;
 
         }
+
+        this.countdownTexts = -1;
 
         return false;
     }

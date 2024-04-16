@@ -60,7 +60,7 @@ export default class Attack extends Phase {
 
                     console.log(this.timers[0].value);
 
-                    let attack = MessageAttack.create("Damage is ", this.damageDealed, attackerMinion, defenderMinion);
+                    let attack = MessageAttack.create("-", this.damageDealed, attackerMinion, defenderMinion);
 
                     attack.timing = true;
 
