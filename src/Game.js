@@ -230,7 +230,13 @@ export default class Game {
         console.log(this.decksArray[3]);
         let lifeplayer1 = this.decksArray[3][0].getlifeplayer();
         let lifeplayer2 = this.decksArray[3][1].getlifeplayer();
-        
+
+        lifeplayer1 += this.decksArray[4][0].getlifeplayer();
+        lifeplayer2 += this.decksArray[4][1].getlifeplayer();
+
+        lifeplayer1 += this.decksArray[6][0].getlifeplayer();
+        lifeplayer2 += this.decksArray[6][1].getlifeplayer();
+
         this.context.fillText(lifeplayer1, 350, 1050);
         this.context.fillText(this.playername, 300, 1050);
         this.context.fillText(this.contrincant, 1600,  1050);

@@ -251,6 +251,7 @@ export default class Deck {
                 console.log(this.deck[index].hp);
             }
         }
+        
         return life;
     }
     
