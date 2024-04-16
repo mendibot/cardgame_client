@@ -54,6 +54,8 @@ function init(){
 }
 
 
+
+
 function initHTMLelements(){
 
     //Canvas, context Screen
@@ -70,6 +72,8 @@ export function HTMLelements(){
 
 function onload(){
     document.addEventListener("DOMContentLoaded", function() {
+
+
    //boton start
    const canvasDiv = document.getElementById("gameScreen");
    const btnDiv = document.getElementById("btn");
@@ -79,6 +83,8 @@ function onload(){
    const username = document.getElementById("username") 
    const storedUsername = localStorage.getItem('username'); 
    const botonlogout =  document.getElementById("btnLogOut");
+   const language = document.getElementById("language");
+
    console.log(storedUsername);
 
         window.addEventListener('load', function() {
@@ -268,6 +274,11 @@ function onload(){
             btnDiv.style.display = "none";
             // Mostrar el div del canvas
             canvasDiv.style.display = "block";
+
+            botonlogout.style.display = "none";
+
+            language.style.display = "none";
+
             init();
 
         });
@@ -312,7 +323,9 @@ async function createLobby() {
         console.error("Error al obtener jugadores:", error);
     }
 }
-
+function forzarZoom() {
+    document.body.style.zoom = "100%";
+}
 
 
 
@@ -322,6 +335,7 @@ function gameLoop(timeStamp){
  window.requestAnimationFrame(gameLoop);
 
  //Tiempo real de ciclo de ejecucion
+ forzarZoom();
  const elapsedCycleSeconds = (timeStamp - globals.previousCycleMilliSecons) / 1000; // seconds
 
  //Tiempo anterior de ciclo de ejecucion
