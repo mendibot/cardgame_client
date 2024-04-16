@@ -229,6 +229,27 @@ input[type="submit"]:active {
   #Buttonlogout:hover {
     background-color: #d32f2f;
   }
+
+  #toggleButton {
+    padding: 80px 200px;
+    background-color: #7d7c7c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 70px;
+  }
+  
+  #toggleButton:hover {
+    background-color: #d32f2f;
+  }
+
+  #btn {
+    position: fixed;
+    top: 800px;
+    right: 650px;
+    display: none;
+  }
   
   
 
