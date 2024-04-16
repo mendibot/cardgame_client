@@ -222,10 +222,12 @@ export default class Game {
 
     }
     rendernames(){
-        this.context.font = '60 emulogic';
+        this.context.save();
+        this.context.font = '30px emulogic';
         this.context.fillStyle = 'white';
         this.context.fillText(this.playername, 300, 1050);
         this.context.fillText(this.contrincant, 1630,  1050);
+        this.context.restore();
     }
     
 
