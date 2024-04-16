@@ -15,7 +15,7 @@ import ButtonContainer from "./ButtonContainer.js";
 
 
 export default class Game {
-    constructor(canvas,context, cardData){ //data
+    constructor(canvas,context, cardData,contrincant,playername){ //data
         this.turns       = [];
         this.currentTurn = {};
         this.canvas      = canvas;
@@ -24,16 +24,18 @@ export default class Game {
         this.decksArray  = [];
         this.assets      = {};
         this.mouse       = {};
-        this.cardData        = cardData; //data
+        this.cardData    = cardData; //data
         this.turnCounter = 0;
-        this.messages   = []; //esta vacio al principio y se va creando desde el update de cada fase o evento  
+        this.messages    = []; //esta vacio al principio y se va creando desde el update de cada fase o evento  
         this.timers      = [];
         this.buttons     = [];
+        this.contrincant = contrincant;
+        this.playername  = playername;    
     }
 
-    static create(canvas, context, cardData){ //data
+    static create(canvas, context, cardData,contrincant,playername){ //data
         
-        return new Game(canvas,context, cardData); //data
+        return new Game(canvas,context, cardData,contrincant,playername); //data
     }
 
     initGame(){ ////static que lo coge en game.js
@@ -198,6 +200,7 @@ export default class Game {
                 this.renderSkipButton();
                 this.renderTextos();
                 this.renderDamageNumber();
+                this.rendernames();
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -213,9 +216,16 @@ export default class Game {
 
             default:
                 console.error("Error: Game State invalid");
+
         }
 
 
+    }
+    rendernames(){
+        this.context.font = '60 emulogic';
+        this.context.fillStyle = 'white';
+        this.context.fillText(this.playername, 300, 1050);
+        this.context.fillText(this.contrincant, 1630,  1050);
     }
     
 

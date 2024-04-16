@@ -9,6 +9,7 @@ window.onload = onload();
 let canvas;
 let ctx;
 let play;
+let enemy;
 
 //let cardData = cardData1;
 
@@ -36,8 +37,10 @@ function init(){
             console.log(error);
         })
         .finally(function () {
-          console.log(cardData);
-            play = Game.create(canvas, ctx, cardData);
+            const storedUsername = localStorage.getItem('username');
+            const enemy = localStorage.getItem('enemy');
+          console.log(storedUsername);
+            play = Game.create(canvas, ctx, cardData,enemy,storedUsername);
             play.initGame();
             console.log("init");
             globals.gameState = State.PLAYING;
@@ -301,6 +304,7 @@ async function createLobby() {
                 console.log('Jugador seleccionado:', player.username);
                 btnDiv.style.display = "block";
                 // Aquí puedes realizar acciones adicionales al seleccionar el jugador
+                 enemy = localStorage.setItem('enemy', player.username);
             });
             playerList.appendChild(li);
         });
