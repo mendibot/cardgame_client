@@ -242,4 +242,16 @@ export default class Deck {
 
         return cardEquipping; 
     }
+  
+    getlifeplayer() {
+        let life = 0; // Inicializa life con 0
+        for (let index = 0; index < this.deck.length; index++) {
+            if (!isNaN(this.deck[index].hp)) { // Verifica si hp es un número válido
+                life += this.deck[index].hp;
+                console.log(this.deck[index].hp);
+            }
+        }
+        return life;
+    }
+    
 }

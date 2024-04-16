@@ -197,11 +197,11 @@ export default class Game {
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
 
                 this.drawgrids()
-                this.RenderCardsGrid();
                 this.renderSkipButton();
                 this.renderTextos();
                 this.renderDamageNumber();
                 this.rendernames();
+                this.RenderCardsGrid();
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -226,8 +226,14 @@ export default class Game {
         this.context.save();
         this.context.font = '30px emulogic';
         this.context.fillStyle = 'white';
+        console.log(this.decksArray[3]);
+        let lifeplayer1 = this.decksArray[3][0].getlifeplayer();
+        let lifeplayer2 = this.decksArray[3][1].getlifeplayer();
+        
+        this.context.fillText(lifeplayer1, 350, 1050);
         this.context.fillText(this.playername, 300, 1050);
-        this.context.fillText(this.contrincant, 1630,  1050);
+        this.context.fillText(this.contrincant, 1600,  1050);
+        this.context.fillText(lifeplayer2, 1680,  1050);
         this.context.restore();
     }
     

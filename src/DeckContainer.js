@@ -406,9 +406,11 @@ export default class DeckContainer
         }
     }
 
-    
+
 
 }
+
+
 
 
 //////////luego coge random deckMInion y deckEvent y repartelo en plan random
