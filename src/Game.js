@@ -198,10 +198,11 @@ export default class Game {
 
                 this.drawgrids()
                 this.renderSkipButton();
-                this.renderTextos();
+                
                 this.renderDamageNumber();
                 this.rendernames();
                 this.RenderCardsGrid();
+                this.renderTextos();
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -615,7 +616,7 @@ export default class Game {
             case CardStates.BACK:
                 this.context.save();
                 this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
-                this.context.font = "30px Arial";
+                this.context.font = '30px emulogic';
                 this.context.fillStyle = "black";
                 this.printText(card);
                 this.context.restore();
@@ -645,7 +646,7 @@ export default class Game {
                 
                 
     
-    
+                this.context.font = '15px emulogic';
                 switch (this.buttons.arrayButtons[i][j].state) {
                     case ButtonStates.HOVER:
                         this.context.fillStyle = "orange"
