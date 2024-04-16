@@ -25,8 +25,8 @@ export default class EventAttack extends Events
             else{
                 damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense);
             }
-            console.log(D20);
-            console.log(damage);
+            // console.log(D20);
+            // console.log(damage);
             return damage;
         }
         else{
@@ -43,8 +43,8 @@ export default class EventAttack extends Events
                         damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * Math.pow(1.1, this.attackerMinion.weapon.turnForUse) - this.defenderMinion.defense);
                     }
 
-                    console.log(D20);
-                    console.log(damage);
+                    // console.log(D20);
+                    // console.log(damage);
                     break;
     
                 case "range":
@@ -57,8 +57,8 @@ export default class EventAttack extends Events
                     else{
                         damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * Math.pow(1.1, this.attackerMinion.weapon.turnForUse) - this.defenderMinion.defense);
                     }
-                    console.log(D20);
-                    console.log(damage);
+                    // console.log(D20);
+                    // console.log(damage);
                     break;
                     
             }
@@ -87,7 +87,7 @@ export default class EventAttack extends Events
                 }
                 
                 this.attackerMinion.weapon.durability -= durReduction;
-                console.log(durReduction);
+                // console.log(durReduction);
 
                 break;
 
@@ -110,7 +110,7 @@ export default class EventAttack extends Events
                 }
 
                 this.attackerMinion.weapon.amount -= amounReduction;
-                console.log(amounReduction);
+                // console.log(amounReduction);
 
                 break;
         }
@@ -119,11 +119,12 @@ export default class EventAttack extends Events
     execute()
     { 
         let damage = this.damageCalculation();
-        if (!this.attackerMinion.weapon === undefined){
+
+        if (this.attackerMinion.weapon != undefined){
             this.attackerWeaponDurabilityReduction();
         }
         
-        console.log(damage );
+        // console.log(damage );
         return damage;
     }
 

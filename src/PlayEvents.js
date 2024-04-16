@@ -52,15 +52,15 @@ export default class PlayEvents extends Phase {
     
             if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
             {
-                console.log("is selected");
+                //console.log("is selected");
                 selectedCard = this.preparationDeck.getCardEquipping();
-                console.log(selectedCard);
+                //console.log(selectedCard);
 
 
-                console.log(this.boardDeck);
+                //console.log(this.boardDeck);
             if (this.boardDeck.isAnyCardSelected())
             {
-                console.log();
+                //console.log();
                 //console.log(this.boardDeck.getCardSelected());
                 let card = this.boardDeck.getCardSelected();
                 //if (cell.id >= 48 && cell.id <=51)
@@ -81,7 +81,7 @@ export default class PlayEvents extends Phase {
                         this.preparationDeck.deck.splice(index,1);
 
                         //console.log(card);
-                        console.log(card);
+                        //console.log(card);
 
                         //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
                        

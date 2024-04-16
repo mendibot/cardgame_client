@@ -20,8 +20,8 @@ export default class DiscardPhase extends Phase {
             this.eventDeck[0].deck.push(selectedCard);
 
             let index = this.hand.deck.indexOf(selectedCard);
-            console.log(selectedCard);
-            console.log(this.hand.deck);
+            // console.log(selectedCard);
+            // console.log(this.hand.deck);
             this.hand.deck.splice(index, 1);
 
             return true;

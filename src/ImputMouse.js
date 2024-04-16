@@ -44,7 +44,7 @@ export default class ImputMouse {
         
     if(event.which === 1) { // 1 representa el botón izquierdo del ratón
         // Acciones para clic izquierdo
-        console.log("PRESSED=I");
+        //console.log("PRESSED=I");
         // Por ejemplo, puedes añadir lógica específica para clic derecho aquí
         this.leftButtomPressed = false;
         
@@ -52,7 +52,7 @@ export default class ImputMouse {
         
     } else if(event.which === 3) { // 3 representa el botón derecho del ratón
         // Acciones para clic derecho
-        console.log("PRESSED=D");
+        //console.log("PRESSED=D");
         this.rigthButtomPressed = false;
 
 
