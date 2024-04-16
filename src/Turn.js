@@ -43,6 +43,7 @@ export default class Turn{
         this.messages = messages;
         // console.log(this.messages);
         this.timers = timers;
+        this.phaseCounter = 4;
 
         
     }
@@ -145,6 +146,7 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
+                    this.phaseCounter--;
                 }
                 break;
             
@@ -155,6 +157,7 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
+                    this.phaseCounter--;
                 }
                 
                 break;
@@ -166,6 +169,7 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
+                    this.phaseCounter--;
                 }
                 break;
 
@@ -177,6 +181,7 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
+                    this.phaseCounter--;
                 }
                 break;
 
@@ -190,6 +195,7 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
+                    this.phaseCounter = 4;
                 }
                 break;
 

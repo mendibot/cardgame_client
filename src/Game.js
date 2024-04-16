@@ -203,6 +203,7 @@ export default class Game {
                 this.rendernames();
                 this.RenderCardsGrid();
                 this.renderTextos();
+                this.renderPhaseCounter();
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -242,6 +243,11 @@ export default class Game {
         this.context.fillText(this.contrincant, 1600,  1050);
         this.context.fillText(lifeplayer2, 1680,  1050);
         this.context.restore();
+    }
+    renderPhaseCounter(){
+        this.context.font = '30px emulogic';
+        this.context.fillStyle = 'white';
+        this.context.fillText("Actions left: "+this.currentTurn.phaseCounter, 1500,  600);
     }
     
 
