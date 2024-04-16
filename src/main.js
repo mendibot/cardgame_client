@@ -37,15 +37,15 @@ function init(){
             // console.log(error);
         })
         .finally(function () {
-<<<<<<< HEAD
+
             const storedUsername = localStorage.getItem('username');
             const enemy = localStorage.getItem('enemy');
           console.log(storedUsername);
             play = Game.create(canvas, ctx, cardData,enemy,storedUsername);
-=======
+
         //   console.log(cardData);
             play = Game.create(canvas, ctx, cardData);
->>>>>>> 4d92de53bc9bdbaa431b63e769e9fc763b86e01d
+
             play.initGame();
             // console.log("init");
             globals.gameState = State.PLAYING;
@@ -88,6 +88,7 @@ function onload(){
    const username = document.getElementById("username") 
    const storedUsername = localStorage.getItem('username'); 
    const botonlogout =  document.getElementById("btnLogOut");
+   const language = document.getElementById("language");
    //console.log(storedUsername);
 
         window.addEventListener('load', function() {
