@@ -121,7 +121,8 @@ function onload(){
                   //console.log(error);
                 });
             } else {
-              //console.log('No hay nombre de usuario almacenado en localStorage.');
+              console.log('No hay nombre de usuario almacenado en localStorage.');
+              login.style.display = "block";
             }
           });
           

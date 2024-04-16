@@ -50,6 +50,7 @@ body { background-image: radial-gradient( cover, rgba(92,100,111,1) 0%,rgba(31,3
   height: 257px;
   margin: 200px auto 0;
   width: 298px;
+  display: none;
 }
 .login h1,.singup h1 {
   background-image: linear-gradient(top, #f1f3f3, #d4dae0);
@@ -57,7 +58,7 @@ body { background-image: radial-gradient( cover, rgba(92,100,111,1) 0%,rgba(31,3
   border-radius: 6px 6px 0 0;
   box-sizing: border-box;
   color: #727678;
-  display: block;
+  display: none;
   height: 43px;
   font: 600 14px/1 'Open Sans', sans-serif;
   padding-top: 14px;
