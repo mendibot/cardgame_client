@@ -186,6 +186,9 @@ function onload(){
                     //////////////////////
                     
                 }
+                else{
+                    window.alert("username or pasword wrong")
+                }
             })
             .catch(function (error) {
                 //console.log(error);
