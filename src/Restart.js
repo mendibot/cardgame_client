@@ -10,19 +10,19 @@ export default class Restart extends Phase{
         super (name);
 
         this.arrayDeck = arrayDeck;
-        console.log(this.arrayDeck[5]);
+        //console.log(this.arrayDeck[5]);
         this.currentTurn = currentTurn;
     }
 
 
     execute()
     {
-        console.log("hola");
+        //console.log("hola");
         let factory = new EventFactory (this.arrayDeck);
 
         let coolDown = factory.createEvent("coolDown", this.currentTurn);
 
-        console.log(coolDown);
+        //console.log(coolDown);
 
         coolDown.execute();
 

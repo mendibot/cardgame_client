@@ -15,4 +15,4 @@ async function synchronousFetch(url)
 
 export const cardData = await synchronousFetch('http://127.0.0.1:3000/cards')
 
-console.log(cardData);
+//console.log(cardData);

@@ -17,7 +17,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let minionDefender;
             let tableMinionDeck = this.arrayDeck[6]; 
             let eventPreparation = this.arrayDeck[5][currentTurn];
-            console.log(eventPreparation);
+            //console.log(eventPreparation);
             let weaponsInPreparation = [];
             
     

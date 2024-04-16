@@ -316,7 +316,7 @@ const jsonData = `
   //console.log(typeof jsonData); //cadena de string
 
   export const cardData1 = JSON.parse(jsonData); ///con esto pasamos la cadena json a objeto JS
-  console.log(cardData1);
+  // (cardData1);
   /*console.log (typeof cardData); //cadena objeto JS
 
   let cardsId = 1;

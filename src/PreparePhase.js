@@ -24,7 +24,7 @@ export default class PreparePhase extends Phase {
 
     execute() {
 
-        console.log(this.countdownTexts);
+        //console.log(this.countdownTexts);
 
         if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
         {
@@ -32,18 +32,18 @@ export default class PreparePhase extends Phase {
             this.countdownTexts ++;
         }
 
-        console.log(this.countdownTexts);
+        //console.log(this.countdownTexts);
 
         if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
         {
-            console.log("ejecutado");
+            //console.log("ejecutado");
             let texto = MessagePhases.create("Select a card from your hand and place it in preparation spot"); ////hay que hacer un split en x word
 
             texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
 
             this.messages.push(texto);
 
-            console.log(this.messages);
+            //console.log(this.messages);
 
             this.countdownTexts ++; 
      
@@ -53,7 +53,7 @@ export default class PreparePhase extends Phase {
         let cell;
         
 
-        console.log("prepare");
+        //console.log("prepare");
 
         if (this.deckHands.isAnyCardSelected())
         {
@@ -71,7 +71,7 @@ export default class PreparePhase extends Phase {
                     selectedCard.yPos = cell.yPos;
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
-                    console.log("no hay nada");
+                    //console.log("no hay nada");
                     //this.deckPrepareEvent.push(selectedCard);
                     //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
                     //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
@@ -91,15 +91,15 @@ export default class PreparePhase extends Phase {
                         // this.preparationDeck[1].deck.splice(index,1);
 
                         //splice(0,countdown) (cada vez que creas añades el countdown a más)
-                        console.log(this.preparationDeck);
-                        console.log(this.deckHands.deck)
+                        //console.log(this.preparationDeck);
+                        //console.log(this.deckHands.deck)
 
-                        console.log(this.countdownTexts);
+                        //console.log(this.countdownTexts);
 
                         //this.messages.mode = "OFF";
 
                         //this.messages.splice(0,this.countdownTexts);
-                        console.log(this.messages);
+                        //console.log(this.messages);
 
                        // this.messagesCreated = true;
                        this.countdownTexts = -1; ///al terminar fase , reinicia el countDown de textos

@@ -20,7 +20,7 @@ let cardData;  //DESCOMENTA PARA AXIOS
 
 ///variable play fuera y quita global asi
 function init(){
-    console.log("init");
+    // console.log("init");
     initHTMLelements();
 
     ////////////////////AXIO REAL DATA BASE ////////////////// DESCOMENTA
@@ -28,21 +28,23 @@ function init(){
     axios.get('https://server-cards.onrender.com/cards')
         .then(function (response) {
             // handle success
-            console.log(response);
-            console.log(response.data);
+            // console.log(response);
+            // console.log(response.data);
             cardData = response.data;
         })
         .catch(function (error) {
             // handle error
-            console.log(error);
+            // console.log(error);
         })
         .finally(function () {
+
             const storedUsername = localStorage.getItem('username');
             const enemy = localStorage.getItem('enemy');
           console.log(storedUsername);
+          console.log(enemy);
             play = Game.create(canvas, ctx, cardData,enemy,storedUsername);
             play.initGame();
-            console.log("init");
+            // console.log("init");
             globals.gameState = State.PLAYING;
             window.requestAnimationFrame(gameLoop);
             //console.log("correcto");
@@ -84,16 +86,15 @@ function onload(){
    const storedUsername = localStorage.getItem('username'); 
    const botonlogout =  document.getElementById("btnLogOut");
    const language = document.getElementById("language");
-
-   console.log(storedUsername);
+   //console.log(storedUsername);
 
         window.addEventListener('load', function() {
             // Comprobar si hay algún dato almacenado en localStorage
            
-            console.log(storedUsername);
+            //console.log(storedUsername);
             if (storedUsername) {
               // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
-              console.log('Nombre de usuario almacenado:', storedUsername);
+              //console.log('Nombre de usuario almacenado:', storedUsername);
               
                
                     // Ocultar el div del botón
@@ -117,10 +118,10 @@ function onload(){
                   createLobby();
                 })
                 .catch(function (error) {
-                  console.log(error);
+                  //console.log(error);
                 });
             } else {
-              console.log('No hay nombre de usuario almacenado en localStorage.');
+              //console.log('No hay nombre de usuario almacenado en localStorage.');
             }
           });
           
@@ -137,15 +138,15 @@ function onload(){
             // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
             const formusername = document.getElementById('loginUsername').value;
             const password = document.getElementById('loginPassword').value;
-            console.log("user: "+ formusername);
-            console.log("PSWD: " + password);
-            console.log("local: " + storedUsername);
+            //console.log("user: "+ formusername);
+            //console.log("PSWD: " + password);
+            //console.log("local: " + storedUsername);
             const userData = {
                 username: formusername,
                 password: password,
                 localStorage: storedUsername
             };
-            console.log(userData);
+            //console.log(userData);
             
             // Realizar solicitud POST con los datos del usuario
             axios.post('https://server-cards.onrender.com/user', userData, {
@@ -154,7 +155,7 @@ function onload(){
                 }
             })
             .then(function (response) {
-                console.log(response.data);
+                //console.log(response.data);
                 if(response.data){
                     // Ocultar el div del botón
                     btnDiv.style.display = "none";
@@ -175,8 +176,8 @@ function onload(){
                     axios.get('https://server-cards.onrender.com/getEnemies')
                     .then(function (response) {
                     // handle success
-                    console.log(response);
-                    console.log(response.data);
+                    //console.log(response);
+                    //console.log(response.data);
 
                     createLobby();
                     //enemyRow = response.data;
@@ -187,11 +188,11 @@ function onload(){
                 }
             })
             .catch(function (error) {
-                console.log(error);
+                //console.log(error);
             });
             })
             .catch(function (error) {
-            console.log(error);
+            //console.log(error);
             });
 
         });
@@ -201,7 +202,7 @@ function onload(){
         //boton singup
         const botonSingup = document.getElementById("singupButton");
         botonSingup.addEventListener("click", function(event){
-            console.log("singup");
+            //console.log("singup");
             event.preventDefault();
         
             // Realizar solicitud GET para obtener los usuarios del servidor
@@ -211,14 +212,14 @@ function onload(){
                 const formusername = document.getElementById('singupUsername').value;
                 const password = document.getElementById('singupPassword').value;
                 const email = document.getElementById('singupEmail').value;
-                console.log("user: "+ formusername);
-                console.log("PSWD: " + password);
+                //console.log("user: "+ formusername);
+                //console.log("PSWD: " + password);
                 const userData = {
                     username: formusername,
                     password: password,
                     email: email
                 };
-                console.log(userData);
+                //console.log(userData);
                 
                 // Realizar solicitud POST con los datos del usuario
                 axios.post('https://server-cards.onrender.com/register', userData, {
@@ -227,14 +228,14 @@ function onload(){
                     }
                 })
                 .then(function (response) {
-                    console.log(response);
+                    window.location.reload();
                 })
                 .catch(function (error) {
-                    console.log(error);
+                    //console.log(error);
                 });
             })
             .catch(function (error) {
-                console.log(error);
+                //console.log(error);
             });
         
         });
@@ -312,7 +313,7 @@ async function createLobby() {
             // Agregar evento de clic para seleccionar el jugador
             li.addEventListener('click', function() {
                 // Lógica para manejar la selección del jugador
-                console.log('Jugador seleccionado:', player.username);
+                //console.log('Jugador seleccionado:', player.username);
                 btnDiv.style.display = "block";
                 // Aquí puedes realizar acciones adicionales al seleccionar el jugador
                  enemy = localStorage.setItem('enemy', player.username);

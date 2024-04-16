@@ -39,9 +39,9 @@ export default class Turn{
 
         this.phase = -2;
         this.finished = false;
-        console.log(messages);
+        // console.lsog(messages);
         this.messages = messages;
-        console.log(this.messages);
+        // console.log(this.messages);
         this.timers = timers;
 
         
@@ -67,7 +67,7 @@ export default class Turn{
         this.timers = timers;
 
         
-        console.log(this.deckEvents);
+        // console.log(this.deckEvents);
        
         
         let restart = new Restart ("Restart", decksArray, currentTurn);
@@ -121,7 +121,7 @@ export default class Turn{
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                this.phases[0].execute();
                this.resetCardsInPhase();
-               console.log("reinicio");
+            //    console.log("reinicio");
                this.phase ++; //por ahora haremos secuencial
                 break;
             case Phases.PHASE_STEAL_CARD:
@@ -133,7 +133,7 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase()
                 }
                 else{
-                    console.log("not done");
+                    // console.log("not done");
                    
                 }
                 break;
@@ -184,7 +184,7 @@ export default class Turn{
             case Phases.PHASE_DISCARD:
 
                 done = this.phases[6].execute();
-                console.log(done);
+                //console.log(done);
                 
                 if(done){
                     this.resetCardsInPhase();
@@ -220,7 +220,7 @@ export default class Turn{
 
     gameOver(){
 
-        console.log();
+        // console.log();
 
         if (this.decksArray[4][this.getOtherTurn()].deck.length === 0 && this.decksArray[6][this.getOtherTurn()].deck.length === 0){
             globals.gameState = State.GAMEOVER;
@@ -248,19 +248,19 @@ export default class Turn{
         let done;
 
         if(this.buttons[1].state === ButtonStates.SELECTED){
-            console.log("prepare");
+            //console.log("prepare");
             done = this.phases[1].execute();  
         }
         else if(this.buttons[2].state === ButtonStates.SELECTED){
-            console.log("move");
+            //console.log("move");
             done = this.phases[2].execute();
         }
         else if(this.buttons[3].state === ButtonStates.SELECTED){
-            console.log("play_event");
+            //console.log("play_event");
             done = this.phases[3].execute();  
         }
         else if(this.buttons[4].state === ButtonStates.SELECTED){
-            console.log("attack");
+            //console.log("attack");
             done = this.phases[4].execute();
         }
 
@@ -281,8 +281,8 @@ export default class Turn{
     //////////////  para eleminar textos si no hay ninguna fase seleccionada
     deleteTextInStandBy()
     {
-        console.log(this.buttons[1].state);
-        console.log(this.messages);
+        // console.log(this.buttons[1].state);
+        // console.log(this.messages);
         let isSelected = false;
 
         for (let i = 0 ; i < this.buttons.length; ++i)
@@ -295,7 +295,7 @@ export default class Turn{
     
         }
 
-        console.log(this.messages);
+        // console.log(this.messages);
 
         if (isSelected === false && this.messages.length > 0)
         {
