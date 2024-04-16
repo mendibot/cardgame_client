@@ -261,7 +261,7 @@ export default class Game {
         {
             this.context.font = '30px emulogic';
             this.context.fillStyle = "rgba(0,0,0,0.40)";
-            this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , 600, 100);
+            this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , this.messages[i].texto.width , 100);
             this.context.fillStyle = 'white';
             // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
             // console.log(this.messages[0].texto[0]);

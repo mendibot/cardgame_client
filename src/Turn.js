@@ -85,7 +85,7 @@ export default class Turn{
         else{
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers)
         }
-        let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents)
+        let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages)
 
         let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn])
 
@@ -308,7 +308,7 @@ export default class Turn{
 
                 if (this.messages[i].timing === true)
                 {
-                    if (this.timers[0].value === 10)
+                    if (this.timers[0].value === 2)
                     {
                         this.messages[i].mode = "OFF";
                     }
