@@ -231,7 +231,15 @@ function onload(){
                     }
                 })
                 .then(function (response) {
-                    window.location.reload();
+                    console.log(response);
+                    if(response.data === 'Usuario ya existe'){
+                        window.alert("El usuario que intentas crear ya existe.")
+                    }
+                    else{
+                        window.location.reload();
+                        console.log("bien");
+                    }
+                    
                 })
                 .catch(function (error) {
                     //console.log(error);
