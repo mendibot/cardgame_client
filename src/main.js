@@ -88,13 +88,7 @@ function onload(){
    const username = document.getElementById("username") 
    const storedUsername = localStorage.getItem('username'); 
    const botonlogout =  document.getElementById("btnLogOut");
-<<<<<<< HEAD
-   const language = document.getElementById("language");
-
-   console.log(storedUsername);
-=======
    //console.log(storedUsername);
->>>>>>> 4d92de53bc9bdbaa431b63e769e9fc763b86e01d
 
         window.addEventListener('load', function() {
             // Comprobar si hay algún dato almacenado en localStorage
