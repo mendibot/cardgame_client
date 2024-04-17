@@ -10,6 +10,7 @@ import Game from "./Game.js";
 import globals from "./globals.js";
 import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
+import SelectPhase from "./SelectPhase.js";
 
 
 
@@ -37,7 +38,7 @@ export default class Turn{
 
         this.buttons            = buttons;
 
-        this.phase = -2;
+        this.phase = -3;
         this.finished = false;
         // console.lsog(messages);
         this.messages = messages;
@@ -67,6 +68,8 @@ export default class Turn{
         this.messages = messages;
         this.timers = timers;
 
+        this.buttons = buttons;
+
         
         // console.log(this.deckEvents);
        
@@ -86,11 +89,18 @@ export default class Turn{
         else{
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers)
         }
-        let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages)
+        let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
-        let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn])
+        let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn]);
 
-        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase];
+
+        let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons, this.messages);
+
+        ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
+
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase];
+
+        /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
         return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
@@ -114,6 +124,8 @@ export default class Turn{
 
         let done = false;
 
+        let phase; ///el resultado que da al coger el boton seleccionado
+
         //this.deleteTextInStandBy();
         
         this.hideEnemyCard();
@@ -122,15 +134,17 @@ export default class Turn{
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                this.phases[0].execute();
                this.resetCardsInPhase();
-            //    console.log("reinicio");
-               this.phase ++; //por ahora haremos secuencial
+               //console.log("reinicio");
+               this.phase ++; //se aplica automaticamente
+               console.log(this.phase);
                 break;
+
             case Phases.PHASE_STEAL_CARD:
-                
+                //console.log("steal");
                 done = this.phases[5].execute();
                 if(done){
                     this.resetCardsInPhase();
-                    this.phase ++;
+                    this.phase ++; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
                 else{
@@ -138,51 +152,92 @@ export default class Turn{
                    
                 }
                 break;
+
+            case Phases.SELECT_PHASE: ///selecciona aqui la fase
+                console.log("select phase");
+
+                this.phase = this.phases[7].execute();
+
+                console.log(this.phase);
+
+                break;
+
+            case Phases.SKIP:
+
+                    this.phase = Phases.SELECT_PHASE;
+
+                    this.deselectButtonAtTheEndOfThePhase();
+                    this.resetCardsInPhase();
+                    this.phaseCounter--;
+                    
+                break;
                 
             case Phases.PHASE_1:
-                
-                 done = this.selecPhase();
+                console.log(done);
+                 done = this.phases[this.phase].execute();
+                 console.log(done);
+                 console.log("prepare");
+                 
                 if(done){
+                    console.log("ejecutandose");
                     this.resetCardsInPhase();
-                    this.phase ++;
-                    this.deselectButtonAtTheEndOfThePhase();
+                    this.deselectButtonAtTheEndOfThePhase(); //al empezar la fase de select fase que se ejecute esta funcion
                     this.phaseCounter--;
+                    this.phase = Phases.SELECT_PHASE;
                 }
+
+                console.log(this.phase);
+
+                
                 break;
             
             case Phases.PHASE_2:
                 
-                done = this.selecPhase();
+                done = this.phases[this.phase].execute();
+                
                 if(done){
                     this.resetCardsInPhase();
-                    this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
+                    this.phase = Phases.SELECT_PHASE;
                 }
                 
                 break;
 
             case Phases.PHASE_3:
             
-               done = this.selecPhase();
+               done = this.phases[this.phase].execute();
+               
                 if(done){
                     this.resetCardsInPhase();
-                    this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
+                    this.phase = Phases.SELECT_PHASE;
                 }
                 break;
 
             case Phases.PHASE_4:
                 
-                done = this.selecPhase();
+                done = this.phases[this.phase].execute();
+               
 
                 if(done){
                     this.resetCardsInPhase();
-                    this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
+                    this.phase = Phases.SELECT_PHASE;
                 }
+                break;
+
+            case Phases.SKIP:
+                this.deselectButtonAtTheEndOfThePhase();
+                
+                this.resetCardsInPhase();
+                this.phaseCounter--;
+                this.phase = Phases.SELECT_PHASE;   
+
+                ///aqui basicamente que this.phase +++ y this.phaseCounter -- y al termianr pasa a selectPhase o si this.phases es maxima, a discard Card phase
+
                 break;
 
 
@@ -197,10 +252,11 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter = 4;
                 }
-                break;
 
-                
-                
+                else {
+                    this.phase ++;
+                }
+                break;                
             
         }
 
@@ -210,15 +266,11 @@ export default class Turn{
         //     this.resetCardsInPhase();
         // }
 
-        if(this.buttons[0].isPressed && this.phase != Phases.PHASE_DISCARD){
-            this.deselectButtonAtTheEndOfThePhase();
-            this.phase++;
-            this.resetCardsInPhase();
-        }
+        
 
-        if(this.phase === 5){
+        if(this.phase === 6){
             this.finished = true;
-            this.phase = -2;
+            this.phase = -3;
             this.resetCardsAtEnd();
         }
 
