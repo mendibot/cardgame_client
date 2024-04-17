@@ -13,11 +13,11 @@ export default class ButtonContainer
 
     static createButtons(){
 
-        const skipButon = Button.create(1500, 175, 100, 50, "SKIP");
-        const prepareEventButon = Button.create(1500, 250, 100, 50, "PREPARE EVENT");
-        const moveButon = Button.create(1500, 325, 100, 50, "MOVE");
-        const playEventButon = Button.create(1500, 400, 100, 50, "PALY EVENT");
-        const attackButon = Button.create(1500, 475, 100, 50, "ATTACK");
+        const skipButon = Button.create(1500, 175, 120, 60, "SKIP");
+        const prepareEventButon = Button.create(1500, 250, 120, 60, "PREPARE");
+        const moveButon = Button.create(1500, 325, 120, 60, "MOVE");
+        const playEventButon = Button.create(1500, 400, 120, 60, "PLAY EVENT");
+        const attackButon = Button.create(1500, 475, 120, 60, "ATTACK");
 
         this.phaseButons = [skipButon, prepareEventButon, moveButon, playEventButon, attackButon]
 

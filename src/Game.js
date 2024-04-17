@@ -658,23 +658,27 @@ export default class Game {
                 
                 
     
-                this.context.font = '15px emulogic';
+                this.context.font = '15px emulogic ';
+                
                 switch (this.buttons.arrayButtons[i][j].state) {
+
                     case ButtonStates.HOVER:
-                        this.context.fillStyle = "orange"
+                        this.context.drawImage(this.assets.buttons[0], x1, y1, w1, h1);
                         break;
+
                     case ButtonStates.SELECTED:
-                        this.context.fillStyle = "green"
+                        this.context.drawImage(this.assets.buttons[2], x1, y1, w1, h1);
                         break;
                 
                     default:
-                        this.context.fillStyle = "yellow"
+                        //this.context.fillStyle = "yellow"
+                        this.context.drawImage(this.assets.buttons[1], x1, y1, w1, h1);
                         break;
                 }
-                this.context.fillRect(x1,y1,w1,h1);
+                //this.context.fillRect(x1,y1,w1,h1);
     
-                this.context.fillStyle = "black"
-                this.context.fillText(text,x1 + 10,y1 + h1 / 2)
+                this.context.fillStyle = "white"
+                this.context.fillText(text,x1 + 15,y1 + h1 / 2)
             }
         }
 
