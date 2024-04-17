@@ -20,6 +20,8 @@ export default class Assets
         this.back_img;
         this.buttons = [];
         this.buttons;
+        this.healthbar;
+        
 
     }
 
@@ -114,6 +116,13 @@ export default class Assets
         this.button.src = "./img/botones/botonselecionado.png"; //La ruta es relativa al HTML no al JS
         this.button = this.button;
         this.buttons.push(this.button);
+
+        
+
+        this.healthbar = new Image();
+        this.healthbar.addEventListener("load", this.loadHandler.bind(this), false);
+        this.healthbar.src = "./img/barradevida/barradevida.png"; //La ruta es relativa al HTML no al JS
+        
 
 
         }  
