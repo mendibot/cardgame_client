@@ -214,6 +214,7 @@ export default class Turn{
             this.deselectButtonAtTheEndOfThePhase();
             this.phase++;
             this.resetCardsInPhase();
+            this.phaseCounter--;
         }
 
         if(this.phase === 5){
