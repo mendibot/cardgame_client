@@ -28,7 +28,6 @@ html,body{
     background-image: url("../img/taberndoor.jpg");
     background-repeat: no-repeat;
     background-size: 100%;
-    max-zoom: 100%;
    }
 .singup{
   position: absolute;
@@ -209,34 +208,41 @@ input[type="submit"]:active {
   }
 
   .username{
-  background: #eceeee;
-  border: 1px solid #42464b;
-  border-radius: 6px;
-  height: 100px;
-  margin-left: 10%;
-  width: 80%;
-  font-size: 100px;
+    background-image: url("../img/woodplank.png");
+    background-position:0% 50%;
+    background-size:100%;
+    height: 300px;
+    margin-left: 10%;
+    width: 20%;
+    font-size: 50px;
+    text-align: center;
+    justify-content: center;
+    align-content: center;
+    text-transform: uppercase;
+
+
  
   }
 
   .scroll-box {
-    background-image: url("../img/tablon.png");
-    background-position:0% 50%;
-    background-size:100%;
-    border: 1px solid #42464b;
+    background-image: url("../img/pergamino.png");
+    background-position:100% 10%;
+    background-size:cover;
     border-radius: 6px;
-    height: 300px; /* Altura deseada de la caja con scroll */
-    margin-left: 10%;
-    margin-top: 2%;
-    width: 80%;
+    height: 700px; /* Altura deseada de la caja con scroll */
+    margin-left: 60%;
+    margin-top: -11%;
+    width: 30%;
     overflow-y: auto; /* Agrega una barra de desplazamiento vertical cuando sea necesario */
+    
   }
   
   .players {
     list-style-type: none; /* Elimina los puntos de la lista */
-    margin: 0;
+    margin: 120px;
     padding: 0;
     font-size: 30px;
+    cursor: pointer;
   }
 
   /*boton log out*/
@@ -263,22 +269,27 @@ input[type="submit"]:active {
 
   #toggleButton {
     padding: 80px 200px;
-    background-color: #7d7c7c;
-    color: white;
-    border: none;
-    border-radius: 5px;
     cursor: pointer;
-    font-size: 70px;
+    font-size: 50px;
+    background-image: url("../img/botones/botonplata.png");
+    background-position:50% 0%;
+    background-size:cover;
   }
   
   #toggleButton:hover {
-    background-color: #d32f2f;
+    padding: 80px 200px;
+    cursor: pointer;
+    font-size: 50px;
+    background-image: url("../img/botones/boton.png");
+    background-position:50% 0%;
+    background-size:cover;
+    
   }
 
   #btn {
     position: fixed;
-    top: 800px;
-    right: 650px;
+    top: 500px;
+    right: 1200px;
     display: none;
   }
 

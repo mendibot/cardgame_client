@@ -106,7 +106,13 @@ function onload(){
                    
                     login.style.display = "none";
 
+
                     botonlogout.style.display = "block";
+
+                    document.body.style.backgroundImage = "url('../Card_Game/img/insidetavern.png')";
+                    document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
+                    document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
+                    document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
 
                     username.textContent = storedUsername;
 
@@ -168,6 +174,11 @@ function onload(){
                     login.style.display = "none";
 
                     botonlogout.style.display = "block";
+
+                    document.body.style.backgroundImage = "url('../Card_Game/img/insidetavern.png')";
+                    document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
+                    document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
+                    document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
                     
                     localStorage.setItem('username', userData.username);
                     username.textContent = userData.username;
@@ -306,9 +317,9 @@ async function createLobby() {
     var username = localStorage.getItem('username');
     var usernameElement = document.getElementById('username');
     if (username) {
-        usernameElement.textContent = 'Username: ' + username;
+        usernameElement.textContent =  username;
     } else {
-        usernameElement.textContent = 'Username: Unknown';
+        usernameElement.textContent = ' Unknown';
     }
 
     // Obtener datos de jugadores del servidor JSON usando Axios
