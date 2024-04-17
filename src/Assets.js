@@ -18,6 +18,10 @@ export default class Assets
         this.cellsImg;
         this.imgToLoad;
         this.back_img;
+        this.buttons = [];
+        this.buttons;
+        this.healthbar;
+        
 
     }
 
@@ -94,6 +98,33 @@ export default class Assets
         this.back_img.src = "./img/bordes_pequeños/img_dorso_carta.png"; //La ruta es relativa al HTML no al JS
         this.back_img = this.back_img;
         this.asssetsToLoad.push(this.back_img);
+
+        this.button = new Image();
+        this.button.addEventListener("load", this.loadHandler.bind(this), false);
+        this.button.src = "./img/botones/boton.png"; //La ruta es relativa al HTML no al JS
+        this.button = this.button;
+        this.buttons.push(this.button);
+
+        this.button = new Image();
+        this.button.addEventListener("load", this.loadHandler.bind(this), false);
+        this.button.src = "./img/botones/botonplata.png"; //La ruta es relativa al HTML no al JS
+        this.button = this.button;
+        this.buttons.push(this.button);
+
+        this.button = new Image();
+        this.button.addEventListener("load", this.loadHandler.bind(this), false);
+        this.button.src = "./img/botones/botonselecionado.png"; //La ruta es relativa al HTML no al JS
+        this.button = this.button;
+        this.buttons.push(this.button);
+
+        
+
+        this.healthbar = new Image();
+        this.healthbar.addEventListener("load", this.loadHandler.bind(this), false);
+        this.healthbar.src = "./img/barradevida/barradevida.png"; //La ruta es relativa al HTML no al JS
+        
+
+
         }  
 
 
