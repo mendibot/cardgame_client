@@ -26,13 +26,15 @@ export const CardImg = {
 }
 
 export const Phases={
-    REINICIO: -2, 
-    PHASE_STEAL_CARD: -1,
-    PHASE_1: 0,
-    PHASE_2: 1,
-    PHASE_3: 2,
-    PHASE_4: 3,
-    PHASE_DISCARD: 4,
+    REINICIO: -3, 
+    PHASE_STEAL_CARD: -2,
+    SELECT_PHASE: -1,
+    SKIP:    0,
+    PHASE_1: 1,
+    PHASE_2: 2,
+    PHASE_3: 3,
+    PHASE_4: 4,
+    PHASE_DISCARD: 5,
     
 
 }
