@@ -169,10 +169,13 @@ export default class Deck {
     }
 
     getRandomCard(){
-        let random = Math.floor((Math.random() * this.deck.length - 1)) + 1;
-        //console.log("card: "+random);
+        let random = Math.floor(Math.random() * this.deck.length);
+        console.log("random: " + random);
+        console.log(this.deck);
+        console.log("card: "+this.deck[random]);
         return this.deck[random];
     }
+    
 
     isNecesariToSteal(){
         // console.log("is necesary to steal");
@@ -254,5 +257,7 @@ export default class Deck {
         
         return life;
     }
+
+   
     
 }

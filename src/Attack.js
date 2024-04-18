@@ -75,16 +75,12 @@ export default class Attack extends Phase {
              
                 }
 
-                ////do splice when x Time comes
-
-                /////////////////////////////////////////////////////////////////////////////////////////
-
                 
 
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
                     if (this.defenderMinions.deck[i].hp <= 0){
-                    this.defenderMinions.deck.splice(i,1)
+                    this.defenderMinions.deck.splice(i,1);
                     }
                 }
 
