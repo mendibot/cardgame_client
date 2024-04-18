@@ -62,11 +62,10 @@ export default class ImputMouse {
     canvasMousemoveHandler(event)
     {
          //Find the mouse's X and Y position on the canvas
-    this.x = event.pageX;
-    this.y = event.pageY;
+         this.x = Math.floor((event.pageX - this.canvas.offsetLeft) * (this.canvas.width / this.canvas.clientWidth));
+         this.y = Math.floor((event.pageY - this.canvas.offsetTop) * (this.canvas.height / this.canvas.clientHeight));
 
-    // console.log(this.x);
-    // console.log(this.y);
+
     }
     canvasContextmenuHandler(event){
         event.preventDefault(); // Evitar que se muestre el menú contextual del navegador
