@@ -74,11 +74,13 @@ export default class DiscardPhase extends Phase {
 
             this.countdownTexts = -1;
 
+            this.messages[0].mode = "OFF";
+
             return true;
 
         }
 
-        this.countdownTexts = -1;
+        //this.countdownTexts = -1;
 
         return false;
     }

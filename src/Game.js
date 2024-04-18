@@ -102,17 +102,26 @@ export default class Game {
                 //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
 
 
-                for (let i = 0; i < this.messages.length; ++i)
-                {
-                    if (this.messages[i].mode === "OFF")
-                    {
-                        let index = this.messages.indexOf(this.messages[i]);
-                        this.messages.splice(index, 1);
+                // for (let i = 0; i < this.messages.length; ++i)
+                // {
+                //     if (this.messages[i].timing === true && this.timers[0].value >= this.messages[i].timingToEnd)
+                //     {
+                   
+                //         this.messages[i].timing = false;
+                    
+                //     }
 
-                        i = i - 1;
+                //     if (this.messages[i].mode === "OFF" && this.messages[i].timing === false)
+                //     {
+                //         let index = this.messages.indexOf(this.messages[i]);
+                //         this.messages.splice(index, 1);
 
-                    }
-                }
+                //         i = i - 1;
+
+                //     }
+                // }
+
+                this.deleteTexts(); //elimina textos acorde a la fase
 
                 
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
@@ -131,7 +140,7 @@ export default class Game {
                     
                 }                
                 
-                this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 
+                //this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 
                
                 this.updateCards();
                 this.updateCells();
@@ -916,6 +925,32 @@ this.context.fillText(line, x, y);
 
     
     }
+
+    deleteTexts()
+    {
+
+        for (let i = 0; i < this.messages.length; ++i)
+                {
+                    if (this.messages[i].timing === true && this.timers[0].value >= this.messages[i].timingToEnd)
+                    {
+                   
+                        this.messages[i].timing = false;
+                    
+                    }
+
+                    if (this.messages[i].mode === "OFF" && this.messages[i].timing === false)
+                    {
+                        let index = this.messages.indexOf(this.messages[i]);
+                        this.messages.splice(index, 1);
+
+                        i = i - 1;
+
+                    }
+                }
+
+    }
+
+    
 
 
 }

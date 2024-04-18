@@ -180,16 +180,19 @@ export default class Turn{
                  console.log("prepare");
                  
                 if(done){
-                    console.log("ejecutandose");
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase(); //al empezar la fase de select fase que se ejecute esta funcion
                     this.phaseCounter--;
-                    this.phase = Phases.SELECT_PHASE;
+                    this.goToSelectPhase(this.phase);
                 }
 
                 else {
-                    this.phase = Phases.SELECT_PHASE;
+                    
+                    this.goToSelectPhase(this.phase);
+                    
                 }
+
+                
 
                 
                 break;
@@ -202,11 +205,11 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
-                    this.phase = Phases.SELECT_PHASE;
+                    this.goToSelectPhase(this.phase);
                 }
 
                 else {
-                    this.phase = Phases.SELECT_PHASE;
+                    this.goToSelectPhase(this.phase);
                 }
                 
                 break;
@@ -219,11 +222,11 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
-                    this.phase = Phases.SELECT_PHASE;
+                    this.goToSelectPhase(this.phase);
                 }
 
                 else {
-                    this.phase = Phases.SELECT_PHASE;
+                    this.goToSelectPhase(this.phase);  
                 }
 
                 break;
@@ -241,7 +244,7 @@ export default class Turn{
                 }
 
                 else {
-                    this.phase = Phases.SELECT_PHASE;
+                    this.goToSelectPhase(this.phase);
                 }
                 break;
 
@@ -335,50 +338,7 @@ export default class Turn{
         return false
     }
 
-
-    //////////////  para eleminar textos si no hay ninguna fase seleccionada
-    deleteTextInStandBy()
-    {
-        // console.log(this.buttons[1].state);
-        // console.log(this.messages);
-        let isSelected = false;
-
-        for (let i = 0 ; i < this.buttons.length; ++i)
-        {
-            if (this.buttons[i].state === ButtonStates.SELECTED)
-            {
-                isSelected = true;
-            }
-
     
-        }
-
-        // console.log(this.messages);
-
-        if (isSelected === false && this.messages.length > 0)
-        {
-            for (let i = 0; i < this.messages.length; ++i)
-            {
-                if (this.messages[i].timing === false)
-                {
-                    this.messages[i].mode = "OFF"; ///LUEGO EN GAME HACE SPLICE A LOS DE OFF
-                }
-
-                if (this.messages[i].timing === true)
-                {
-                    if (this.timers[0].value === 2)
-                    {
-                        this.messages[i].mode = "OFF";
-                    }
-                }
-                
-            }
-            // console.log("pasa el splice");
-            // this.messages.splice(0);
-
-        }
-
-    }
    
 
 
@@ -453,6 +413,21 @@ hideEnemyCard(){
             
         }
     }
+}
+
+
+goToSelectPhase(phase) ////pasara a la fase de seleccionarPhase siempre que deselecciones el boton de la fase actual
+{
+    if (this.buttons[phase].state === ButtonStates.NOT_SELECTED)
+            {
+                for (let i = 0; i < this.messages.length; ++i)
+                {
+                    this.messages[i].mode = "OFF";
+                }
+                
+                this.phase = Phases.SELECT_PHASE;
+            }
+
 }
        
 
