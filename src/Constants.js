@@ -35,6 +35,7 @@ export const Phases={
     PHASE_3: 3,
     PHASE_4: 4,
     PHASE_DISCARD: 5,
+    FINAL_TURN: 6,
     
 
 }

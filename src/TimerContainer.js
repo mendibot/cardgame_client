@@ -7,13 +7,15 @@ export default class TimerContainer
         this.timers;
 
         this.damageDealedTextTimer;
+        this.changeTurn;
     }
 
     static createTimers(){
 
-        this.damageDealedTextTimer = new Timer(2, 1);
+        this.damageDealedTextTimer = new Timer(1, 1);
+        this.changeTurn = new Timer (1,3);
 
-        this.timers = [this.damageDealedTextTimer];
+        this.timers = [this.damageDealedTextTimer, this.changeTurn];
 
         return this.timers;
     }

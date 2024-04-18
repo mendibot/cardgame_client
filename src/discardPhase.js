@@ -45,8 +45,6 @@ export default class DiscardPhase extends Phase {
         }
             
 
-        
-
         if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
         {
             let texto = MessagePhases.create("Discard a card from your hand"); ////hay que hacer un split en x word

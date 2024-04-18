@@ -11,11 +11,12 @@ import globals from "./globals.js";
 import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
+import MessagePhases from "./MessagePhases.js";
 
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -28,6 +29,9 @@ export default class Turn{
         this.minionDecks        = [];
         this.tableMinionsDeck   = [];
         this.preparationDeck    = [];
+
+        this.countDownTexts     = -1;
+        this.jugadores          = jugadores;
 
 
         this.gridsHand          = [];
@@ -48,7 +52,7 @@ export default class Turn{
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons, jugadores){
 
         
 
@@ -103,7 +107,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores);
     }
     
     nextPhase(){
@@ -276,7 +280,45 @@ export default class Turn{
                 else {
                     //this.phase ++;
                 }
-                break;                
+                break;
+
+
+
+                
+            case Phases.FINAL_TURN:
+                {
+                    let otherTurn = this.getOtherTurn()
+                    let otherplayer = this.jugadores[otherTurn];
+
+                    let texto = MessagePhases.create("END OF THE TURN. NOW IS TURN FOR PLAYER: " + otherplayer);
+
+                    if (this.countDownTexts === -1)
+                    {
+
+                        texto.timingTurnChange = true;
+    
+                        texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+            
+                        this.messages.push(texto);
+
+                        this.countDownTexts ++;
+
+                    }
+                    console.log(this.timers[1].value);
+                 
+                    if (this.timers[1].value  === 3)
+                    {
+                        texto.timingTurnChange = false;
+                        this.timers[1].value = 0;
+                        this.phase ++;
+                        texto.mode = "OFF";
+                        this.countDownTexts = -1;
+                        
+                    }
+                   
+                }
+
+                
             
         }
 
@@ -284,14 +326,14 @@ export default class Turn{
     
         
 
-        if (this.phaseCounter === 0 && this.phase != 6) //antes de terminar el turno cuando no quedan fases , se ejecuta simpre el discard card
+        if (this.phaseCounter === 0 && this.phase != 6 && this.phase != 7) //antes de terminar el turno cuando no quedan fases , se ejecuta simpre el discard card
         {
             this.phase = Phases.PHASE_DISCARD;
         }
 
         
 
-        if(this.phase === 6 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
+        if(this.phase === 7 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
             console.log("es el final");
             this.finished = true;
             this.phaseCounter = 4;

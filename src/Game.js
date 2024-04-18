@@ -77,10 +77,12 @@ export default class Game {
         let currentTurnPlayer2 = 1;
 
         //console.log(this.messages);
+
+        let jugadores = [this.playername, this.contrincant];
     
 
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons[0]);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons[0]);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons[0], jugadores);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons[0], jugadores);
         this.currentTurn = this.turns[0];
         
 
@@ -121,7 +123,7 @@ export default class Game {
                 //     }
                 // }
 
-                this.deleteTexts(); //elimina textos acorde a la fase
+                
 
                 
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
@@ -148,7 +150,9 @@ export default class Game {
                 this.board.isAnyCellOcupated(this.decksArray);
                 
                 this.updateTurn();
-                this.updateTime();
+                this.updateTimers();
+
+                this.deleteTexts(); //elimina textos acorde a la fase
 
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
@@ -823,14 +827,49 @@ this.context.fillText(line, x, y);
         }
     }
 
-    updateTime(){
+    updateTimers()
+    {
+        this.updateTimeAttack();
+        this.updateTimeChangeTurn();
+    }
 
-        this.timers[0].timeChangeCounter += globals.deltaTime;
+    updateTimeAttack(){
 
-        if (this.timers[0].timeChangeCounter > this.timers[0].timeChangeValue)
+        for (let i = 0; i < this.messages.length; ++i)
         {
-            this.timers[0].value++;
-            this.timers[0].timeChangeCounter = 0;
+            if (this.messages[i].timingToAttack === true)
+            {
+                this.timers[0].timeChangeCounter += globals.deltaTime;
+
+                if (this.timers[0].timeChangeCounter > this.timers[0].timeChangeValue)
+                {   
+                this.timers[0].value++;
+                this.timers[0].timeChangeCounter = 0;
+                }
+
+            }
+        }
+
+        
+
+    }
+
+
+    updateTimeChangeTurn()
+    {
+        for (let i = 0; i < this.messages.length; ++i)
+        {
+            if (this.messages[i].timingTurnChange === true)
+            {
+                this.timers[1].timeChangeCounter += globals.deltaTime;
+
+                if (this.timers[1].timeChangeCounter > this.timers[0].timeChangeValue)
+                {   
+                this.timers[1].value++;
+                this.timers[1].timeChangeCounter = 0;
+                }
+
+            }
         }
 
     }

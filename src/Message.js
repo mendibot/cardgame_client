@@ -9,6 +9,8 @@ export default class Message
         this.parentTextArray;
         this.mode = "ON";
         this.timing = false;
+        this.timingTurnChange = false; ///texto timer para cambiar de turno con el timing
+        this.timingToEnd = 3; ///timingToEnd next time
         
     }
 

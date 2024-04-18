@@ -56,13 +56,14 @@ export default class Attack extends Phase {
                 //////////////////creacion texto events////////////////////////////////////////////////////
                 if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
                 {
-                    this.timers[0].value = 0;
 
                     //console.log(this.timers[0].value);
 
                     let attack = MessageAttack.create("-", this.damageDealed, attackerMinion, defenderMinion);
 
                     attack.timing = true;
+
+                    attack.timingToAttack = true;
 
                     //create time or start time or wahtever
         
