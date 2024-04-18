@@ -52,7 +52,6 @@ export default class Attack extends Phase {
                 this.damageDealed = eventAttack.execute();
 
                 defenderMinion.hp -= this.damageDealed;
-                defenderMinion.damageRecived = this.damageDealed;
 
                 //////////////////creacion texto events////////////////////////////////////////////////////
                 if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
@@ -61,7 +60,7 @@ export default class Attack extends Phase {
 
                     //console.log(this.timers[0].value);
 
-                    let attack = MessageAttack.create("-", this.damageDealed, attackerMinion, defenderMinion);
+                    let attack = MessageAttack.create("Damage is ", this.damageDealed, attackerMinion, defenderMinion);
 
                     attack.timing = true;
 
