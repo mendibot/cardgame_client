@@ -224,18 +224,42 @@ input[type="submit"]:active {
  
   }
 
-  .scroll-box {
+  .Scroll-container {
     background-image: url("../img/pergamino.png");
-    background-position:100% 10%;
+    background-position:100% 0%;
     background-size:cover;
     border-radius: 6px;
-    height: 700px; /* Altura deseada de la caja con scroll */
+    height: 700px;
     margin-left: 60%;
-    margin-top: -11%;
+    margin-top: -10%;
     width: 30%;
+    font-size: 30px;
+    align-content: center;
+    text-align: center;
+  }
+  .scroll-box{
+    margin-top: -5%;
     overflow-y: auto; /* Agrega una barra de desplazamiento vertical cuando sea necesario */
+    height: 400px; /* Altura deseada de la caja con scroll */
     
   }
+  .scroll-box::-webkit-scrollbar {
+    width: 10px; /* Ancho de la barra de desplazamiento */
+  }
+  
+  .scroll-box::-webkit-scrollbar-track {
+    background: #80673d; /* Color de fondo de la barra de desplazamiento */
+  }
+  
+  .scroll-box::-webkit-scrollbar-thumb {
+    background: #d29357; /* Color del pulgar de la barra de desplazamiento */
+    border-radius: 5px; /* Radio de borde del pulgar */
+  }
+  
+  .scroll-box::-webkit-scrollbar-thumb:hover {
+    background: #a57d46; /* Cambio de color al pasar el ratón */
+  }
+ 
   
   .players {
     list-style-type: none; /* Elimina los puntos de la lista */
@@ -272,26 +296,36 @@ input[type="submit"]:active {
     cursor: pointer;
     font-size: 50px;
     background-image: url("../img/botones/botonplata.png");
+    background-color:transparent;
+    border: none;
     background-position:50% 0%;
-    background-size:cover;
+    background-size:105%;
   }
   
   #toggleButton:hover {
     padding: 80px 200px;
     cursor: pointer;
     font-size: 50px;
+    background-color:transparent;
     background-image: url("../img/botones/boton.png");
     background-position:50% 0%;
-    background-size:cover;
+    background-size:105%;
+    color: #a1a3a3;
     
   }
 
   #btn {
     position: fixed;
-    top: 500px;
-    right: 1200px;
+    top: 700px;
+    right: 1230px;
     display: none;
   }
+
+  .selected {
+    background-color: #ffc107; /* Cambiar el color de fondo del jugador seleccionado */
+    color: #333; /* Cambiar el color del texto del jugador seleccionado */
+}
+
 
 
 

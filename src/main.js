@@ -336,10 +336,15 @@ async function createLobby() {
             // Agregar evento de clic para seleccionar el jugador
             li.addEventListener('click', function() {
                 // Lógica para manejar la selección del jugador
-                //console.log('Jugador seleccionado:', player.username);
+                // Cambiar el color del jugador seleccionado
+                var selectedPlayers = document.querySelectorAll('.selected');
+                selectedPlayers.forEach(function(selectedPlayer) {
+                    selectedPlayer.classList.remove('selected');
+                });
+                li.classList.add('selected');
                 btnDiv.style.display = "block";
                 // Aquí puedes realizar acciones adicionales al seleccionar el jugador
-                 enemy = localStorage.setItem('enemy', player.username);
+                enemy = localStorage.setItem('enemy', player.username);
             });
             playerList.appendChild(li);
         });
@@ -347,6 +352,7 @@ async function createLobby() {
         console.error("Error al obtener jugadores:", error);
     }
 }
+
 function forzarZoom() {
     document.body.style.zoom = "100%";
 }
