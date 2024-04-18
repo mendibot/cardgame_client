@@ -55,8 +55,6 @@ export default class DiscardPhase extends Phase {
 
             this.messages.push(texto);
 
-            console.log(this.messages);
-
             this.countdownTexts ++; 
      
         }
@@ -71,8 +69,7 @@ export default class DiscardPhase extends Phase {
             this.eventDeck[0].deck.push(selectedCard);
 
             let index = this.hand.deck.indexOf(selectedCard);
-            // console.log(selectedCard);
-            // console.log(this.hand.deck);
+
             this.hand.deck.splice(index, 1);
 
             this.countdownTexts = -1;

@@ -129,6 +129,7 @@ export default class Turn{
         //this.deleteTextInStandBy();
         
         this.hideEnemyCard();
+
         
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
@@ -136,7 +137,7 @@ export default class Turn{
                this.resetCardsInPhase();
                //console.log("reinicio");
                this.phase ++; //se aplica automaticamente
-               console.log(this.phase);
+          
                 break;
 
             case Phases.PHASE_STEAL_CARD:
@@ -158,7 +159,7 @@ export default class Turn{
 
                 this.phase = this.phases[7].execute();
 
-                console.log(this.phase);
+
 
                 break;
 
@@ -173,9 +174,9 @@ export default class Turn{
                 break;
                 
             case Phases.PHASE_1:
-                console.log(done);
+
                  done = this.phases[this.phase].execute();
-                 console.log(done);
+ 
                  console.log("prepare");
                  
                 if(done){
@@ -189,8 +190,6 @@ export default class Turn{
                 else {
                     this.phase = Phases.SELECT_PHASE;
                 }
-
-                console.log(this.phase);
 
                 
                 break;
@@ -267,9 +266,9 @@ export default class Turn{
                 if(done){
                     this.resetCardsInPhase();
                     this.phase ++;
-                    console.log(this.phase);
                     this.deselectButtonAtTheEndOfThePhase();
                     //this.phaseCounter = 4;
+                    this.healMinions();
                 }
 
                 else {
@@ -394,9 +393,6 @@ export default class Turn{
         }
     }
 
-    changeTurn(){
-
-    }
     getTurnHand() {
         return this.hand;
     }
@@ -416,17 +412,19 @@ export default class Turn{
         return other;
     }
 
-    //////////////////create los events y luego ejecuta segun condicion
-    /*create event cooldDown() ///ponemos en turno porque al empezar turno es cuando se baja turn of use o esta preparado
-    if (event.coolDown > 0)
-    {
-        event.execute
-    } 
+    healMinions(){
 
-    else{
-        cardData.setPerpared() ///pasa cardState= PREPARED
+    let other = this.getOtherTurn();
+
+
+       
+        for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
+        
+            this.decksArray[6][other].deck[index].hp += this.decksArray[6][other].deck[index].damageRecived;
+            this.decksArray[6][other].deck[index].damageRecived = 0; 
+            
+        }
     }
-    */
    
 
 hideEnemyCard(){
