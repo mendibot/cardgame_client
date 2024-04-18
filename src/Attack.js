@@ -52,6 +52,7 @@ export default class Attack extends Phase {
                 this.damageDealed = eventAttack.execute();
 
                 defenderMinion.hp -= this.damageDealed;
+                defenderMinion.damageRecived = this.damageDealed;
 
                 //////////////////creacion texto events////////////////////////////////////////////////////
                 if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
@@ -75,16 +76,12 @@ export default class Attack extends Phase {
              
                 }
 
-                ////do splice when x Time comes
-
-                /////////////////////////////////////////////////////////////////////////////////////////
-
                 
 
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
                     if (this.defenderMinions.deck[i].hp <= 0){
-                    this.defenderMinions.deck.splice(i,1)
+                    this.defenderMinions.deck.splice(i,1);
                     }
                 }
 

@@ -169,10 +169,13 @@ export default class Deck {
     }
 
     getRandomCard(){
-        let random = Math.floor((Math.random() * this.deck.length - 1)) + 1;
-        //console.log("card: "+random);
+        let random = Math.floor(Math.random() * this.deck.length);
+        console.log("random: " + random);
+        console.log(this.deck);
+        console.log("card: "+this.deck[random]);
         return this.deck[random];
     }
+    
 
     isNecesariToSteal(){
         // console.log("is necesary to steal");
@@ -248,11 +251,13 @@ export default class Deck {
         for (let index = 0; index < this.deck.length; index++) {
             if (!isNaN(this.deck[index].hp)) { // Verifica si hp es un número válido
                 life += this.deck[index].hp;
-                console.log(this.deck[index].hp);
+                
             }
         }
         
         return life;
     }
+
+   
     
 }

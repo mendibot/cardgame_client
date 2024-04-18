@@ -36,14 +36,14 @@ export default class SelectPhase extends Phase {
             
             let phase = -1;
 
-            console.log(this.buttons);
+  
 
             for (let i = 0; i < this.buttons.length; ++i)
             {
                 if (this.buttons[i].state === ButtonStates.SELECTED)
                 {
                     phase = i;
-                    console.log(phase);
+                   
 
                     this.messages[0].mode = "OFF";
 

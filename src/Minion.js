@@ -10,6 +10,7 @@ export default class Minion extends Card {
         this.hp = hp;
         this.passive;
         this.weapon;
+        this.damageRecived;
     }
 
     getMinionLife() {
