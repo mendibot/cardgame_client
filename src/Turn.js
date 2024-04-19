@@ -372,6 +372,7 @@ export default class Turn{
     
    
     minionsplaying(){
+        console.log("minionneed");
 
         let minionsboard = this.decksArray[6][this.currentTurn];
         let minionsstarting = this.decksArray[4][this.currentTurn];
@@ -380,8 +381,9 @@ export default class Turn{
 
         if(minionsboard.deck.length + minionsstarting.deck.length < 3){
             
-             minionsNeed = 3 - minionsboard.deck.length + minionsstarting.deck.length;
-        }
+             minionsNeed = 3 - (minionsboard.deck.length + minionsstarting.deck.length);
+            console.log("minions board: " + minionsboard.deck.length + "Minions starting: " + minionsstarting.deck.length);            
+             console.log(minionsNeed);
 
         for (let index = 0; index < minionsNeed; index++) {
 
@@ -405,8 +407,8 @@ export default class Turn{
             card.yPos = cell.yPos;
             card.xSize = cell.xSize;
             card.ySize = cell.ySize;
-        }
-            
+            }
+          }   
         }
         
 
