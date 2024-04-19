@@ -13,8 +13,7 @@ export default class ImputMouse {
 
 
      update(){
-       //console.log("clicl actual: " + this.rigthButtomPressed + " pClick: " + this.previusRigthButtomPressed );
-        this.previusRigthButtomPressed = this.rigthButtomPressed; 
+         this.previusRigthButtomPressed = this.rigthButtomPressed; 
         this.previusleftButtomPressed  = this.leftButtomPressed;
      }
 
@@ -86,9 +85,7 @@ export default class ImputMouse {
         for(let k = 0;k < grid.length ;k++){
             
             for(let u = 0;u < grid[0].length;u++){
-                //console.log(currentTurn);
-                //if(currentTurn.player === grid[k][u].player){   
-                    //console.log(grid[j][u]);
+
                     if(grid[k][u].xPos <= this.x && grid[k][u].xPos + grid[k][u].xSize > this.x && grid[k][u].yPos <= this.y && grid[k][u].yPos + grid[k][u].ySize >  this.y ){
                         grid[k][u].isCollidingWithMouse = true;
                         

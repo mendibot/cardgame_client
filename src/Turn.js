@@ -11,11 +11,12 @@ import globals from "./globals.js";
 import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
+import MessagePhases from "./MessagePhases.js";
 
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -29,6 +30,9 @@ export default class Turn{
         this.tableMinionsDeck   = [];
         this.preparationDeck    = [];
 
+        this.countDownTexts     = -1;
+        this.jugadores          = jugadores;
+
 
         this.gridsHand          = [];
         this.gridPreparation    = [];
@@ -40,15 +44,13 @@ export default class Turn{
 
         this.phase = -3;
         this.finished = false;
-        // console.lsog(messages);
         this.messages = messages;
-        // console.log(this.messages);
         this.timers = timers;
         this.phaseCounter = 4;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons, jugadores){
 
         
 
@@ -56,7 +58,6 @@ export default class Turn{
         this.playableCharactersDeck = decksArray[1];
         this.hands                  = decksArray[2];
         this.playingMinion          = decksArray[0];
-        // console.log(this.hands);
         this.boardMinionDeck = decksArray[6];
         this.startMinionsDeck = decksArray[4];
         this.preparationDeck = decksArray[5];
@@ -71,7 +72,7 @@ export default class Turn{
         this.buttons = buttons;
 
         
-        // console.log(this.deckEvents);
+        
        
         
         let restart = new Restart ("Restart", decksArray, currentTurn);
@@ -84,17 +85,17 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timers)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timers,this.buttons)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers,this.buttons)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
         let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn]);
 
 
-        let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons, this.messages);
+        let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
@@ -103,7 +104,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores);
     }
     
     nextPhase(){
@@ -135,27 +136,34 @@ export default class Turn{
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                this.phases[0].execute();
                this.resetCardsInPhase();
-               //console.log("reinicio");
+               this.minionsplaying();
                this.phase ++; //se aplica automaticamente
           
                 break;
 
             case Phases.PHASE_STEAL_CARD:
-                //console.log("steal");
+                
                 done = this.phases[5].execute();
                 if(done){
                     this.resetCardsInPhase();
                     this.phase ++; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
-                else{
-                    // console.log("not done");
-                   
-                }
+
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                console.log("select phase");
+                
+
+                for (let i = 0; i < this.messages.length; ++i)
+                {
+                if (this.messages[i].timing === false)
+                {
+                    let index = this.messages.indexOf(this.messages[i]);
+                    this.messages.splice(index,1);
+
+                }
+                }
 
                 this.phase = this.phases[7].execute();
 
@@ -177,7 +185,7 @@ export default class Turn{
 
                  done = this.phases[this.phase].execute();
  
-                 console.log("prepare");
+                
                  
                 if(done){
                     this.resetCardsInPhase();
@@ -240,7 +248,8 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
-                    this.phase = Phases.SELECT_PHASE;
+                    console.log(this.messages)
+                    this.goToSelectPhase(this.phase);
                 }
 
                 else {
@@ -264,20 +273,87 @@ export default class Turn{
             case Phases.PHASE_DISCARD:
 
                 done = this.phases[6].execute();
-                //console.log(done);
+                
                 
                 if(done){
                     this.resetCardsInPhase();
+                    this.messages.splice(0);
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                     //this.phaseCounter = 4;
                     this.healMinions();
                 }
 
-                else {
-                    //this.phase ++;
+                break;
+
+
+
+                
+            case Phases.FINAL_TURN:
+                {
+
+                    if (this.countDownTexts === -1)
+                    {
+                        if (this.messages.length === 0)
+                    {
+                        this.messages.splice(0);
+                        this.countDownTexts ++;
+                    }
+
+                    if (this.messages.length > 0)
+                    {
+                        for (let i = 0; i < this.messages.length; ++i)
+                        {
+                            if (this.messages[i].timingToAttack === false)
+                            {
+                                index = this.messages.indexOf(this.messages[i]);
+                                this.messages.splice(index, 1);
+
+                            }
+
+                        }
+                
+                
+                   
+                    //this.countdownTexts ++;
+                
+                     }
+
+                    }
+
+                    let otherTurn = this.getOtherTurn()
+                    let otherplayer = this.jugadores[otherTurn];
+
+                    let texto = MessagePhases.create("END OF THE TURN. NOW IS TURN FOR PLAYER: " + otherplayer);
+
+                    if (this.countDownTexts === 0)
+                    {
+
+                        texto.timingTurnChange = true;
+    
+                        texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
+            
+                        this.messages.push(texto);
+
+                        this.countDownTexts ++;
+
+                    }
+             
+                 
+                    if (this.timers[1].value  === 3)
+                    {
+                        texto.timingTurnChange = false;
+                        this.timers[1].value = 0;
+                        this.phase ++;
+                        texto.mode = "OFF";
+                        this.countDownTexts = -1;
+                        
+                        
+                    }
+                   
                 }
-                break;                
+
+                
             
         }
 
@@ -285,15 +361,15 @@ export default class Turn{
     
         
 
-        if (this.phaseCounter === 0 && this.phase != 6) //antes de terminar el turno cuando no quedan fases , se ejecuta simpre el discard card
+        if (this.phaseCounter === 0 && this.phase != 6 && this.phase != 7) //antes de terminar el turno cuando no quedan fases , se ejecuta simpre el discard card
         {
             this.phase = Phases.PHASE_DISCARD;
         }
 
         
 
-        if(this.phase === 6 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
-            console.log("es el final");
+        if(this.phase === 7 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
+
             this.finished = true;
             this.phaseCounter = 4;
             this.phase = -3;
@@ -303,8 +379,6 @@ export default class Turn{
     }
 
     gameOver(){
-
-        // console.log();
 
         if (this.decksArray[4][this.getOtherTurn()].deck.length === 0 && this.decksArray[6][this.getOtherTurn()].deck.length === 0){
             globals.gameState = State.GAMEOVER;
@@ -330,8 +404,8 @@ export default class Turn{
 
     isAnyButtonSelected(){
 
-        for (let i = 0; i < this.buttons.length; i++) {
-            if(this.buttons[i].state === ButtonStates.SELECTED){
+        for (let i = 0; i < this.buttons[0].length; i++) {
+            if(this.buttons[0][i].state === ButtonStates.SELECTED){
                 return true;
             }
         }
@@ -340,22 +414,57 @@ export default class Turn{
 
     
    
+    minionsplaying(){
+        console.log("minionneed");
 
+        let minionsboard = this.decksArray[6][this.currentTurn];
+        let minionsstarting = this.decksArray[4][this.currentTurn];
+        let minionsNeed = 0;
+        let minionsdeck = this.decksArray[3][this.currentTurn];
 
-    /////////////
+        if(minionsboard.deck.length + minionsstarting.deck.length < 3){
+            
+             minionsNeed = 3 - (minionsboard.deck.length + minionsstarting.deck.length);
+
+        for (let index = 0; index < minionsNeed; index++) {
+
+            let cell = this.gridsArray[1][this.currentTurn].getEmptyCell();
+            let card;
+           
+            if(minionsdeck.deck.length > 0){
+                 card = minionsdeck.getRandomCard();
+            
+            
+
+            minionsstarting.deck.push(card);
+
+            let index = minionsdeck.deck.indexOf(card);
+            minionsdeck.deck.splice(index,1);
+         
+            
+            this.setParentDeck(card, minionsstarting);
+
+            card.xPos = cell.xPos;
+            card.yPos = cell.yPos;
+            card.xSize = cell.xSize;
+            card.ySize = cell.ySize;
+            }
+          }   
+        }
+        
+
+    }
 
 
     deselectButtonAtTheEndOfThePhase(){
 
-        for (let i = 0; i < this.buttons.length; i++) {
-            this.buttons[i].state = ButtonStates.NOT_SELECTED;
+        for (let i = 0; i < this.buttons[0].length; i++) {
+            this.buttons[0][i].state = ButtonStates.NOT_SELECTED;
             
         }
     }
 
-    getTurnHand() {
-        return this.hand;
-    }
+
 
     getTurnMinions() {
         return this.minions;
@@ -395,7 +504,7 @@ hideEnemyCard(){
             for (let index = 0; index < this.decksArray[2][1].deck.length; index++) {
                 
                 this.decksArray[2][1].deck[index].zoomState = CardStates.HIDDEN;
-                //console.log(this.decksArray[2][i].deck[index]);
+
             }
             
             
@@ -407,7 +516,7 @@ hideEnemyCard(){
             for (let index = 0; index < this.decksArray[2][0].deck.length; index++) {
                 
                 this.decksArray[2][0].deck[index].zoomState = CardStates.HIDDEN;
-                //console.log(this.decksArray[2][i].deck[index]);
+
             }
             
             
@@ -418,7 +527,7 @@ hideEnemyCard(){
 
 goToSelectPhase(phase) ////pasara a la fase de seleccionarPhase siempre que deselecciones el boton de la fase actual
 {
-    if (this.buttons[phase].state === ButtonStates.NOT_SELECTED)
+    if (this.buttons[0][phase].state === ButtonStates.NOT_SELECTED)
             {
                 for (let i = 0; i < this.messages.length; ++i)
                 {
@@ -428,6 +537,11 @@ goToSelectPhase(phase) ////pasara a la fase de seleccionarPhase siempre que dese
                 this.phase = Phases.SELECT_PHASE;
             }
 
+}
+setParentDeck(card,objectDeck)
+{
+    card.parentDeck = objectDeck; 
+                                               
 }
        
 

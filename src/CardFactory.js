@@ -167,7 +167,7 @@ export default class CardFactory {
                         
                         
                     }
-                    // console.log(card);
+                
                 }
                 
         }

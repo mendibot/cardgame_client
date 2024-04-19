@@ -33,7 +33,7 @@ export default class PlayEvents extends Phase {
             }
        
 
-            //console.log(this.preparationDeck); 
+           
             
             let selectedCard;
             let preparedCard;
@@ -42,8 +42,7 @@ export default class PlayEvents extends Phase {
             {
                 //this.preparationDeck.deck[0].state = CardStates.SELECTED;
 
-                // console.log(this.preparationDeck.isAnyCardSelected());
-
+               
             }
 
            
@@ -52,39 +51,25 @@ export default class PlayEvents extends Phase {
     
             if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
             {
-                //console.log("is selected");
+               
                 selectedCard = this.preparationDeck.getCardEquipping();
-                //console.log(selectedCard);
+                
 
 
-                //console.log(this.boardDeck);
+                
             if (this.boardDeck.isAnyCardSelected())
             {
-                //console.log();
-                //console.log(this.boardDeck.getCardSelected());
-                let card = this.boardDeck.getCardSelected();
-                //if (cell.id >= 48 && cell.id <=51)
                 
-    
-                        
+                let card = this.boardDeck.getCardSelected();
+                
+                          
                         card.weapon = selectedCard;
     
-                        //card.state = CardStates.EQUIPPED;
-                        //cell.state = CellStates.OCCUPIED;
-    
-                        //this.deckPrepareEvent.push(selectedCard);
-                        //this..setDeck(card,this.deckPrepareEvent); //pasa la carta a la nueva deck de raiz
-                        //parentDeck de la carta original para hacer splice y luego la nueva baraja actual para hacerle el push
     
                         
                         const index = this.preparationDeck.deck.indexOf(selectedCard);
                         this.preparationDeck.deck.splice(index,1);
 
-                        //console.log(card);
-                        //console.log(card);
-
-                        //this.messages.splice(0,this.countdownTexts); //elimina menssajes anteriores
-                       
                         this.countdownTexts = -1; //reinicia contador de textos
 
   

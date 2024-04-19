@@ -35,6 +35,7 @@ export const Phases={
     PHASE_3: 3,
     PHASE_4: 4,
     PHASE_DISCARD: 5,
+    FINAL_TURN: 6,
     
 
 }
@@ -83,4 +84,15 @@ export const StealStates ={
     COMPROBATION: -1,
     STEAL_CARD: 0,
     FINISH: 1
+}
+
+export const AttackPhases ={
+    SELECTION:                  0,
+    COMPROBATION:               1,
+    DEFEND:                     2,
+    ATTACK:                     3,
+    IS_ANY_MINION_DEAD:         4
+
+
+
 }

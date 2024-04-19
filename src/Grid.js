@@ -15,8 +15,6 @@ export default class Grid{
 
     updatecardstate(card){
         if(card != undefined){
-            //console.log("id:" + card.id + "state:" + card.state);
-        //console.log( grid[j][u].xPos >= globals.mouse.x && (grid[j][u].xPos + grid[j][u].xSize) < globals.mouse.x && grid[j][u].yPos >= globals.mouse.y && (grid[j][u].yPos + grid[j][u].ySize) < globals.mouse.y);
         //Colision raton y celdas
        if( card.xPos <= globals.mouse.x && card.xPos + card.xSize > globals.mouse.x && card.yPos <= globals.mouse.y && card.yPos + card.ySize >  globals.mouse.y && card.state != CardStates.ZOOM){
         
@@ -44,9 +42,6 @@ export default class Grid{
         for(let i = 0;i < this.grid.length ;i++){  
             for (let index = 0; index < this.grid[i].length; index++) {
 
-                //console.log(this.grid[i][index]);
-                    
-                    //console.log(this.Grid[i][index][j]);
                 if (this.grid[i][index].state === CellStates.SELECTED)
                 {
                     isCellSelected = true;
@@ -89,10 +84,8 @@ export default class Grid{
 
         for(let i = 0;i < this.grid.length ;i++){  
             for (let index = 0; index < this.grid[i].length; index++) {
-
-               // console.log(this.grid[i][index]);
                     
-                    //console.log(this.Grid[i][index][j]);
+                  
                 if (this.grid[i][index].state === CellStates.SELECTED)
                 {
                     cellSelected = this.grid[i][index];
@@ -117,9 +110,6 @@ export default class Grid{
         for(let i = 0;i < this.grid.length ;i++){  
             for (let index = 0; index < this.grid[i].length; index++) {
 
-               // console.log(this.grid[i][index]);
-                    
-                    //console.log(this.Grid[i][index][j]);
                 if (this.grid[i][index].state === CellStates.NOT_SELECTED)
                 {
                     cellSelected = this.grid[i][index];
@@ -243,6 +233,17 @@ export default class Grid{
                 id++;
             }
         }
+
+        // let joseph = []; 
+        // for(let i = 0;i < 1;i++){
+        //     joseph[i] = []; // Initialize as empty array
+        //     for(let j = 0; j < 1;j++){
+        //         joseph[i][j] = Cell.create(id,null,(i + 1755),(j + 865.15),130,200,Players.PLAYER2,Grids.JOSEPH);
+        //         id++;
+        //     }
+        // }
+
+        
 
 
 

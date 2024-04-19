@@ -1,21 +1,25 @@
 import Events from "./Events.js";
 export default class EventAttack extends Events
 {
-    constructor(name, attackerMinion, defenderMinion) 
+    constructor(name, attackerMinion, defenderMinion,defend) 
     {
     super (name);
 
         this.attackerMinion = attackerMinion;
         this.defenderMinion = defenderMinion;
+        this.defend         = defend;
+
     }
 
     damageCalculation() {
         // Implementar cálculo de daño
-
+        console.log("calculando daño");
         let D20 = Math.floor(Math.random() * 20) + 1;
         let damage;
-
+        let blocking = this.blocking();
+        
         if (this.attackerMinion.weapon === undefined){
+
             if (D20 <= 3){
                 damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense) / 2;
             }
@@ -25,11 +29,11 @@ export default class EventAttack extends Events
             else{
                 damage = Math.floor((this.attackerMinion.attack) - this.defenderMinion.defense);
             }
-            // console.log(D20);
-            // console.log(damage);
-            return damage;
+
+            
         }
         else{
+
             switch(this.attackerMinion.weapon.type){
               
                 case "melee":
@@ -43,8 +47,6 @@ export default class EventAttack extends Events
                         damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * Math.pow(1.1, this.attackerMinion.weapon.turnForUse) - this.defenderMinion.defense);
                     }
 
-                    // console.log(D20);
-                    // console.log(damage);
                     break;
     
                 case "range":
@@ -57,16 +59,28 @@ export default class EventAttack extends Events
                     else{
                         damage = Math.floor((this.attackerMinion.attack + this.attackerMinion.weapon.attack) * 0.7 * Math.pow(1.1, this.attackerMinion.weapon.turnForUse) - this.defenderMinion.defense);
                     }
-                    // console.log(D20);
-                    // console.log(damage);
+                    
                     break;
                     
             }
-            return damage;
-        }
-        }
 
 
+
+            
+        }
+        return (damage - blocking);
+        }
+
+        blocking(){
+            if(this.defend){
+                this.defenderMinion.weapon.durability =- this.attackerMinion.attack;
+                
+                return this.defenderMinion.weapon.block;
+            }
+            else{
+                return 0;
+            }
+        }
         
 
     attackerWeaponDurabilityReduction() {
@@ -110,11 +124,13 @@ export default class EventAttack extends Events
                 }
 
                 this.attackerMinion.weapon.amount -= amounReduction;
-                // console.log(amounReduction);
+            
 
                 break;
         }
     }
+
+
 
     execute()
     { 

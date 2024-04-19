@@ -63,12 +63,12 @@ export default class DeckContainer
             switch(category)
         {
             case "minion":
-                deckMinion.push(card)
+                deckMinion.push(card);
                 break;
 
-            // case "event":
-            //     deckEvents.push(card)
-            //     break;
+            case "event":
+                deckEvents.push(card);
+                break;
 
             case "weapon":
                 deckEvents.push(card);
@@ -84,7 +84,9 @@ export default class DeckContainer
 
         }
 
-        }        
+        }
+        
+        console.log(deckEvents);
 
         //codigo para randomizar las cartas
         // deckCharacter.sort(() => Math.random() - 0.5);
@@ -209,7 +211,7 @@ export default class DeckContainer
 
         const reps2 = deckMinion.length;
 
-        for (let i = 0; i < reps2 / 2; i++){
+        for (let i = 0; i < reps2/2; i++){
             minion = Math.floor(Math.random() * deckMinion.length);
             minions1.push(deckMinion[minion]);
             deckMinion.splice(minion,1);
@@ -217,10 +219,11 @@ export default class DeckContainer
             minions2.push(deckMinion[minion]);
             deckMinion.splice(minion,1);
         }
+        
 
         //minionDecks.push(minions1);
         this.minionPlayer1 = new Deck (minions1);
-
+       
         /////////assign parentDeck////////////////////////////////
         for (let i = 0; i < this.minionPlayer1.deck.length; i++)
         {
@@ -366,13 +369,8 @@ export default class DeckContainer
 
 
         this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck]; ////////const??????? //en los calculos no cojas deckEvent
-        //this.arrayDecks???????????
 
-        //this.setAllParentDeck.bind(this);
-        let hola = [];
-        //console.log(hola[0]);
-        
-        //console.log(this.arrayDecks);//deck[0] no se puede porque daria error    
+        console.log(this.arrayDecks)
         
         return this.arrayDecks;
        

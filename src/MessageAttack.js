@@ -10,7 +10,7 @@ export default class MessageAttack extends Message{
         this.xPos = defender.xPos +20
         this.yPos = defender.yPos +20;
         this.defender = defender;
-        this.timingToEnd = 2;
+        this.timingToAttack = false;
     }
 
     static create (texto, damage, attacker, defender)
