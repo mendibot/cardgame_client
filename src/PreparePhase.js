@@ -20,11 +20,10 @@ export default class PreparePhase extends Phase {
         ///
     }
 
-    //collsionmouse 
 
     execute() {
 
-        //console.log(this.countdownTexts);
+       
 
         if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
         {
@@ -32,18 +31,18 @@ export default class PreparePhase extends Phase {
             this.countdownTexts ++;
         }
 
-        //console.log(this.countdownTexts);
+     
 
         if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
         {
-            //console.log("ejecutado");
+            
             let texto = MessagePhases.create("Select a card from your hand and place it in preparation spot"); ////hay que hacer un split en x word
 
             texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
 
             this.messages.push(texto);
 
-            //console.log(this.messages);
+        
 
             this.countdownTexts ++; 
      
@@ -53,7 +52,6 @@ export default class PreparePhase extends Phase {
         let cell;
         
 
-        //console.log("prepare");
 
         if (this.deckHands.isAnyCardSelected())
         {
@@ -74,7 +72,7 @@ export default class PreparePhase extends Phase {
         
                         //selectedCard.setParentDeck(this.preparationDeck);
                         this.setParentDeck(selectedCard, this.preparationDeck);
-                        //console.log(selectedCard.parentDeck);
+                       
                         
                     
                         this.preparationDeck.deck.push(selectedCard);

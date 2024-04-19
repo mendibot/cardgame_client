@@ -170,18 +170,11 @@ export default class Deck {
 
     getRandomCard(){
         let random = Math.floor(Math.random() * this.deck.length);
-        console.log("random: " + random);
-        console.log(this.deck);
-        console.log("card: "+this.deck[random]);
         return this.deck[random];
     }
     
 
     isNecesariToSteal(){
-        // console.log("is necesary to steal");
-        // console.log("length:" + this.deck.length);
-        //console.dir(this.deck);
-
 
         if(this.deck.length < 5){
             return true
@@ -190,11 +183,10 @@ export default class Deck {
     }
 
     howMuchCardsNeeded(){
-        //console.log("length:" + this.deck.length);
-        //console.dir(this.deck);
+
 
         let howMuch = 5 - this.deck.length;
-        //console.log( "Cantidad: " + howMuch);
+  
         
         return howMuch;
 
@@ -203,7 +195,6 @@ export default class Deck {
     isAnyCardEquipping()
     {
 
-        //console.log(this.deck);
         let isCardEquipping = false;
 
         for(let i = 0;i < this.deck.length ;i++){  

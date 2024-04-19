@@ -28,7 +28,7 @@ export default class Cell{
                 
                     if (this.isCollidingWithMouse) {
                         this.state = CellStates.HOVER
-                        //console.log("hover");
+                        
     
                     }
                 
@@ -76,7 +76,7 @@ export default class Cell{
                     if( decksArray[j][u].deck[index].xPos === this.xPos && decksArray[j][u].deck[index].yPos === this.yPos){
                         
                         this.state = CellStates.OCCUPIED;
-                        //console.log("ocupada");
+                       
                        return;
                        }
                        else if (this.state != CellStates.HOVER && this.state != CellStates.SELECTED){
@@ -86,7 +86,7 @@ export default class Cell{
 
 
                 }
-            }         //console.log( this.decksArray[j][u]);
+            }         
            
     }
 

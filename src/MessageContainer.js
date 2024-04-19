@@ -54,7 +54,7 @@ export default class MessageContainer{
         
         messageObject.parentTextArray = this.texts;
 
-        //console.log(messageObject);
+    
         
         this.texts = messageArrays;
 
