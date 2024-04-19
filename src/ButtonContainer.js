@@ -18,10 +18,13 @@ export default class ButtonContainer
         const moveButon = Button.create(1500, 325, 120, 60, "MOVE");
         const playEventButon = Button.create(1500, 400, 120, 60, "PLAY EVENT");
         const attackButon = Button.create(1500, 475, 120, 60, "ATTACK");
+        const defenceButton = Button.create(600, 475, 240, 120, " NOT DEFEND");
+        const notDefenceButton = Button.create(1200, 475, 240, 120, "DEFEND");
 
         this.phaseButons = [skipButon, prepareEventButon, moveButon, playEventButon, attackButon]
+        let defendButtons = [defenceButton,notDefenceButton]
 
-        this.arrayButtons = [this.phaseButons]
+        this.arrayButtons = [this.phaseButons,defendButtons]
 
         return new ButtonContainer (this.arrayButtons);
     }

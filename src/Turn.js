@@ -85,17 +85,17 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timers)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timers,this.buttons)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers,this.buttons)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
         let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn]);
 
 
-        let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons, this.messages);
+        let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
@@ -404,8 +404,8 @@ export default class Turn{
 
     isAnyButtonSelected(){
 
-        for (let i = 0; i < this.buttons.length; i++) {
-            if(this.buttons[i].state === ButtonStates.SELECTED){
+        for (let i = 0; i < this.buttons[0].length; i++) {
+            if(this.buttons[0][i].state === ButtonStates.SELECTED){
                 return true;
             }
         }
@@ -425,8 +425,6 @@ export default class Turn{
         if(minionsboard.deck.length + minionsstarting.deck.length < 3){
             
              minionsNeed = 3 - (minionsboard.deck.length + minionsstarting.deck.length);
-            console.log("minions board: " + minionsboard.deck.length + "Minions starting: " + minionsstarting.deck.length);            
-             console.log(minionsNeed);
 
         for (let index = 0; index < minionsNeed; index++) {
 
@@ -460,8 +458,8 @@ export default class Turn{
 
     deselectButtonAtTheEndOfThePhase(){
 
-        for (let i = 0; i < this.buttons.length; i++) {
-            this.buttons[i].state = ButtonStates.NOT_SELECTED;
+        for (let i = 0; i < this.buttons[0].length; i++) {
+            this.buttons[0][i].state = ButtonStates.NOT_SELECTED;
             
         }
     }
@@ -529,7 +527,7 @@ hideEnemyCard(){
 
 goToSelectPhase(phase) ////pasara a la fase de seleccionarPhase siempre que deselecciones el boton de la fase actual
 {
-    if (this.buttons[phase].state === ButtonStates.NOT_SELECTED)
+    if (this.buttons[0][phase].state === ButtonStates.NOT_SELECTED)
             {
                 for (let i = 0; i < this.messages.length; ++i)
                 {
