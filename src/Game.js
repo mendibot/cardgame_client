@@ -967,13 +967,25 @@ this.context.fillText(line, x, y);
 
     deleteTexts()
     {
+        console.log(this.timers[0].value);
 
         for (let i = 0; i < this.messages.length; ++i)
                 {
-                    if (this.messages[i].timing === true && this.timers[0].value >= this.messages[i].timingToEnd)
+                    if (this.messages[i].timingTurnChange === true && this.timers[1].value >= this.messages[i].timingToEnd)
+                    {
+                        this.messages[i].timingTurnChange = false;
+                        this.messages[i].timing = false;
+                        this.messages[i].mode = "OFF";
+
+                    }
+
+                    if (this.messages[i].timingToAttack === true && this.timers[0].value >= this.messages[i].timingToEnd)
                     {
                    
                         this.messages[i].timing = false;
+                        this.messages[i].mode = "OFF";
+                        this.timers[0].value = 0;
+                        console.log(this.timers[0].value);
                     
                     }
 

@@ -162,6 +162,16 @@ export default class Turn{
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
                 console.log("select phase");
 
+                for (let i = 0; i < this.messages.length; ++i)
+                {
+                if (this.messages[i].timing === false)
+                {
+                    let index = this.messages.indexOf(this.messages[i]);
+                    this.messages.splice(index,1);
+
+                }
+                }
+
                 this.phase = this.phases[7].execute();
 
 
@@ -245,7 +255,8 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
-                    this.phase = Phases.SELECT_PHASE;
+                    console.log(this.messages)
+                    this.goToSelectPhase(this.phase);
                 }
 
                 else {
@@ -273,6 +284,7 @@ export default class Turn{
                 
                 if(done){
                     this.resetCardsInPhase();
+                    this.messages.splice(0);
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                     //this.phaseCounter = 4;
@@ -289,12 +301,42 @@ export default class Turn{
                 
             case Phases.FINAL_TURN:
                 {
+
+                    if (this.countDownTexts === -1)
+                    {
+                        if (this.messages.length === 0)
+                    {
+                        this.messages.splice(0);
+                        this.countDownTexts ++;
+                    }
+
+                    if (this.messages.length > 0)
+                    {
+                        for (let i = 0; i < this.messages.length; ++i)
+                        {
+                            if (this.messages[i].timingToAttack === false)
+                            {
+                                index = this.messages.indexOf(this.messages[i]);
+                                this.messages.splice(index, 1);
+
+                            }
+
+                        }
+                
+                
+                   
+                    //this.countdownTexts ++;
+                
+                     }
+
+                    }
+
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
 
                     let texto = MessagePhases.create("END OF THE TURN. NOW IS TURN FOR PLAYER: " + otherplayer);
 
-                    if (this.countDownTexts === -1)
+                    if (this.countDownTexts === 0)
                     {
 
                         texto.timingTurnChange = true;
@@ -315,6 +357,7 @@ export default class Turn{
                         this.phase ++;
                         texto.mode = "OFF";
                         this.countDownTexts = -1;
+                        
                         
                     }
                    

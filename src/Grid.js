@@ -244,6 +244,17 @@ export default class Grid{
             }
         }
 
+        // let joseph = []; 
+        // for(let i = 0;i < 1;i++){
+        //     joseph[i] = []; // Initialize as empty array
+        //     for(let j = 0; j < 1;j++){
+        //         joseph[i][j] = Cell.create(id,null,(i + 1755),(j + 865.15),130,200,Players.PLAYER2,Grids.JOSEPH);
+        //         id++;
+        //     }
+        // }
+
+        
+
 
 
     //     let josephGrid = Cell.create(id,false,20,20,30,30);

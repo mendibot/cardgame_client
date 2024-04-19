@@ -58,6 +58,8 @@ export default class DiscardPhase extends Phase {
         }
 
         if(this.hand.deck.length <= 4){
+            this.countdownTexts = -1;
+            this.messages[0].mode = "OFF";
             return true;
         }
         else if (this.hand.isAnyCardSelected()){
@@ -73,6 +75,8 @@ export default class DiscardPhase extends Phase {
             this.countdownTexts = -1;
 
             this.messages[0].mode = "OFF";
+
+            
 
             return true;
 

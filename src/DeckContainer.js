@@ -63,12 +63,12 @@ export default class DeckContainer
             switch(category)
         {
             case "minion":
-                deckMinion.push(card)
+                deckMinion.push(card);
                 break;
 
-            // case "event":
-            //     deckEvents.push(card)
-            //     break;
+            case "event":
+                deckEvents.push(card);
+                break;
 
             case "weapon":
                 deckEvents.push(card);
@@ -84,7 +84,9 @@ export default class DeckContainer
 
         }
 
-        }        
+        }
+        
+        console.log(deckEvents);
 
         //codigo para randomizar las cartas
         // deckCharacter.sort(() => Math.random() - 0.5);
@@ -368,6 +370,7 @@ export default class DeckContainer
 
         this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck]; ////////const??????? //en los calculos no cojas deckEvent
 
+        console.log(this.arrayDecks)
         
         return this.arrayDecks;
        

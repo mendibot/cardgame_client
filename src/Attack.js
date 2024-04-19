@@ -62,9 +62,8 @@ export default class Attack extends Phase {
 
                     let attack = MessageAttack.create("-", this.damageDealed, attackerMinion, defenderMinion);
 
-                    attack.timing = true;
-
                     attack.timingToAttack = true;
+                    attack.timing = true;
 
                     //create time or start time or wahtever
         
