@@ -194,6 +194,7 @@ export default class Game {
                 this.renderTextos();
                 this.renderPhaseCounter();
                 this.renderSkipButton();
+                this.RenderCardsZoomedGrid();
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -349,6 +350,25 @@ export default class Game {
 
 
     }
+    RenderCardsZoomedGrid(){
+        for(let j = 0;j < this.decksArray.length ;j++){
+
+              
+                for(let u = 0;u < this.decksArray[j].length;u++){
+
+                   
+                    for (let index = 0; index < this.decksArray[j][u].deck.length; index++) {
+                        
+                        if( this.decksArray[j][u].deck[index] != undefined ){
+                            
+                            this.renderCardZoomed(this.decksArray[j][u].deck[index]);
+                            //console.log(this.decksArray[4][0].deck[0].xPos);
+                           }
+
+                    }
+                }         //( this.decksArray[j][u]); 
+        }
+    }
 
     RenderCardsGrid(){
         for(let j = 0;j < this.decksArray.length ;j++){
@@ -366,12 +386,22 @@ export default class Game {
                            }
 
                     }
-                }         //( this.decksArray[j][u]);
-               
+                }         //( this.decksArray[j][u]); 
         }
+    }
 
-                   
-        
+    renderCardZoomed(card){
+
+        let bigImgXSize = 54;
+        let bigImgYSize = 39;
+
+        switch(card.zoomState){
+            case CardStates.ZOOM:
+               // console.log(card);
+                this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width/3 + 60, this.canvas.height/6  + 70,  bigImgXSize * 9, bigImgYSize * 9);
+                this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width/3 + 40, this.canvas.height/12 , 63 * 9, 100 * 9);
+                break;
+        }
     }
     
     renderCard(card)
@@ -388,16 +418,20 @@ export default class Game {
         //(this.board.grids.Grid[0][0].card);
         
         // console.log(card);
+
+        let littleImgXSize = 54;
+        let littleImgYSize = 78;
+
         
 
         switch(card.zoomState){
             case CardStates.NOT_SELECTED:
                 
                 if (card.category != "character"){
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, 54, 58);
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
                 }
                 else{
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, 124, 134); 
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3); 
                 }
                 
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
@@ -472,10 +506,10 @@ export default class Game {
                 break;
             case CardStates.HOVER:
                 if (card.category != "character"){
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, 54 * 1.3, 58 * 1.3);
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, littleImgXSize * 1.3, littleImgYSize * 1.3);
                 }
                 else{
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, 124 * 1.3, 134 * 1.3); 
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, littleImgXSize * 2.3 * 1.3, littleImgYSize * 2.3 * 1.3); 
                 }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
 
@@ -546,20 +580,15 @@ export default class Game {
                     }
                 }
                 break;
-            case CardStates.ZOOM:
-               // console.log(card);
-                this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width/2.5 + 55, this.canvas.height/2.5  - 50,  54 * 6, 58 * 6);
-                this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
-                break;
 
             case CardStates.SELECTED:
                     // console.log(card);
 
                     if (card.category != "character"){
-                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, 54 * 1.4, 58 * 1.4);
+                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, littleImgXSize * 1.4, littleImgYSize * 1.4);
                     }
                     else{
-                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, 124 * 1.4, 134 * 1.4); 
+                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, littleImgXSize * 2.3 * 1.4, littleImgYSize * 2.3 * 1.4); 
                     }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
 
