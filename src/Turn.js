@@ -44,9 +44,7 @@ export default class Turn{
 
         this.phase = -3;
         this.finished = false;
-        // console.lsog(messages);
         this.messages = messages;
-        // console.log(this.messages);
         this.timers = timers;
         this.phaseCounter = 4;
 
@@ -60,7 +58,6 @@ export default class Turn{
         this.playableCharactersDeck = decksArray[1];
         this.hands                  = decksArray[2];
         this.playingMinion          = decksArray[0];
-        // console.log(this.hands);
         this.boardMinionDeck = decksArray[6];
         this.startMinionsDeck = decksArray[4];
         this.preparationDeck = decksArray[5];
@@ -75,7 +72,7 @@ export default class Turn{
         this.buttons = buttons;
 
         
-        // console.log(this.deckEvents);
+        
        
         
         let restart = new Restart ("Restart", decksArray, currentTurn);
@@ -140,27 +137,23 @@ export default class Turn{
                this.phases[0].execute();
                this.resetCardsInPhase();
                this.minionsplaying();
-               //console.log("reinicio");
                this.phase ++; //se aplica automaticamente
           
                 break;
 
             case Phases.PHASE_STEAL_CARD:
-                //console.log("steal");
+                
                 done = this.phases[5].execute();
                 if(done){
                     this.resetCardsInPhase();
                     this.phase ++; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
-                else{
-                    // console.log("not done");
-                   
-                }
+
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                console.log("select phase");
+                
 
                 this.phase = this.phases[7].execute();
 
@@ -182,7 +175,7 @@ export default class Turn{
 
                  done = this.phases[this.phase].execute();
  
-                 console.log("prepare");
+                
                  
                 if(done){
                     this.resetCardsInPhase();
@@ -269,7 +262,7 @@ export default class Turn{
             case Phases.PHASE_DISCARD:
 
                 done = this.phases[6].execute();
-                //console.log(done);
+                
                 
                 if(done){
                     this.resetCardsInPhase();
@@ -279,9 +272,6 @@ export default class Turn{
                     this.healMinions();
                 }
 
-                else {
-                    //this.phase ++;
-                }
                 break;
 
 
@@ -306,7 +296,7 @@ export default class Turn{
                         this.countDownTexts ++;
 
                     }
-                    console.log(this.timers[1].value);
+             
                  
                     if (this.timers[1].value  === 3)
                     {
@@ -336,7 +326,7 @@ export default class Turn{
         
 
         if(this.phase === 7 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
-            console.log("es el final");
+
             this.finished = true;
             this.phaseCounter = 4;
             this.phase = -3;
@@ -346,8 +336,6 @@ export default class Turn{
     }
 
     gameOver(){
-
-        // console.log();
 
         if (this.decksArray[4][this.getOtherTurn()].deck.length === 0 && this.decksArray[6][this.getOtherTurn()].deck.length === 0){
             globals.gameState = State.GAMEOVER;
@@ -384,14 +372,11 @@ export default class Turn{
     
    
     minionsplaying(){
-        console.log("reponiendo minions");
 
         let minionsboard = this.decksArray[6][this.currentTurn];
         let minionsstarting = this.decksArray[4][this.currentTurn];
         let minionsNeed = 0;
         let minionsdeck = this.decksArray[3][this.currentTurn];
-        console.log("minions en juego: " + minionsboard.deck.length + minionsstarting.deck.length);
-        console.dir(this.decksArray[4]);
 
         if(minionsboard.deck.length + minionsstarting.deck.length < 3){
             
@@ -402,7 +387,7 @@ export default class Turn{
 
             let cell = this.gridsArray[1][this.currentTurn].getEmptyCell();
             let card;
-            console.log(minionsdeck.deck.length);
+           
             if(minionsdeck.deck.length > 0){
                  card = minionsdeck.getRandomCard();
             
@@ -412,7 +397,6 @@ export default class Turn{
 
             let index = minionsdeck.deck.indexOf(card);
             minionsdeck.deck.splice(index,1);
-            console.log("card: " + card);
          
             
             this.setParentDeck(card, minionsstarting);
@@ -424,7 +408,6 @@ export default class Turn{
         }
             
         }
-        console.log("starting minions after: " + minionsstarting);
         
 
     }
@@ -478,7 +461,7 @@ hideEnemyCard(){
             for (let index = 0; index < this.decksArray[2][1].deck.length; index++) {
                 
                 this.decksArray[2][1].deck[index].zoomState = CardStates.HIDDEN;
-                //console.log(this.decksArray[2][i].deck[index]);
+
             }
             
             
@@ -490,7 +473,7 @@ hideEnemyCard(){
             for (let index = 0; index < this.decksArray[2][0].deck.length; index++) {
                 
                 this.decksArray[2][0].deck[index].zoomState = CardStates.HIDDEN;
-                //console.log(this.decksArray[2][i].deck[index]);
+
             }
             
             
