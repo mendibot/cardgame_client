@@ -117,6 +117,18 @@ export default class Assets
         this.button = this.button;
         this.buttons.push(this.button);
 
+        this.button = new Image();
+        this.button.addEventListener("load", this.loadHandler.bind(this), false);
+        this.button.src = "./img/botones/defend.png"; //La ruta es relativa al HTML no al JS
+        this.button = this.button;
+        this.buttons.push(this.button);
+
+        this.button = new Image();
+        this.button.addEventListener("load", this.loadHandler.bind(this), false);
+        this.button.src = "./img/botones/defendhover.png"; //La ruta es relativa al HTML no al JS
+        this.button = this.button;
+        this.buttons.push(this.button);
+
         
 
         this.healthbar = new Image();

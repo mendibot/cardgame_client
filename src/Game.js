@@ -81,8 +81,8 @@ export default class Game {
         let jugadores = [this.playername, this.contrincant];
     
 
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons[0], jugadores);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons[0], jugadores);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons, jugadores);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons, jugadores);
         this.currentTurn = this.turns[0];
         
 
@@ -101,31 +101,7 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-                //console.log("mouse x:" + globals.mouse.x  + "mouse y:" + globals.mouse.y);
 
-
-                // for (let i = 0; i < this.messages.length; ++i)
-                // {
-                //     if (this.messages[i].timing === true && this.timers[0].value >= this.messages[i].timingToEnd)
-                //     {
-                   
-                //         this.messages[i].timing = false;
-                    
-                //     }
-
-                //     if (this.messages[i].mode === "OFF" && this.messages[i].timing === false)
-                //     {
-                //         let index = this.messages.indexOf(this.messages[i]);
-                //         this.messages.splice(index, 1);
-
-                //         i = i - 1;
-
-                //     }
-                // }
-
-                
-
-                
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
                 
@@ -210,13 +186,14 @@ export default class Game {
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
 
                 this.drawgrids()
-                this.renderSkipButton();
+               
                 
                 this.renderDamageNumber();
                 this.rendernames();
                 this.RenderCardsGrid();
                 this.renderTextos();
                 this.renderPhaseCounter();
+                this.renderSkipButton();
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -673,44 +650,87 @@ export default class Game {
     }
     renderSkipButton(){
 
-        for (let i = 0; i < this.buttons.arrayButtons.length; i++){
-
-            for (let j = 0; j < this.buttons.arrayButtons[i].length; j++){
-
-                const x1 = this.buttons.arrayButtons[i][j].xPos
-                const y1 = this.buttons.arrayButtons[i][j].yPos
-                const w1 = this.buttons.arrayButtons[i][j].xSize
-                const h1 = this.buttons.arrayButtons[i][j].ySize
-                const text = this.buttons.arrayButtons[i][j].text
+        //Fase Buttons
+        for (let j = 0; j < this.buttons.arrayButtons[0].length; j++){
+    
+            const x1 = this.buttons.arrayButtons[0][j].xPos;
+            const y1 = this.buttons.arrayButtons[0][j].yPos;
+            const w1 = this.buttons.arrayButtons[0][j].xSize;
+            const h1 = this.buttons.arrayButtons[0][j].ySize;
+            const text = this.buttons.arrayButtons[0][j].text;
+    
+            this.context.font = '15px emulogic ';
+    
+            switch (this.buttons.arrayButtons[0][j].state) {
+    
+                case ButtonStates.HOVER:
+                    this.context.drawImage(this.assets.buttons[0], x1, y1, w1, h1);
+                    break;
+    
+                case ButtonStates.SELECTED:
+                    this.context.drawImage(this.assets.buttons[2], x1, y1, w1, h1);
+                    break;
+    
+                default:
+                    //this.context.fillStyle = "yellow"
+                    this.context.drawImage(this.assets.buttons[1], x1, y1, w1, h1);
+                    break;
+            }
+    
+            this.context.fillStyle = "white";
+            this.context.fillText(text, x1 + 15, y1 + h1 / 2);
+        }
+        
+        if(this.currentTurn.phases[4].display === true){
+            this.context.font = '20px emulogic ';
+                this.context.fillStyle = "black"; // Establece el color de relleno en negro
+                this.context.fillRect(0, 0, this.canvas.width, this.canvas.height); // Dibuja un rectángulo negro que cubre todo el lienzo
+    
+                // Dibujar la imagen con transparencia
+                var alpha = 0.1; // Define la transparencia (0 = completamente transparente, 1 = completamente opaco)
+                this.context.globalAlpha = alpha; // Establece la transparencia antes de dibujar la imagen
+    
+            for (let j = 0; j < this.buttons.arrayButtons[1].length; j++){
+    
+                const x1 = this.buttons.arrayButtons[1][j].xPos;
+                const y1 = this.buttons.arrayButtons[1][j].yPos;
+                const w1 = this.buttons.arrayButtons[1][j].xSize;
+                const h1 = this.buttons.arrayButtons[1][j].ySize;
+                const text = this.buttons.arrayButtons[1][j].text;
     
                 
-                
+                switch (this.buttons.arrayButtons[1][j].state) {
     
-                this.context.font = '15px emulogic ';
-                
-                switch (this.buttons.arrayButtons[i][j].state) {
-
                     case ButtonStates.HOVER:
-                        this.context.drawImage(this.assets.buttons[0], x1, y1, w1, h1);
+                        this.context.globalAlpha = 1
+                        this.context.drawImage(this.assets.buttons[4], x1, y1, w1, h1);
+                        this.context.globalAlpha = alpha;
                         break;
-
+    
                     case ButtonStates.SELECTED:
-                        this.context.drawImage(this.assets.buttons[2], x1, y1, w1, h1);
+                        // No haces nada específico cuando está seleccionado
                         break;
-                
+    
                     default:
-                        //this.context.fillStyle = "yellow"
-                        this.context.drawImage(this.assets.buttons[1], x1, y1, w1, h1);
+                        this.context.globalAlpha = 1
+                        this.context.drawImage(this.assets.buttons[3], x1, y1, w1, h1);
+                        this.context.globalAlpha = alpha;
                         break;
                 }
-                //this.context.fillRect(x1,y1,w1,h1);
     
-                this.context.fillStyle = "white"
-                this.context.fillText(text,x1 + 15,y1 + h1 / 2)
-            }
+                // Dibuja el texto sobre la imagen con la transparencia establecida
+                this.context.globalAlpha = 1
+                this.context.fillStyle = "white";
+                this.context.fillText(text, x1 + 25, y1 + h1 / 2);
+                this.context.globalAlpha = alpha;
+            }  
+            
         }
-
+        else{
+            this.context.globalAlpha = 1; // Restablece la transparencia global a su valor predeterminado (1)
+        }
     }
+    
     printText(card){
         var maxWidth = 340; // Ancho máximo de la línea
         var lineHeight = 40; // Altura de línea
