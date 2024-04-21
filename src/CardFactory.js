@@ -45,6 +45,8 @@ export default class CardFactory {
         let baseDurability; 
         let baseTurnForUse;
         let baseAmount;
+        let duration;
+        let baseDuration;
 
 
         for (let i = 0; i < this.cardData.length; ++i)
@@ -100,13 +102,16 @@ export default class CardFactory {
                             cardDescriptionEu = this.cardData[i].card_descriptioneu;
                             rarity = this.cardData[i].rarity;
                             quantity = this.cardData[i].quantity;
+                            attributes = this.cardData[i].attributes;
+                            duration =  attributes[0].duration;
+                            baseDuration = attributes[0].duration;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, rarity);
+                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, rarity, duration, baseDuration);
             
                             break;
 

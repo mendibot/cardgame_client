@@ -1,11 +1,12 @@
 import Card from "./Card.js";
 
 export default class Event extends Card {
-    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg,rarity ) { //duration
+    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg,rarity, duration, baseDuration) { //duration
         super(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg);
 
         this.rarity = rarity;
-        //this.duration = duration;
+        this.duration = duration;
+        this.baseDuration = baseDuration;
 
     }
 
