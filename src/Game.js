@@ -201,7 +201,7 @@ export default class Game {
             case State.GAMEOVER:
 
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
-                this.context.font = '60 emulogic';
+                this.context.font = '60 Enchanted_Lands';
                 this.context.fillStyle = 'white';
                 this.context.fillText("GAME OVER ", 800, 500);  
                 this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn + " WINS", 760, 550);
@@ -217,7 +217,7 @@ export default class Game {
     }
     rendernames(){
         this.context.save();
-        this.context.font = '30px emulogic';
+        this.context.font = '30px Enchanted_Lands';
         this.context.fillStyle = 'white';
         let lifeplayer1 = this.decksArray[3][0].getlifeplayer();
         let lifeplayer2 = this.decksArray[3][1].getlifeplayer();
@@ -251,7 +251,7 @@ export default class Game {
         this.context.restore();
     }
     renderPhaseCounter(){
-        this.context.font = '30px emulogic';
+        this.context.font = '30px Enchanted_Lands';
         this.context.fillStyle = 'white';
         this.context.fillText("Actions left: "+this.currentTurn.phaseCounter, 1500,  600);
     }
@@ -278,7 +278,7 @@ export default class Game {
         let add = 20;
         for (let i = 0; i < this.messages.length; i++)
         {
-            this.context.font = '30px emulogic';
+            this.context.font = '30px Enchanted_Lands';
             this.context.fillStyle = "rgba(0,0,0,0.40)";
             this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , this.messages[i].texto.width , 100);
             this.context.fillStyle = 'white';
@@ -445,7 +445,7 @@ export default class Game {
                 }
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
 
@@ -462,7 +462,7 @@ export default class Game {
                 if (card.category === "weapon"){// pintar el ataque weapon
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.turnForUse, card.xPos + card.xSize + 7, card.yPos + card.ySize - 50);
                     
@@ -472,19 +472,19 @@ export default class Game {
                     else if (card.type === "melee"){
                         this.context.drawImage(this.assets.icons[1], card.xPos - 3, card.yPos + card.ySize - 2, 15, 15);
                     }
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 11, card.yPos + card.ySize + 8);
                 }
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 1, card.yPos + card.ySize - 3, 15, 15);
                     if (card.category === "minion"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
                     }
                     if (card.category === "weapon"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 11, card.yPos + card.ySize + 8);
                     }
@@ -493,12 +493,12 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
                     this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize - 3, card.yPos + card.ySize - 3, 15, 15);
                     if (card.category === "minion"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.hp, card.xPos + card.xSize - 13, card.yPos + card.ySize + 8);
                     }
                     if (card.category === "weapon"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.durability, card.xPos + card.xSize - 13, card.yPos + card.ySize + 8);
                     }
@@ -521,7 +521,7 @@ export default class Game {
                 }
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
 
@@ -538,7 +538,7 @@ export default class Game {
                 if (card.category === "weapon"){// pintar el ataque weapon
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.turnForUse, card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
                     
@@ -548,19 +548,19 @@ export default class Game {
                     else if (card.type === "melee"){
                         this.context.drawImage(this.assets.icons[1], card.xPos - 18, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     }
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 30, card.yPos + card.ySize + 22);
                 }
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 7, card.yPos + card.ySize + 10, 15 * 1.3, 15 * 1.3);
                     if (card.category === "minion"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
                     } 
                     if (card.category === "weapon"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 20, card.yPos + card.ySize + 22);
                     }
@@ -569,12 +569,12 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
                     this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize + 2, card.yPos + card.ySize +10, 15 * 1.3, 15 * 1.3);
                     if (card.category === "minion"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.hp, card.xPos + card.xSize - 13, card.yPos + card.ySize + 22);
                     }
                     if (card.category === "weapon"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.durability, card.xPos + card.xSize - 13, card.yPos + card.ySize + 22);
                     }
@@ -599,7 +599,7 @@ export default class Game {
                 }
                 if (card.category === "minion"){// pintar el ataque minion
                     this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
 
@@ -616,7 +616,7 @@ export default class Game {
                 if (card.category === "weapon"){// pintar el ataque weapon
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.turnForUse, card.xPos + card.xSize + 14, card.yPos + card.ySize - 44);
 
@@ -626,19 +626,19 @@ export default class Game {
                     else if (card.type === "melee"){
                         this.context.drawImage(this.assets.icons[1], card.xPos - 12, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     }
-                    this.context.font = '15px emulogic';
+                    this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                     this.context.fillText(card.attack, card.xPos - 25, card.yPos + card.ySize + 28);
                 }
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
                     this.context.drawImage(this.assets.icons[3], card.xPos + card.xSize / 2 - 2, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     if (card.category === "minion"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                     this.context.fillStyle = 'black';
                         this.context.fillText(card.defense, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
                     } 
                     if (card.category === "weapon"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.block, card.xPos + card.xSize / 2 - 16, card.yPos + card.ySize + 28);
                     }
@@ -647,12 +647,12 @@ export default class Game {
                 if (card.category === "minion" || card.category === "weapon"){// pintar la vida y la durabilidad
                     this.context.drawImage(this.assets.icons[4], card.xPos + card.xSize + 5, card.yPos + card.ySize + 15, 15 * 1.4, 15 * 1.4);
                     if (card.category === "minion"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.hp, card.xPos + card.xSize - 9, card.yPos + card.ySize + 28);
                     }
                     if (card.category === "weapon"){
-                        this.context.font = '15px emulogic';
+                        this.context.font = '15px Enchanted_Lands';
                         this.context.fillStyle = 'black';
                         this.context.fillText(card.durability, card.xPos + card.xSize - 9, card.yPos + card.ySize + 28);
                     }
@@ -662,7 +662,7 @@ export default class Game {
             case CardStates.BACK:
                 this.context.save();
                 this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
-                this.context.font = '30px emulogic';
+                this.context.font = '30px Enchanted_Lands';
                 this.context.fillStyle = "black";
                 this.printText(card);
                 this.context.restore();
@@ -688,7 +688,7 @@ export default class Game {
             const h1 = this.buttons.arrayButtons[0][j].ySize;
             const text = this.buttons.arrayButtons[0][j].text;
     
-            this.context.font = '15px emulogic ';
+            this.context.font = '15px Enchanted_Lands ';
     
             switch (this.buttons.arrayButtons[0][j].state) {
     
@@ -711,7 +711,7 @@ export default class Game {
         }
         
         if(this.currentTurn.phases[4].display === true){
-            this.context.font = '20px emulogic ';
+            this.context.font = '20px Enchanted_Lands ';
                 this.context.fillStyle = "black"; // Establece el color de relleno en negro
                 this.context.fillRect(0, 0, this.canvas.width, this.canvas.height); // Dibuja un rectángulo negro que cubre todo el lienzo
     

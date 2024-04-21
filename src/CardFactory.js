@@ -34,10 +34,17 @@ export default class CardFactory {
         let attack;
         let defense;
         let hp;
+        let baseAttack;
+        let baseDefense; 
+        let baseHp;
         let block; 
         let durability;
         let turnForUse;
         let amount;
+        let baseBlock;
+        let baseDurability; 
+        let baseTurnForUse;
+        let baseAmount;
 
 
         for (let i = 0; i < this.cardData.length; ++i)
@@ -74,8 +81,11 @@ export default class CardFactory {
                             attack = attributes[0].atk;
                             defense = attributes[1].def;
                             hp = attributes[2].hp;
+                            baseAttack = attributes[0].atk;
+                            baseDefense = attributes[1].def;
+                            baseHp = attributes[2].hp;
 
-                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp);
+                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp);
                         
                             break;
 
@@ -118,6 +128,11 @@ export default class CardFactory {
                             durability = attributes[2].dur;
                             turnForUse = attributes[3].turns_for_use;
                             amount = attributes[4].amount;
+                            baseAttack = attributes[0].atk;
+                            baseBlock = attributes[1].blk;
+                            baseDurability = attributes[2].dur;
+                            baseTurnForUse = attributes[3].turns_for_use;
+                            baseAmount = attributes[4].amount;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
@@ -125,7 +140,7 @@ export default class CardFactory {
                             bigImg = this.cardData[i].img_big;
                             
                             
-                            card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount)
+                            card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount)
                             break;
 
 
