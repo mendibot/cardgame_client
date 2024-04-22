@@ -451,7 +451,7 @@ export default class Game {
                         this.context.font = '80px Enchanted_Lands';
 
                         this.context.fillStyle = 'violet';
-                        this.context.fillText(card.baseTurnForUse, 1250, 610);
+                        this.context.fillText(card.baseDuration, 1250, 610);
 
                         console.log(card.type);
 
