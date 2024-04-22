@@ -1,53 +1,25 @@
 import { CardStates } from "./Constants.js";
 import Phase from "./Phase.js"
 import MessagePhases from "./MessagePhases.js";
+import EventFactory from "./EventFactory.js";
 export default class PlayEvents extends Phase {
-    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard, messages) {
+    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard, messages, current, decksArray, hand, gridJoseph) {
         super(name /*actionsAllowed*/);
+        this.decksArray = decksArray;
+        this.hand = hand; ///current player hand
+        this.gridJoseph = gridJoseph;
         this.gridBoard = gridBoard;
         this.boardDeck = boardDeck;
         this.preparationDeck = preparationDeck;
         this.messages = messages;
+        this.current = current;
         this.countdownTexts = -1;
 
     }
 
     execute() {
 
-            if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
-            {
-                this.messages.splice(0);
-                this.countdownTexts ++;
-            }
-
-            if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-            {
-                let texto = MessagePhases.create("Select a prepared card and equip to a minion"); ////hay que hacer un split en x word
-
-                texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-
-                this.messages.push(texto);
-
-                this.countdownTexts ++; 
-        
-            }
-       
-
-           
-            
-            let selectedCard;
-            let preparedCard;
-
-            if (!this.preparationDeck.deck.length <= 0)
-            {
-                //this.preparationDeck.deck[0].state = CardStates.SELECTED;
-
-               
-            }
-
-           
-
-
+        let other = this.getOtherTurn();
     
             if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
             {
@@ -57,12 +29,12 @@ export default class PlayEvents extends Phase {
 
 
                 
-            if (this.boardDeck.isAnyCardSelected())
-            {
-                
-                let card = this.boardDeck.getCardSelected();
-                
-                          
+                    if (this.boardDeck.isAnyCardSelected())
+                    {
+                        
+                        let card = this.boardDeck.getCardSelected();
+                        
+                                
                         card.weapon = selectedCard;
     
     
@@ -72,20 +44,71 @@ export default class PlayEvents extends Phase {
 
                         this.countdownTexts = -1; //reinicia contador de textos
 
-  
+
     
                         return true;
-    
-    
-            }
+            
+            
+                    }
 
             }
-            this.countdownTexts = -1;
+
+
+            /////////////////OPTION JOSEPH Haz maquina de estado
+
+
+            if (this.hand.isAnyJosephSelected())
+            {
+                console.log("josephSelected");
+                let selectedJoseph = this.hand.getJoseph()
+
+
+                if (this.gridJoseph.isAnyCellSelected())
+                {
+                    ///////selectedJoseph goes to gridJoseph
+
+                    let cell = this.gridJoseph.getCellSelected();
+
+                    selectedJoseph.xPos = cell.xPos;
+                    selectedJoseph.yPos = cell.yPos;
+                    selectedJoseph.xSize = cell.xSize;
+                    selectedJoseph.ySize = cell.ySize;
+
+                    ////////JOSEPH goes to state JOSEPH
+
+                    selectedJoseph.state = CardStates.JOSEPH;
+
+
+                    //////////////execute the event
+                    
+                    let factory = new EventFactory (this.decksArray);
+
+                    let eventJoseph = factory.createEvent("joseph", this.currentTurn, other);
+
+                    eventJoseph.execute();
+
+                    return true;
+                }
+            }
+
+            
+            
             
     
             return false;
     
         
         
+    }
+
+    getOtherTurn(){
+        let other;
+        if (this.currentTurn === 0){
+            other = 1;
+        }
+        else{
+            other = 0;
+        }
+        return other;
     }
 }

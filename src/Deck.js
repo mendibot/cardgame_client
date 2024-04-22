@@ -249,6 +249,57 @@ export default class Deck {
         return life;
     }
 
+    isAnyJosephSelected()
+    {
+        let isAnyJosephSelected = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.SELECTED)
+            {
+                
+                if (this.deck[i].category === "joseph")
+                {
+                    isAnyJosephSelected = true;
+                    break;
+                }
+                
+
+            }
+            
+            
+        }
+
+        return isAnyJosephSelected;
+
+    }
+
+    getJoseph()
+    {
+        let joseph;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.SELECTED)
+            {
+                
+                if (this.deck[i].category === "joseph")
+                {
+                    joseph = this.deck[i];
+                    break;
+                }
+                
+
+            }
+            
+            
+        }
+
+        return joseph;
+
+
+    }
+
    
     
 }

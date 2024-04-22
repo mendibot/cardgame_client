@@ -1,3 +1,4 @@
+import EventJoseph from "./EventJoseph.js";
 import EventCoolDown from "./EventCoolDown.js";
 
 
@@ -10,13 +11,18 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             //console.log(eventData);
         }
     
-        createEvent (name, currentTurn)
+        createEvent (name, currentTurn, otherPlayer)
         {
             let event;
             let minionAttacker;
             let minionDefender;
             let tableMinionDeck = this.arrayDeck[6]; 
             let eventPreparation = this.arrayDeck[5][currentTurn];
+
+            let starterDeckCurrent = this.arrayDeck[4][currentTurn];
+            let starterDeckFoe = this.arrayDeck[4][otherPlayer];
+            let boardDeckCurrent = this.arrayDeck[6][currentTurn];
+            let boardDeckFoe = this.arrayDeck[6][otherPlayer];
             //console.log(eventPreparation);
             let weaponsInPreparation = [];
             
@@ -53,6 +59,10 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             
                         
                             break;
+
+                        case "joseph":
+
+                        event = new EventJoseph (name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe)
     
     
                     }

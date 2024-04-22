@@ -67,6 +67,7 @@ export const CardStates ={
     PREPARED:       8,
     INACTIVE:      9,
     EQUIPPING:     10,
+    JOSEPH:        11,
 }
 
 export const Players ={
