@@ -1,4 +1,4 @@
-import { CardStates } from "./Constants.js";
+
 import Events from "./Events.js";
 
 export default class EventJoseph extends Events
@@ -29,6 +29,7 @@ export default class EventJoseph extends Events
         console.log("eventJoseph working");
 
         let numeroRandom = Math.floor(Math.random() * 10);
+
         if (numeroRandom > 3){
             for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
                 this.starterDeckCurrent.deck[i].defense -= 1;
@@ -66,7 +67,8 @@ export default class EventJoseph extends Events
             }
         }
 
-console.log(this.starterDeckCurrent, this.starterDeckFoe);
+console.log(this.starterDeckCurrent );
+console.log( this.starterDeckFoe);
     }
 
 }

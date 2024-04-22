@@ -233,19 +233,19 @@ export default class Game {
         this.context.fillText(this.playername, 200, 1020);
         this.context.drawImage(this.assets.healthbar,200,1030,300,40);
         this.context.fillStyle = "green"
-        this.context.fillRect(200,1042,lifeplayer1*5.95,20);
+        this.context.fillRect(200,1042,lifeplayer1*2.95,20);
         this.context.fillStyle = "white"           
 
         //player2
         this.context.fillText(this.contrincant, 1600,  1020);
         this.context.fillText(lifeplayer2, 1680,  1020);
         // Calcular la posición x de la barra de vida
-        let barraX = 1420 + (300 - lifeplayer2 * 5.95);
+        let barraX = 1420 + (300 - lifeplayer2 * 2.95);
 
         // Dibujar la barra de vida
         this.context.fillStyle = "green";
         this.context.drawImage(this.assets.healthbar,1420,1030,300,40);
-        this.context.fillRect(barraX, 1042, lifeplayer2 * 5.95, 20);
+        this.context.fillRect(barraX, 1042, lifeplayer2 * 2.95, 20);
 
 
         this.context.restore();
