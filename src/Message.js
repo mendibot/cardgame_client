@@ -1,22 +1,23 @@
 export default class Message 
 {
-    constructor(texto)
+    constructor(texto, id)
 
     {
-        this.texto = [texto];
+        this.id   = id;
+        this.texto = texto;
         this.xPos = 700; //misma posicion siempre
         this.yPos = 480; //misma posicion simpre
         this.parentTextArray;
-        this.mode = "ON";
+        this.mode = "OFF";
         this.timing = false;
         this.timingTurnChange = false; ///texto timer para cambiar de turno con el timing
         this.timingToEnd = 3; ///timingToEnd next time
         
     }
 
-    static create (texto)
+    static create (texto, id)
     {
-        return new Message (texto);
+        return new Message (texto, id);
     }
 
 

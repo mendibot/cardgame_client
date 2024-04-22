@@ -12,54 +12,8 @@ export default class DiscardPhase extends Phase {
 
     execute(){
         let selectedCard;
-        let index;
-
-        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
-        {
-
-            if (this.messages.length === 0)
-            {
-                this.messages.splice(0);
-                this.countdownTexts ++;
-            }
-
-            if (this.messages.length > 0)
-            {
-                for (let i = 0; i < this.messages.length; ++i)
-                {
-                    if (this.messages[i].timing === false)
-                    {
-                        index = this.messages.indexOf(this.messages[i]);
-                        this.messages.splice(index, 1);
-
-                    }
-
-                }
-                
-                
-                   
-                    //this.countdownTexts ++;
-                
-            }
-
-        }
-            
-
-        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-        {
-            let texto = MessagePhases.create("Discard a card from your hand"); ////hay que hacer un split en x word
-
-            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-
-            this.messages.push(texto);
-
-            this.countdownTexts ++; 
-     
-        }
 
         if(this.hand.deck.length <= 4){
-            this.countdownTexts = -1;
-            this.messages[0].mode = "OFF";
             return true;
         }
         else if (this.hand.isAnyCardSelected()){
@@ -71,12 +25,6 @@ export default class DiscardPhase extends Phase {
             let index = this.hand.deck.indexOf(selectedCard);
 
             this.hand.deck.splice(index, 1);
-
-            this.countdownTexts = -1;
-
-            this.messages[0].mode = "OFF";
-
-            
 
             return true;
 

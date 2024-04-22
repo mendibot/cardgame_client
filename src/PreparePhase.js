@@ -1,6 +1,6 @@
 import Phase from "./Phase.js";
 import MessagePhases from "./MessagePhases.js";
-import { CardStates, CellStates } from "./Constants.js";
+import { CardStates, CellStates, Phases } from "./Constants.js";
 
 export default class PreparePhase extends Phase {
     constructor(name, /*actionsAllowed,*/ deckHands, preparationDeck, gridEvent, messages){//, gridPrepareEvent) {
@@ -22,36 +22,11 @@ export default class PreparePhase extends Phase {
 
 
     execute() {
-
-       
-
-        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
-        {
-            this.messages.splice(0);
-            this.countdownTexts ++;
-        }
-
-     
-
-        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-        {
-            
-            let texto = MessagePhases.create("Select a card from your hand and place it in preparation spot"); ////hay que hacer un split en x word
-
-            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-
-            this.messages.push(texto);
-
-        
-
-            this.countdownTexts ++; 
-     
-        }
        
         let selectedCard;
         let cell;
-        
 
+        let message;
 
         if (this.deckHands.isAnyCardSelected())
         {
@@ -80,7 +55,6 @@ export default class PreparePhase extends Phase {
                         let index = this.deckHands.deck.indexOf(selectedCard);
                         this.deckHands.deck.splice(index,1);
                       
-                       this.countdownTexts = -1; ///al terminar fase , reinicia el countDown de textos
   
 
                     return true;
@@ -89,7 +63,7 @@ export default class PreparePhase extends Phase {
 
         }
 
-        this.countdownTexts = -1; ///////MUY IMPORTANTE PONER EL -1 AQUI
+        
 
         return false;
 

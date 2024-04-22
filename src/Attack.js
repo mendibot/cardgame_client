@@ -26,23 +26,6 @@ export default class Attack extends Phase {
 
     execute() {
         
-        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
-        {
-            this.messages.splice(0);
-            this.countdownTexts ++;
-        }
-
-        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-        {
-            let texto = MessagePhases.create("Select one of your minions and next, select foe minion to attack"); ////hay que hacer un split en x word
-
-            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-
-            this.messages.push(texto);
-
-            this.countdownTexts ++; 
-     
-        }
 
         switch (this.state) {
             case AttackPhases.SELECTION:
@@ -79,20 +62,14 @@ export default class Attack extends Phase {
                 this.defenderMinion.hp -= this.damageDealed;
                 this.defenderMinion.damageRecived = this.damageDealed;
                  //////////////////creacion texto events////////////////////////////////////////////////////
-                 if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
+                 if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
                  {
  
                      let attack = MessageAttack.create("-", this.damageDealed, this.attackerMinion, this.defenderMinion);
  
                      attack.timing = true;
- 
-                     attack.timingToAttack = true;
- 
-                     //create time or start time or wahtever
          
-                     attack.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-         
-                     this.messages.push(attack);
+                     this.temporalMessages.push(attack);
          
                      this.countdownTexts ++; 
               
@@ -112,7 +89,7 @@ export default class Attack extends Phase {
                 if (this.attackerMinion.weapon != undefined && (this.attackerMinion.weapon.durability <= 0 || (this.attackerMinion.weapon.amount <= 0 && this.attackerMinion.weapon.amount != null))){
                     this.attackerMinion.weapon = undefined;
                 } 
-                this.countdownTexts = -1; ///REINICIA CONTADOR AQUI TAMBIEN !!!!!!!
+               
                 this.state = AttackPhases.SELECTION;
                 return true;            
         }
@@ -120,7 +97,7 @@ export default class Attack extends Phase {
                
 
 
-        this.countdownTexts = -1; ///REINICIA CONTADOR AQUI TAMBIEN !!!!!!!
+        
         return false;
     }
 

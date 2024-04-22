@@ -11,6 +11,7 @@ import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
 import TimerContainer from "./TimerContainer.js";
 import ButtonContainer from "./ButtonContainer.js";
+import MessageContainer from "./MessageContainer.js";
 
 
 
@@ -27,6 +28,7 @@ export default class Game {
         this.cardData    = cardData; //data
         this.turnCounter = 0;
         this.messages    = []; //esta vacio al principio y se va creando desde el update de cada fase o evento  
+        this.temporalMessages = [];
         this.timers      = [];
         this.buttons     = [];
         this.contrincant = contrincant;
@@ -61,6 +63,8 @@ export default class Game {
         this.timers = TimerContainer.createTimers();
         this.buttons = ButtonContainer.createButtons();
 
+        this.messages = MessageContainer.createTextPhases(); ////es un objeto MessageContainer. Para acceder al array de textos --->  this.messages.textos 
+        console.log(this.messages);
         // console.log(this.timers);
 
         // console.log(this.decksArray[0][0].deck[0]);
@@ -128,7 +132,9 @@ export default class Game {
                 this.updateTurn();
                 this.updateTimers();
 
-                this.deleteTexts(); //elimina textos acorde a la fase
+                this.messages.offRestIds(this.currentTurn.phase);
+
+                //this.deleteTexts(); //elimina textos acorde a la fase
 
                 //console.log(this.decksArray);
                 //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
@@ -164,7 +170,7 @@ export default class Game {
                 break;
 
             case State.GAMEOVER:
-                this.renderGame();
+                this.TGame();
                 break;
         
     
@@ -192,6 +198,7 @@ export default class Game {
                 this.rendernames();
                 this.RenderCardsGrid();
                 this.renderTextos();
+                //this.renderTemporalTextos();
                 this.renderPhaseCounter();
                 this.renderSkipButton();
                // console.log(this.decksArray[1][0]);
@@ -274,31 +281,70 @@ export default class Game {
 
 
     renderTextos(){
-        let add = 20;
-        for (let i = 0; i < this.messages.length; i++)
+
+        for (let i = 0; i < this.messages.textos.length; ++i)
         {
-            this.context.font = '30px emulogic';
-            this.context.fillStyle = "rgba(0,0,0,0.40)";
-            this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , this.messages[i].texto.width , 100);
-            this.context.fillStyle = 'white';
-            // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
-            // console.log(this.messages[0].texto[0]);
-            for (let i = 0; i < this.messages.length; ++i)
+            if (this.messages.textos[i].mode === "ON")
             {
-                for (let j = 0; j < this.messages[i].texto.length; ++j){
-                    add = add + 30;
-                    // console.log(add);
-                    // (this.messages[i].xPos);
-                    this.context.fillText(this.messages[i].texto[j], this.messages[i].xPos, this.messages[i].yPos + add);
-                }
+
+                let add = 20;
+                
+                    this.context.font = '30px emulogic';
+                    this.context.fillStyle = "rgba(0,0,0,0.40)";
+                    //this.context.fillRect(this.messages.textos[i].xPos - 20, this.messages.textos[i].yPos , this.messages.textos[i].texto.width , 100);
+                    this.context.fillStyle = 'white';
+                    // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
+                    // console.log(this.messages[0].texto[0]);
+                   
+                        for (let j = 0; j < this.messages.textos[i].texto.length; ++j){
+                            add = add + 30;
+                            // console.log(add);
+                            // (this.messages[i].xPos);
+                            this.context.fillText(this.messages.textos[i].texto[j], this.messages.textos[i].xPos, this.messages.textos[i].yPos + add);
+                        }
+
+                    
+            
+            
+                        //this.context.fillText("hoila \n hola", 500, 500 );
+                
+
+                        ///card.messageOrigin.texto /// igual un for de todas las cartas y solo coge los de atributo textEquipped = true;
 
             }
-            
-            
-            //this.context.fillText("hoila \n hola", 500, 500 );
         }
+        
+    }
 
-        ///card.messageOrigin.texto /// igual un for de todas las cartas y solo coge los de atributo textEquipped = true;
+
+    renderTemporalTextos(){
+        for (let i = 0; i < this.temporalMessages.length; ++i)
+        {
+                
+                
+                    this.context.font = '30px emulogic';
+                    this.context.fillStyle = "rgba(0,0,0,0.40)";
+                    //this.context.fillRect(this.messages.textos[i].xPos - 20, this.messages.textos[i].yPos , this.messages.textos[i].texto.width , 100);
+                    this.context.fillStyle = 'white';
+                    // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
+                    // console.log(this.messages[0].texto[0]);
+                   
+                       
+                        
+                    this.context.fillText(this.temporalMessages[i].texto, this.temporalMessages[i].xPos, this.temporalMessages[i].yPos + add);
+                        
+
+                    
+            
+            
+                        //this.context.fillText("hoila \n hola", 500, 500 );
+                
+
+                        ///card.messageOrigin.texto /// igual un for de todas las cartas y solo coge los de atributo textEquipped = true;
+
+            
+        }
+        
     }
 
     
@@ -836,6 +882,10 @@ this.context.fillText(line, x, y);
     updateTurn(){
         if(this.currentTurn.finished){
             this.turnCounter++;
+            this.messages.textos.splice(this.messages.textos.length - 1, 1);
+            this.currentTurn.phases[8].timing = false ///quita timing fase fin de turno
+            this.currentTurn.phases[8].countDown = -1; //reinicia lo de los textos
+            this.timers[1].value = 0; //reinicia tiempo de fin turno
             this.currentTurn.finished = false;
 
         }
@@ -855,9 +905,9 @@ this.context.fillText(line, x, y);
 
     updateTimeAttack(){
 
-        for (let i = 0; i < this.messages.length; ++i)
+        for (let i = 0; i < this.temporalMessages.length; ++i)
         {
-            if (this.messages[i].timingToAttack === true)
+            if (this.temporalMessages[i].timing === true)
             {
                 this.timers[0].timeChangeCounter += globals.deltaTime;
 
@@ -877,20 +927,19 @@ this.context.fillText(line, x, y);
 
     updateTimeChangeTurn()
     {
-        for (let i = 0; i < this.messages.length; ++i)
-        {
-            if (this.messages[i].timingTurnChange === true)
+       
+            if (this.currentTurn.phases[8].timing === true)
             {
                 this.timers[1].timeChangeCounter += globals.deltaTime;
 
-                if (this.timers[1].timeChangeCounter > this.timers[0].timeChangeValue)
+                if (this.timers[1].timeChangeCounter > this.timers[1].timeChangeValue)
                 {   
                 this.timers[1].value++;
                 this.timers[1].timeChangeCounter = 0;
                 }
 
             }
-        }
+        
 
     }
 
@@ -1020,6 +1069,16 @@ this.context.fillText(line, x, y);
                 }
 
     }
+
+    updateTemporalTexts (){
+        
+        if (this.timers[0].value > 2)
+        {
+            this.temporalMessages.splice(0);
+            this.timers[0].value = 0;
+        }
+    }
+
 
     
 

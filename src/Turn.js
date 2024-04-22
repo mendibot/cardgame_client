@@ -12,6 +12,7 @@ import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
 import MessagePhases from "./MessagePhases.js";
+import EndOfTurn from "./EndOfTurn.js";
 
 
 
@@ -72,9 +73,6 @@ export default class Turn{
         this.buttons = buttons;
 
         
-        
-       
-        
         let restart = new Restart ("Restart", decksArray, currentTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
@@ -97,9 +95,11 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
+        let endOfTurn = new EndOfTurn("End of Turn", this.messages);
+
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
-        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase];
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase, endOfTurn];
 
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
@@ -154,20 +154,7 @@ export default class Turn{
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
                 
-
-                for (let i = 0; i < this.messages.length; ++i)
-                {
-                if (this.messages[i].timing === false)
-                {
-                    let index = this.messages.indexOf(this.messages[i]);
-                    this.messages.splice(index,1);
-
-                }
-                }
-
                 this.phase = this.phases[7].execute();
-
-
 
                 break;
 
@@ -277,7 +264,7 @@ export default class Turn{
                 
                 if(done){
                     this.resetCardsInPhase();
-                    this.messages.splice(0);
+                    //this.messages.splice(0);
                     this.phase ++;
                     this.deselectButtonAtTheEndOfThePhase();
                     //this.phaseCounter = 4;
@@ -291,65 +278,20 @@ export default class Turn{
                 
             case Phases.FINAL_TURN:
                 {
-
-                    if (this.countDownTexts === -1)
-                    {
-                        if (this.messages.length === 0)
-                    {
-                        this.messages.splice(0);
-                        this.countDownTexts ++;
-                    }
-
-                    if (this.messages.length > 0)
-                    {
-                        for (let i = 0; i < this.messages.length; ++i)
-                        {
-                            if (this.messages[i].timingToAttack === false)
-                            {
-                                index = this.messages.indexOf(this.messages[i]);
-                                this.messages.splice(index, 1);
-
-                            }
-
-                        }
-                
-                
-                   
-                    //this.countdownTexts ++;
-                
-                     }
-
-                    }
-
+                    
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
 
-                    let texto = MessagePhases.create("END OF THE TURN. NOW IS TURN FOR PLAYER: " + otherplayer);
+                    console.log("turno")
+                    
+                    this.phases[8].execute(otherplayer);
 
-                    if (this.countDownTexts === 0)
-                    {
-
-                        texto.timingTurnChange = true;
-    
-                        texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-            
-                        this.messages.push(texto);
-
-                        this.countDownTexts ++;
-
-                    }
-             
+                        if (this.timers[1].value > 1)
+                        {
+                            this.phase ++;
+                        }
+                        
                  
-                    if (this.timers[1].value  === 3)
-                    {
-                        texto.timingTurnChange = false;
-                        this.timers[1].value = 0;
-                        this.phase ++;
-                        texto.mode = "OFF";
-                        this.countDownTexts = -1;
-                        
-                        
-                    }
                    
                 }
 

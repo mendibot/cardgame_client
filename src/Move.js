@@ -15,25 +15,6 @@ export default class Move extends Phase {
 
     execute() {
 
-        if (this.countdownTexts === -1) ///primero elimina todos los textos anteriores
-        {
-            this.messages.splice(0);
-            this.countdownTexts ++;
-        }
-
-        
-
-        if (this.countdownTexts === 0) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-        {
-            let texto = MessagePhases.create("Select a minion and move one spot"); ////hay que hacer un split en x word
-
-            texto.cutInHalf(35); ///si el texto es muy largo corta por la mitad
-
-            this.messages.push(texto);
-
-            this.countdownTexts ++; 
-     
-        }
 
         let card;
       
@@ -71,7 +52,7 @@ export default class Move extends Phase {
                     }
 
                       
-                    this.countdownTexts = -1; //reinicia contador de textos
+                    
   
 
                     
@@ -80,7 +61,7 @@ export default class Move extends Phase {
             }
         } 
 
-        this.countdownTexts = -1; //reinicia contador de textos
+        
         return false;
     }
 
