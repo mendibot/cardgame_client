@@ -36,9 +36,14 @@ export default class Board{
         const characterTwo =  new Grid (allGrids[9]);
         const characters = [characterOne, characterTwo];
 
+        const joseph1 = new Grid (allGrids[10]);
+        const joseph2 = new Grid (allGrids[10]); ///es lo mismo, porque es una referencia
+        const joseph = [joseph1, joseph2];
 
 
-        const arrayObjetGrids = [tableMinions, startMinions, eventCells, handPlayers, characters];
+
+        const arrayObjetGrids = [tableMinions, startMinions, eventCells, handPlayers, characters, joseph];
+        console.log(arrayObjetGrids);
 
 
         const grids = arrayObjetGrids;//this.getAllGrids; //array de objetos grids ///CUIDADO !!!! Ahora seria grids[0].grid ????no funciona
@@ -52,29 +57,29 @@ export default class Board{
 
     /////////////7NO ME VA ESTA FUNNCION //////////////////////////////////////////////////////7
 
-    getAllGridss() /////////COMO UTILIZAR ESTA FUNCION?????????
+    // getAllGridss() /////////COMO UTILIZAR ESTA FUNCION?????????
 
-    {
-        const allGrids = Grid.createAllGrids();
+    // {
+    //     const allGrids = Grid.createAllGrids();
         
 
-        const tableMinion1 =  new Grid (allGrids[0]); ////Objeto Grid creara ////////////////////////////////
-        const tableMinion2 =  new Grid (allGrids[1]);
-        const startMinions1 = new Grid (allGrids[2]);
-        const startMinions2 = new Grid (allGrids[3]);
-        const eventCells =    new Grid (allGrids[4]);
-        const eventCells2 =   new Grid (allGrids[5]);
-        const handPlayer1 =   new Grid (allGrids[6]);
-        const handPlayer2 =   new Grid (allGrids[7]);
-        const characterOne =  new Grid (allGrids[8]);
-        const characterTwo =  new Grid (allGrids[9 ]);
+    //     const tableMinion1 =  new Grid (allGrids[0]); ////Objeto Grid creara ////////////////////////////////
+    //     const tableMinion2 =  new Grid (allGrids[1]);
+    //     const startMinions1 = new Grid (allGrids[2]);
+    //     const startMinions2 = new Grid (allGrids[3]);
+    //     const eventCells =    new Grid (allGrids[4]);
+    //     const eventCells2 =   new Grid (allGrids[5]);
+    //     const handPlayer1 =   new Grid (allGrids[6]);
+    //     const handPlayer2 =   new Grid (allGrids[7]);
+    //     const characterOne =  new Grid (allGrids[8]);
+    //     const characterTwo =  new Grid (allGrids[9 ]);
 
 
 
-        const arrayObjetGrids = [tableMinion1, tableMinion2, startMinions1, startMinions2, eventCells, eventCells2, handPlayer1, handPlayer2, characterOne, characterTwo];
+    //     const arrayObjetGrids = [tableMinion1, tableMinion2, startMinions1, startMinions2, eventCells, eventCells2, handPlayer1, handPlayer2, characterOne, characterTwo];
 
-        return arrayObjetGrids;
-    }
+    //     return arrayObjetGrids;
+    // }
 
     isAnyCellOcupated(decks){
         for (let index = 0; index < this.grids.length; index++) {

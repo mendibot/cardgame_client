@@ -78,9 +78,9 @@ export default class DeckContainer
                 deckCharacter.push(card);
                 break;
 
-            // case "joseph":
-            //     deckEvents.push(card);
-            //     break;
+            case "joseph":
+                deckEvents.push(card);
+                break;
 
         }
 

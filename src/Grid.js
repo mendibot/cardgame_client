@@ -234,14 +234,14 @@ export default class Grid{
             }
         }
 
-        // let joseph = []; 
-        // for(let i = 0;i < 1;i++){
-        //     joseph[i] = []; // Initialize as empty array
-        //     for(let j = 0; j < 1;j++){
-        //         joseph[i][j] = Cell.create(id,null,(i + 1755),(j + 865.15),130,200,Players.PLAYER2,Grids.JOSEPH);
-        //         id++;
-        //     }
-        // }
+        let joseph = []; 
+        for(let i = 0;i < 1;i++){
+            joseph[i] = []; // Initialize as empty array
+            for(let j = 0; j < 1;j++){
+                joseph[i][j] = Cell.create(id,null, 430, 430,130,200,null,Grids.JOSEPH);
+                id++;
+            }
+        }
 
         
 
@@ -249,7 +249,7 @@ export default class Grid{
 
     //     let josephGrid = Cell.create(id,false,20,20,30,30);
         
-        const allGrids = [arraycells,arraycells2,eventcells,eventcells2,array3cells,array3cells2,hand1,hand2,character1,character2];
+        const allGrids = [arraycells,arraycells2,eventcells,eventcells2,array3cells,array3cells2,hand1,hand2,character1,character2, joseph];
 
         return allGrids;
         

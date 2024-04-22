@@ -1016,7 +1016,7 @@ this.context.fillText(line, x, y);
 
     deleteTexts()
     {
-        console.log(this.timers[0].value);
+        //console.log(this.timers[0].value);
 
         for (let i = 0; i < this.messages.length; ++i)
                 {

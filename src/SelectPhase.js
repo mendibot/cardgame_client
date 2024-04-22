@@ -13,7 +13,7 @@ export default class SelectPhase extends Phase {
 
     execute() {
 
-        console.log(this.messages);
+        //console.log(this.messages);
 
         ///crear texto aqui tambien
         ////cuando esta en esta fase , cuando le das al boton, simplemente te manda a esa fase y se ejecuta
