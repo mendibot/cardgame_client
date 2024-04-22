@@ -2,8 +2,11 @@ import globals from "./globals.js";
 import Game from "./Game.js";
 import { State } from "./Constants.js";
 import { cardData1 } from "../fakeDataBase/cardData.js"; //fake dataBase
-import User from "./User.js";
+import { drawCharts } from "../Charts/charts.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm'; // DESCOMENTA PARA AXIOS
+
+
+
 window.onload = onload();
 
 let canvas;
@@ -65,12 +68,13 @@ function initHTMLelements(){
     ctx.imageSmoothingEnabled = false;
 }
 
-export function HTMLelements(){
-    
-}
 
 function onload(){
     document.addEventListener("DOMContentLoaded", function() {
+
+
+
+
 
 
    //boton start
@@ -84,11 +88,15 @@ function onload(){
    const botonlogout =  document.getElementById("btnLogOut");
    const language = document.getElementById("language");
    const statsButton = document.getElementById("btnStats");
+   const stats = document.getElementById("stats");
+   const btnBack = document.getElementById("btnBack");
+  
 
 
         window.addEventListener('load', function() {
             // Comprobar si hay algún dato almacenado en localStorage
-           
+            google.charts.load('current',{packages:['corechart']});
+            google.charts.setOnLoadCallback(drawCharts);
             
             if (storedUsername) {
               // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
@@ -107,7 +115,7 @@ function onload(){
 
                     statsButton.style.display = "block";
 
-                    document.body.style.backgroundImage = "url('../Card_Game/img/insidetavern.png')";
+                    document.body.style.backgroundImage = "url('../img/insidetavern.png')";
                     document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
                     document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
                     document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
@@ -173,7 +181,7 @@ function onload(){
 
                     statsButton.style.display = "block";
 
-                    document.body.style.backgroundImage = "url('../Card_Game/img/insidetavern.png')";
+                    document.body.style.backgroundImage = "url('../img/insidetavern.png')";
                     document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
                     document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
                     document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
@@ -305,8 +313,25 @@ function onload(){
 
         });
     
+        statsButton.addEventListener("click", function() {
+            lobby.style.display = "none";
+            stats.style.display = "block";
+            stats.style.backgroundImage = "url('../img/stats.jpg')";
+            btnBack.style.display = "block";
 
+            
+        });
+
+        btnBack.addEventListener("click", function() {
+
+            window.location.reload();
+            
+            
+        });
     });
+   
+     
+      
 
 
 }

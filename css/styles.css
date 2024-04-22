@@ -205,6 +205,9 @@ input[type="submit"]:active {
 
   .lobby{
     display: none;
+    width: 100%;
+    height: 1000px;
+    background-size: cover;
   }
 
   .username{
@@ -343,10 +346,69 @@ input[type="submit"]:active {
     display: none;
   }
 
+  #stats {
+    position: fixed;
+    display: none;
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+  }
+
   .selected {
     background-color: #ffc107; /* Cambiar el color de fondo del jugador seleccionado */
     color: #333; /* Cambiar el color del texto del jugador seleccionado */
 }
+
+#pie{
+position: fixed;
+top:30%;
+left: 20%;
+}
+
+#bars{
+  position: fixed;
+  top:30%;
+  left: 60%;
+  background-color: grey;
+  }
+
+#games {
+  position: fixed;
+  top: 60%;
+  left: 18%;
+  overflow-y: auto; /* Agrega desbordamiento vertical */
+  max-height: 250px; /* Establece una altura máxima para activar el desplazamiento */
+  background-color: grey;
+}
+#linechart_div{
+  position: fixed;
+  top:60%;
+  left: 60%;
+ 
+}
+
+#btnBack {
+  position: fixed;
+  top: 10px;
+  right: 80px;
+  display: none;
+  z-index: 1;
+}
+
+#ButtonBack {
+  padding: 10px 20px;
+  background-color: #7d7c7c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#ButtonBack:hover {
+  background-color: #d32f2f;
+}
+
+
 
 
 
