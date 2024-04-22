@@ -77,8 +77,8 @@ export default class Attack extends Phase {
 
                 this.damageDealed = eventAttack.execute();
                  
-                this.defenderMinion.hp -= this.damageDealed;
-                this.defenderMinion.damageRecived = this.damageDealed;
+                this.defenderMinion.hp -= (this.damageDealed + 1);
+                this.defenderMinion.damageRecived = (this.damageDealed + 1);
                  //////////////////creacion texto events////////////////////////////////////////////////////
                  if (this.countdownTexts === 1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
                  {

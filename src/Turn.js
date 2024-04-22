@@ -490,7 +490,7 @@ export default class Turn{
        
         for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
         
-            this.decksArray[6][other].deck[index].hp += this.decksArray[6][other].deck[index].damageRecived;
+            this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].baseHp ;
             this.decksArray[6][other].deck[index].damageRecived = 0; 
             
         }
