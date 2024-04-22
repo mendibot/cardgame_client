@@ -15,7 +15,6 @@ export default class endOfTurn extends Phase {
 
         if (this.countDown === -1)
         {
-            console.log("ejecutando fin turno")
 
             this.timing = true;
     
@@ -24,8 +23,6 @@ export default class endOfTurn extends Phase {
             let messageObject = Message.create(text, id);
             
             //messageObject.cutInHalf(35);
-
-            console.log(messageObject);
             
             this.messages.textos.push(messageObject);
     

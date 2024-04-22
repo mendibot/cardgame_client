@@ -1075,7 +1075,7 @@ this.context.fillText(line, x, y);
         
         if (this.timers[0].value > 1)
         {
-            this.currentTurn.phases[8].countDown = -1;//reinicia counter 
+            this.currentTurn.phases[8].countdownTexts = -1;//reinicia counter 
             this.temporalMessages[0].timing = false;//timing pasa a false
             this.temporalMessages.splice(0);
 

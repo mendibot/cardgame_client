@@ -237,7 +237,6 @@ export default class Turn{
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
-                    console.log(this.messages)
                     this.goToSelectPhase(this.phase);
                 }
 
@@ -283,8 +282,6 @@ export default class Turn{
                     
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
-
-                    console.log("turno")
                     
                     this.phases[8].execute(otherplayer);
 
