@@ -26,8 +26,46 @@ export default class EventJoseph extends Events
         console.log(this.boardDeckCurrent);
         console.log(this.boardDeckFoe);
 
-
         console.log("eventJoseph working");
+
+        let numeroRandom = Math.floor(Math.random() * 10);
+        console.log(this.starterDeckFoe.deck);
+        if (numeroRandom > 3){
+            for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
+                this.starterDeckCurrent.deck[i].defense -= 1;
+                this.starterDeckCurrent.deck[i].attack -= 1;
+            }
+            for (let i = 0; i < this.boardDeckCurrent.deck.length; i++) {
+                this.boardDeckCurrent.deck[i].defense -= 1;
+                this.boardDeckCurrent.deck[i].attack -= 1;
+            }
+            for (let i = 0; i < this.starterDeckFoe.deck.length; i++) {
+                this.starterDeckFoe.deck[i].defense += 1;
+                this.starterDeckFoe.deck[i].attack += 1;
+            }
+            for (let i = 0; i < this.boardDeckFoe.deck.length; i++) {
+                this.boardDeckFoe.deck[i].defense += 1;
+                this.boardDeckFoe.deck[i].attack += 1;
+            }
+        }
+        else{
+            for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
+                this.starterDeckCurrent.deck[i].defense += 1;
+                this.starterDeckCurrent.deck[i].attack += 1;
+            }
+            for (let i = 0; i < this.boardDeckCurrent.deck.length; i++) {
+                this.boardDeckCurrent.deck[i].defense += 1;
+                this.boardDeckCurrent.deck[i].attack += 1;
+            }
+            for (let i = 0; i < this.starterDeckFoe.deck.length; i++) {
+                this.starterDeckFoe.deck[i].defense -= 1;
+                this.starterDeckFoe.deck[i].attack -= 1;
+            }
+            for (let i = 0; i < this.boardDeckFoe.deck.length; i++) {
+                this.boardDeckFoe.deck[i].defense -= 1;
+                this.boardDeckFoe.deck[i].attack -= 1;
+            }
+        }
 
 
     }

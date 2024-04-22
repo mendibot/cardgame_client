@@ -1,4 +1,5 @@
 import Deck from "./Deck.js";
+import Joseph from "./Joseph.js";
 
 export default class DeckContainer 
 {
@@ -47,6 +48,8 @@ export default class DeckContainer
 
         const boardDeck = [];
         const boardDeck2 = [];
+
+        const josephDeck = [];
 
     
         //const deckCommon = []
@@ -369,7 +372,7 @@ export default class DeckContainer
 
 
 
-        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck]; ////////const??????? //en los calculos no cojas deckEvent
+        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck, josephDeck]; ////////const??????? //en los calculos no cojas deckEvent
 
         console.log(this.arrayDecks)
         
