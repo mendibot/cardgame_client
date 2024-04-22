@@ -13,6 +13,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
     
         createEvent (name, currentTurn, otherPlayer)
         {
+            
             let event;
             let minionAttacker;
             let minionDefender;

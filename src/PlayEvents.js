@@ -83,7 +83,7 @@ export default class PlayEvents extends Phase {
                     
                     let factory = new EventFactory (this.decksArray);
 
-                    let eventJoseph = factory.createEvent("joseph", this.currentTurn, other);
+                    let eventJoseph = factory.createEvent("joseph", this.current, other);
 
                     eventJoseph.execute();
 
