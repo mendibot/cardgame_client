@@ -12,8 +12,8 @@ export default class TimerContainer
 
     static createTimers(){
 
-        this.damageDealedTextTimer = new Timer(1, 1);
-        this.changeTurn = new Timer (1,3);
+        this.damageDealedTextTimer = new Timer(0, 1);
+        this.changeTurn = new Timer (1,1);
 
         this.timers = [this.damageDealedTextTimer, this.changeTurn];
 

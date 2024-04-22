@@ -27,8 +27,8 @@ export default class Game {
         this.mouse       = {};
         this.cardData    = cardData; //data
         this.turnCounter = 0;
-        this.messages    = []; //esta vacio al principio y se va creando desde el update de cada fase o evento  
-        this.temporalMessages = [];
+        this.messages    = []; 
+        this.temporalMessages = []; // temporal messages like attack damage
         this.timers      = [];
         this.buttons     = [];
         this.contrincant = contrincant;
@@ -85,8 +85,8 @@ export default class Game {
         let jugadores = [this.playername, this.contrincant];
     
 
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timers, this.buttons.arrayButtons, jugadores);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timers, this.buttons.arrayButtons, jugadores);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.temporalMessages, this.timers, this.buttons.arrayButtons, jugadores);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.temporalMessages, this.timers, this.buttons.arrayButtons, jugadores);
         this.currentTurn = this.turns[0];
         
 
@@ -133,6 +133,7 @@ export default class Game {
                 this.updateTimers();
 
                 this.messages.offRestIds(this.currentTurn.phase);
+                this.updateTemporalTexts();
 
                 //this.deleteTexts(); //elimina textos acorde a la fase
 
@@ -198,7 +199,7 @@ export default class Game {
                 this.rendernames();
                 this.RenderCardsGrid();
                 this.renderTextos();
-                //this.renderTemporalTextos();
+                this.renderTemporalTextos();
                 this.renderPhaseCounter();
                 this.renderSkipButton();
                // console.log(this.decksArray[1][0]);
@@ -322,16 +323,16 @@ export default class Game {
         {
                 
                 
-                    this.context.font = '30px emulogic';
+                    this.context.font = '50px emulogic';
                     this.context.fillStyle = "rgba(0,0,0,0.40)";
                     //this.context.fillRect(this.messages.textos[i].xPos - 20, this.messages.textos[i].yPos , this.messages.textos[i].texto.width , 100);
-                    this.context.fillStyle = 'white';
+                    this.context.fillStyle = 'red';
                     // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
                     // console.log(this.messages[0].texto[0]);
                    
                        
                         
-                    this.context.fillText(this.temporalMessages[i].texto, this.temporalMessages[i].xPos, this.temporalMessages[i].yPos + add);
+                    this.context.fillText(this.temporalMessages[i].texto, this.temporalMessages[i].xPos, this.temporalMessages[i].yPos);
                         
 
                     
@@ -1072,9 +1073,12 @@ this.context.fillText(line, x, y);
 
     updateTemporalTexts (){
         
-        if (this.timers[0].value > 2)
+        if (this.timers[0].value > 1)
         {
+            this.currentTurn.phases[8].countDown = -1;//reinicia counter 
+            this.temporalMessages[0].timing = false;//timing pasa a false
             this.temporalMessages.splice(0);
+
             this.timers[0].value = 0;
         }
     }

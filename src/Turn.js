@@ -17,7 +17,7 @@ import EndOfTurn from "./EndOfTurn.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, temporalMessages, timers, buttons, jugadores){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -46,12 +46,13 @@ export default class Turn{
         this.phase = -3;
         this.finished = false;
         this.messages = messages;
+        this.temporalMessages = temporalMessages;
         this.timers = timers;
         this.phaseCounter = 4;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons, jugadores){
+    static create(currentTurn, decksArray, gridsArray, player, messages, temporalMessages, timers, buttons, jugadores){
 
         
 
@@ -68,6 +69,7 @@ export default class Turn{
         this.gridPreparation = gridsArray[2];
 
         this.messages = messages;
+        this.temporalMessages = temporalMessages;
         this.timers = timers;
 
         this.buttons = buttons;
@@ -83,10 +85,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timers,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.temporalMessages, this.timers,this.buttons)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timers,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.temporalMessages, this.timers,this.buttons)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -104,7 +106,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, temporalMessages, timers, buttons, jugadores);
     }
     
     nextPhase(){
@@ -286,7 +288,7 @@ export default class Turn{
                     
                     this.phases[8].execute(otherplayer);
 
-                        if (this.timers[1].value > 1)
+                        if (this.timers[1].value > 2)
                         {
                             this.phase ++;
                         }
