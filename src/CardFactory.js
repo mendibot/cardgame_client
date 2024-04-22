@@ -102,6 +102,7 @@ export default class CardFactory {
                             cardDescriptionEu = this.cardData[i].card_descriptioneu;
                             rarity = this.cardData[i].rarity;
                             quantity = this.cardData[i].quantity;
+                            type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
                             duration =  attributes[0].duration;
                             baseDuration = attributes[0].duration;
@@ -111,7 +112,7 @@ export default class CardFactory {
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, rarity, duration, baseDuration);
+                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, baseDuration);
             
                             break;
 
