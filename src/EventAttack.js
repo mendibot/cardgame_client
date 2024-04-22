@@ -73,7 +73,7 @@ export default class EventAttack extends Events
 
         blocking(){
             if(this.defend){
-                this.defenderMinion.weapon.durability =- this.attackerMinion.attack;
+                this.defenderMinion.weapon.durability =- (this.attackerMinion.weapon.attack);
                 
                 return this.defenderMinion.weapon.block;
             }

@@ -48,7 +48,7 @@ export default class CardFactory {
         let duration;
         let baseDuration;
 
-
+console.log(this.cardData);
         for (let i = 0; i < this.cardData.length; ++i)
         {
             
@@ -104,15 +104,41 @@ export default class CardFactory {
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
-                            duration =  attributes[0].duration;
-                            baseDuration = attributes[0].duration;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, baseDuration);
+                            if (attributes[0].duration != undefined){
+                                attack = 0;
+                                defense = 0;
+                                duration =  attributes[0].duration;
+                                baseDuration = attributes[0].duration;
+                            }
+                            else if (attributes[0].atk != undefined && attributes[1].duration != undefined){
+                                attack = attributes[0].atk;
+                                defense = 0;
+                                duration =  attributes[1].duration;
+                                baseDuration = attributes[1].duration;
+                            }
+                            else if (attributes[0].def != undefined && attributes[1].duration != undefined){
+                                attack = 0;
+                                defense = attributes[0].def;
+                                duration =  attributes[1].duration;
+                                baseDuration = attributes[1].duration;
+                            }
+                            else if (attributes[0].atk != undefined && attributes[1].def != undefined && attributes[2].duration != undefined){
+                                attack = attributes[0].atk;
+                                defense = attributes[1].def;
+                                duration =  attributes[2].duration;
+                                baseDuration = attributes[2].duration;
+                            }
+                            
+
+                            
+
+                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, attack, defense, duration, baseDuration);
             
                             break;
 
@@ -163,8 +189,11 @@ export default class CardFactory {
                             bigBorder = this.cardData[i].border_big;
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
+                            attributes = this.cardData[i].attributes;
+                            duration =  attributes[0].duration;
+                            baseDuration = attributes[0].duration;
 
-                            card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg);
+                            card = new Joseph (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, duration, baseDuration);
                             break;
 
 
