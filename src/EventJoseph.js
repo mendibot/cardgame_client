@@ -29,7 +29,6 @@ export default class EventJoseph extends Events
         console.log("eventJoseph working");
 
         let numeroRandom = Math.floor(Math.random() * 10);
-        console.log(this.starterDeckFoe.deck);
         if (numeroRandom > 3){
             for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
                 this.starterDeckCurrent.deck[i].defense -= 1;
@@ -46,9 +45,9 @@ export default class EventJoseph extends Events
             for (let i = 0; i < this.boardDeckFoe.deck.length; i++) {
                 this.boardDeckFoe.deck[i].defense += 1;
                 this.boardDeckFoe.deck[i].attack += 1;
-            }
+            } 
         }
-        else{
+        else if(numeroRandom <= 3){
             for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
                 this.starterDeckCurrent.deck[i].defense += 1;
                 this.starterDeckCurrent.deck[i].attack += 1;
@@ -67,7 +66,7 @@ export default class EventJoseph extends Events
             }
         }
 
-
+console.log(this.starterDeckCurrent, this.starterDeckFoe);
     }
 
 }

@@ -62,6 +62,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             break;
 
                         case "joseph":
+                            console.log(starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe);
 
                         event = new EventJoseph (name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe)
     
