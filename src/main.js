@@ -11,12 +11,12 @@ let ctx;
 let play;
 let enemy;
 
-//let cardData = cardData1;
+let cardData = cardData1;
 
 
 
 
-let cardData;  //DESCOMENTA PARA AXIOS
+//let cardData;  //DESCOMENTA PARA AXIOS
 
 ///variable play fuera y quita global asi
 function init(){
@@ -83,6 +83,7 @@ function onload(){
    const storedUsername = localStorage.getItem('username'); 
    const botonlogout =  document.getElementById("btnLogOut");
    const language = document.getElementById("language");
+   const statsButton = document.getElementById("btnStats");
 
 
         window.addEventListener('load', function() {
@@ -102,8 +103,9 @@ function onload(){
                    
                     login.style.display = "none";
 
-
                     botonlogout.style.display = "block";
+
+                    statsButton.style.display = "block";
 
                     document.body.style.backgroundImage = "url('../Card_Game/img/insidetavern.png')";
                     document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
@@ -168,6 +170,8 @@ function onload(){
                     login.style.display = "none";
 
                     botonlogout.style.display = "block";
+
+                    statsButton.style.display = "block";
 
                     document.body.style.backgroundImage = "url('../Card_Game/img/insidetavern.png')";
                     document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
@@ -292,6 +296,10 @@ function onload(){
             botonlogout.style.display = "none";
 
             language.style.display = "none";
+
+            lobby.style.display = "none";
+
+            statsButton.style.display = "none";
 
             init();
 
