@@ -89,6 +89,9 @@ export default class Attack extends Phase {
                 if (this.attackerMinion.weapon != undefined && (this.attackerMinion.weapon.durability <= 0 || (this.attackerMinion.weapon.amount <= 0 && this.attackerMinion.weapon.amount != null))){
                     this.attackerMinion.weapon = undefined;
                 } 
+                if (this.defenderMinion.weapon != undefined && (this.defenderMinion.weapon.durability <= 0 || (this.defenderMinion.weapon.amount <= 0 && this.defenderMinion.weapon.amount != null))){
+                    this.defenderMinion.weapon = undefined;
+                } 
                
                 this.state = AttackPhases.SELECTION;
                 return true;            
