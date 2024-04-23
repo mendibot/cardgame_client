@@ -320,7 +320,7 @@ export default class Game {
         {
                 
                 
-                    this.context.font = '50px emulogic';
+                    this.context.font = '50px Enchanted_Lands';
                     this.context.fillStyle = "rgba(0,0,0,0.40)";
                     //this.context.fillRect(this.messages.textos[i].xPos - 20, this.messages.textos[i].yPos , this.messages.textos[i].texto.width , 100);
                     this.context.fillStyle = 'red';
@@ -329,7 +329,7 @@ export default class Game {
                    
                        
                         
-                    this.context.fillText(this.temporalMessages[i].texto, this.temporalMessages[i].xPos, this.temporalMessages[i].yPos);
+                    this.context.fillText(this.temporalMessages[i].texto, this.temporalMessages[i].xPos, this.temporalMessages[i].yPos + 50);
                         
 
                     
