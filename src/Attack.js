@@ -60,9 +60,10 @@ export default class Attack extends Phase {
                 let eventAttack = new EventAttack("attack", this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
 
                 this.damageDealed = eventAttack.execute();
+                
                  
-                this.defenderMinion.hp -= (this.damageDealed + 1);
-                this.defenderMinion.damageRecived = (this.damageDealed + 1);
+                this.defenderMinion.hp -= (this.damageDealed );
+                this.defenderMinion.damageRecived = (this.damageDealed );
  
                      let attack = MessageAttack.create("-", this.defenderMinion.damageRecived, this.attackerMinion, this.defenderMinion);
  

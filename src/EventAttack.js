@@ -61,19 +61,36 @@ export default class EventAttack extends Events
                     }
                     
                     break;
-                    
+          
+        }
+
+        }
+        console.log(blocking);
+        if(blocking > 0){
+            return 0;
+        }
+        else{
+            if(damage <= 0){
+                damage = 1;
+                        }  
+            return damage ;
             }
-
-
-
-            
+          
+    
         }
-        return (damage - blocking);
-        }
+        
+       
 
         blocking(){
             if(this.defend){
-                this.defenderMinion.weapon.durability =- (this.attackerMinion.weapon.attack);
+
+                if(this.attackerMinion.weapon != undefined){
+                    this.defenderMinion.weapon.durability =- (this.attackerMinion.weapon.attack);
+                }
+                else{
+                    this.defenderMinion.weapon.durability =- (this.attackerMinion.attack);
+                }
+                
                 
                 return this.defenderMinion.weapon.block;
             }
