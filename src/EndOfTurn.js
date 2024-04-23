@@ -22,15 +22,15 @@ export default class endOfTurn extends Phase {
             let text = ["END OF THE TURN.   NOW, TURN OF " + otherplayer];
             let messageObject = Message.create(text, id);
             
-            //messageObject.cutInHalf(35);
+            //messageObject.cutInHalf(35);  NO FUNCIONA
+
+            console.log(messageObject);
             
             this.messages.textos.push(messageObject);
     
             this.countDown ++;
 
         }
-
-   
 
    
     }

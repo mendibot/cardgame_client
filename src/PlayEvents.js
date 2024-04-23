@@ -1,13 +1,18 @@
 import { CardStates } from "./Constants.js";
 import Phase from "./Phase.js"
 import MessagePhases from "./MessagePhases.js";
+import EventFactory from "./EventFactory.js";
 export default class PlayEvents extends Phase {
-    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard, messages) {
+    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard, messages, current, decksArray, hand, gridJoseph) {
         super(name /*actionsAllowed*/);
+        this.decksArray = decksArray;
+        this.hand = hand; ///current player hand
+        this.gridJoseph = gridJoseph;
         this.gridBoard = gridBoard;
         this.boardDeck = boardDeck;
         this.preparationDeck = preparationDeck;
         this.messages = messages;
+        this.current = current;
         this.countdownTexts = -1;
 
     }
@@ -20,18 +25,10 @@ export default class PlayEvents extends Phase {
            
             
             let selectedCard;
-            let preparedCard;
-
-            if (!this.preparationDeck.deck.length <= 0)
-            {
-                //this.preparationDeck.deck[0].state = CardStates.SELECTED;
-
-               
-            }
-
-           
+            let preparedCard;     
 
 
+        let other = this.getOtherTurn();
     
             if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
             {
@@ -41,12 +38,12 @@ export default class PlayEvents extends Phase {
 
 
                 
-            if (this.boardDeck.isAnyCardSelected())
-            {
-                
-                let card = this.boardDeck.getCardSelected();
-                
-                          
+                    if (this.boardDeck.isAnyCardSelected())
+                    {
+                        
+                        let card = this.boardDeck.getCardSelected();
+                        
+                                
                         card.weapon = selectedCard;
     
     
@@ -56,14 +53,54 @@ export default class PlayEvents extends Phase {
 
                        
 
-  
+
     
                         return true;
-    
-    
-            }
+            
+            
+                    }
 
             }
+
+
+            /////////////////OPTION JOSEPH Haz maquina de estado
+
+
+            if (this.hand.isAnyJosephSelected())
+            {
+                console.log("josephSelected");
+                let selectedJoseph = this.hand.getJoseph()
+
+
+                if (this.gridJoseph.isAnyCellSelected())
+                {
+                    ///////selectedJoseph goes to gridJoseph
+
+                    let cell = this.gridJoseph.getCellSelected();
+
+                    selectedJoseph.xPos = cell.xPos;
+                    selectedJoseph.yPos = cell.yPos;
+                    selectedJoseph.xSize = cell.xSize;
+                    selectedJoseph.ySize = cell.ySize;
+
+                    ////////JOSEPH goes to state JOSEPH
+
+                    selectedJoseph.state = CardStates.JOSEPH;
+
+
+                    //////////////execute the event
+                    
+                    let factory = new EventFactory (this.decksArray);
+
+                    let eventJoseph = factory.createEvent("joseph", this.current, other);
+
+                    eventJoseph.execute();
+
+                    return true;
+                }
+            }
+
+            
             
             
     
@@ -71,5 +108,16 @@ export default class PlayEvents extends Phase {
     
         
         
+    }
+
+    getOtherTurn(){
+        let other;
+        if (this.currentTurn === 0){
+            other = 1;
+        }
+        else{
+            other = 0;
+        }
+        return other;
     }
 }

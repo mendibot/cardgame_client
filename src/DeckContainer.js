@@ -1,4 +1,5 @@
 import Deck from "./Deck.js";
+import Joseph from "./Joseph.js";
 
 export default class DeckContainer 
 {
@@ -48,6 +49,8 @@ export default class DeckContainer
         const boardDeck = [];
         const boardDeck2 = [];
 
+        const josephDeck = [];
+
     
         //const deckCommon = []
         let category;
@@ -78,14 +81,16 @@ export default class DeckContainer
                 deckCharacter.push(card);
                 break;
 
-            // case "joseph":
-            //     deckEvents.push(card);
-            //     break;
+            case "joseph":
+                deckEvents.push(card);
+                break;
 
         }
 
         }
         
+        console.log(deckEvents);
+        deckEvents.splice(11);
         console.log(deckEvents);
 
         //codigo para randomizar las cartas
@@ -361,14 +366,13 @@ export default class DeckContainer
 
 
     
-
         
 
         ////////////////////////crea los objetos deck y metelos en el array como objeto deck//////////////
 
 
 
-        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck]; ////////const??????? //en los calculos no cojas deckEvent
+        this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck, josephDeck]; ////////const??????? //en los calculos no cojas deckEvent
 
         console.log(this.arrayDecks)
         

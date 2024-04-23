@@ -19,6 +19,7 @@ export const Grids = {
     PLAYER_GRID2:   11,
     PLAYER_CHARACTER1: 12,
     PLAYER_CHARACTER2: 13,
+    JOSEPH:            14,
 }
 export const CardImg = {
     LEÑADOR:         0,
@@ -66,6 +67,7 @@ export const CardStates ={
     PREPARED:       8,
     INACTIVE:      9,
     EQUIPPING:     10,
+    JOSEPH:        11,
 }
 
 export const Players ={

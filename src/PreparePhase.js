@@ -32,9 +32,9 @@ export default class PreparePhase extends Phase {
         {
             selectedCard = this.deckHands.getCardSelected();
 
+            console.log(selectedCard.category);
 
-
-            if (this.gridEvent.isAnyCellSelected())
+            if (this.gridEvent.isAnyCellSelected() && selectedCard.category != "joseph")
             {
                 cell = this.gridEvent.getCellSelected();
             

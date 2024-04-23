@@ -22,6 +22,14 @@
         <button id="Buttonlogout">LogOut</button> <!-- Botón para mostrar el canvas -->
  
     </div>
+    <div id="btnStats">
+        <button id="ButtonStats">Stats</button> <!-- Botón para mostrar el canvas -->
+ 
+    </div>
+    <div id="btnBack">
+        <button id="ButtonBack">Back</button> <!-- Botón para mostrar el canvas -->
+ 
+    </div>
 
     <div id="login" class="login">
         <input type="text" placeholder="Username" id="loginUsername">  
@@ -29,8 +37,7 @@
         <a href="#" class="forgot" id="noAccountLink">No Account?</a>
         <input type="submit" value="Sign In" id="loginButton">
     </div>
-    
-    <div class="shadow"></div>
+
     
     <div class="singup">
         <input type="text" placeholder="Username" id="singupUsername">  
@@ -40,7 +47,7 @@
         <input type="submit" value="Sign Up" id="singupButton">
     </div>
     
-    <div class="shadow"></div>
+
 
     <div class="lobby" id ="lobby">
         <div class="username" id="username"></div>
@@ -54,17 +61,84 @@
       </div>
       
     
-    <div class="shadow"></div>
+
 
     <div id="language">
         <a  class ="languageimg" href="#" title="English"><img src="http://upload.wikimedia.org/wikipedia/commons/0/07/Icons-flag-uk.png" alt="English" /></a>
-        <a  class ="languageimg" href="#" title="Euskera"><img src="/Card_Game/img/ikurrina.png" alt="Euskera" /></a>
+        <a  class ="languageimg" href="#" title="Euskera"><img src="../img/ikurrina.png" alt="Euskera" /></a>
       </div>
+    
+    </div>
+
+    <div id="stats" class="stats">
+        <div id="pie" width="300" height="300"></div>
+        <div id="bars" class="bars" width="350" height="400">
+            
+        </div>
+        <div id="games" style="width: 500px; height: 250px;">
+                <ol>
+                    <li style="background-color: #3b2923; padding: 5px; margin-bottom: 5px;">
+                        <img src="../img/Avatars/pazos.png" alt="Imagen de Ion" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ion</span>
+                        <span style="color: white;">vs</span>
+                        <span style="color: white;">Lander</span>
+                        <img src="../img/Avatars/lander.png" alt="Imagen del otro" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ganador: Ion</span>
+                    </li>
+                    <li style="background-color: #3b2923; padding: 5px; margin-bottom: 5px;">
+                        <img src="../img/Avatars/pazos.png" alt="Imagen de Ion" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ion</span>
+                        <span style="color: white;">vs</span>
+                        <span style="color: white;">Lander</span>
+                        <img src="../img/Avatars/lander.png" alt="Imagen del otro" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ganador: Ion</span>
+                    </li>
+                    <li style="background-color: #3b2923; padding: 5px; margin-bottom: 5px;">
+                        <img src="../img/Avatars/pazos.png" alt="Imagen de Ion" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ion</span>
+                        <span style="color: white;">vs</span>
+                        <span style="color: white;">Lander</span>
+                        <img src="../img/Avatars/lander.png" alt="Imagen del otro" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ganador: Ion</span>
+                    </li>
+                    <li style="background-color: #3b2923; padding: 5px; margin-bottom: 5px;">
+                        <img src="../img/Avatars/pazos.png" alt="Imagen de Ion" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ion</span>
+                        <span style="color: white;">vs</span>
+                        <span style="color: white;">Lander</span>
+                        <img src="../img/Avatars/lander.png" alt="Imagen del otro" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ganador: Ion</span>
+                    </li>
+                    <li style="background-color: #3b2923; padding: 5px; margin-bottom: 5px;">
+                        <img src="../img/Avatars/pazos.png" alt="Imagen de Ion" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ion</span>
+                        <span style="color: white;">vs</span>
+                        <span style="color: white;">Lander</span>
+                        <img src="../img/Avatars/lander.png" alt="Imagen del otro" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ganador: Ion</span>
+                    </li>
+                    <li style="background-color: #3b2923; padding: 5px; margin-bottom: 5px;">
+                        <img src="../img/Avatars/pazos.png" alt="Imagen de Ion" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ion</span>
+                        <span style="color: white;">vs</span>
+                        <span style="color: white;">Lander</span>
+                        <img src="../img/Avatars/lander.png" alt="Imagen del otro" style="border-radius: 50%; width: 30px; height: 30px;">
+                        <span style="color: white;">Ganador: Ion</span>
+                    </li>
+                </ol>
+            </div>
+           
+            <div id="linechart_div" style="width: 900px; height: 500px;"></div>
+        
+    </div>
+   
+
 
       
 
 <script type = "module" src = "./src/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
     
 </body>
 </html>

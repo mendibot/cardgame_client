@@ -13,7 +13,7 @@ export default class Attack extends Phase {
         this.defenderMinions = defenderMinions;
         this.messages = messages;
         this.temporalMessages = temporalMessages;
-        this.countdownTexts = -1;
+        //this.countdownTexts = -1;
         this.timers = timers;
         this.buttons = buttons;
         this.display = false;
@@ -61,15 +61,10 @@ export default class Attack extends Phase {
 
                 this.damageDealed = eventAttack.execute();
                  
-                this.defenderMinion.hp -= this.damageDealed;
-                this.defenderMinion.damageRecived = this.damageDealed;
-
-               
-                 //////////////////creacion texto events////////////////////////////////////////////////////
-                //  if (this.countdownTexts === -1) ///creamos los mensajes y cada mensaje tendra en orden numero ascendente
-                //  {
+                this.defenderMinion.hp -= (this.damageDealed + 1);
+                this.defenderMinion.damageRecived = (this.damageDealed + 1);
  
-                     let attack = MessageAttack.create("-", this.damageDealed, this.attackerMinion, this.defenderMinion);
+                     let attack = MessageAttack.create("-", this.defenderMinion.damageRecived, this.attackerMinion, this.defenderMinion);
  
                      attack.timing = true;
          
@@ -77,7 +72,7 @@ export default class Attack extends Phase {
          
                      this.countdownTexts ++; 
               
-                //  }
+                
                  this.state = AttackPhases.IS_ANY_MINION_DEAD;   
 
                 break;
