@@ -35,7 +35,7 @@ export default class PlayEvents extends Phase {
                
                 selectedCard = this.preparationDeck.getCardEquipping();
                 
-
+                console.log(selectedCard.weapon);
 
                 
                     if (this.boardDeck.isAnyCardSelected())
@@ -44,22 +44,19 @@ export default class PlayEvents extends Phase {
                         let card = this.boardDeck.getCardSelected();
                         
                                 
-                        card.weapon = selectedCard;
-    
-    
                         
-                        const index = this.preparationDeck.deck.indexOf(selectedCard);
-                        this.preparationDeck.deck.splice(index,1);
-
-                       
-
-
     
-                        return true;
-            
+    
+                        if (card.weapon === undefined){
+                            card.weapon = selectedCard;
+                            const index = this.preparationDeck.deck.indexOf(selectedCard);
+                            this.preparationDeck.deck.splice(index,1);
+                            return true;
+                        }
+                        
             
                     }
-
+                    return false;
             }
 
 
