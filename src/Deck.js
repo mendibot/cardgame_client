@@ -300,6 +300,50 @@ export default class Deck {
 
     }
 
+    isAnyCardStatsChanging()
+    {
+        let isCardStatsChanging = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.STATSCHANGING)
+            {
+                
+                isCardStatsChanging = true;
+                break;
+
+            }
+            
+            
+        }
+
+        return isCardStatsChanging; 
+    }
+
+    
+
+
+    getStatsChangingCard()
+    {
+        let cardStatsChanging;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.STATSCHANGING)
+            {
+                
+                cardStatsChanging = true;
+                break;
+
+            }
+            
+            
+        }
+
+        return cardStatsChanging; 
+    }
+
+
    
     
 }

@@ -1,5 +1,6 @@
 import EventJoseph from "./EventJoseph.js";
 import EventCoolDown from "./EventCoolDown.js";
+import EventAttack from "./EventAttack.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
@@ -65,6 +66,17 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             console.log(starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe);
 
                         event = new EventJoseph (name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe)
+
+                            break;
+
+                        
+                        case "statsChanger":
+
+                            //event = 
+
+                            break;
+
+
     
     
                     }

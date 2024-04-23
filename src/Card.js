@@ -92,9 +92,14 @@ export default class Card{
             break;
 
             case CardStates.PREPARED:
-                if(this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping())
+                if(this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping() && this.category === "weapon")
                 {
                     this.state = CardStates.EQUIPPING;
+                }
+
+                if (this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping() && this.category === "event")
+                {
+                    this.state = CardStates.STATSCHANGING;
                 }
 
             break;
@@ -103,6 +108,11 @@ export default class Card{
             //     if(this.isPressedLeft && this.isCollidingWithMouse){
             //         this.state = CardStates.PREPARED;
             //     }
+            //     break;
+
+
+            // case CardStates.STATSCHANGING:
+            //     if ()
             //     break;
             
             default:

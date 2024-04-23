@@ -100,13 +100,41 @@ export default class PlayEvents extends Phase {
                 }
             }
 
-            
+
+            ////////////////////OPTION STATS CHANGER///////////////////////////
+
+            ///IF ANY EVENT COMMON SELECTED
+
+            let card;
+
+            if (this.preparedDeck.isAnyCardStatsChanging())
+                {
+                    card = this.preparationDeck.getStatsChangingCard();
+
+                    if (card.type === "buff") ///afecta a minion mios
+                    {
+                        if (this.boardDeckCurrent.isAnySelectedCard())
+                        currentSelectedMinion = this.boardDeckCurrent.getSelectedCard()
+
+                        let eventStatsChangerCurrent = factory.createEvent("statsChanger", card, currentSelectedMinion); //current y foe sacalo de la class attack
+                        eventStatsChangerCurrent.execute()
+
+                    }
+
+                    if (card.type === "debuff") //afecta a minion enemigo
+                    {
+                        if (this.boardDeckFoe.isAnySelectedCard())
+                        foeSelectedMinion = this.boardDeckFoe.getSelectedCard()
+
+                        let eventStatsChangerFoe = factory.createEvent("statsChanger", card, foeSelectedMinion);
+                        eventStatsChangerFoe.execute()
+                    }
+                }
             
             
     
             return false;
-    
-        
+      
         
     }
 
