@@ -43,7 +43,7 @@ export default class Board{
 
 
         const arrayObjetGrids = [tableMinions, startMinions, eventCells, handPlayers, characters, joseph];
-        console.log(arrayObjetGrids);
+
 
 
         const grids = arrayObjetGrids;//this.getAllGrids; //array de objetos grids ///CUIDADO !!!! Ahora seria grids[0].grid ????no funciona
