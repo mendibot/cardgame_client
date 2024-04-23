@@ -47,6 +47,7 @@ export default class CardFactory {
         let baseAmount;
         let duration;
         let baseDuration;
+        let positionModifier;
 
 console.log(this.cardData);
         for (let i = 0; i < this.cardData.length; ++i)
@@ -104,41 +105,25 @@ console.log(this.cardData);
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
+                            console.log(attributes);
+                            attack = attributes[0].atk;
+                            defense = attributes[1].def;
+                            duration =  attributes[2].duration;
+                            baseDuration = attributes[2].duration;
+                            positionModifier = attributes[3].positionModifier;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            if (attributes[0].duration != undefined){
-                                attack = 0;
-                                defense = 0;
-                                duration =  attributes[0].duration;
-                                baseDuration = attributes[0].duration;
-                            }
-                            else if (attributes[0].atk != undefined && attributes[1].duration != undefined){
-                                attack = attributes[0].atk;
-                                defense = 0;
-                                duration =  attributes[1].duration;
-                                baseDuration = attributes[1].duration;
-                            }
-                            else if (attributes[0].def != undefined && attributes[1].duration != undefined){
-                                attack = 0;
-                                defense = attributes[0].def;
-                                duration =  attributes[1].duration;
-                                baseDuration = attributes[1].duration;
-                            }
-                            else if (attributes[0].atk != undefined && attributes[1].def != undefined && attributes[2].duration != undefined){
-                                attack = attributes[0].atk;
-                                defense = attributes[1].def;
-                                duration =  attributes[2].duration;
-                                baseDuration = attributes[2].duration;
-                            }
+                                
+                            
                             
 
                             
 
-                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, attack, defense, duration, baseDuration);
+                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, attack, defense, duration, baseDuration, positionModifier);
             
                             break;
 
@@ -155,16 +140,16 @@ console.log(this.cardData);
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
-                            attack = attributes[0].atk;
-                            block = attributes[1].blk;
-                            durability = attributes[2].dur;
-                            turnForUse = attributes[3].turns_for_use;
-                            amount = attributes[4].amount;
-                            baseAttack = attributes[0].atk;
-                            baseBlock = attributes[1].blk;
-                            baseDurability = attributes[2].dur;
-                            baseTurnForUse = attributes[3].turns_for_use;
-                            baseAmount = attributes[4].amount;
+                            attack = attributes[1].atk;
+                            block = attributes[2].blk;
+                            durability = attributes[3].dur;
+                            turnForUse = attributes[4].turns_for_use;
+                            amount = attributes[0].amount;
+                            baseAttack = attributes[1].atk;
+                            baseBlock = attributes[2].blk;
+                            baseDurability = attributes[3].dur;
+                            baseTurnForUse = attributes[4].turns_for_use;
+                            baseAmount = attributes[0].amount;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;

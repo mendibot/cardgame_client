@@ -89,10 +89,6 @@ export default class DeckContainer
 
         }
         
-        console.log(deckEvents);
-        deckEvents.splice(11);
-        console.log(deckEvents);
-
         //codigo para randomizar las cartas
         // deckCharacter.sort(() => Math.random() - 0.5);
 
