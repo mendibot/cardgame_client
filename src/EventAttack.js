@@ -16,7 +16,6 @@ export default class EventAttack extends Events
         console.log("calculando daño");
         let D20 = Math.floor(Math.random() * 20) + 1;
         let damage;
-        let blocking = this.blocking();
         
         if (this.attackerMinion.weapon === undefined){
 
@@ -62,21 +61,9 @@ export default class EventAttack extends Events
                     
                     break;
           
-        }
-
-        }
-        console.log(blocking);
-        if(blocking > 0){
-            return 0;
-        }
-        else{
-            if(damage <= 0){
-                damage = 1;
-                        }  
-            return damage ;
+                }
             }
-          
-    
+            return damage ;
         }
         
        
@@ -86,30 +73,98 @@ export default class EventAttack extends Events
                 let D20 = Math.floor(Math.random() * 20) + 1;
 
                 if(this.attackerMinion.weapon != undefined && this.defenderMinion.weapon.amount === null && this.attackerMinion.weapon.amount === null){
-
+                    
                     if (D20 <= 3){
-                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack - this.defenderMinion.weapon.block)*1.5);
-                        this.attackerMinion.weapon.durability -= this.defenderMinion.weapon.block;
-                        //return 1;
+                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block)*1.5);
+                        this.attackerMinion.weapon.durability -= Math.ceil(this.defenderMinion.weapon.block / 2);
+                        return Math.ceil(this.defenderMinion.weapon.block / 2);
                     }
                     else if (D20 >= 18){
                         this.attackerMinion.weapon.durability -= this.defenderMinion.weapon.block;
-                        //return 2;
+                        return Math.floor(this.defenderMinion.weapon.block * 1.5);
                     }
                     else{
-                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack - this.defenderMinion.weapon.block);
-                        this.attackerMinion.weapon.durability -= this.defenderMinion.weapon.block;
-                        // return 3;
-                    }
-
-                    
+                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                        this.attackerMinion.weapon.durability -= Math.ceil(this.defenderMinion.weapon.block / 2);
+                        return this.defenderMinion.weapon.block;
+                    } 
                 }
-                else{
-                    this.defenderMinion.weapon.durability -= (Math.floor(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                else if(this.attackerMinion.weapon != undefined && this.defenderMinion.weapon.amount != null && (this.attackerMinion.weapon.amount != null ||  this.attackerMinion.weapon.amount === null)){
+                    if (D20 <= 3){
+                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block)*1.5)
+                        if (this.defenderMinion.weapon.durability <= 0){
+                            this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
+                            this.defenderMinion.weapon.amount -= 1;
+                        }
+                        return Math.ceil(this.defenderMinion.weapon.block / 2);
+                    }
+                    else if (D20 >= 18){
+                        return Math.floor(this.defenderMinion.weapon.block * 1.5);
+                    }
+                    else{
+                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                        if (this.defenderMinion.weapon.durability <= 0){
+                            this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
+                            this.defenderMinion.weapon.amount -= 1;
+                        }
+                        
+                        return this.defenderMinion.weapon.block;
+                    }
+                }
+                else if(this.attackerMinion.weapon === undefined && this.defenderMinion.weapon.amount != null ){
+                    if (D20 <= 3){
+                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block)*1.5)
+                        if (this.defenderMinion.weapon.durability <= 0){
+                            this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
+                            this.defenderMinion.weapon.amount -= 1;
+                        }
+                        return Math.ceil(this.defenderMinion.weapon.block / 2);
+                    }
+                    else if (D20 >= 18){
+                        return Math.floor(this.defenderMinion.weapon.block * 1.5);
+                    }
+                    else{
+                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                        if (this.defenderMinion.weapon.durability <= 0){
+                            this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
+                            this.defenderMinion.weapon.amount -= 1;
+                        }
+                        
+                        return this.defenderMinion.weapon.block;
+                    }
+                }
+                else if(this.attackerMinion.weapon != undefined && this.defenderMinion.weapon.amount === null && this.attackerMinion.weapon.amount != null){
+                    if (D20 <= 3){
+                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block)*1.5);
+                        return Math.ceil(this.defenderMinion.weapon.block / 2);
+                    }
+                    else if (D20 >= 18){
+                        return Math.floor(this.defenderMinion.weapon.block * 1.5);
+                    }
+                    else{
+                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                        return this.defenderMinion.weapon.block;
+                    }
+                }
+                else if (this.attackerMinion.weapon === undefined && this.defenderMinion.weapon.amount === null){
+                    if (D20 <= 3){
+                        this.defenderMinion.weapon.durability -= (Math.ceil(this.attackerMinion.attack * 1.5) - this.defenderMinion.weapon.block);
+                        return Math.ceil(this.defenderMinion.weapon.block / 2);
+                    }
+                    else if (D20 >= 18){
+                        return Math.floor(this.defenderMinion.weapon.block * 1.5);
+                    }
+                    else{
+                        this.defenderMinion.weapon.durability -= (Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                        return this.defenderMinion.weapon.block;
+                    }
                 }
                  
                 
                 
+            }
+            else {
+                return 0;
             }
         }
         

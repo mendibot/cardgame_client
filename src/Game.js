@@ -172,7 +172,7 @@ export default class Game {
                 break;
 
             case State.GAMEOVER:
-                this.TGame();
+                this.Game();
                 break;
         
     

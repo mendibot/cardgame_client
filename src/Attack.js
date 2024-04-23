@@ -23,6 +23,7 @@ export default class Attack extends Phase {
         this.defenderMinion;
 
         this.damageDealed;
+        this.blockedDamage;
     }
 
     execute() {
@@ -62,7 +63,7 @@ export default class Attack extends Phase {
                     this.state = AttackPhases.ATTACK;
                  }
                 break;
-
+w 
             case AttackPhases.ATTACK:
 
                 
@@ -70,10 +71,25 @@ export default class Attack extends Phase {
                 let eventAttack = new EventAttack("attack", this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
 
                 this.damageDealed = eventAttack.execute();
+                console.log(this.damageDealed);
+                this.blockedDamage = eventAttack.blocking();
+                console.log(this.blockedDamage);
                 
-                 
-                this.defenderMinion.hp -= (this.damageDealed );
-                this.defenderMinion.damageRecived = (this.damageDealed );
+                let trueDamage = (this.damageDealed - this.blockedDamage);
+                
+                if (this.blockedDamage > 0){
+                    if (trueDamage <= 0){
+                        trueDamage = 0;
+                    }
+                }
+                else{
+                    if (trueDamage <= 0){
+                        trueDamage = 1;
+                    }
+                }
+
+                this.defenderMinion.hp -= trueDamage;
+                this.defenderMinion.damageRecived = (trueDamage);
  
                      let attack = MessageAttack.create("-", this.defenderMinion.damageRecived, this.attackerMinion, this.defenderMinion);
  
