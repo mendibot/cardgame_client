@@ -1,23 +1,24 @@
+import { MessageStates } from "./Constants.js";
 export default class Message 
 {
-    constructor(texto, id)
+    constructor(texto,xPos,yPos,fontSize)
 
     {
-        this.id   = id;
-        this.texto = texto;
-        this.xPos = 700; //misma posicion siempre
-        this.yPos = 480; //misma posicion simpre
-        this.parentTextArray;
-        this.mode = "OFF";
-        this.timing = false;
-        this.timingTurnChange = false; ///texto timer para cambiar de turno con el timing
-        this.timingToEnd = 3; ///timingToEnd next time
+        this.texto              = texto;
+        this.xPos               = xPos; //misma posicion siempre
+        this.yPos               = yPos; //misma posicion simpre
+        this.state              = MessageStates.NOT_PRINTING;
+        this.fontSize           = fontSize; 
         
     }
 
-    static create (texto, id)
+    static create (texto, xPos,yPos,fontSize)
     {
-        return new Message (texto, id);
+        return new Message (texto, xPos,yPos,fontSize);
+    }
+    update(){
+
+        
     }
 
 

@@ -1,10 +1,10 @@
 import Phase from "./Phase.js"
 import EventAttack from "./EventAttack.js";
-import MessagePhases from "./MessagePhases.js";
-import MessageAttack from "./MessageAttack.js";
+import TemporalMessage from "./TemporalMessages.js";
 import { AttackPhases } from "./Constants.js";
+import Message from "./Message.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, temporalMessages, timers,buttons) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -12,8 +12,6 @@ export default class Attack extends Phase {
         this.attackerMinions = attackerMinions;
         this.defenderMinions = defenderMinions;
         this.messages = messages;
-        this.temporalMessages = temporalMessages;
-        //this.countdownTexts = -1;
         this.timers = timers;
         this.buttons = buttons;
         this.display = false;
@@ -50,6 +48,10 @@ export default class Attack extends Phase {
                     if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
                         this.state = AttackPhases.DEFEND;
                     }
+                    else{
+                        let notPosible = new Message("Out of Range",5)
+                        this.state = AttackPhases.SELECTION;
+                    }
                 }
 
 
@@ -75,13 +77,9 @@ export default class Attack extends Phase {
                 this.defenderMinion.hp -= (this.damageDealed );
                 this.defenderMinion.damageRecived = (this.damageDealed );
  
-                     let attack = MessageAttack.create("-", this.defenderMinion.damageRecived, this.attackerMinion, this.defenderMinion);
+                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.attackerMinion.xPos + 20, this.attackerMinion.yPos + 20,40,3);
  
-                     attack.timing = true;
-         
-                     this.temporalMessages.push(attack);
-         
-                     this.countdownTexts ++; 
+                     this.messages.temporalText.push(attack);
               
                 
                  this.state = AttackPhases.IS_ANY_MINION_DEAD;   

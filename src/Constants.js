@@ -95,7 +95,11 @@ export const AttackPhases ={
     DEFEND:                     2,
     ATTACK:                     3,
     IS_ANY_MINION_DEAD:         4
+}
 
-
-
+export const MessageStates = {
+    OFF:                -1,
+    NOT_PRINTING:        0,
+    PRINTING:            1,
+    FADING:              2
 }

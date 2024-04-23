@@ -65,7 +65,6 @@ export default class EventAttack extends Events
         }
 
         }
-        console.log(blocking);
         if(blocking > 0){
             return 0;
         }

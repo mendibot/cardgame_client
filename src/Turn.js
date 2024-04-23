@@ -2,22 +2,18 @@ import PreparePhase from "./PreparePhase.js";
 import {CardStates, Phases, ButtonStates, State} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
-import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
-import Button from "./Button.js";
 import StealCard from "./StealCard.js";
-import Game from "./Game.js";
 import globals from "./globals.js";
 import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
-import MessagePhases from "./MessagePhases.js";
 import EndOfTurn from "./EndOfTurn.js";
 
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, temporalMessages, timers, buttons, jugadores){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -46,13 +42,13 @@ export default class Turn{
         this.phase = -3;
         this.finished = false;
         this.messages = messages;
-        this.temporalMessages = temporalMessages;
+        this.temporalMessages = messages.temporalMessages;
         this.timers = timers;
         this.phaseCounter = 4;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, temporalMessages, timers, buttons, jugadores){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons, jugadores){
 
         
 
@@ -70,7 +66,7 @@ export default class Turn{
         this.josephGrid = gridsArray[5];
 
         this.messages = messages;
-        this.temporalMessages = temporalMessages;
+        this.temporalMessages = messages.temporalMessages;
         this.timers = timers;
 
         this.buttons = buttons;
@@ -107,32 +103,19 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, temporalMessages, timers, buttons, jugadores);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores);
     }
     
-    nextPhase(){
-
-    }
-
-    //init()
-   // {
-       // for (temporalEvents) ////////////eventos temporales
-       // {
-       //     temporalEvents[i].execute;
-        //}
-    //}
-
 
 
     updateTurn(){
 
         let done = false;
-
-        let phase; ///el resultado que da al coger el boton seleccionado
-
-        //this.deleteTextInStandBy();
         
         this.hideEnemyCard();
+
+        this.messages.updatePhaseTexts(this.phase);
+        this.messages.updateTemporalTexts();
 
         
         switch(this.phase){
@@ -244,18 +227,6 @@ export default class Turn{
                 else {
                     this.goToSelectPhase(this.phase);
                 }
-                break;
-
-            case Phases.SKIP:
-                this.deselectButtonAtTheEndOfThePhase();
-                
-                this.resetCardsInPhase();
-
-                this.phaseCounter--;
-                this.phase = Phases.SELECT_PHASE;   
-
-                ///aqui basicamente que this.phase +++ y this.phaseCounter -- y al termianr pasa a selectPhase o si this.phases es maxima, a discard Card phase
-
                 break;
 
 
