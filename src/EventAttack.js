@@ -83,19 +83,33 @@ export default class EventAttack extends Events
 
         blocking(){
             if(this.defend){
+                let D20 = Math.floor(Math.random() * 20) + 1;
 
-                if(this.attackerMinion.weapon != undefined){
-                    this.defenderMinion.weapon.durability =- (this.attackerMinion.weapon.attack);
+                if(this.attackerMinion.weapon != undefined && this.defenderMinion.weapon.amount === null && this.attackerMinion.weapon.amount === null){
+
+                    if (D20 <= 3){
+                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack - this.defenderMinion.weapon.block)*1.5);
+                        this.attackerMinion.weapon.durability -= this.defenderMinion.weapon.block;
+                        //return 1;
+                    }
+                    else if (D20 >= 18){
+                        this.attackerMinion.weapon.durability -= this.defenderMinion.weapon.block;
+                        //return 2;
+                    }
+                    else{
+                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack - this.defenderMinion.weapon.block);
+                        this.attackerMinion.weapon.durability -= this.defenderMinion.weapon.block;
+                        // return 3;
+                    }
+
+                    
                 }
                 else{
-                    this.defenderMinion.weapon.durability =- (this.attackerMinion.attack);
+                    this.defenderMinion.weapon.durability -= (Math.floor(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
                 }
+                 
                 
                 
-                return this.defenderMinion.weapon.block;
-            }
-            else{
-                return 0;
             }
         }
         
@@ -159,7 +173,7 @@ export default class EventAttack extends Events
         }
         
         // console.log(damage );
-        return damage;
+        return damage ;
     }
 
 
