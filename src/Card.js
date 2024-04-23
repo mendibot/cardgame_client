@@ -173,7 +173,7 @@ export default class Card{
                         this.zoomState = CardStates.NOT_SELECTED;
                     }
                     else if(this.isPressedRight){
-                        this.zoomState = CardStates.BACK;
+                        this.zoomState = CardStates.NOT_SELECTED;
                     }
     
                 break;
