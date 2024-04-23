@@ -549,8 +549,13 @@ export default class Game {
                 if (card.category != "character"){
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
                 }
+
                 else{
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3); 
+                }
+                if (card.category === "joseph" && card.xPos === 430 ) {
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize *2.3 , littleImgYSize * 2.3 );
+                    
                 }
                 
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
@@ -642,6 +647,10 @@ export default class Game {
                 else{
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, littleImgXSize * 2.3 * 1.3, littleImgYSize * 2.3 * 1.3); 
                 }
+                if (card.category === "joseph" && card.xPos === 430 ) {
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize *2.4 , littleImgYSize * 2.4 );
+                    
+                }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.3, card.ySize * 1.3);
 
                  //pintar los iconos
@@ -732,6 +741,10 @@ export default class Game {
                     }
                     else{
                         this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, littleImgXSize * 2.3 * 1.4, littleImgYSize * 2.3 * 1.4); 
+                    }
+                    if (card.category === "joseph" && card.xPos === 430 ) {
+                        this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize *2.6 , littleImgYSize * 2.6 );
+                        
                     }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos -15, card.yPos -15 , card.xSize * 1.4, card.ySize * 1.4);
 

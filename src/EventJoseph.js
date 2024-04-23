@@ -20,11 +20,6 @@ export default class EventJoseph extends Events
 
     execute ()
     {
-        console.log(this.starterDeckCurrent);
-        console.log(this.starterDeckFoe);
-
-        console.log(this.boardDeckCurrent);
-        console.log(this.boardDeckFoe);
 
         console.log("eventJoseph working");
 
@@ -67,8 +62,6 @@ export default class EventJoseph extends Events
             }
         }
 
-console.log(this.starterDeckCurrent );
-console.log( this.starterDeckFoe);
     }
 
 }
