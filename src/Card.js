@@ -56,17 +56,6 @@ export default class Card{
                         this.state = CardStates.NOT_SELECTED;
                     }
 
-                    // if(isAnyCellSellected()){
-                    //     moveCard();
-                    //     this.state = CardStates.MOVED;
-                    // }
-                    // else if(isAnyEnemyMinionSellected()){
-                    //     //ejecutar ataque
-                    // }
-
-                    // else if(isAnyEventCellSellected()){
-                    //     this.state = CardStates.PREPARING;
-                    // }
                 break;
             case CardStates.BACK:
 
@@ -104,16 +93,16 @@ export default class Card{
 
             break;
 
-            // case CardStates.EQUIPPING:
-            //     if(this.isPressedLeft && this.isCollidingWithMouse){
-            //         this.state = CardStates.PREPARED;
-            //     }
-            //     break;
+            case CardStates.EQUIPPING:
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.state = CardStates.PREPARED;
+                }
+                break;
 
 
-            // case CardStates.STATSCHANGING:
-            //     if ()
-            //     break;
+            case CardStates.STATSCHANGING:
+               
+                break;
             
             default:
                 break;

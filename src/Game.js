@@ -109,6 +109,7 @@ export default class Game {
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
                 
+                
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);
