@@ -452,6 +452,13 @@ export default class Game {
                     this.context.drawImage(this.assets.icons[0], 1210, 540, 100, 100);
                     this.context.drawImage(this.assets.icons[0], 610, 540, 100, 100);
                 }
+
+                this.context.save();
+                this.context.font = '35px Enchanted_Lands';
+                this.context.fillStyle = "black";
+                this.printText(card);
+                this.context.restore();
+
                 switch (card.category) {
                     case "minion":
                         this.context.font = '80px Enchanted_Lands';
@@ -807,14 +814,6 @@ export default class Game {
                 }
                      break;
             
-            case CardStates.BACK:
-                this.context.save();
-                this.context.drawImage(this.assets.back_card, this.canvas.width/2.5 + 40, this.canvas.height/3.5 , 63 * 6, 100 * 6);
-                this.context.font = '30px Enchanted_Lands';
-                this.context.fillStyle = "black";
-                this.printText(card);
-                this.context.restore();
-                     break;
 
             case CardStates.HIDDEN:
                 this.context.drawImage(this.assets.back_img, card.xPos, card.yPos, card.xSize, card.ySize);
@@ -911,8 +910,8 @@ export default class Game {
     printText(card){
         var maxWidth = 340; // Ancho máximo de la línea
         var lineHeight = 40; // Altura de línea
-        var x = this.canvas.width/2.4 + 40; // Posición x del texto
-        var y = this.canvas.height/3; // Posición y del texto
+        var x = this.canvas.width/2.4; // Posición x del texto
+        var y = this.canvas.height/1.6; // Posición y del texto
         var text = card.cardDescriptionEn; // Texto a dibujar
         var words = text.split(' ');
         var line = '';
