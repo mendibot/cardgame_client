@@ -104,11 +104,11 @@ export default class Card{
 
             break;
 
-            // case CardStates.EQUIPPING:
-            //     if(this.isPressedLeft && this.isCollidingWithMouse){
-            //         this.state = CardStates.PREPARED;
-            //     }
-            //     break;
+            case CardStates.EQUIPPING:
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.state = CardStates.PREPARED;
+                }
+                break;
 
 
             // case CardStates.STATSCHANGING:
