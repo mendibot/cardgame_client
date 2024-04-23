@@ -39,11 +39,21 @@ export default class Attack extends Phase {
                 break;
 
             case AttackPhases.COMPROBATION:
-                this.attackerMinion = this.attackerMinions.getCardSelected();
-                this.defenderMinion = this.defenderMinions.getCardSelected();
-                if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
-                    this.state = AttackPhases.DEFEND;
+
+                if(!this.attackerMinions.isAnyCardSelected() || !this.defenderMinions.isAnyCardSelected()){
+
+                    this.state = AttackPhases.SELECTION;
                 }
+                else{
+                    this.attackerMinion = this.attackerMinions.getCardSelected();
+                    this.defenderMinion = this.defenderMinions.getCardSelected();
+                    if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
+                        this.state = AttackPhases.DEFEND;
+                    }
+                }
+
+
+
                 break;
 
             case AttackPhases.DEFEND:
