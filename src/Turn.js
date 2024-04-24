@@ -1,5 +1,5 @@
 import PreparePhase from "./PreparePhase.js";
-import {CardStates, Phases, ButtonStates, State} from "./Constants.js";
+import {CardStates, Phases, ButtonStates, State, CellStates} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
 import PlayEvents from "./PlayEvents.js";
@@ -246,8 +246,8 @@ export default class Turn{
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
                     
-
-                    this.messages.textos[Phases.FINAL_TURN].texto += otherplayer;
+                    this.messages.textos[Phases.FINAL_TURN].texto = "END OF THE TURN.  NOW, TURN OF " + otherplayer;
+                    
                 }
 
                 break;
@@ -285,7 +285,7 @@ export default class Turn{
         if(this.phase === 7){ ///despues del discard card , se procede al cambio de turno y reinicio
 
             this.finished = true;
-            this.phaseCounter = 4;
+            this.phaseCounter = 3;
             this.phase = -3;
             this.resetCardsAtEnd();
         }
@@ -362,6 +362,7 @@ export default class Turn{
             card.yPos = cell.yPos;
             card.xSize = cell.xSize;
             card.ySize = cell.ySize;
+            cell.state = CellStates.OCCUPIED;
             }
           }   
         }
