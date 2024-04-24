@@ -10,7 +10,6 @@ export default class Timer
 
 
     update(){
-        console.log("updating timer");
         this.timeChangeCounter += globals.deltaTime;
         if(this.timeChangeCounter > this.timeChangeValue){
             this.value--;

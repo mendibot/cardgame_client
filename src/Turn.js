@@ -13,7 +13,7 @@ import EndOfTurn from "./EndOfTurn.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -43,12 +43,12 @@ export default class Turn{
         this.finished = false;
         this.messages = messages;
         this.temporalMessages = messages.temporalMessages;
-        this.timers = timers;
+        this.timer = timer;
         this.phaseCounter = 4;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timers, buttons, jugadores){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores){
 
         
 
@@ -67,7 +67,7 @@ export default class Turn{
 
         this.messages = messages;
         this.temporalMessages = messages.temporalMessages;
-        this.timers = timers;
+        this.timer = timer;
 
         this.buttons = buttons;
 
@@ -82,10 +82,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.temporalMessages, this.timers,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.temporalMessages, this.timer,this.buttons)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.temporalMessages, this.timers,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.temporalMessages, this.timer,this.buttons)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -94,7 +94,7 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.messages);
+        let endOfTurn = new EndOfTurn("End of Turn", this.timer);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
@@ -103,7 +103,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timers, buttons, jugadores);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores);
     }
     
 
@@ -123,7 +123,7 @@ export default class Turn{
                this.phases[0].execute();
                this.resetCardsInPhase();
                this.minionsplaying();
-               this.phase ++; //se aplica automaticamente
+               this.phase++; //se aplica automaticamente
           
                 break;
 
@@ -132,7 +132,7 @@ export default class Turn{
                 done = this.phases[5].execute();
                 if(done){
                     this.resetCardsInPhase();
-                    this.phase ++; //se aplica automaticamente
+                    this.phase = Phases.SELECT_PHASE; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
 
@@ -147,7 +147,7 @@ export default class Turn{
             case Phases.SKIP:
 
                     this.phase = Phases.SELECT_PHASE;
-
+                    console.log("skip");
                     this.deselectButtonAtTheEndOfThePhase();
                     this.resetCardsInPhase();
                     this.phaseCounter--;
@@ -242,6 +242,12 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     //this.phaseCounter = 4;
                     this.healMinions();
+
+                    let otherTurn = this.getOtherTurn()
+                    let otherplayer = this.jugadores[otherTurn];
+                    
+
+                    this.messages.textos[Phases.FINAL_TURN].texto += otherplayer;
                 }
 
                 break;
@@ -251,18 +257,13 @@ export default class Turn{
                 
             case Phases.FINAL_TURN:
                 {
-                    
-                    let otherTurn = this.getOtherTurn()
-                    let otherplayer = this.jugadores[otherTurn];
-                    
-                    this.phases[8].execute(otherplayer);
 
-                        if (this.timers[1].value > 2)
-                        {
-                            this.phase ++;
-                        }
-                        
-                 
+                   this.timer.update();
+                    done = this.phases[8].execute();
+                    if(done){
+                        this.phase++;
+                    }
+       
                    
                 }
 
@@ -281,7 +282,7 @@ export default class Turn{
 
         
 
-        if(this.phase === 7 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
+        if(this.phase === 7){ ///despues del discard card , se procede al cambio de turno y reinicio
 
             this.finished = true;
             this.phaseCounter = 4;
@@ -442,10 +443,6 @@ goToSelectPhase(phase) ////pasara a la fase de seleccionarPhase siempre que dese
 {
     if (this.buttons[0][phase].state === ButtonStates.NOT_SELECTED)
             {
-                for (let i = 0; i < this.messages.length; ++i)
-                {
-                    this.messages[i].mode = "OFF";
-                }
                 
                 this.phase = Phases.SELECT_PHASE;
             }

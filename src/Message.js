@@ -1,7 +1,7 @@
 import { MessageStates } from "./Constants.js";
 export default class Message 
 {
-    constructor(texto,xPos,yPos,fontSize)
+    constructor(texto,xPos,yPos,fontSize,color)
 
     {
         this.texto              = texto;
@@ -9,12 +9,13 @@ export default class Message
         this.yPos               = yPos; //misma posicion simpre
         this.state              = MessageStates.NOT_PRINTING;
         this.fontSize           = fontSize; 
+        this.color              = color;
         
     }
 
-    static create (texto, xPos,yPos,fontSize)
+    static create (texto, xPos,yPos,fontSize,color)
     {
-        return new Message (texto, xPos,yPos,fontSize);
+        return new Message (texto, xPos,yPos,fontSize,color);
     }
     update(){
 

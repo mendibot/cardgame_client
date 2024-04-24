@@ -1,37 +1,25 @@
 import Phase from "./Phase.js";
-import Message from "./Message.js";
-import { Phases } from "./Constants.js";
-export default class endOfTurn extends Phase {
-    constructor(name, messages) {
-        super(name);
 
-        this.messages = messages;
-        this.timing = false;
-        this.countDown = -1;
+export default class endOfTurn extends Phase {
+    constructor(name,timer) {
+        super(name);
+        this.timer = timer;
+
+
 
     }
 
-    execute(otherplayer){
-
-        if (this.countDown === -1)
+    execute(){
+        this.timer.update();
+        console.log(this.timer.value);
+        if (this.timer.value === 0)
         {
-
-            this.timing = true;
-    
-            let id = Phases.FINAL_TURN;
-            let text = ["END OF THE TURN.   NOW, TURN OF " + otherplayer];
-            let messageObject = Message.create(text, id);
             
-            //messageObject.cutInHalf(35);  NO FUNCIONA
-
-            console.log(messageObject);
-            
-            this.messages.textos.push(messageObject);
-    
-            this.countDown ++;
-
+            this.timer.value = 2;
+            return true;
         }
-
+        
+        return false;
    
     }
 

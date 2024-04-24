@@ -77,7 +77,7 @@ export default class Attack extends Phase {
                 this.defenderMinion.hp -= (this.damageDealed );
                 this.defenderMinion.damageRecived = (this.damageDealed );
  
-                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.attackerMinion.xPos + 20, this.attackerMinion.yPos + 20,40,3);
+                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,3,"red");
  
                      this.messages.temporalText.push(attack);
               
