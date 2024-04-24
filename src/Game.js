@@ -458,8 +458,50 @@ export default class Game {
                     default:
                         break;
                 }
-                
                 break;
+
+                case CardStates.HOVER:
+                    if (card.category === "minion"){// pintar el ataque minion
+                        if (card.weapon != undefined){
+                            if (card.weapon.type === "melee"){
+                                this.context.drawImage(this.assets.icons[5], card.xPos + card.xSize + 10, card.yPos - 25, 160, 100);
+                                this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 140, card.yPos - 18, 22, 22);
+                                this.context.fillStyle = 'black';
+                                this.context.font = '25px Enchanted_Lands';
+                                this.context.fillText(card.weapon.nameEn,  card.xPos + card.xSize + 20, card.yPos);
+                                this.context.font = '15px Enchanted_Lands';
+                                this.context.fillText(card.weapon.attack + " ATK",  card.xPos + card.xSize + 20, card.yPos + 20);
+                                this.context.fillText(card.weapon.block + " BLK",  card.xPos + card.xSize + 20, card.yPos + 40);
+                                this.context.fillText(card.weapon.durability + " DUR",  card.xPos + card.xSize + 20, card.yPos + 60);
+                            }
+                            else if (card.weapon.type === "range" && card.weapon.amount === null){
+                                this.context.drawImage(this.assets.icons[5], card.xPos + card.xSize + 10, card.yPos - 25, 160, 100);
+                                this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 140, card.yPos - 18, 22, 22);
+                                this.context.fillStyle = 'black';
+                                this.context.font = '25px Enchanted_Lands';
+                                this.context.fillText(card.weapon.nameEn,  card.xPos + card.xSize + 20, card.yPos);
+                                this.context.font = '15px Enchanted_Lands';
+                                this.context.fillText(card.weapon.attack + " ATK",  card.xPos + card.xSize + 20, card.yPos + 20);
+                                this.context.fillText(card.weapon.block + " BLK",  card.xPos + card.xSize + 20, card.yPos + 40);
+                                this.context.fillText(card.weapon.durability + " DUR",  card.xPos + card.xSize + 20, card.yPos + 60);
+                            }
+                            else{
+                                this.context.drawImage(this.assets.icons[5], card.xPos + card.xSize + 10, card.yPos - 25, 160, 120);
+                                this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 140, card.yPos - 18, 22, 22);
+                                this.context.fillStyle = 'black';
+                                this.context.font = '25px Enchanted_Lands';
+                                this.context.fillText(card.weapon.nameEn,  card.xPos + card.xSize + 20, card.yPos);
+                                this.context.font = '15px Enchanted_Lands';
+                                this.context.fillText(card.weapon.attack + " ATK",  card.xPos + card.xSize + 20, card.yPos + 20);
+                                this.context.fillText(card.weapon.block + " BLK",  card.xPos + card.xSize + 20, card.yPos + 40);
+                                this.context.fillText(card.weapon.amount + " AMO",  card.xPos + card.xSize + 20, card.yPos + 60);
+                                this.context.fillText(card.weapon.durability + " DUR",  card.xPos + card.xSize + 20, card.yPos + 80);
+                            }
+                            
+                        }
+                        
+                    }
+
         }
     }
     
