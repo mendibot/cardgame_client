@@ -1,5 +1,5 @@
 import PreparePhase from "./PreparePhase.js";
-import {CardStates, Phases, ButtonStates, State} from "./Constants.js";
+import {CardStates, Phases, ButtonStates, State, CellStates} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
 import PlayEvents from "./PlayEvents.js";
@@ -362,6 +362,7 @@ export default class Turn{
             card.yPos = cell.yPos;
             card.xSize = cell.xSize;
             card.ySize = cell.ySize;
+            cell.state = CellStates.OCCUPIED;
             }
           }   
         }
