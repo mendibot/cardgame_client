@@ -394,8 +394,7 @@ export default class Game {
                 }
 
                 this.context.save();
-                this.context.font = '35px Enchanted_Lands';
-                this.context.fillStyle = "black";
+                
                 this.printText(card);
                 this.context.restore();
 
@@ -911,10 +910,19 @@ export default class Game {
     }
     
     printText(card){
+        this.context.fillStyle = "white";
+        this.context.font = '45px Enchanted_Lands';
+        this.context.fillText(card.nameEn, this.canvas.width/2.41, this.canvas.height/1.603);
+
+        this.context.fillStyle = "black";
+        this.context.font = '45px Enchanted_Lands';
+        this.context.fillText(card.nameEn, this.canvas.width/2.4, this.canvas.height/1.6);
+        this.context.font = '30px Enchanted_Lands';
+       
         var maxWidth = 340; // Ancho máximo de la línea
         var lineHeight = 40; // Altura de línea
         var x = this.canvas.width/2.4; // Posición x del texto
-        var y = this.canvas.height/1.6; // Posición y del texto
+        var y = this.canvas.height/1.5; // Posición y del texto
         var text = card.cardDescriptionEn; // Texto a dibujar
         var words = text.split(' ');
         var line = '';
