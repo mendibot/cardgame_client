@@ -285,7 +285,7 @@ export default class Turn{
         if(this.phase === 7){ ///despues del discard card , se procede al cambio de turno y reinicio
 
             this.finished = true;
-            this.phaseCounter = 4;
+            this.phaseCounter = 3;
             this.phase = -3;
             this.resetCardsAtEnd();
         }
