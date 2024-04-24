@@ -270,7 +270,15 @@ export default class Game {
                      
 
                     break;
-       
+
+                    case MessageStates.FADING:
+                        console.log("fading");
+                       
+                this.context.font = this.messages.temporalText[i].fontSize + 'px Enchanted_Lands';
+                this.context.fillStyle = this.messages.temporalText[i].color;
+                this.context.fillText(this.messages.temporalText[i].texto, this.messages.temporalText[i].xPos, this.messages.temporalText[i].yPos);
+                     
+                            break;       
             }
         
         }

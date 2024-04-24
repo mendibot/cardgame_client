@@ -40,6 +40,9 @@ export const Phases={
     
 
 }
+export const MessageCategory = {
+    DAMAGE: 0,
+}
 
 export const CellStates ={
     NOT_SELECTED: -1,

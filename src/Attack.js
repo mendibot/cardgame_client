@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 import EventAttack from "./EventAttack.js";
 import TemporalMessage from "./TemporalMessages.js";
-import { AttackPhases } from "./Constants.js";
+import { AttackPhases, MessageCategory } from "./Constants.js";
 import Message from "./Message.js";
 export default class Attack extends Phase {
     constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
@@ -93,7 +93,7 @@ w
                 this.defenderMinion.hp -= trueDamage;
                 this.defenderMinion.damageRecived = (trueDamage);
  
-                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,3,"red");
+                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
  
                      this.messages.temporalText.push(attack);
               
