@@ -1,3 +1,4 @@
+import globals from "./globals.js";
 export default class Timer
 {
     constructor(value, timeChangeValue)
@@ -6,4 +7,15 @@ export default class Timer
         this.timeChangeCounter  = 0;
         this.timeChangeValue    = timeChangeValue;
     }
+
+
+    update(){
+        this.timeChangeCounter += globals.deltaTime;
+        if(this.timeChangeCounter > this.timeChangeValue){
+            this.value--;
+            this.timeChangeCounter = 0;
+    
+        }
+    }
 }
+

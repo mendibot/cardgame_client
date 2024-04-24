@@ -12,38 +12,21 @@ export default class SelectPhase extends Phase {
     }
 
     execute() {
-
-        
-
-       
-       
-            // if (this.countdownTexts === -1)
-            // {
-            //     message = this.messages.findId(Phases.PHASE_1);
-            //     message.mode = "ON";
-            //     this.countdownTexts ++;
-            // }
-            
-            
-            
+    
             let phase = -1;
 
-  
 
             for (let i = 0; i < this.buttons.length; ++i)
             {
                 if (this.buttons[i].state === ButtonStates.SELECTED)
                 {
-                    phase = i;
-                    this.countdownTexts = -1; ///reinicia textos          
+                    phase = i;         
                     
                 }
 
             }
-
-             
             
-    
+        
             return phase
         
     }

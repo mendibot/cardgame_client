@@ -5,13 +5,15 @@ import Board from "./Board.js";
 //import { cardData } from "./client.js";
 import DeckContainer from "./DeckContainer.js";
 import Assets from "./Assets.js";
-import { CardStates } from "./Constants.js";
+import { CardStates,MessageStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
 import TimerContainer from "./TimerContainer.js";
 import ButtonContainer from "./ButtonContainer.js";
 import MessageContainer from "./MessageContainer.js";
+import Timer from "./Timer.js";
+
 
 
 
@@ -29,7 +31,7 @@ export default class Game {
         this.turnCounter = 0;
         this.messages    = []; 
         this.temporalMessages = []; // temporal messages like attack damage
-        this.timers      = [];
+        this.timer;
         this.buttons     = [];
         this.contrincant = contrincant;
         this.playername  = playername;    
@@ -56,45 +58,31 @@ export default class Game {
 
         
         this.board = Board.create();
-        //console.log(this.board.grids[4][0]);  
-        //console.log(this.board.grids.Grid[9]);
+
         this.decksArray = DeckContainer.createDecks(this.cardData); ///create an array of objects deck
 
-        this.timers = TimerContainer.createTimers();
+        this.timer = new Timer(2, 1);
+
         this.buttons = ButtonContainer.createButtons();
 
         this.messages = MessageContainer.createTextPhases(); ////es un objeto MessageContainer. Para acceder al array de textos --->  this.messages.textos 
-        console.log(this.messages);
-        // console.log(this.timers);
-
-        // console.log(this.decksArray[0][0].deck[0]);
-
-       // console.log(this.decksArray[1].getCardSelected());
-
-        // console.log(this.decksArray);
-        
-
-        //let hands = [this.decksArray[3][0],this.decksArray[3][1]]
-        //console.log(hands[0]);
+     
 
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
 
-        //console.log(this.messages);
+     
 
         let jugadores = [this.playername, this.contrincant];
     
 
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.temporalMessages, this.timers, this.buttons.arrayButtons, jugadores);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.temporalMessages, this.timers, this.buttons.arrayButtons, jugadores);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores);
         this.currentTurn = this.turns[0];
         
 
-        
-        //console.log("deck:" + this.decksArray[0][0].nameEu);
         this.asingCards();
-        // console.log(this.currentTurn);
-        // console.log(this.currentTurn.player);
+
        
     }
     updateGame(){
@@ -122,53 +110,14 @@ export default class Game {
                     }
                     
                 }                
-                
-                //this.currentTurn.deleteTextInStandBy(); ///elimina textos en off 
-               
+                      
                 this.updateCards();
                 this.updateCells();
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
-                
                 this.updateTurn();
-                this.updateTimers();
 
-                this.messages.offRestIds(this.currentTurn.phase);
-                this.updateTemporalTexts();
 
-                //this.deleteTexts(); //elimina textos acorde a la fase
-
-                //console.log(this.decksArray);
-                //console.log(this.decksArray[2][0].deck[0].isCollidingWithMouse);
-                break;
-            case State.LOADING_MENU:
-                loadingmenu();
-                    break;
-            case State.LOADING_PLAY:
-                    loadPlaying();
-                    break;
-            case State.LOADING_HIGHSCORE:
-                loadhighscore();     
-                    break; 
-    
-            case State.NEWGAME:
-                    newgame();
-              
-                    break;
-            case State.HISTORIA:
-                 playhistori();
-                 
-                  break;
-            case State.HIGHSCORE:
-                     highScore();
-                   
-                     break; 
-            case State.CONTROLS:
-                    controls();
-                break;
-
-            case State.LOADING_GAMEOVER:
-                loadingGameOver();
                 break;
 
             case State.GAMEOVER:
@@ -287,61 +236,43 @@ export default class Game {
 
         for (let i = 0; i < this.messages.textos.length; ++i)
         {
-            
-            
-                let add = 20;
-                
-                if (this.messages.textos[i].mode === "ON")
-                {
-                    this.context.font = '40px Enchanted_Lands';
-                    this.context.fillStyle = "rgba(0,0,0,0.40)";
-                    //this.context.fillRect(this.messages[i].xPos - 20, this.messages[i].yPos , this.messages[i].texto.width , 100);
-                    this.context.fillStyle = 'white';
-                    // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
-                    // console.log(this.messages[0].texto[0]);
-                   
-                        for (let j = 0; j < this.messages.textos[i].texto.length; ++j){
-                            add = add + 30;
-                            // console.log(add);
-                            // (this.messages[i].xPos);
-                            this.context.fillText(this.messages.textos[i].texto[j], this.messages.textos[i].xPos, this.messages.textos[i].yPos + add);
-                        }
-
-                }
-            
-                       
-            
-        }
+            switch (this.messages.textos[i].state) {
+                case MessageStates.NOT_PRINTING:
+                    //nada
+                    break;
+                case MessageStates.PRINTING:
+                this.context.fillStyle = this.messages.textos[i].color;
+                //console.log(this.messages.textos[i].color);
+                this.context.font = this.messages.textos[i].fontSize + 'px Enchanted_Lands';
+                this.context.fillText(this.messages.textos[i].texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
+                     
+                    break;
+       
+            }
         
-    }
+        }
+    }      
 
 
     renderTemporalTextos(){
-        for (let i = 0; i < this.temporalMessages.length; ++i)
+       
+        for (let i = 0; i < this.messages.temporalText.length; ++i)
         {
-                
-                
-                    this.context.font = '50px Enchanted_Lands';
-                    this.context.fillStyle = "rgba(0,0,0,0.40)";
-                    //this.context.fillRect(this.messages.textos[i].xPos - 20, this.messages.textos[i].yPos , this.messages.textos[i].texto.width , 100);
-                    this.context.fillStyle = 'red';
-                    // this.context.fillText(this.messages[i].texto, this.messages[i].xPos, this.messages[i].yPos);
-                    // console.log(this.messages[0].texto[0]);
-                   
-                       
-                        
-                    this.context.fillText(this.temporalMessages[i].texto, this.temporalMessages[i].xPos, this.temporalMessages[i].yPos + 50);
-                        
+            switch (this.messages.temporalText[i].state) {
+                case MessageStates.NOT_PRINTING:
+                    //nada
+                    break;
+                case MessageStates.PRINTING:
 
-                    
-            
-            
-                        //this.context.fillText("hoila \n hola", 500, 500 );
-                
+                this.context.font = this.messages.temporalText[i].fontSize + 'px Enchanted_Lands';
+                this.context.fillStyle = this.messages.temporalText[i].color;
+                this.context.fillText(this.messages.temporalText[i].texto, this.messages.temporalText[i].xPos, this.messages.temporalText[i].yPos);
+                     
 
-                        ///card.messageOrigin.texto /// igual un for de todas las cartas y solo coge los de atributo textEquipped = true;
-
-            
+                    break;
+       
+            }
+        
         }
         
     }
@@ -1076,13 +1007,9 @@ this.context.fillText(line, x, y);
     updateTurn(){
         if(this.currentTurn.finished){
             this.turnCounter++;
-            this.messages.textos.splice(this.messages.textos.length - 1, 1);
-            this.currentTurn.phases[8].timing = false ///quita timing fase fin de turno
-            this.currentTurn.phases[8].countDown = -1; //reinicia lo de los textos
-            this.timers[1].value = 0; //reinicia tiempo de fin turno
             this.currentTurn.finished = false;
-
         }
+       
         if(this.turnCounter % 2 === 0){
             this.currentTurn = this.turns[0]
         }
@@ -1091,51 +1018,7 @@ this.context.fillText(line, x, y);
         }
     }
 
-    updateTimers()
-    {
-        this.updateTimeAttack();
-        this.updateTimeChangeTurn();
-    }
 
-    updateTimeAttack(){
-
-        for (let i = 0; i < this.temporalMessages.length; ++i)
-        {
-            if (this.temporalMessages[i].timing === true)
-            {
-                this.timers[0].timeChangeCounter += globals.deltaTime;
-
-                if (this.timers[0].timeChangeCounter > this.timers[0].timeChangeValue)
-                {   
-                this.timers[0].value++;
-                this.timers[0].timeChangeCounter = 0;
-                }
-
-            }
-        }
-
-        
-
-    }
-
-
-    updateTimeChangeTurn()
-    {
-       
-            if (this.currentTurn.phases[8].timing === true)
-            {
-                this.timers[1].timeChangeCounter += globals.deltaTime;
-
-                if (this.timers[1].timeChangeCounter > this.timers[1].timeChangeValue)
-                {   
-                this.timers[1].value++;
-                this.timers[1].timeChangeCounter = 0;
-                }
-
-            }
-        
-
-    }
 
     asingCards(){
         //console.log(this.decksArray[0][0].deck);
@@ -1228,53 +1111,9 @@ this.context.fillText(line, x, y);
     
     }
 
-    deleteTexts()
-    {
-        //console.log(this.timers[0].value);
+    
 
-        for (let i = 0; i < this.messages.length; ++i)
-                {
-                    if (this.messages[i].timingTurnChange === true && this.timers[1].value >= this.messages[i].timingToEnd)
-                    {
-                        this.messages[i].timingTurnChange = false;
-                        this.messages[i].timing = false;
-                        this.messages[i].mode = "OFF";
 
-                    }
-
-                    if (this.messages[i].timingToAttack === true && this.timers[0].value >= this.messages[i].timingToEnd)
-                    {
-                   
-                        this.messages[i].timing = false;
-                        this.messages[i].mode = "OFF";
-                        this.timers[0].value = 0;
-                        console.log(this.timers[0].value);
-                    
-                    }
-
-                    if (this.messages[i].mode === "OFF" && this.messages[i].timing === false)
-                    {
-                        let index = this.messages.indexOf(this.messages[i]);
-                        this.messages.splice(index, 1);
-
-                        i = i - 1;
-
-                    }
-                }
-
-    }
-
-    updateTemporalTexts (){
-        
-        if (this.timers[0].value > 1)
-        {
-            this.currentTurn.phases[8].countdownTexts = -1;//reinicia counter 
-            this.temporalMessages[0].timing = false;//timing pasa a false
-            this.temporalMessages.splice(0);
-
-            this.timers[0].value = 0;
-        }
-    }
 
 
     

@@ -2,22 +2,18 @@ import PreparePhase from "./PreparePhase.js";
 import {CardStates, Phases, ButtonStates, State} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
-import EventFactory from "./EventFactory.js";
 import PlayEvents from "./PlayEvents.js";
-import Button from "./Button.js";
 import StealCard from "./StealCard.js";
-import Game from "./Game.js";
 import globals from "./globals.js";
 import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
-import MessagePhases from "./MessagePhases.js";
 import EndOfTurn from "./EndOfTurn.js";
 
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, temporalMessages, timers, buttons, jugadores){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -46,13 +42,13 @@ export default class Turn{
         this.phase = -3;
         this.finished = false;
         this.messages = messages;
-        this.temporalMessages = temporalMessages;
-        this.timers = timers;
+        this.temporalMessages = messages.temporalMessages;
+        this.timer = timer;
         this.phaseCounter = 4;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, temporalMessages, timers, buttons, jugadores){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores){
 
         
 
@@ -70,8 +66,8 @@ export default class Turn{
         this.josephGrid = gridsArray[5];
 
         this.messages = messages;
-        this.temporalMessages = temporalMessages;
-        this.timers = timers;
+        this.temporalMessages = messages.temporalMessages;
+        this.timer = timer;
 
         this.buttons = buttons;
 
@@ -86,10 +82,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.temporalMessages, this.timers,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.temporalMessages, this.timer,this.buttons)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.temporalMessages, this.timers,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.temporalMessages, this.timer,this.buttons)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -98,7 +94,7 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.messages);
+        let endOfTurn = new EndOfTurn("End of Turn", this.timer);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
@@ -107,32 +103,19 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, temporalMessages, timers, buttons, jugadores);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores);
     }
     
-    nextPhase(){
-
-    }
-
-    //init()
-   // {
-       // for (temporalEvents) ////////////eventos temporales
-       // {
-       //     temporalEvents[i].execute;
-        //}
-    //}
-
 
 
     updateTurn(){
 
         let done = false;
-
-        let phase; ///el resultado que da al coger el boton seleccionado
-
-        //this.deleteTextInStandBy();
         
         this.hideEnemyCard();
+
+        this.messages.updatePhaseTexts(this.phase);
+        this.messages.updateTemporalTexts();
 
         
         switch(this.phase){
@@ -140,7 +123,7 @@ export default class Turn{
                this.phases[0].execute();
                this.resetCardsInPhase();
                this.minionsplaying();
-               this.phase ++; //se aplica automaticamente
+               this.phase++; //se aplica automaticamente
           
                 break;
 
@@ -149,7 +132,7 @@ export default class Turn{
                 done = this.phases[5].execute();
                 if(done){
                     this.resetCardsInPhase();
-                    this.phase ++; //se aplica automaticamente
+                    this.phase = Phases.SELECT_PHASE; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
 
@@ -164,7 +147,7 @@ export default class Turn{
             case Phases.SKIP:
 
                     this.phase = Phases.SELECT_PHASE;
-
+                    console.log("skip");
                     this.deselectButtonAtTheEndOfThePhase();
                     this.resetCardsInPhase();
                     this.phaseCounter--;
@@ -246,18 +229,6 @@ export default class Turn{
                 }
                 break;
 
-            case Phases.SKIP:
-                this.deselectButtonAtTheEndOfThePhase();
-                
-                this.resetCardsInPhase();
-
-                this.phaseCounter--;
-                this.phase = Phases.SELECT_PHASE;   
-
-                ///aqui basicamente que this.phase +++ y this.phaseCounter -- y al termianr pasa a selectPhase o si this.phases es maxima, a discard Card phase
-
-                break;
-
 
             case Phases.PHASE_DISCARD:
 
@@ -271,6 +242,12 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     //this.phaseCounter = 4;
                     this.healMinions();
+
+                    let otherTurn = this.getOtherTurn()
+                    let otherplayer = this.jugadores[otherTurn];
+                    
+
+                    this.messages.textos[Phases.FINAL_TURN].texto += otherplayer;
                 }
 
                 break;
@@ -280,18 +257,13 @@ export default class Turn{
                 
             case Phases.FINAL_TURN:
                 {
-                    
-                    let otherTurn = this.getOtherTurn()
-                    let otherplayer = this.jugadores[otherTurn];
-                    
-                    this.phases[8].execute(otherplayer);
 
-                        if (this.timers[1].value > 2)
-                        {
-                            this.phase ++;
-                        }
-                        
-                 
+                   this.timer.update();
+                    done = this.phases[8].execute();
+                    if(done){
+                        this.phase++;
+                    }
+       
                    
                 }
 
@@ -310,7 +282,7 @@ export default class Turn{
 
         
 
-        if(this.phase === 7 && this.phaseCounter === 0){ ///despues del discard card , se procede al cambio de turno y reinicio
+        if(this.phase === 7){ ///despues del discard card , se procede al cambio de turno y reinicio
 
             this.finished = true;
             this.phaseCounter = 4;
@@ -471,10 +443,6 @@ goToSelectPhase(phase) ////pasara a la fase de seleccionarPhase siempre que dese
 {
     if (this.buttons[0][phase].state === ButtonStates.NOT_SELECTED)
             {
-                for (let i = 0; i < this.messages.length; ++i)
-                {
-                    this.messages[i].mode = "OFF";
-                }
                 
                 this.phase = Phases.SELECT_PHASE;
             }

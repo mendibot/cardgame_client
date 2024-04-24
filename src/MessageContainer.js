@@ -1,121 +1,128 @@
-import {Phases} from "./Constants.js";
+import {MessageStates, Phases} from "./Constants.js";
 import Message from "./Message.js";
 
 export default class MessageContainer{
     constructor (textos)
     {
-        this.textos = textos;
+        this.textos       = textos;
+        this.temporalText = [];
     }
 
     static createTextPhases ()
     {
 
-        const messageArrays = [];
+        const phaseMessages = [];
         let textos = [];
-        let id = 0;
         let text = [];
         let messageObject;
 
-                id = Phases.SELECT_PHASE;
+                
                 text = ["select a phase"];
-                messageObject = Message.create(text, id);
-                messageArrays.push(messageObject);
+                messageObject = Message.create(text,700,550,40,"white");
+                phaseMessages.push(messageObject);
 
 
         
-                id = Phases.PHASE_1;
+      
                 text = ["choose a weapon from your hand and put it in your preparation area"];
-                messageObject = Message.create(text, id);
+                messageObject = Message.create(text,700,550,40,"white");
                 messageObject.cutInHalf(35);
-                messageArrays.push(messageObject);
+                phaseMessages.push(messageObject);
 
                 
-            
-                id = Phases.PHASE_2;
+      
                 text = ["choose your own minion and move one space"]
-                messageObject = Message.create(text, id);
-                messageArrays.push(messageObject);
-
+                messageObject = Message.create(text,700,550,40,"white");
+                phaseMessages.push(messageObject);
                 
             
-                id = Phases.PHASE_3;
+  
                 text = ["choose a prepared weapon and apply to one of your minions"]
-                messageObject = Message.create(text, id);
-                messageArrays.push(messageObject);
+                messageObject = Message.create(text,700,550,40,"white");
+                phaseMessages.push(messageObject);
 
                
 
-                id = Phases.PHASE_4;
+     
                 text = ["choose foe minion and attack"]
-                messageObject = Message.create(text, id);
-                messageArrays.push(messageObject);
+                messageObject = Message.create(text,700,550,40,"white");
+                phaseMessages.push(messageObject);
 
 
-                id = Phases.PHASE_DISCARD;
                 text = ["discard a card from your hand"];
-                messageObject = Message.create(text, id);
+                messageObject = Message.create(text,700,550,40,"white");
                 messageObject.cutInHalf(35);
-                messageArrays.push(messageObject);
+                phaseMessages.push(messageObject);
+
+                text = ["END OF THE TURN.   NOW, TURN OF "];
+                messageObject = Message.create(text,700,550,40,"white");
+                messageObject.cutInHalf(35);
+                phaseMessages.push(messageObject);
                
     
 
 
         //con los event Attack y demas , tendra como constructor diferente . Asi que haz una clase padre y cada uno tiene diferente constructor: phase normales tiene la clase padre, y luego hay sub clases con diferentes constructores necesarios. Y mira tambien del anterior projecto como hacer corte de texto story
 
-    
         
-        textos = messageArrays;
+        textos = phaseMessages;
 
         return new MessageContainer(textos);
         
     }
 
-    static updateTexts()
+    updatePhaseTexts(phase)
     {
-        return this.texts;
-    }
-
-    static returnArray()
-    {
-        return this.texts;
-    }
-
-    findId(id)
-    {
-        let message;
-
-        for (let i = 0; i < this.textos.length; ++i)
-        {
-            if (this.textos[i].id === id)
-            {
-                message = this.textos[i];
-            }
-
+        if(phase < 0){
+            phase = 0;
         }
+        for (let index = 0; index < this.textos.length; index++) {
 
-        return message;
-    }
+            switch (this.textos[index].state) {
+                case MessageStates.NOT_PRINTING:
+                    if(index === phase){
+                        this.textos[index].state = MessageStates.PRINTING;
+                        
+                    }
 
-    offRestIds(id)
-    {
-        let message;
+                    break;
+                case MessageStates.PRINTING:
+                    if(index != phase){
+                        this.textos[index].state = MessageStates.NOT_PRINTING;
+                    }
 
-        for (let i = 0; i < this.textos.length; ++i)
-        {
-            if (this.textos[i].id === id)
-            {
-                message = this.textos[i];
-                message.mode = "ON";
+                    break;
+    
             }
-
-            else{
-                message = this.textos[i];
-                message.mode = "OFF";      
-            }
-
+            
         }
-
+       
     }
+
+    updateTemporalTexts(){
+
+        for (let index = 0; index < this.temporalText.length; index++) {
+            
+            switch (this.temporalText[index].state) {
+
+                case MessageStates.PRINTING:
+                    this.temporalText[index].timer.update();
+
+                    if(this.temporalText[index].timer.value === 0){
+
+                        this.temporalText[index].state = MessageStates.OFF;
+                    }
+                    break;
+                case MessageStates.OFF:
+                    this.temporalText.splice(index,1);
+                    break;
+    
+            }
+            
+        }
+    }
+
+
 
 
 
