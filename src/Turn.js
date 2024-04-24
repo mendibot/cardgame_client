@@ -44,7 +44,7 @@ export default class Turn{
         this.messages = messages;
         this.temporalMessages = messages.temporalMessages;
         this.timer = timer;
-        this.phaseCounter = 4;
+        this.phaseCounter = 3;
 
         
     }
