@@ -93,9 +93,11 @@ w
                 this.defenderMinion.hp -= trueDamage;
                 this.defenderMinion.damageRecived = (trueDamage);
  
-                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
- 
+                let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
+                let attack2 = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 17, this.defenderMinion.yPos + 22,50,2,"white",MessageCategory.DAMAGE);
+                    //  this.messages.temporalText.push(attack2);
                      this.messages.temporalText.push(attack);
+
               
                 
                  this.state = AttackPhases.IS_ANY_MINION_DEAD;   
@@ -134,10 +136,10 @@ w
         return this.damageDealed;
     }
     defend(){
-
+        console.log(this.buttons);
     if(this.defenderMinion.weapon != undefined){
         this.display = true;
-       
+        console.log(this.buttons);
             if(this.buttons[1][0].isPressed === true ){
                 console.log("pressed not defend");
                 this.display = false;
