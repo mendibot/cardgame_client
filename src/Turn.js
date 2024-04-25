@@ -136,6 +136,7 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase()
                 }
 
+
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
@@ -205,7 +206,6 @@ export default class Turn{
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
                 }
-
                 else {
                     this.goToSelectPhase(this.phase);  
                 }
@@ -217,11 +217,16 @@ export default class Turn{
                 done = this.phases[this.phase].execute();
                
 
-                if(done){
+                if(done === true){
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
+                    console.log("done attack");
+                }
+                else if(done === -1) {
+                    this.resetCardsInPhase();
+                    console.log("Not done");
                 }
 
                 else {

@@ -19,6 +19,7 @@ export default class Attack extends Phase {
         this.defending = -1;
         this.attackerMinion;
         this.defenderMinion;
+        
 
         this.damageDealed;
         this.blockedDamage;
@@ -46,12 +47,16 @@ export default class Attack extends Phase {
                 else{
                     this.attackerMinion = this.attackerMinions.getCardSelected();
                     this.defenderMinion = this.defenderMinions.getCardSelected();
+                    //this.isPosibleToAttackHover();
                     if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
                         this.state = AttackPhases.DEFEND;
                     }
                     else{
-                        let notPosible = new Message("Out of Range",5)
-                        this.state = AttackPhases.SELECTION;
+                        let notPosible =  TemporalMessage.create("Out of Range",900,500,40,2,"red",MessageCategory.DAMAGE)
+                        this.messages.temporalText.push(notPosible);
+                        console.log("no posible");
+
+                        return -1;
                     }
                 }
 
@@ -162,6 +167,39 @@ w
     }
 
     isPosibleToAttack(attackerMinion, defenderMinion){
+
+        let distanceX = (attackerMinion.xPos + attackerMinion.xSize) - (defenderMinion.xPos + defenderMinion.xSize); 
+        let distanceY = (attackerMinion.yPos + attackerMinion.ySize) - (defenderMinion.yPos + defenderMinion.ySize); 
+
+
+        if (attackerMinion.weapon === undefined){
+
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
+             
+                return true;
+            }
+        }
+
+        else if (attackerMinion.weapon.type === "melee"){
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
+          
+                return true;
+            }
+        }
+
+        else if (attackerMinion.weapon.type === "range"){
+            if(distanceX < 200 && distanceX > - 200 && distanceY < 400 && distanceY > - 400 ){
+        
+                return true;
+            }
+        }
+        else{
+
+            return false;
+        }
+    }
+
+    isPosibleToAttackHover(attackerMinion, defenderMinion){
 
         let distanceX = (attackerMinion.xPos + attackerMinion.xSize) - (defenderMinion.xPos + defenderMinion.xSize); 
         let distanceY = (attackerMinion.yPos + attackerMinion.ySize) - (defenderMinion.yPos + defenderMinion.ySize); 
