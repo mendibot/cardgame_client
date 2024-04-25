@@ -71,12 +71,14 @@ export default class Turn{
 
         this.buttons = buttons;
 
+        let otherTurn = this.getOtherTurn();
+
         
         let restart = new Restart ("Restart", decksArray, currentTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
        
-        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn], this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn]);
+        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn], this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn]);
         
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages);
         let attackPhase;
@@ -384,6 +386,18 @@ export default class Turn{
         return this.minions;
     }
 
+    static getOtherTurn(){
+        let other;
+        if (this.currentTurn === 0){
+            other = 1;
+        }
+        else{
+            other = 0;
+        }
+        return other;
+    }
+
+
     getOtherTurn(){
         let other;
         if (this.currentTurn === 0){
@@ -394,6 +408,8 @@ export default class Turn{
         }
         return other;
     }
+
+
 
     healMinions(){
 

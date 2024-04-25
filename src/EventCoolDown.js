@@ -26,6 +26,8 @@ export default class EventCoolDown extends Events
     
         for (let i = 0; i < this.weaponInPreparation.deck.length; i++)
         {
+            console.log(this.weaponInPreparation.deck);
+
             
             // if (this.weaponInPreparation.deck[i].turnForUse === 0)
             // {
@@ -46,6 +48,8 @@ export default class EventCoolDown extends Events
             }
             
         }
+
+        console.log(this.weaponInPreparation.deck);
 
 
         if (this.weaponInPreparation.deck.length > 0)

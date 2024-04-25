@@ -1,6 +1,7 @@
 import EventJoseph from "./EventJoseph.js";
 import EventCoolDown from "./EventCoolDown.js";
 import EventAttack from "./EventAttack.js";
+import EventStatsChanger from "./EventStatsChangers.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
@@ -72,18 +73,30 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         
                         case "statsChanger":
 
-                            //event = 
+
+                            console.log(eventPreparation);
+                            let selectedEvent = eventPreparation.getStatsChangingCard();
+
+                            if (selectedEvent.type === "buff")
+                            {
+                                let currentSelectedMinion = boardDeckCurrent.getCardSelected();
+                                event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion);
+
+                            }
+
+                            
+                            if (selectedEvent.type === "debuff")
+                            {
+                                let foeSelectedMinion = boardDeckFoe.getCardSelected()
+                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion);
+                            }
+
 
                             break;
-
-
-    
     
                     }
     
                 
-             
-            
             
             return event;   
         }

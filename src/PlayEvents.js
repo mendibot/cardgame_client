@@ -3,17 +3,19 @@ import Phase from "./Phase.js"
 import MessagePhases from "./MessagePhases.js";
 import EventFactory from "./EventFactory.js";
 export default class PlayEvents extends Phase {
-    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeck, gridBoard, messages, current, decksArray, hand, gridJoseph) {
+    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeckCurrent, gridBoard, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
         super(name /*actionsAllowed*/);
         this.decksArray = decksArray;
         this.hand = hand; ///current player hand
         this.gridJoseph = gridJoseph;
         this.gridBoard = gridBoard;
-        this.boardDeck = boardDeck;
+        this.boardDeckCurrent = boardDeckCurrent;
         this.preparationDeck = preparationDeck;
         this.messages = messages;
         this.current = current;
+        this.otherPlayer = otherPlayer;
         this.countdownTexts = -1;
+        this.boardDeckFoe = boardDeckFoe;
 
     }
 
@@ -28,11 +30,12 @@ export default class PlayEvents extends Phase {
             let preparedCard;     
 
 
-        let other = this.getOtherTurn();
+        let other = this.getOtherTurn(); 
+
     
-            if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping
+            if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping and for that you need weapon type card
             {
-               
+               console.log("weapon");
                 selectedCard = this.preparationDeck.getCardEquipping();
                 
                 console.log(selectedCard.weapon);
@@ -41,7 +44,7 @@ export default class PlayEvents extends Phase {
                     if (this.boardDeck.isAnyCardSelected())
                     {
                         
-                        let card = this.boardDeck.getCardSelected();
+                        let card = this.boardDeckCurrent.getCardSelected();
                         
                                 
                         
@@ -102,35 +105,50 @@ export default class PlayEvents extends Phase {
 
             ///IF ANY EVENT COMMON SELECTED
 
-            // let card;
+            let card;
+            let currentSelectedMinion;
+            let eventStatsChangerCurrent;
+            let foeSelectedMinion;
+            let eventStatsChangerFoe;
+            let factory = new EventFactory (this.decksArray);
 
-            // if (this.preparedDeck.isAnyCardStatsChanging())
-            //     {
-            //         card = this.preparationDeck.getStatsChangingCard();
+            console.log(this.preparationDeck.isAnyCardStatsChanging());
 
-            //         if (card.type === "buff") ///afecta a minion mios
-            //         {
-            //             if (this.boardDeckCurrent.isAnySelectedCard())
-            //             currentSelectedMinion = this.boardDeckCurrent.getSelectedCard()
+            if (this.preparationDeck.isAnyCardStatsChanging())
+                {
+                    card = this.preparationDeck.getStatsChangingCard();
 
-            //             let eventStatsChangerCurrent = factory.createEvent("statsChanger", card, currentSelectedMinion); //current y foe sacalo de la class attack
-            //             eventStatsChangerCurrent.execute()
+                        if (card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected())
+                        {
+                            eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
+                            console.log("ejecutandose el buff");
+                            console.log(eventStatsChangerCurrent);
+                            eventStatsChangerCurrent.execute();
 
-            //         }
+                        }
+                       
 
-            //         if (card.type === "debuff") //afecta a minion enemigo
-            //         {
-            //             if (this.boardDeckFoe.isAnySelectedCard())
-            //             foeSelectedMinion = this.boardDeckFoe.getSelectedCard()
+                    // if (card.type === "debuff") //afecta a minion enemigo
+                    // {
+                    //     console.log(this.boardDeckFoe.isAnyCardSelected());
 
-            //             let eventStatsChangerFoe = factory.createEvent("statsChanger", card, foeSelectedMinion);
-            //             eventStatsChangerFoe.execute()
-            //         }
-            //     }
+                        if (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())
+                        {
+                            foeSelectedMinion = this.boardDeckFoe.getCardSelected()
+
+                            eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
+                            console.log("ejecutandose el debuff");
+                            console.log(eventStatsChangerFoe); 
+                            eventStatsChangerFoe.execute();
+                        }
+
+                    
+                       
+                }
             
             
     
-            // return false;
+            return false;
       
         
     }

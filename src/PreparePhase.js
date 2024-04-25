@@ -44,6 +44,11 @@ export default class PreparePhase extends Phase {
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
 
+                    if (selectedCard.category === "event")
+                    {
+                        selectedCard.state = CardStates.PREPARED;
+                    }
+
         
                         //selectedCard.setParentDeck(this.preparationDeck);
                         this.setParentDeck(selectedCard, this.preparationDeck);
@@ -51,6 +56,8 @@ export default class PreparePhase extends Phase {
                         
                     
                         this.preparationDeck.deck.push(selectedCard);
+
+                        console.log(this.preparationDeck.deck);
                         
                         let index = this.deckHands.deck.indexOf(selectedCard);
                         this.deckHands.deck.splice(index,1);

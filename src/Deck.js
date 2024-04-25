@@ -310,7 +310,6 @@ export default class Deck {
             {
                 
                 isCardStatsChanging = true;
-                break;
 
             }
             
@@ -332,8 +331,8 @@ export default class Deck {
             if (this.deck[i].state === CardStates.STATSCHANGING)
             {
                 
-                cardStatsChanging = true;
-                break;
+                cardStatsChanging = this.deck[i];
+                
 
             }
             

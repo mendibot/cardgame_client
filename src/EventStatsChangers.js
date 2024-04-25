@@ -1,4 +1,5 @@
 import Events from "./Events.js";
+import { CardStates } from "./Constants.js";
 
 export default class EventStatsChanger extends Events
 {
@@ -17,15 +18,35 @@ export default class EventStatsChanger extends Events
 
     execute ()
     {
-       
-            this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.attack
-            this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.defense
+        console.log("se ejecuta el evento");
+
+        console.log(this.selectedMinion);
+            if (this.selectedEvent.state != CardStates.EVENT_USED)
+            {
+                this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.attack
+                this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.defense
+    
+                this.selectedEvent.state = CardStates.EVENT_USED;
+                if (this.selectedEvent.duration > 0)
+                {
+                    this.selectedEvent.duration --;
+                }
+                if (this.selectedEvent.duration === 0)
+                {
+                    this.selectedEvent.duration = this.selectedEvent.baseDuration;
+                    this.eventDeck.push(selectedEvent);
+                    this.selectedEvent.parentDeck.splice(index,1)
+                    
+                }
+                
+
+            }
             
 
-            if (this.selectedEvent.positionModifier > 0)
-            {
-                this.applyPositionModifier(this.selectedEvent.positionModifier, this.selectedMinion);
-            }
+            // if (this.selectedEvent.positionModifier > 0) ////Esto quitalo porque seleccionas que sitio poner el minion y no simplemente -1 posoition
+            // {
+            //     this.applyPositionModifier(this.selectedEvent.positionModifier, this.selectedMinion);
+            // }
            
 
     }
