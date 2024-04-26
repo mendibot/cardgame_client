@@ -104,6 +104,30 @@ export default class Grid{
     
     }
 
+    getCellHover() ///los decks serian deckMiononFoe, deckMinionCurrent.....
+    {
+
+        let cell;
+
+        for(let i = 0;i < this.grid.length ;i++){  
+            for (let index = 0; index < this.grid[i].length; index++) {
+                    
+                  
+                if (this.grid[i][index].state === CellStates.HOVER)
+                {
+                    cell = this.grid[i][index];
+                    
+                }
+                }
+                
+                
+            }
+
+        return cell; 
+
+    
+    }
+
     getEmptyCell(){
         let cellSelected;
 
@@ -124,6 +148,20 @@ export default class Grid{
         
 
         return cellSelected; 
+    }
+
+    setAllCellNormal(){
+        for(let i = 0;i < this.grid.length ;i++){  
+            for (let index = 0; index < this.grid[i].length; index++) {
+
+             
+                    this.grid[i][index].setCellNormal();
+                    
+                
+                }
+                
+                
+            }
     }
 
     static createAllGrids(){ //returns an array of object grids
