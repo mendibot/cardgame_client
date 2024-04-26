@@ -2,11 +2,12 @@ import Phase from "./Phase.js";
 import EventFactory from "./EventFactory.js";
 
 export default class endOfTurn extends Phase {
-    constructor(name,timer, arrayDeck, currenTurn) {
+    constructor(name,timer, arrayDeck, currenTurn, otherTurn) {
         super(name);
         this.timer = timer;
         this.arrayDeck = arrayDeck;
         this.currenTurn = currenTurn;
+        this.otherTurn = otherTurn;
 
 
 
@@ -19,7 +20,7 @@ export default class endOfTurn extends Phase {
         {
             let factory = new EventFactory (this.arrayDeck);
 
-            let eventDuration = factory.createEvent("eventDuration", this.currenTurn);
+            let eventDuration = factory.createEvent("eventDuration", this.currenTurn, this.otherTurn);
 
             eventDuration.execute();
             

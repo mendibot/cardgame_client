@@ -101,7 +101,7 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, currentTurn);
+        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, currentTurn, otherTurn);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 

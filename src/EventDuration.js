@@ -38,6 +38,7 @@ export default class EventDuration extends Events
 
             if (selectedEvent.duration === 0)
         {
+            console.log("is in zero");
 
             if (selectedEvent.type === "buff")
             {
@@ -46,6 +47,7 @@ export default class EventDuration extends Events
 
             if (selectedEvent.type === "debuff")
             {
+                console.log(this.foeBoardMinions);
                 affectedBoard = this.foeBoardMinions;
             }
 
