@@ -13,7 +13,7 @@ import EndOfTurn from "./EndOfTurn.js";
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -46,6 +46,8 @@ export default class Turn{
         this.timer = timer;
         this.phaseCounter = 3;
 
+        this.otherTurn = otherTurn;
+
         
     }
     static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores){
@@ -53,6 +55,7 @@ export default class Turn{
         
 
         this.deckEvents             = decksArray[0];
+        this.currentTurn            = currentTurn;
         this.playableCharactersDeck = decksArray[1];
         this.hands                  = decksArray[2];
         this.playingMinion          = decksArray[0];
@@ -71,7 +74,7 @@ export default class Turn{
 
         this.buttons = buttons;
 
-        let otherTurn = this.getOtherTurn();
+        let otherTurn = this.getOtherTurn(currentTurn);
 
         
         let restart = new Restart ("Restart", decksArray, currentTurn);
@@ -79,6 +82,8 @@ export default class Turn{
        
        
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid[currentTurn], this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn]);
+        console.log(this.boardMinionDeck[currentTurn]);
+        console.log(this.boardMinionDeck[otherTurn]);
         
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages);
         let attackPhase;
@@ -105,7 +110,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn);
     }
     
 
@@ -144,6 +149,8 @@ export default class Turn{
                 console.log(this.decksArray[5][this.currentTurn]);
                 this.phase = this.phases[7].execute();
                 console.log(this.decksArray[5][this.currentTurn]);
+                console.log(this.currentTurn);
+                console.log(this.otherTurn);
 
                 break;
 
@@ -387,9 +394,9 @@ export default class Turn{
         return this.minions;
     }
 
-    static getOtherTurn(){
+    static getOtherTurn(currentTurn){
         let other;
-        if (this.currentTurn === 0){
+        if (currentTurn === 0){
             other = 1;
         }
         else{

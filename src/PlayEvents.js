@@ -24,7 +24,7 @@ export default class PlayEvents extends Phase {
             
        
 
-           
+        console.log(this.otherPlayer);  
             
             let selectedCard;
             let preparedCard;     
@@ -41,7 +41,7 @@ export default class PlayEvents extends Phase {
                 console.log(selectedCard.weapon);
 
                 
-                    if (this.boardDeck.isAnyCardSelected())
+                    if (this.boardDeckCurrent.isAnyCardSelected())
                     {
                         
                         let card = this.boardDeckCurrent.getCardSelected();
@@ -119,7 +119,11 @@ export default class PlayEvents extends Phase {
                 {
                     card = this.preparationDeck.getStatsChangingCard();
 
-                        if (card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected())
+                    console.log(card.type);
+                    console.log(this.boardDeckCurrent);
+                    console.log(this.boardDeckFoe);
+
+                        if (card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
                         {
                             eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
                             console.log("ejecutandose el buff");
@@ -137,9 +141,12 @@ export default class PlayEvents extends Phase {
                     // {
                     //     console.log(this.boardDeckFoe.isAnyCardSelected());
 
+
                         if (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())
                         {
                             foeSelectedMinion = this.boardDeckFoe.getCardSelected()
+
+                            console.log(this.otherPlayer);
 
                             eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
                             console.log("ejecutandose el debuff");

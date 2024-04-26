@@ -29,6 +29,7 @@ export default class EventStatsChanger extends Events
                 console.log(this.selectedMinion.eventId);
 
                 this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.attack
+                console.log(this.selectedEvent.attack);
                 this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.defense
     
                 this.selectedEvent.state = CardStates.EVENT_USED;
@@ -50,10 +51,12 @@ export default class EventStatsChanger extends Events
                 //     console.log(index);
                 //     this.selectedEvent.parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo                 
                 // }
+                return true;
                 
 
             }
             
+            return false;
 
             // if (this.selectedEvent.positionModifier > 0) ////Esto quitalo porque seleccionas que sitio poner el minion y no simplemente -1 posoition
             // {

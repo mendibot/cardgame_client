@@ -22,6 +22,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let minionDefender;
             let tableMinionDeck = this.arrayDeck[6]; 
             let eventPreparation = this.arrayDeck[5][currentTurn];
+            console.log(otherPlayer);
 
             let starterDeckCurrent = this.arrayDeck[4][currentTurn];
             let starterDeckFoe = this.arrayDeck[4][otherPlayer];
@@ -30,6 +31,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             //console.log(eventPreparation);
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
+            let foeSelectedMinion;
             
     
             
@@ -95,7 +97,10 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             
                             if (selectedEvent.type === "debuff")
                             {
-                                let foeSelectedMinion = boardDeckFoe.getCardSelected()
+                                foeSelectedMinion = boardDeckFoe.getCardSelected();
+                                console.log(otherPlayer);
+                                console.log(boardDeckFoe);
+                                console.log(boardDeckFoe.getCardSelected());
                                 event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
                             }
 
