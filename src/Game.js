@@ -1,4 +1,4 @@
-import { ButtonStates, CellRange, CellStates, State } from "./Constants.js";
+import { ButtonStates, CardRange, CellRange, CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
@@ -894,9 +894,23 @@ export default class Game {
             case CardStates.HIDDEN:
                 this.context.drawImage(this.assets.back_img, card.xPos, card.yPos, card.xSize, card.ySize);
                              break;
+
+
+     
         }
 
+        if(card.posibleToAttack === CardRange.POSIBLE){
+            this.context.strokeStyle = 'green'; // Color del borde
+            this.context.lineWidth = 2; // Ancho del borde
+            this.context.strokeRect(card.xPos -20, card.yPos -15, card.xSize+30, card.ySize+30);
 
+        }
+        else if(card.posibleToAttack === CardRange.NOT_POSIBLE){
+            this.context.strokeStyle = 'red'; // Color del borde
+            this.context.lineWidth = 2; // Ancho del borde
+            this.context.strokeRect(card.xPos -20, card.yPos -15, card.xSize+30, card.ySize+30);
+
+        }
 
                         
     }

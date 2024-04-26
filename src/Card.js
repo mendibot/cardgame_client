@@ -1,4 +1,4 @@
-import { CardStates } from "./Constants.js";
+import { CardStates,CardRange } from "./Constants.js";
 export default class Card{
     constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg){ 
         
@@ -22,8 +22,8 @@ export default class Card{
         this.xPos;
         this.yPos;  
         this.id;
-        this.parentDeck;        //De que deck proviene
-                    
+        this.parentDeck;  
+        this.posibleToAttack        = CardRange.NORMAL;                    
 
     }
 
@@ -184,6 +184,18 @@ export default class Card{
     {
         this.parentDeck = objectDeck;                                            
     }
+
+    setCardPosible(){
+        this.posibleToAttack = CardRange.POSIBLE;
+    }
+    setCardNotPosible(){
+        this.posibleToAttack = CardRange.NOT_POSIBLE;
+    }
+    setCardNormal(){
+        this.posibleToAttack = CardRange.NORMAL;
+    }
+
+
 
 
 

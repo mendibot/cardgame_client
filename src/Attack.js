@@ -30,10 +30,27 @@ export default class Attack extends Phase {
 
         switch (this.state) {
             case AttackPhases.SELECTION:
-                if(this.attackerMinions.isAnyCardSelected() && this.defenderMinions.isAnyCardSelected()){
+                this.defenderMinions.SetAllCardToNormal();
+                if(this.attackerMinions.isAnyCardSelected()){
+                    this.attackerMinion = this.attackerMinions.getCardSelected();
 
-                    this.state = AttackPhases.COMPROBATION;
+                    this.defenderMinion = this.defenderMinions.getCardHover()
+                    if(this.defenderMinion != undefined){
 
+                        if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
+                            this.defenderMinion.setCardPosible()
+                        }
+                        else{
+                            this.defenderMinion.setCardNotPosible()
+                        }
+                        
+
+                    }
+                    if(this.defenderMinions.isAnyCardSelected()){
+                        this.state = AttackPhases.COMPROBATION;
+                    }
+                   
+                    
                 }
                 
                 break;
@@ -45,10 +62,11 @@ export default class Attack extends Phase {
                     this.state = AttackPhases.SELECTION;
                 }
                 else{
-                    this.attackerMinion = this.attackerMinions.getCardSelected();
+                   
                     this.defenderMinion = this.defenderMinions.getCardSelected();
                     //this.isPosibleToAttackHover();
                     if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
+                        this.defenderMinion.setCardNormal();
                         this.state = AttackPhases.DEFEND;
                     }
                     else{
