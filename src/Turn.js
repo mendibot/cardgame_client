@@ -96,7 +96,7 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.timer);
+        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, currentTurn);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
@@ -141,8 +141,9 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                
+                console.log(this.decksArray[5][this.currentTurn]);
                 this.phase = this.phases[7].execute();
+                console.log(this.decksArray[5][this.currentTurn]);
 
                 break;
 

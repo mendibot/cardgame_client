@@ -44,23 +44,33 @@ export default class PreparePhase extends Phase {
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
 
-                    if (selectedCard.category === "event")
-                    {
-                        selectedCard.state = CardStates.PREPARED;
-                    }
+                  
 
         
                         //selectedCard.setParentDeck(this.preparationDeck);
-                        this.setParentDeck(selectedCard, this.preparationDeck);
+                        //this.setParentDeck(selectedCard, this.preparationDeck);
                        
                         
                     
                         this.preparationDeck.deck.push(selectedCard);
 
                         console.log(this.preparationDeck.deck);
+
+                      
                         
                         let index = this.deckHands.deck.indexOf(selectedCard);
                         this.deckHands.deck.splice(index,1);
+
+                        selectedCard.setParentDeck(this.preparationDeck); ///cambiar la baraja que pertenece
+                        console.log(selectedCard);
+
+                        
+
+                        if (selectedCard.category === "event")
+                        {
+                            selectedCard.state = CardStates.PREPARED;
+                            selectedCard.zoomState = CardStates.NOT_SELECTED;
+                        }
                       
   
 

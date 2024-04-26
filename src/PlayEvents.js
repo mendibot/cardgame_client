@@ -113,6 +113,7 @@ export default class PlayEvents extends Phase {
             let factory = new EventFactory (this.decksArray);
 
             console.log(this.preparationDeck.isAnyCardStatsChanging());
+            console.log(this.preparationDeck);
 
             if (this.preparationDeck.isAnyCardStatsChanging())
                 {
@@ -124,6 +125,10 @@ export default class PlayEvents extends Phase {
                             console.log("ejecutandose el buff");
                             console.log(eventStatsChangerCurrent);
                             eventStatsChangerCurrent.execute();
+
+                            console.log(this.preparationDeck);
+
+                            return true;
 
                         }
                        
@@ -140,6 +145,8 @@ export default class PlayEvents extends Phase {
                             console.log("ejecutandose el debuff");
                             console.log(eventStatsChangerFoe); 
                             eventStatsChangerFoe.execute();
+
+                            return true;
                         }
 
                     

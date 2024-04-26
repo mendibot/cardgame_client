@@ -2,6 +2,7 @@ import EventJoseph from "./EventJoseph.js";
 import EventCoolDown from "./EventCoolDown.js";
 import EventAttack from "./EventAttack.js";
 import EventStatsChanger from "./EventStatsChangers.js";
+import EventDuration from "./EventDuration.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
@@ -28,6 +29,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
             //console.log(eventPreparation);
             let weaponsInPreparation = [];
+            let deckEvents = this.arrayDeck[0][0];
             
     
             
@@ -63,6 +65,12 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         
                             break;
 
+                        case "eventDuration":
+
+                            event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe)
+
+                            break;
+
                         case "joseph":
                             console.log(starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe);
 
@@ -80,7 +88,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             if (selectedEvent.type === "buff")
                             {
                                 let currentSelectedMinion = boardDeckCurrent.getCardSelected();
-                                event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion);
+                                event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion, deckEvents);
 
                             }
 
@@ -88,7 +96,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             if (selectedEvent.type === "debuff")
                             {
                                 let foeSelectedMinion = boardDeckFoe.getCardSelected()
-                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion);
+                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
                             }
 
 

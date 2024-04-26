@@ -3,7 +3,7 @@ import { CardStates } from "./Constants.js";
 
 export default class EventStatsChanger extends Events
 {
-    constructor(name, selectedEvent, selectedMinion) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents) 
     {
     super (name);
 
@@ -11,6 +11,8 @@ export default class EventStatsChanger extends Events
         this.selectedEvent = selectedEvent;
 
         this.selectedMinion = selectedMinion;
+
+        this.deckEvents = deckEvents;
 
         
     }
@@ -23,21 +25,30 @@ export default class EventStatsChanger extends Events
         console.log(this.selectedMinion);
             if (this.selectedEvent.state != CardStates.EVENT_USED)
             {
+                this.selectedMinion.eventId.push(this.selectedEvent.id);
+                console.log(this.selectedMinion.eventId);
+
                 this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.attack
                 this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.defense
     
                 this.selectedEvent.state = CardStates.EVENT_USED;
-                if (this.selectedEvent.duration > 0)
-                {
-                    this.selectedEvent.duration --;
-                }
-                if (this.selectedEvent.duration === 0)
-                {
-                    this.selectedEvent.duration = this.selectedEvent.baseDuration;
-                    this.eventDeck.push(selectedEvent);
-                    this.selectedEvent.parentDeck.splice(index,1)
-                    
-                }
+
+                // if (this.selectedEvent.duration > 0)
+                // {
+                //     this.selectedEvent.duration --;
+                //     this.selectedEvent.state = CardStates.PREPARED; /////
+                // }
+                // if (this.selectedEvent.duration === 0)
+                // {
+                //     this.selectedEvent.duration = this.selectedEvent.baseDuration;
+                //     this.deckEvents.push(selectedEvent);
+
+                //     console.log(this.selectedEvent.parentDeck);
+
+                //     let index = this.selectedEvent.parentDeck.deck.indexOf(selectedEvent);
+                //     console.log(index);
+                //     this.selectedEvent.parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo                 
+                // }
                 
 
             }

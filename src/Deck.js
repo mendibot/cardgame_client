@@ -113,7 +113,7 @@ export default class Deck {
     {
        
         for(let i = 0;i < this.deck.length ;i++){  
-            if (this.deck[i].state != CardStates.PREPARED)
+            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED)
             {
                 if (this.deck[i].zoomState === CardStates.HIDDEN){
                     this.deck[i].zoomState = CardStates.HIDDEN;
@@ -134,7 +134,7 @@ export default class Deck {
     {
 
         for(let i = 0;i < this.deck.length ;i++){  
-            if (this.deck[i].state != CardStates.PREPARED)
+            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED)
             {
         
             this.deck[i].state = CardStates.NOT_SELECTED;
@@ -341,6 +341,73 @@ export default class Deck {
 
         return cardStatsChanging; 
     }
+
+
+
+    isAnyEventUsed()
+    {
+        let isEventUsed = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.EVENT_USED)
+            {
+                
+                isEventUsed = true;
+
+            }
+            
+            
+        }
+
+        return isEventUsed; 
+    }
+
+    
+
+
+    getEventUsed()
+    {
+        let eventUsed;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.EVENT_USED)
+            {
+                
+                eventUsed = this.deck[i];
+                
+
+            }
+            
+            
+        }
+
+        return eventUsed; 
+    }
+
+
+    findSelectedEventInMinion(selectedEvent)
+    {
+        let affectedMinion;
+
+        for (let i = 0; i < this.deck.length; ++i)
+        {
+            for (let j = 0; j < this.deck[i].eventId.length; ++j)
+            {
+                if (this.deck[i].eventId[j] === selectedEvent.id)
+                {
+                    affectedMinion = this.deck[i]
+                }
+
+            }
+            
+        }
+
+        return affectedMinion;
+
+    }
+
 
 
    

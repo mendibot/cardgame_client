@@ -101,7 +101,9 @@ export default class Card{
 
 
             case CardStates.STATSCHANGING:
-               
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.state = CardStates.PREPARED;
+                }
                 break;
             
             default:
