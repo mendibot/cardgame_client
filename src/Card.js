@@ -105,6 +105,15 @@ export default class Card{
                     this.state = CardStates.PREPARED;
                 }
                 break;
+
+            case CardStates.EVENT_USED:
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.state = CardStates.EVENT_USED;
+                }
+                else if(this.isPressedRight && this.isCollidingWithMouse){
+                    this.state = CardStates.EVENT_USED;
+                }
+
             
             default:
                 break;
@@ -167,6 +176,17 @@ export default class Card{
                         this.zoomState = CardStates.NOT_SELECTED;
                     }
     
+                break;
+
+            case CardStates.EVENT_USED:
+
+                if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.zoomState = CardStates.NOT_SELECTED;
+                }
+                else if(this.isPressedRight && this.isCollidingWithMouse){
+                    this.zoomState = CardStates.NOT_SELECTED;
+                }
+
                 break;
 
                

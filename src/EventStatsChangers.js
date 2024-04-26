@@ -32,6 +32,7 @@ export default class EventStatsChanger extends Events
                 this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.defense
     
                 this.selectedEvent.state = CardStates.EVENT_USED;
+                this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 
                 // if (this.selectedEvent.duration > 0)
                 // {
