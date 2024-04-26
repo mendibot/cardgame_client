@@ -373,6 +373,27 @@ export default class Game {
         }
     }
 
+    drawRoundedImage(image, x, y, width, height, radius) {
+        this.context.save();
+        // Dibujar el rectángulo redondeado
+        this.context.beginPath();
+        this.context.moveTo(x + radius, y);
+        this.context.lineTo(x + width - radius, y);
+        this.context.quadraticCurveTo(x + width, y, x + width, y + radius);
+        this.context.lineTo(x + width, y + height - radius);
+        this.context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        this.context.lineTo(x + radius, y + height);
+        this.context.quadraticCurveTo(x, y + height, x, y + height - radius);
+        this.context.lineTo(x, y + radius);
+        this.context.quadraticCurveTo(x, y, x + radius, y);
+        this.context.closePath();
+        this.context.clip(); // Establecer la región de recorte
+    
+        // Dibujar la imagen dentro del rectángulo redondeado
+        this.context.drawImage(image, x, y, width, height);
+        this.context.restore();
+    }
+
     renderCardZoomed(card){
 
         let bigImgXSize = 54;
@@ -471,7 +492,7 @@ export default class Game {
                                     if (card.weapon.type === "melee"){
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x + 20, this.mouse.y - 65, 260, 170);
                                         this.context.drawImage(this.assets.icons[1], this.mouse.x + 230, this.mouse.y - 54, 32, 32);
-                                        this.context.drawImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y - 20, littleImgXSize * 1.4, littleImgYSize * 1.4);
+                                        this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20);
                                         this.context.fillStyle = 'black';
                                         this.context.font = '35px Enchanted_Lands';
                                         this.context.fillText(card.weapon.nameEn,  this.mouse.x + 30, this.mouse.y - 30);
@@ -482,7 +503,7 @@ export default class Game {
                                     else if (card.weapon.type === "range" && card.weapon.amount === null){
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x + 20, this.mouse.y - 65, 260, 170);
                                         this.context.drawImage(this.assets.icons[2], this.mouse.x + 230, this.mouse.y - 54, 32, 32);
-                                        this.context.drawImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y - 20, littleImgXSize * 1.4, littleImgYSize * 1.4);
+                                        this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20);
                                         this.context.fillStyle = 'black';
                                         this.context.font = '35px Enchanted_Lands';
                                         this.context.fillText(card.weapon.nameEn,  this.mouse.x + 30, this.mouse.y - 30);
@@ -493,7 +514,7 @@ export default class Game {
                                     else{
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x + 20, this.mouse.y - 65, 260, 210);
                                         this.context.drawImage(this.assets.icons[2], this.mouse.x + 230, this.mouse.y - 54, 32, 32);
-                                        this.context.drawImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y + 10, littleImgXSize * 1.4, littleImgYSize * 1.4);
+                                        this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y, littleImgXSize * 1.4, littleImgYSize * 1.4, 20);
                                         this.context.fillStyle = 'black';
                                         this.context.font = '35px Enchanted_Lands';
                                         this.context.fillText(card.weapon.nameEn,  this.mouse.x + 30, this.mouse.y - 30);
@@ -508,7 +529,7 @@ export default class Game {
                                     if (card.weapon.type === "melee"){
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x - 290, this.mouse.y - 65, 260, 170);
                                         this.context.drawImage(this.assets.icons[1], this.mouse.x - 80, this.mouse.y - 54, 32, 32);
-                                        this.context.drawImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y - 20, littleImgXSize * 1.4, littleImgYSize * 1.4);
+                                        this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20);
                                         this.context.fillStyle = 'black';
                                         this.context.font = '35px Enchanted_Lands';
                                         this.context.fillText(card.weapon.nameEn,  this.mouse.x - 280, this.mouse.y - 30);
@@ -519,7 +540,7 @@ export default class Game {
                                     else if (card.weapon.type === "range" && card.weapon.amount === null){
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x - 290, this.mouse.y - 65, 260, 170);
                                         this.context.drawImage(this.assets.icons[2], this.mouse.x - 80, this.mouse.y - 54, 32, 32);
-                                        this.context.drawImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y - 20, littleImgXSize * 1.4, littleImgYSize * 1.4);
+                                        this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20);
                                         this.context.fillStyle = 'black';
                                         this.context.font = '35px Enchanted_Lands';
                                         this.context.fillText(card.weapon.nameEn,  this.mouse.x - 280, this.mouse.y - 30);
@@ -530,7 +551,7 @@ export default class Game {
                                     else{
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x - 290, this.mouse.y - 65, 260, 210);
                                         this.context.drawImage(this.assets.icons[2], this.mouse.x - 80, this.mouse.y - 54, 32, 32);
-                                        this.context.drawImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y + 10, littleImgXSize * 1.4, littleImgYSize * 1.4);
+                                        this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y, littleImgXSize * 1.4, littleImgYSize * 1.4, 20);
                                         this.context.fillStyle = 'black';
                                         this.context.font = '35px Enchanted_Lands';
                                         this.context.fillText(card.weapon.nameEn,  this.mouse.x - 280, this.mouse.y - 30);
