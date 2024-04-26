@@ -578,6 +578,21 @@ export default class Game {
                                     }
                                 }
                             }
+                            else{
+                                this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 1, card.yPos + card.ySize / 3, 30 * 1.3, 30 * 1.3); 
+                                if (card.weapon.type === "melee"){    
+                                    this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 6, card.yPos + card.ySize / 3 + 7, 20 * 1.3, 20 * 1.3); 
+                                    this.context.fillStyle = 'orange';
+                                }
+                                else if (card.weapon.type === "range" && card.weapon.amount === null){
+                                    this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 6, card.yPos + card.ySize / 3 + 7, 20 * 1.3, 20 * 1.3); 
+                                    this.context.fillStyle = 'green';
+                                }
+                                else{
+                                    this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 6, card.yPos + card.ySize / 3 + 7, 20 * 1.3, 20 * 1.3); 
+                                    this.context.fillStyle = 'green';
+                                }
+                            }
                         }  
                     }
 
@@ -632,13 +647,17 @@ export default class Game {
                     
 
                     if (card.weapon != undefined){
-                        if (card.weapon.type === "melee"){                            
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize / 3, 30, 30); 
+                        if (card.weapon.type === "melee"){    
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize, card.yPos + card.ySize / 3 + 5, 20, 20); 
                             this.context.fillStyle = 'orange';
                         }
                         else if (card.weapon.type === "range" && card.weapon.amount === null){
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize, card.yPos + card.ySize / 3 + 5, 20, 20); 
                             this.context.fillStyle = 'green';
                         }
                         else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize, card.yPos + card.ySize / 3 + 5, 20, 20); 
                             this.context.fillStyle = 'green';
                         }
                         this.context.font = '25px Enchanted_Lands';
@@ -820,13 +839,17 @@ export default class Game {
                     
 
                     if (card.weapon != undefined){
-                        if (card.weapon.type === "melee"){
+                        this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize / 3, 30 * 1.4, 30 * 1.4); 
+                        if (card.weapon.type === "melee"){    
+                            this.context.drawImage(this.assets.icons[1], card.xPos + card.xSize + 7, card.yPos + card.ySize / 3 + 7, 20 * 1.4, 20 * 1.4); 
                             this.context.fillStyle = 'orange';
                         }
                         else if (card.weapon.type === "range" && card.weapon.amount === null){
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 7, card.yPos + card.ySize / 3 + 7, 20 * 1.4, 20 * 1.4); 
                             this.context.fillStyle = 'green';
                         }
                         else{
+                            this.context.drawImage(this.assets.icons[2], card.xPos + card.xSize + 7, card.yPos + card.ySize / 3 + 7, 20 * 1.4, 20 * 1.4); 
                             this.context.fillStyle = 'green';
                         }
                         this.context.font = '40px Enchanted_Lands';
