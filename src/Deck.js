@@ -236,6 +236,38 @@ export default class Deck {
 
         return cardEquipping; 
     }
+
+    getCardHover()
+    {
+        let card;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.HOVER)
+            {
+                
+                card = this.deck[i];
+                break;
+
+            }
+            
+            
+        }
+
+        return card; 
+    }
+
+    SetAllCardToNormal()
+    {
+   
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            this.deck[i].setCardNormal();
+
+        }
+
+    }
   
     getlifeplayer() {
         let life = 0; // Inicializa life con 0

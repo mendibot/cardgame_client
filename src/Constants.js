@@ -57,6 +57,12 @@ export const CellRange = {
     NOT_POSIBLE: 2
 }
 
+export const CardRange = {
+    NORMAL : 0,
+    POSIBLE: 1,
+    NOT_POSIBLE: 2
+}
+
 export const ButtonStates ={
     NOT_SELECTED: -1,
     HOVER: 0,
