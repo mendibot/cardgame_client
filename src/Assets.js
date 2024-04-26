@@ -9,7 +9,7 @@ export default class Assets
         this.borderImgSmallArray = [];
         this.borderImgBigArray = [];
         this.icons = [];
-        this.iconsImgName = ["circulo.png", "meele_atk.png", "distancia.png", "defensa.png", "vida.png"]
+        this.iconsImgName = ["circulo.png", "meele_atk.png", "distancia.png", "defensa.png", "vida.png", "cuadrado.png", "municion.png"]
         this.boardimg;
         this.asssetsToLoad = [];
         this.assetsLoaded;  ///reinicia los assetsLoaded en algun lado???

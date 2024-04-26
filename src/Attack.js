@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 import EventAttack from "./EventAttack.js";
 import TemporalMessage from "./TemporalMessages.js";
-import { AttackPhases } from "./Constants.js";
+import { AttackPhases, MessageCategory } from "./Constants.js";
 import Message from "./Message.js";
 export default class Attack extends Phase {
     constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
@@ -19,6 +19,7 @@ export default class Attack extends Phase {
         this.defending = -1;
         this.attackerMinion;
         this.defenderMinion;
+        
 
         this.damageDealed;
         this.blockedDamage;
@@ -29,10 +30,27 @@ export default class Attack extends Phase {
 
         switch (this.state) {
             case AttackPhases.SELECTION:
-                if(this.attackerMinions.isAnyCardSelected() && this.defenderMinions.isAnyCardSelected()){
+                this.defenderMinions.SetAllCardToNormal();
+                if(this.attackerMinions.isAnyCardSelected()){
+                    this.attackerMinion = this.attackerMinions.getCardSelected();
 
-                    this.state = AttackPhases.COMPROBATION;
+                    this.defenderMinion = this.defenderMinions.getCardHover()
+                    if(this.defenderMinion != undefined){
 
+                        if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
+                            this.defenderMinion.setCardPosible()
+                        }
+                        else{
+                            this.defenderMinion.setCardNotPosible()
+                        }
+                        
+
+                    }
+                    if(this.defenderMinions.isAnyCardSelected()){
+                        this.state = AttackPhases.COMPROBATION;
+                    }
+                   
+                    
                 }
                 
                 break;
@@ -44,14 +62,19 @@ export default class Attack extends Phase {
                     this.state = AttackPhases.SELECTION;
                 }
                 else{
-                    this.attackerMinion = this.attackerMinions.getCardSelected();
+                   
                     this.defenderMinion = this.defenderMinions.getCardSelected();
+                    //this.isPosibleToAttackHover();
                     if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
+                        this.defenderMinion.setCardNormal();
                         this.state = AttackPhases.DEFEND;
                     }
                     else{
-                        let notPosible = new Message("Out of Range",5)
-                        this.state = AttackPhases.SELECTION;
+                        let notPosible =  TemporalMessage.create("Out of Range",900,500,40,2,"red",MessageCategory.DAMAGE)
+                        this.messages.temporalText.push(notPosible);
+                        console.log("no posible");
+
+                        return -1;
                     }
                 }
 
@@ -71,11 +94,10 @@ w
                 
 
                 let eventAttack = new EventAttack("attack", this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
-
-                this.damageDealed = eventAttack.execute();
-                console.log(this.damageDealed);
-                this.blockedDamage = eventAttack.blocking();
-                console.log(this.blockedDamage);
+                let D20Attack = eventAttack.D20();
+                this.damageDealed = eventAttack.execute(D20Attack);
+                let D20Block = eventAttack.D20();
+                this.blockedDamage = eventAttack.blocking(D20Block);
                 
                 let trueDamage = (this.damageDealed - this.blockedDamage);
                 
@@ -92,10 +114,34 @@ w
 
                 this.defenderMinion.hp -= trueDamage;
                 this.defenderMinion.damageRecived = (trueDamage);
+                let attack;
+                if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
+                    if (D20Attack <= 3){
+                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"darkorange",MessageCategory.DAMAGE);
+                    }
+                    else if (D20Attack >= 18){
+                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"crimson",MessageCategory.DAMAGE);
+                    }
+                    else{
+                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
+                    }
+                }
+                else{
+                    if (D20Attack <= 3){
+                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"#48C9B0",MessageCategory.DAMAGE);
+                    }
+                    else if (D20Attack >= 18){
+                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"#145A32",MessageCategory.DAMAGE);
+                    }
+                    else{
+                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
+                    }
+                }
  
-                     let attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,3,"red");
- 
+                
+                    //  this.messages.temporalText.push(attack2);
                      this.messages.temporalText.push(attack);
+
               
                 
                  this.state = AttackPhases.IS_ANY_MINION_DEAD;   
@@ -134,10 +180,10 @@ w
         return this.damageDealed;
     }
     defend(){
-
+        console.log(this.buttons);
     if(this.defenderMinion.weapon != undefined){
         this.display = true;
-       
+        console.log(this.buttons);
             if(this.buttons[1][0].isPressed === true ){
                 console.log("pressed not defend");
                 this.display = false;
@@ -160,6 +206,39 @@ w
     }
 
     isPosibleToAttack(attackerMinion, defenderMinion){
+
+        let distanceX = (attackerMinion.xPos + attackerMinion.xSize) - (defenderMinion.xPos + defenderMinion.xSize); 
+        let distanceY = (attackerMinion.yPos + attackerMinion.ySize) - (defenderMinion.yPos + defenderMinion.ySize); 
+
+
+        if (attackerMinion.weapon === undefined){
+
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
+             
+                return true;
+            }
+        }
+
+        else if (attackerMinion.weapon.type === "melee"){
+            if(distanceX < 100 && distanceX > - 100 && distanceY < 300 && distanceY > - 300 ){
+          
+                return true;
+            }
+        }
+
+        else if (attackerMinion.weapon.type === "range"){
+            if(distanceX < 200 && distanceX > - 200 && distanceY < 400 && distanceY > - 400 ){
+        
+                return true;
+            }
+        }
+        else{
+
+            return false;
+        }
+    }
+
+    isPosibleToAttackHover(attackerMinion, defenderMinion){
 
         let distanceX = (attackerMinion.xPos + attackerMinion.xSize) - (defenderMinion.xPos + defenderMinion.xSize); 
         let distanceY = (attackerMinion.yPos + attackerMinion.ySize) - (defenderMinion.yPos + defenderMinion.ySize); 

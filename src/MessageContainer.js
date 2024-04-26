@@ -1,4 +1,4 @@
-import {MessageStates, Phases} from "./Constants.js";
+import {MessageCategory, MessageStates} from "./Constants.js";
 import Message from "./Message.js";
 
 export default class MessageContainer{
@@ -102,22 +102,49 @@ export default class MessageContainer{
     updateTemporalTexts(){
 
         for (let index = 0; index < this.temporalText.length; index++) {
-            
-            switch (this.temporalText[index].state) {
+            if(this.temporalText[index].category === MessageCategory.DAMAGE){
+                switch (this.temporalText[index].state) {
 
-                case MessageStates.PRINTING:
-                    this.temporalText[index].timer.update();
+                    case MessageStates.PRINTING:
+                        this.temporalText[index].state = MessageStates.FADING;
+                        break;
 
-                    if(this.temporalText[index].timer.value === 0){
-
-                        this.temporalText[index].state = MessageStates.OFF;
-                    }
-                    break;
-                case MessageStates.OFF:
-                    this.temporalText.splice(index,1);
-                    break;
+                    case MessageStates.FADING:
+                        this.temporalText[index].timer.update();
+                        this.temporalText[index].yPos -= 0.1;
     
+                        if(this.temporalText[index].timer.value === 0){
+    
+                            this.temporalText[index].state = MessageStates.OFF;
+                        }
+                            break
+                    case MessageStates.OFF:
+                        this.temporalText.splice(index,1);
+                        break;
+        
+                }
             }
+            else{
+
+                switch (this.temporalText[index].state) {
+
+                    case MessageStates.PRINTING:
+                        this.temporalText[index].timer.update();
+    
+                        if(this.temporalText[index].timer.value === 0){
+    
+                            this.temporalText[index].state = MessageStates.OFF;
+                        }
+                        break;
+                    case MessageStates.OFF:
+                        this.temporalText.splice(index,1);
+                        break;
+        
+                }
+
+            }
+            
+            
             
         }
     }

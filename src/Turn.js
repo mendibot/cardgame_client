@@ -1,5 +1,5 @@
 import PreparePhase from "./PreparePhase.js";
-import {CardStates, Phases, ButtonStates, State} from "./Constants.js";
+import {CardStates, Phases, ButtonStates, State, CellStates} from "./Constants.js";
 import Move from "./Move.js";
 import Attack from "./Attack.js";
 import PlayEvents from "./PlayEvents.js";
@@ -89,10 +89,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.temporalMessages, this.timer,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer,this.buttons)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.temporalMessages, this.timer,this.buttons)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages,  this.timer,this.buttons)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -142,6 +142,7 @@ export default class Turn{
                     this.phase = Phases.SELECT_PHASE; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
+
 
                 break;
 
@@ -215,7 +216,6 @@ export default class Turn{
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
                 }
-
                 else {
                     this.goToSelectPhase(this.phase);  
                 }
@@ -227,11 +227,16 @@ export default class Turn{
                 done = this.phases[this.phase].execute();
                
 
-                if(done){
+                if(done === true){
                     this.resetCardsInPhase();
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
+                    console.log("done attack");
+                }
+                else if(done === -1) {
+                    this.resetCardsInPhase();
+                    console.log("Not done");
                 }
 
                 else {
@@ -256,8 +261,8 @@ export default class Turn{
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
                     
-
-                    this.messages.textos[Phases.FINAL_TURN].texto += otherplayer;
+                    this.messages.textos[Phases.FINAL_TURN].texto = "END OF THE TURN.  NOW, TURN OF " + otherplayer;
+                    
                 }
 
                 break;
@@ -295,7 +300,7 @@ export default class Turn{
         if(this.phase === 7){ ///despues del discard card , se procede al cambio de turno y reinicio
 
             this.finished = true;
-            this.phaseCounter = 4;
+            this.phaseCounter = 3;
             this.phase = -3;
             this.resetCardsAtEnd();
         }
@@ -372,6 +377,7 @@ export default class Turn{
             card.yPos = cell.yPos;
             card.xSize = cell.xSize;
             card.ySize = cell.ySize;
+            cell.state = CellStates.OCCUPIED;
             }
           }   
         }
