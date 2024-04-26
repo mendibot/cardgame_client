@@ -9,7 +9,6 @@ import { CardStates,MessageStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
 import ImputMouse from "./ImputMouse.js";
-import TimerContainer from "./TimerContainer.js";
 import ButtonContainer from "./ButtonContainer.js";
 import MessageContainer from "./MessageContainer.js";
 import Timer from "./Timer.js";
@@ -501,9 +500,10 @@ export default class Game {
 
                 case CardStates.HOVER:
                     if (card.category === "minion"){// pintar el ataque minion
+                        console.log(card.timer.value);
                         if (card.weapon != undefined){
 
-                            if (true){
+                            if (card.timer.value < 0){
                                 if (this.mouse.x > card.xPos + card.xSize / 2){
                                     if (card.weapon.type === "melee"){
                                         this.context.drawImage(this.assets.icons[5], this.mouse.x + 20, this.mouse.y - 65, 260, 170);

@@ -1,4 +1,5 @@
 import { CardStates } from "./Constants.js";
+import Timer from "./Timer.js";
 export default class Card{
     constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg){ 
         
@@ -23,6 +24,7 @@ export default class Card{
         this.yPos;  
         this.id;
         this.parentDeck;        //De que deck proviene
+        this.timer                  = new Timer (1,0.5);;
                     
 
     }
@@ -34,11 +36,13 @@ export default class Card{
                 
                     if (this.isCollidingWithMouse) {
                         this.state = CardStates.HOVER
-    
+                        this.timer.value = 1;
                     }
                 
                 break;
             case CardStates.HOVER:
+
+                    this.timer.update();
 
                     if(this.isPressedLeft && !this.parentDeck.isAnyCardSelected()){
                         this.state = CardStates.SELECTED;
@@ -184,7 +188,6 @@ export default class Card{
     {
         this.parentDeck = objectDeck;                                            
     }
-
 
 
    
