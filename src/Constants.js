@@ -51,6 +51,12 @@ export const CellStates ={
     OCCUPIED: 2,
 }
 
+export const CellRange = {
+    NORMAL : 0,
+    POSIBLE: 1,
+    NOT_POSIBLE: 2
+}
+
 export const ButtonStates ={
     NOT_SELECTED: -1,
     HOVER: 0,
@@ -105,4 +111,12 @@ export const MessageStates = {
     NOT_PRINTING:        0,
     PRINTING:            1,
     FADING:              2
+}
+
+export const MovePhases ={
+    CARD_SELECTION: 0,
+    CELL_HOVER:     3,
+    CELL_SELECTION: 1,
+    MOVE:           2
+
 }

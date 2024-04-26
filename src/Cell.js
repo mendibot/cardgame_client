@@ -1,4 +1,4 @@
-import { CellStates } from "./Constants.js";
+import { CellRange, CellStates } from "./Constants.js";
 
 export default class Cell{
     constructor(id,card,xPos,yPos,xSize,ySize,player){
@@ -16,6 +16,7 @@ export default class Cell{
         this.isPressedLeft        = false;
         this.isPressedRight       = false;
         this.parentGrid           = undefined;
+        this.posibleToMove         = CellRange.NORMAL;
 
     }
 
@@ -23,6 +24,7 @@ export default class Cell{
         return new Cell(id,card,xPos,yPos,xSize,ySize,player,parentGrid);
     }
     update(){
+
         switch (this.state) {  
             case CellStates.NOT_SELECTED:
                 
@@ -33,6 +35,7 @@ export default class Cell{
                     }
                 
                 break;
+
             case CellStates.HOVER:
                     
                     if(this.isPressedLeft){
@@ -44,6 +47,7 @@ export default class Cell{
                     }
                 
                 break;
+
             case CellStates.SELECTED:
 
             if(!this.isCollidingWithMouse){
@@ -96,6 +100,18 @@ export default class Cell{
     setParentGrid(objectGrid)
     {
         this.parentGrid = objectGrid;                                            
+    }
+    setCellPosible(){
+        this.posibleToMove = CellRange.POSIBLE;
+    }
+    setCellNotPosible(){
+        this.posibleToMove = CellRange.NOT_POSIBLE;
+    }
+    setCellNormal(){
+        this.posibleToMove = CellRange.NORMAL;
+    }
+    setCellNotSelected(){
+        this.state = CellStates.NOT_SELECTED;
     }
 
 }

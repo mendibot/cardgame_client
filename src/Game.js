@@ -1,4 +1,4 @@
-import { ButtonStates, CellStates, State } from "./Constants.js";
+import { ButtonStates, CellRange, CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
@@ -312,7 +312,23 @@ export default class Game {
                 this.context.drawImage(this.assets.cellsImg, x1, y1, w1, h1);
 
                 if(grid[j][u].state === CellStates.HOVER){
-                    this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                    if (grid[j][u].posibleToMove === CellRange.NORMAL) {
+                        this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                    }
+                    else if(grid[j][u].posibleToMove === CellRange.POSIBLE){
+                        this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                        this.context.strokeStyle = 'green'; // Color del borde
+                        this.context.lineWidth = 2; // Ancho del borde
+                        this.context.strokeRect(x1, y1, w1, h1);
+                    }
+                    else if(grid[j][u].posibleToMove === CellRange.NOT_POSIBLE){
+                        this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                        this.context.strokeStyle = 'red'; // Color del borde
+                        this.context.lineWidth = 2; // Ancho del borde
+                        this.context.strokeRect(x1, y1, w1, h1);
+
+                    }
+                    
                    
                   
                 }
