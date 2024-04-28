@@ -40,6 +40,7 @@ export default class Deck {
             cardId++;
             //console.log(cardId);
             card = factory.createCard(cardId); //en console saldra este de extra y no tendra id
+            console.log(card);
             quantity = card.quantity;
             //console.log(card);
 

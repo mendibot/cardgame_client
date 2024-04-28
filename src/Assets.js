@@ -69,12 +69,6 @@ export default class Assets
         this.boardimg = this.boardimgbk;
         this.asssetsToLoad.push(this.boardimgbk);
 
-        this.back_card = new Image();
-        this.back_card.addEventListener("load", this.loadHandler.bind(this), false);
-        this.back_card.src = "./img/bordes_grandes/carta_para_texto_grande.png"; //La ruta es relativa al HTML no al JS
-        this.back_card = this.back_card;
-        this.asssetsToLoad.push(this.back_card);
-
         this.cellsImg = new Image();
         this.cellsImg.addEventListener("load", this.loadHandler.bind(this), false);
         this.cellsImg.src = "./img/huecos.png"; //La ruta es relativa al HTML no al JS

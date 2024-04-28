@@ -3,6 +3,7 @@ import Event from "./Event.js";
 import Weapon from "./Weapon.js";
 import Joseph from "./Joseph.js";
 import Character from "./Character.js";
+import RareEvents from "./RareEvent.js";
 
 //export let repeats = 0;
 export default class CardFactory {
@@ -31,6 +32,7 @@ export default class CardFactory {
         let bigImg;
 
         let attributes = [];
+        let effects = [];
         let attack;
         let defense;
         let hp;
@@ -127,6 +129,38 @@ console.log(this.cardData);
             
                             break;
 
+
+
+                        case "rare event":
+                            //idCard = repeats;
+                            cardId = this.cardData[i].cardsid;
+                            nameEn = this.cardData[i].card_nameen;
+                            nameEu = this.cardData[i].card_nameeu;
+                            cardDescriptionEn = this.cardData[i].card_descriptionen;
+                            cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                            rarity = this.cardData[i].rarity;
+                            quantity = this.cardData[i].quantity;
+                            type = this.cardData[i].type;
+                            attributes = this.cardData[i].attributes;
+                            duration =  attributes[0].duration;
+                            effects = this.cardData[i].effects;
+                            console.log(effects);
+
+
+                            smallBorder = this.cardData[i].border_small;
+                            bigBorder = this.cardData[i].border_big;
+                            smallImg = this.cardData[i].img_small;
+                            bigImg = this.cardData[i].img_big;
+
+                                
+                            
+                            
+
+                            
+
+                            card = new RareEvents (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, effects);
+            
+                            break;
 
 
                         case "weapon":
