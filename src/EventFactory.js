@@ -3,6 +3,7 @@ import EventCoolDown from "./EventCoolDown.js";
 import EventAttack from "./EventAttack.js";
 import EventStatsChanger from "./EventStatsChangers.js";
 import EventDuration from "./EventDuration.js";
+import EventOiled from "./EventOiled.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
@@ -104,6 +105,48 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                                 event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
                             }
 
+
+                            break;
+
+                        case "stun": //cant move or attack
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new Stun (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            break;
+                        
+                        case "oiled": //for burn
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventOiled (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            break;
+
+
+                        case "burn": //damage +3 start turn
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new Burn (name, selectedEvent, foeSelectedMinion, deckEvents);
+
+                            break;
+
+
+                        case "confusion": //want action to happen %50 (you select action like play event and goes to done directy)
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new Confusion (name, selectedEvent, foeSelectedMinion, deckEvents);
+
+                            break;
+
+                        
+
+                        case "root": // can't move but can attack . xPos and yPos can't change, stays base pos
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new Root (name, selectedEvent, foeSelectedMinion, deckEvents);
 
                             break;
     

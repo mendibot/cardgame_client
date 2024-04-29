@@ -84,7 +84,8 @@ export const CardStates ={
     EQUIPPING:     10,
     JOSEPH:        11,
     STATSCHANGING: 12,
-    EVENT_USED:    13,
+    OILED:         13,
+    EVENT_USED:    14,
 }
 
 export const Players ={
@@ -124,6 +125,17 @@ export const MovePhases ={
     CARD_SELECTION: 0,
     CELL_HOVER:     3,
     CELL_SELECTION: 1,
-    MOVE:           2
+    MOVE:           2,
+}
+
+export const EventEffects ={
+    STATS_CHANGER: 0,
+    DESPLACED:     1,
+    OILED:         2,
+    BURN:          3,
+    CONFUSION:     4,
+    ROOT:          5,
+    STUN:          6,
 
 }
+
