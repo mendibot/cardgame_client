@@ -158,7 +158,7 @@ console.log(this.cardData);
 
                             
 
-                            card = new RareEvents (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, effects);
+                            card = new RareEvents (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, duration, effects);
             
                             break;
 
@@ -241,7 +241,7 @@ console.log(this.cardData);
                 
         }
         
-        
+        console.log(card);
         return card;   
     }
 
