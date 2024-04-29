@@ -164,6 +164,56 @@ export default class Grid{
             }
     }
 
+
+    getNearbyEmptyCell(selectedMinion, selectedEvent)
+    {
+        let  change = -1;
+        let  emptyCell;
+
+        for (let i = 0; i < this.grid.length; ++i) 
+        {
+            for (let j = 0; j < this.grid[i].length; ++j)
+            {
+                if (this.grid[i][j].xPos === selectedMinion.xPos && this.grid[i][j].yPos === selectedMinion.yPos)
+                {
+                    this.grid[i][j].state = CellStates.NOT_SELECTED; ///vacialo el cell en le que estaba el minion
+
+                    if (i != 0)
+                    {
+                        i = i - selectedEvent.positionModifier;
+                    
+                        while (this.grid[i][j].state === CellStates.OCCUPIED)
+                        {
+                        j = j - change
+
+                            if (j != 0 && change === -1)
+                            {
+                            change = +1;
+                            }
+
+                            else if (j < foeBoardGrid[i].length && change === +1)
+                            {
+                            change = -1;
+                            }
+                        }
+
+
+                    emptyCell = foeBoardGrid[i][j];
+
+                    }
+                    
+                }
+            }
+        }
+
+        return emptyCell;
+
+    }
+
+
+
+    
+
     static createAllGrids(){ //returns an array of object grids
 
         

@@ -70,28 +70,37 @@ export default class Move extends Phase {
                     
                     break;
             case MovePhases.MOVE:
-              
 
-            this.card.xPos = this.cell.xPos;
-            this.card.yPos = this.cell.yPos;
-            this.card.xSize = this.cell.xSize;
-            this.card.ySize = this.cell.ySize;
 
-           
-            if(this.card.parentDeck === this.startMinionDeck){
-                this.boardMinionDeck.deck.push(this.card);
-                this.boardMinionDeck.setDeck(this.card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
-          
-                const index = this.startMinionDeck.deck.indexOf(this.card);
-                this.startMinionDeck.deck.splice(index,1);
-                this.setParentDeck(this.card,this.boardMinionDeck);
+            if (this.card.state != CardStates.CONFUSED || this.card.state != CardStates.STUN || this.card.state != CardsStates.ROOT)
+            {
+
+                this.card.xPos = this.cell.xPos;
+                this.card.yPos = this.cell.yPos;
+                this.card.xSize = this.cell.xSize;
+                this.card.ySize = this.cell.ySize;
+
+            
+                if(this.card.parentDeck === this.startMinionDeck){
+                    this.boardMinionDeck.deck.push(this.card);
+                    this.boardMinionDeck.setDeck(this.card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
+            
+                    const index = this.startMinionDeck.deck.indexOf(this.card);
+                    this.startMinionDeck.deck.splice(index,1);
+                    this.setParentDeck(this.card,this.boardMinionDeck);
+                }
+
+                this.card = undefined;
+                this.cell = undefined;
+                this.state = MovePhases.CARD_SELECTION;
+
+            return true;
             }
 
-            this.card = undefined;
-            this.cell = undefined;
-            this.state = MovePhases.CARD_SELECTION;
-
-           return true;
+            else 
+            {
+                return false; ///create temporal message
+            }
                 
                 
             

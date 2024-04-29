@@ -86,6 +86,9 @@ export const CardStates ={
     STATSCHANGING: 12,
     OILED:         13,
     EVENT_USED:    14,
+    CONFUSED:      15,
+    ROOT:          16,
+    STUN:          17,
 }
 
 export const Players ={

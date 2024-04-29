@@ -20,9 +20,22 @@ export default class EventStatsChanger extends Events
 
     execute ()
     {
+        let randomNumber = Math.random();
 
-        ///////current phase 50% gets done 
-        this.selectedMinion.state = CardStates.CONFUSED; //// IN EVERY PHASE , PUT A CONDITION THAT IF MINION CONFUSED, 50% CHANCE THAT PHASE DONE
+        //to get 50% chance 
+        let number = Math.floor(randomNumber + 0.5);
+
+        if (number === 0)
+        {
+            this.selectedMinion.state = CardStates.CONFUSED;
+        }
+
+        if (number === 1)
+        {
+            this.selectedMinion.state = CardStates.NOT_SELECTED;
+
+        }
+
 
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;

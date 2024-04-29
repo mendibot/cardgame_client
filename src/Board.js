@@ -41,8 +41,9 @@ export default class Board{
         const joseph = [joseph1, joseph2];
 
 
-
+        
         const arrayObjetGrids = [tableMinions, startMinions, eventCells, handPlayers, characters, joseph];
+        
 
 
 

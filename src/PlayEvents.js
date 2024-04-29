@@ -3,9 +3,10 @@ import Phase from "./Phase.js"
 import MessagePhases from "./MessagePhases.js";
 import EventFactory from "./EventFactory.js";
 export default class PlayEvents extends Phase {
-    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeckCurrent, gridBoard, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
+    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeckCurrent, gridBoard, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, gridsArray) {
         super(name /*actionsAllowed*/);
         this.decksArray = decksArray;
+        this.gridsArray = gridsArray;
         this.hand = hand; ///current player hand
         this.gridJoseph = gridJoseph;
         this.gridBoard = gridBoard;
@@ -110,7 +111,7 @@ export default class PlayEvents extends Phase {
             let eventStatsChangerCurrent;
             let foeSelectedMinion;
             let eventStatsChangerFoe;
-            let factory = new EventFactory (this.decksArray);
+            let factory = new EventFactory (this.decksArray, this.gridsArray);
 
             console.log(this.preparationDeck.isAnyCardStatsChanging());
             console.log(this.preparationDeck);

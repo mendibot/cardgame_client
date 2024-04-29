@@ -9,10 +9,10 @@ import EventOiled from "./EventOiled.js";
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
 
-        constructor (arrayDeck)
+        constructor (arrayDeck, gridsArray)
         {
-            this.arrayDeck = arrayDeck //lo coge desde Game (this.deckArray)
-            //console.log(eventData);
+            this.arrayDeck = arrayDeck; //lo coge desde Game (this.deckArray)
+            this.gridsArray = gridsArray;
         }
     
         createEvent (name, currentTurn, otherPlayer)
@@ -33,6 +33,8 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
             let foeSelectedMinion;
+
+            let foeBoardGrid = this.gridsArray[0][otherPlayer];
             
     
             
@@ -102,7 +104,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                                 console.log(otherPlayer);
                                 console.log(boardDeckFoe);
                                 console.log(boardDeckFoe.getCardSelected());
-                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
+                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents, foeBoardGrid);
                             }
 
 

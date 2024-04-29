@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 import EventAttack from "./EventAttack.js";
 import TemporalMessage from "./TemporalMessages.js";
-import { AttackPhases, MessageCategory } from "./Constants.js";
+import { AttackPhases, CardStates, MessageCategory } from "./Constants.js";
 import Message from "./Message.js";
 export default class Attack extends Phase {
     constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
@@ -91,60 +91,68 @@ export default class Attack extends Phase {
 w 
             case AttackPhases.ATTACK:
 
-                
-
-                let eventAttack = new EventAttack("attack", this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
-                let D20Attack = eventAttack.D20();
-                this.damageDealed = eventAttack.execute(D20Attack);
-                let D20Block = eventAttack.D20();
-                this.blockedDamage = eventAttack.blocking(D20Block);
-                
-                let trueDamage = (this.damageDealed - this.blockedDamage);
-                
-                if (this.blockedDamage > 0){
-                    if (trueDamage <= 0){
-                        trueDamage = 0;
-                    }
-                }
-                else{
-                    if (trueDamage <= 0){
-                        trueDamage = 1;
-                    }
-                }
-
-                this.defenderMinion.hp -= trueDamage;
-                this.defenderMinion.damageRecived = (trueDamage);
-                let attack;
-                if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
-                    if (D20Attack <= 3){
-                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"darkorange",MessageCategory.DAMAGE);
-                    }
-                    else if (D20Attack >= 18){
-                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"crimson",MessageCategory.DAMAGE);
+                if (this.attackerMinion.state !=CardStates.CONFUSED || this.attackerMinion.state != CardStates.STUN)
+                {
+                    let eventAttack = new EventAttack("attack", this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
+                    let D20Attack = eventAttack.D20();
+                    this.damageDealed = eventAttack.execute(D20Attack);
+                    let D20Block = eventAttack.D20();
+                    this.blockedDamage = eventAttack.blocking(D20Block);
+                    
+                    let trueDamage = (this.damageDealed - this.blockedDamage);
+                    
+                    if (this.blockedDamage > 0){
+                        if (trueDamage <= 0){
+                            trueDamage = 0;
+                        }
                     }
                     else{
-                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
+                        if (trueDamage <= 0){
+                            trueDamage = 1;
+                        }
                     }
-                }
-                else{
-                    if (D20Attack <= 3){
-                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"#48C9B0",MessageCategory.DAMAGE);
-                    }
-                    else if (D20Attack >= 18){
-                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"#145A32",MessageCategory.DAMAGE);
+
+                    this.defenderMinion.hp -= trueDamage;
+                    this.defenderMinion.damageRecived = (trueDamage);
+                    let attack;
+                    if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
+                        if (D20Attack <= 3){
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"darkorange",MessageCategory.DAMAGE);
+                        }
+                        else if (D20Attack >= 18){
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"crimson",MessageCategory.DAMAGE);
+                        }
+                        else{
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
+                        }
                     }
                     else{
-                        attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
+                        if (D20Attack <= 3){
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"#48C9B0",MessageCategory.DAMAGE);
+                        }
+                        else if (D20Attack >= 18){
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"#145A32",MessageCategory.DAMAGE);
+                        }
+                        else{
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
+                        }
                     }
-                }
- 
-                
-                    //  this.messages.temporalText.push(attack2);
-                     this.messages.temporalText.push(attack);
+    
+                    
+                        //  this.messages.temporalText.push(attack2);
+                        this.messages.temporalText.push(attack);
 
-              
                 
-                 this.state = AttackPhases.IS_ANY_MINION_DEAD;   
+                    
+                    this.state = AttackPhases.IS_ANY_MINION_DEAD;  
+
+                }
+
+                else 
+                {
+                    return false; ////crea temporal messages diciendo lo que pasa
+                }
+
 
                 break;
 
