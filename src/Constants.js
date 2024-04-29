@@ -127,3 +127,10 @@ export const MovePhases ={
     MOVE:           2
 
 }
+
+export const PlayEventsPhases ={
+    EVENT_SELECTION:0,
+    CARD_SELECTION: 1,
+    PLAY_EVENT:     2
+
+}

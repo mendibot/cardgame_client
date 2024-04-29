@@ -1,4 +1,4 @@
-import { CardStates } from "./Constants.js";
+import { CardStates, PlayEventsPhases } from "./Constants.js";
 import Phase from "./Phase.js"
 import MessagePhases from "./MessagePhases.js";
 import EventFactory from "./EventFactory.js";
@@ -16,155 +16,153 @@ export default class PlayEvents extends Phase {
         this.otherPlayer = otherPlayer;
         this.countdownTexts = -1;
         this.boardDeckFoe = boardDeckFoe;
+        this.other
+        this.card;
+        this.event;
+        this.eventType
+        this.state = PlayEventsPhases.CARD_SELECTION;
 
     }
 
     execute() {
-
+        this.other = this.getOtherTurn(); 
             
-       
 
-        console.log(this.otherPlayer);  
-            
-            let selectedCard;
-            let preparedCard;     
+            if (this.hand.isAnyJosephSelected()) {
+                return this.joseph();
+            }
+            else if(this.preparationDeck.isAnyCardEquipping()){
+                return this.Weapon();
+            }
+            else if(this.preparationDeck.isAnyCardStatsChanging()){
+                return this.statsChangers();
 
-
-        let other = this.getOtherTurn(); 
-
-    
-            if (this.preparationDeck.isAnyCardEquipping()) ///Any card is equipping and for that you need weapon type card
-            {
-               console.log("weapon");
-                selectedCard = this.preparationDeck.getCardEquipping();
-                
-                console.log(selectedCard.weapon);
-
-                
-                    if (this.boardDeckCurrent.isAnyCardSelected())
-                    {
-                        
-                        let card = this.boardDeckCurrent.getCardSelected();
-                        
-                                
-                        
-    
-    
-                        if (card.weapon === undefined){
-                            card.weapon = selectedCard;
-                            const index = this.preparationDeck.deck.indexOf(selectedCard);
-                            this.preparationDeck.deck.splice(index,1);
-                            return true;
-                        }
-                        
-            
-                    }
-                    return false;
             }
 
 
-            /////////////////OPTION JOSEPH Haz maquina de estado
 
-
-            if (this.hand.isAnyJosephSelected())
-            {
-                console.log("josephSelected");
-                let selectedJoseph = this.hand.getJoseph()
-
-
-                if (this.gridJoseph.isAnyCellSelected())
-                {
-                    ///////selectedJoseph goes to gridJoseph
-
-                    let cell = this.gridJoseph.getCellSelected();
-
-                    selectedJoseph.xPos = cell.xPos;
-                    selectedJoseph.yPos = cell.yPos;
-                    selectedJoseph.xSize = cell.xSize;
-                    selectedJoseph.ySize = cell.ySize;
-
-                    ////////JOSEPH goes to state JOSEPH
-
-                    selectedJoseph.state = CardStates.JOSEPH;
-
-
-                    //////////////execute the event
-                    
-                    let factory = new EventFactory (this.decksArray);
-
-                    let eventJoseph = factory.createEvent("joseph", this.current, other);
-
-                    eventJoseph.execute();
-
-                    return true;
-                }
-            }
-
-
-            ////////////////////OPTION STATS CHANGER///////////////////////////
-
-            ///IF ANY EVENT COMMON SELECTED
-
-            let card;
-            let currentSelectedMinion;
-            let eventStatsChangerCurrent;
-            let foeSelectedMinion;
-            let eventStatsChangerFoe;
-            let factory = new EventFactory (this.decksArray);
-
-            console.log(this.preparationDeck.isAnyCardStatsChanging());
-            console.log(this.preparationDeck);
-
-            if (this.preparationDeck.isAnyCardStatsChanging())
-                {
-                    card = this.preparationDeck.getStatsChangingCard();
-
-                    console.log(card.type);
-                    console.log(this.boardDeckCurrent);
-                    console.log(this.boardDeckFoe);
-
-                        if (card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
-                        {
-                            eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
-                            console.log("ejecutandose el buff");
-                            console.log(eventStatsChangerCurrent);
-                            eventStatsChangerCurrent.execute();
-
-                            console.log(this.preparationDeck);
-
-                            return true;
-
-                        }
-                       
-
-                    // if (card.type === "debuff") //afecta a minion enemigo
-                    // {
-                    //     console.log(this.boardDeckFoe.isAnyCardSelected());
-
-
-                        if (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())
-                        {
-                            foeSelectedMinion = this.boardDeckFoe.getCardSelected()
-
-                            console.log(this.otherPlayer);
-
-                            eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
-                            console.log("ejecutandose el debuff");
-                            console.log(eventStatsChangerFoe); 
-                            eventStatsChangerFoe.execute();
-
-                            return true;
-                        }
-
-                    
-                       
-                }
-            
-            
-    
-            return false;
+          
       
         
+    }
+
+    Weapon(){
+        switch (this.state) {
+            case PlayEventsPhases.EVENT_SELECTION:
+  
+                    
+                    this.state = PlayEventsPhases.CARD_SELECTION;
+                 
+            
+                break;
+                case PlayEventsPhases.CARD_SELECTION:
+                    if (this.boardDeckCurrent.isAnyCardSelected())
+                    {
+                        this.card = this.boardDeckCurrent.getCardSelected();
+                        this.state = PlayEventsPhases.PLAY_EVENT;
+                    }
+                break;
+                case PlayEventsPhases.PLAY_EVENT:
+                    if (this.card.weapon === undefined){
+                        this.event = this.preparationDeck.getCardEquipping();
+                        this.card.weapon = this.event;
+                        console.log(this.event);
+                        const index = this.preparationDeck.deck.indexOf(this.event);
+                        this.preparationDeck.deck.splice(index,1);
+                        this.state = PlayEventsPhases.EVENT_SELECTION;
+                        return true;
+                    }
+        
+
+        }
+        return false;
+    }
+    joseph(){
+        /////////////////OPTION JOSEPH Haz maquina de estado
+
+
+        
+        
+            let selectedJoseph = this.hand.getJoseph()
+
+
+            if (this.gridJoseph.isAnyCellSelected())
+            {
+                ///////selectedJoseph goes to gridJoseph
+
+                let cell = this.gridJoseph.getCellSelected();
+
+                selectedJoseph.xPos = cell.xPos;
+                selectedJoseph.yPos = cell.yPos;
+                selectedJoseph.xSize = cell.xSize;
+                selectedJoseph.ySize = cell.ySize;
+
+                ////////JOSEPH goes to state JOSEPH
+
+                selectedJoseph.state = CardStates.JOSEPH;
+
+
+                //////////////execute the event
+                
+                let factory = new EventFactory (this.decksArray);
+
+                let eventJoseph = factory.createEvent("joseph", this.current, other);
+
+                eventJoseph.execute();
+
+                return true;
+            }
+        
+    }
+    statsChangers(){
+        let card;
+        let currentSelectedMinion;
+        let eventStatsChangerCurrent;
+        let foeSelectedMinion;
+        let eventStatsChangerFoe;
+        let factory = new EventFactory (this.decksArray);
+
+
+        
+            
+                card = this.preparationDeck.getStatsChangingCard();
+
+
+
+                    if (card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
+                    {
+                        eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
+
+                        eventStatsChangerCurrent.execute();
+
+                
+
+                        return true;
+
+                    }
+                   
+
+
+                    if (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())
+                    {
+                        foeSelectedMinion = this.boardDeckFoe.getCardSelected()
+
+                        console.log(this.otherPlayer);
+
+                        eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
+
+                        eventStatsChangerFoe.execute();
+
+                        return true;
+                    }
+
+                
+                   
+            
+        
+        
+
+        return false;
     }
 
     getOtherTurn(){
