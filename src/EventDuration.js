@@ -25,59 +25,58 @@ export default class EventDuration extends Events
         console.log(this.preparedDeck)
         console.log(this.preparedDeck.isAnyEventUsed())
         if (this.preparedDeck.isAnyEventUsed())
-    {
-        selectedEvent = this.preparedDeck.getEventUsed();
-
-        console.log(selectedEvent);
-
-        if (selectedEvent.duration > 0)
         {
-            selectedEvent.duration --;
-            //selectedEvent.state = CardStates.PREPARED; /////
+            selectedEvent = this.preparedDeck.getEventUsed();
             console.log(selectedEvent);
+            for (let i = 0; i < selectedEvent.length; i++) {
+                console.log(selectedEvent.length);
+                if (selectedEvent[i].duration > 0)
+                {
+                    selectedEvent[i].duration --;
+                    //selectedEvent[i].state = CardStates.PREPARED; /////
+                    console.log(selectedEvent[i]);
 
-            if (selectedEvent.duration === 0)
-        {
-            console.log("is in zero");
+                    if (selectedEvent[i].duration === 0)
+                    {
+                        console.log("is in zero");
 
-            if (selectedEvent.type === "buff")
-            {
-                affectedBoard = this.currentBoardMinions;
-            }
+                        if (selectedEvent[i].type === "buff")
+                        {
+                            affectedBoard = this.currentBoardMinions;
+                        }
 
-            if (selectedEvent.type === "debuff")
-            {
-                console.log(this.foeBoardMinions);
-                affectedBoard = this.foeBoardMinions;
-            }
+                        if (selectedEvent[i].type === "debuff")
+                        {
+                            console.log(this.foeBoardMinions);
+                            affectedBoard = this.foeBoardMinions;
+                        }
 
 
-            affectedMinion = affectedBoard.findSelectedEventInMinion(selectedEvent);
-            
-            affectedMinion.attack = affectedMinion.attack - selectedEvent.attack;
-            affectedMinion.defense = affectedMinion.defense - selectedEvent.defense;
-            
-            selectedEvent.duration = selectedEvent.baseDuration;
-            this.deckEvents.deck.push(selectedEvent);
+                        affectedMinion = affectedBoard.findSelectedEventInMinion(selectedEvent[i]);
+                        
+                        affectedMinion.attack = affectedMinion.attack - selectedEvent[i].attack;
+                        affectedMinion.defense = affectedMinion.defense - selectedEvent[i].defense;
+                        
+                        selectedEvent[i].duration = selectedEvent[i].baseDuration;
+                        this.deckEvents.deck.push(selectedEvent[i]);
 
-            console.log(this.deckEvents.deck);
-            console.log(selectedEvent); 
+                        let index = selectedEvent[i].parentDeck.deck.indexOf(selectedEvent[i]);
 
-            console.log(selectedEvent.parentDeck);
-
-            let index = selectedEvent.parentDeck.deck.indexOf(selectedEvent);
-            console.log(index);
-            selectedEvent.parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo
-            
-            selectedEvent.xPos = -500;
-            selectedEvent.yPos = -500;
+                        selectedEvent[i].parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo
+                        
+                        selectedEvent[i].xPos = -500;
+                        selectedEvent[i].yPos = -500;
+                    }
+        
+                }
+        
         }
-   
-        }
 
             
-    }
- 
+
+                
+        }
+    
 
     }    
    

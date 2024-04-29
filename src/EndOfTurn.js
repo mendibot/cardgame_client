@@ -18,11 +18,7 @@ export default class endOfTurn extends Phase {
         console.log(this.timer.value);
         if (this.timer.value === 0)
         {
-            let factory = new EventFactory (this.arrayDeck);
 
-            let eventDuration = factory.createEvent("eventDuration", this.currenTurn, this.otherTurn);
-
-            eventDuration.execute();
             
             this.timer.value = 2;
             return true;

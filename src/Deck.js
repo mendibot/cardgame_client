@@ -401,7 +401,7 @@ export default class Deck {
 
     getEventUsed()
     {
-        let eventUsed;
+        let eventUsed = [];
 
         for(let i = 0;i < this.deck.length ;i++){  
             
