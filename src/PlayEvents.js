@@ -35,6 +35,7 @@ export default class PlayEvents extends Phase {
                 return this.Weapon();
             }
             else if(this.preparationDeck.isAnyCardStatsChanging()){
+                
                 return this.statsChangers();
 
             }
@@ -55,6 +56,7 @@ export default class PlayEvents extends Phase {
                  
             
                 break;
+
                 case PlayEventsPhases.CARD_SELECTION:
                     if (this.boardDeckCurrent.isAnyCardSelected())
                     {
@@ -62,6 +64,7 @@ export default class PlayEvents extends Phase {
                         this.state = PlayEventsPhases.PLAY_EVENT;
                     }
                 break;
+
                 case PlayEventsPhases.PLAY_EVENT:
                     if (this.card.weapon === undefined){
                         this.event = this.preparationDeck.getCardEquipping();
@@ -147,14 +150,13 @@ export default class PlayEvents extends Phase {
                     {
                         foeSelectedMinion = this.boardDeckFoe.getCardSelected()
 
-                        console.log(this.otherPlayer);
-
                         eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
 
                         eventStatsChangerFoe.execute();
 
                         return true;
                     }
+
 
                 
                    
