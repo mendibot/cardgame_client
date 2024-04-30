@@ -3,7 +3,7 @@ import Events from "./Events.js";
 
 export default class EventDuration extends Events
 {
-    constructor(name, deckEvents, preparedDeck, currentBoardMinions, foeBoardMinions) 
+    constructor(name, deckEvents, preparedDeck, currentBoardMinions, foeBoardMinions, phase) 
     {
     super (name);
 
@@ -12,6 +12,7 @@ export default class EventDuration extends Events
         this.preparedDeck = preparedDeck;
         this.currentBoardMinions = currentBoardMinions;
         this.foeBoardMinions = foeBoardMinions;
+        this.phase = phase;
     }
 
 
@@ -29,14 +30,15 @@ export default class EventDuration extends Events
             selectedEvent = this.preparedDeck.getEventUsed();
             console.log(selectedEvent);
             for (let i = 0; i < selectedEvent.length; i++) {
-                console.log(selectedEvent.length);
-                if (selectedEvent[i].duration > 0)
+                console.log(this.phase);
+                if (selectedEvent[i].duration > 0 && this.phase === 0)
                 {
                     selectedEvent[i].duration --;
                     //selectedEvent[i].state = CardStates.PREPARED; /////
-                    console.log(selectedEvent[i]);
-
-                    if (selectedEvent[i].duration === 0)
+                    console.log(selectedEvent);
+        
+                }
+                if (selectedEvent[i].duration === 0 && this.phase === 1)
                     {
                         console.log("is in zero");
 
@@ -67,8 +69,6 @@ export default class EventDuration extends Events
                         selectedEvent[i].xPos = -500;
                         selectedEvent[i].yPos = -500;
                     }
-        
-                }
         
         }
 

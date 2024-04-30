@@ -23,7 +23,7 @@ export default class Restart extends Phase{
 
         let coolDown = factory.createEvent("coolDown", this.currentTurn);
 
-        let eventDuration = factory.createEvent("eventDuration", this.currentTurn, this.otherTurn);
+        let eventDuration = factory.createEvent("eventDuration", this.currentTurn, this.otherTurn, 0);
 
             
 
