@@ -401,14 +401,15 @@ export default class Deck {
 
     getEventUsed()
     {
-        let eventUsed;
+        let eventUsed = [];
 
         for(let i = 0;i < this.deck.length ;i++){  
             
             if (this.deck[i].state === CardStates.EVENT_USED)
             {
                 
-                eventUsed = this.deck[i];
+                eventUsed[i] = this.deck[i];
+                console.log(eventUsed);
                 
 
             }
