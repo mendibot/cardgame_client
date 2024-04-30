@@ -8,9 +8,12 @@ export default class Event extends Card {
         this.type = type;
         this.attack = attack;
         this.defense = defense;
+        this.positionModifier = positionModifier;
+        this.directDamage = directDamage;
         this.duration = duration;
         this.baseDuration = baseDuration;
-        this.positionModifier = positionModifier;
+        this.effects = effects; ///array names of effects that has the event card
+       
 
     }
 

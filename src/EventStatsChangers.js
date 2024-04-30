@@ -37,29 +37,6 @@ export default class EventStatsChanger extends Events
                 this.selectedEvent.state = CardStates.EVENT_USED;
                 this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 
-
-                //////////////////////POSITION MODIFIER/////////////////////////////////
-
-                let emptyCell;
-
-                if (this.selectedEvent.positionModifier > 0)
-                console.log(this.selectedEvent.positionModifier);
-                {
-                    emptyCell = this.foeBoardGrid.getNearbyEmptyCell(this.selectedMinion, this.selectedEvent);
-
-                    if (emptyCell != undefined)
-                    {
-                        this.selectedMinion.xPos = emptyCell.xPos;
-                        this.selectedMinion.yPos = emptyCell.xPos;
-                        emptyCell.state = CellStates.OCCUPIED;
-
-                    }
-                    
-
-                }
-
-                ///////////////////////////////////////////////////////////////////////////////////
-
                 
                 return true; ///caundo es return true
                 

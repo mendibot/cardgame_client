@@ -34,7 +34,9 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let deckEvents = this.arrayDeck[0][0];
             let foeSelectedMinion;
 
-            let foeBoardGrid = this.gridsArray[0][otherPlayer];
+            console.log(this.gridsArray);
+
+            //let foeBoardGrid = this.gridsArray[0][otherPlayer];
             
     
             
@@ -88,7 +90,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
 
                             console.log(eventPreparation);
-                            let selectedEvent = eventPreparation.getStatsChangingCard();
+                            let selectedEvent = eventPreparation.getEventUsing();
 
                             if (selectedEvent.type === "buff")
                             {

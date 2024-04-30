@@ -1,4 +1,4 @@
-import { CellStates, MovePhases } from "./Constants.js";
+import { CellStates, MovePhases, CardStates } from "./Constants.js";
 import Phase from "./Phase.js";
 
 export default class Move extends Phase {

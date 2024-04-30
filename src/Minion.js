@@ -15,7 +15,7 @@ export default class Minion extends Card {
         this.passive;
         this.weapon;
         this.damageRecived = 0;
-        this.eventId = []; ///es un array porque al minion se le puede aplicar varios eventos
+        this.eventId = []; ///es un array porque al minion se le puede aplicar varios eventos y dice que carta de evento le tiene aplicado el minion
     }
 
     getMinionLife() {

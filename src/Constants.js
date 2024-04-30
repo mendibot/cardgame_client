@@ -83,7 +83,7 @@ export const CardStates ={
     INACTIVE:      9,
     EQUIPPING:     10,
     JOSEPH:        11,
-    STATSCHANGING: 12,
+    EVENT_USING:   12,
     OILED:         13,
     EVENT_USED:    14,
     CONFUSED:      15,
