@@ -90,7 +90,7 @@ console.log(this.cardData);
                             baseDefense = attributes[1].def;
                             baseHp = attributes[2].hp;
 
-                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp);
+                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
                         
                             break;
 
