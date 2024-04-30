@@ -77,7 +77,7 @@ export default class Turn{
         let otherTurn = this.getOtherTurn(currentTurn);
 
         
-        let restart = new Restart ("Restart", decksArray, currentTurn);
+        let restart = new Restart ("Restart", decksArray, currentTurn, otherTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
        
@@ -147,11 +147,7 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                console.log(this.decksArray[5][this.currentTurn]);
                 this.phase = this.phases[7].execute();
-                console.log(this.decksArray[5][this.currentTurn]);
-                console.log(this.currentTurn);
-                console.log(this.otherTurn);
 
                 break;
 
@@ -344,7 +340,6 @@ export default class Turn{
     
    
     minionsplaying(){
-        console.log("minionneed");
 
         let minionsboard = this.decksArray[6][this.currentTurn];
         let minionsstarting = this.decksArray[4][this.currentTurn];
@@ -433,7 +428,7 @@ export default class Turn{
        
         for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
         
-            this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].baseHp ;
+            this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].modifiedBaseHp ;
             this.decksArray[6][other].deck[index].damageRecived = 0; 
             
         }

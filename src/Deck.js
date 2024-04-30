@@ -273,8 +273,8 @@ export default class Deck {
     getlifeplayer() {
         let life = 0; // Inicializa life con 0
         for (let index = 0; index < this.deck.length; index++) {
-            if (!isNaN(this.deck[index].baseHp)) { // Verifica si hp es un número válido 
-                life += this.deck[index].baseHp;
+            if (!isNaN(this.deck[index].modifiedBaseHp)) { // Verifica si hp es un número válido 
+                life += this.deck[index].modifiedBaseHp;
                 
             }
         }
@@ -401,14 +401,15 @@ export default class Deck {
 
     getEventUsed()
     {
-        let eventUsed;
+        let eventUsed = [];
 
         for(let i = 0;i < this.deck.length ;i++){  
             
             if (this.deck[i].state === CardStates.EVENT_USED)
             {
                 
-                eventUsed = this.deck[i];
+                eventUsed[i] = this.deck[i];
+                console.log(eventUsed);
                 
 
             }

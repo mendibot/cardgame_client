@@ -5,13 +5,14 @@ import Phase from "./Phase.js";
 
 export default class Restart extends Phase{
 
-    constructor (name, arrayDeck, currentTurn)
+    constructor (name, arrayDeck, currentTurn, otherTurn)
     {
         super (name);
 
         this.arrayDeck = arrayDeck;
        
         this.currentTurn = currentTurn;
+        this.otherTurn = otherTurn;
     }
 
 
@@ -22,9 +23,14 @@ export default class Restart extends Phase{
 
         let coolDown = factory.createEvent("coolDown", this.currentTurn);
 
+        let eventDuration = factory.createEvent("eventDuration", this.currentTurn, this.otherTurn, 0);
+
+            
+
         
 
         coolDown.execute();
+        eventDuration.execute();
 
     }
     

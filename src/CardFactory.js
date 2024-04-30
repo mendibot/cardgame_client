@@ -90,7 +90,7 @@ console.log(this.cardData);
                             baseDefense = attributes[1].def;
                             baseHp = attributes[2].hp;
 
-                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp);
+                            card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
                         
                             break;
 
@@ -158,7 +158,7 @@ console.log(this.cardData);
 
                             
 
-                            card = new RareEvents (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, effects);
+                            card = new RareEvents (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, duration, duration, effects);
             
                             break;
 
@@ -241,7 +241,7 @@ console.log(this.cardData);
                 
         }
         
-        
+        console.log(card);
         return card;   
     }
 
