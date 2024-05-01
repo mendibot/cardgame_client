@@ -271,7 +271,7 @@ export default class Game {
                     break;
 
                     case MessageStates.FADING:
-                        console.log("fading");
+                      
                        
                 this.context.font = this.messages.temporalText[i].fontSize + 'px Enchanted_Lands';
                 this.context.fillStyle = this.messages.temporalText[i].color;
@@ -499,7 +499,7 @@ export default class Game {
                         this.context.fillStyle = 'violet';
                         this.context.fillText(card.baseDuration, 1250, 610);
 
-                        console.log(card.type);
+                        
 
                         if (card.type === "buff"){
                             this.context.drawImage(this.assets.icons[3], 625, 555, 70, 70);
@@ -518,7 +518,7 @@ export default class Game {
 
                 case CardStates.HOVER:
                     if (card.category === "minion"){// pintar el ataque minion
-                        console.log(card.timer.value);
+                       
                         if (card.weapon != undefined){
 
                             if (card.timer.value < 0){
@@ -620,10 +620,7 @@ export default class Game {
     renderCard(card)
     {
          
-        // cell = this.board.grids.Grid[0][0][2];
-        
-    //    cell.card = this.decksArray[0][0];
-      // console.log(cell);
+
         
         let offset = 12;
 

@@ -54,8 +54,8 @@ export default class EventDuration extends Events
 
                         affectedMinion = affectedBoard.findSelectedEventInMinion(selectedEvent[i]);
                         
-                        affectedMinion.attack = affectedMinion.attack - selectedEvent[i].attack;
-                        affectedMinion.defense = affectedMinion.defense - selectedEvent[i].defense;
+                        affectedMinion.attack = affectedMinion.attack - selectedEvent[i].getAtk();
+                        affectedMinion.defense = affectedMinion.defense - selectedEvent[i].getDef();
                         
                         selectedEvent[i].setToBaseDuration();
                         this.deckEvents.deck.push(selectedEvent[i]);
