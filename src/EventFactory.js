@@ -154,6 +154,12 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                             break;
 
+                        ///case lamp
+                        //case book
+                        //case spell book
+                        //case water bucket
+                        //case friend
+
 
     
                     }
