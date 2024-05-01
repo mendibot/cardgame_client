@@ -3,7 +3,7 @@ import { CardStates } from "./Constants.js";
 
 
 export default class Weapon extends Card {
-    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu,quantity, smallImg,bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount) { //blunt, effects, coolDown) { 
+    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu,quantity, smallImg,bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects) { //blunt, effects, coolDown) { 
         super(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg);
         this.type = type; ///type solo en weapons //rarity there is not in character
         this.rarity = rarity;
@@ -19,6 +19,7 @@ export default class Weapon extends Card {
         this.baseAmount = baseAmount;
         this.blunt;
         this.preparing;
+        this.effects = effects;
 
     }
 
