@@ -14,7 +14,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             //console.log(eventData);
         }
     
-        createEvent (name, currentTurn, otherPlayer)
+        createEvent (name, currentTurn, otherPlayer, condition)
         {
             
             let event;
@@ -69,7 +69,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                         case "eventDuration":
 
-                            event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe)
+                            event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, condition)
 
                             break;
 
