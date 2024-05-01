@@ -12,7 +12,8 @@ export default class GraseBarrel extends Events {
         
     }
 
-    execute(){
+    execute(card){
+        this.card = card;
         switch (this.state) {
 
             case GraseBarrelStates.CELL_HOVER:
@@ -57,19 +58,20 @@ export default class GraseBarrel extends Events {
                         
                     
                     break;
-            case GraseBarrelStates.MOVE:
-              
 
-            this.card.xPos = this.cell.xPos;
-            this.card.yPos = this.cell.yPos;
-            this.card.xSize = this.cell.xSize;
-            this.card.ySize = this.cell.ySize;
+                case GraseBarrelStates.MOVE:
+                
 
-            this.card = undefined;
-            this.cell = undefined;
-            this.state = GraseBarrelStates.CARD_SELECTION;
+                this.card.xPos = this.cell.xPos;
+                this.card.yPos = this.cell.yPos;
+                this.card.xSize = this.cell.xSize;
+                this.card.ySize = this.cell.ySize;
 
-           return true;
+                this.card = undefined;
+                this.cell = undefined;
+                this.state = GraseBarrelStates.CARD_SELECTION;
+
+                 return true;
                 
                 
             

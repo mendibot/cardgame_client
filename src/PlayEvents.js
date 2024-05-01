@@ -37,7 +37,9 @@ export default class PlayEvents extends Phase {
             else if(this.preparationDeck.isAnyCardStatsChanging()){
                 
                 return this.statsChangers();
-
+            }
+            else if(this.preparationDeck.isAnyCardEvent()){
+                this.otherEvents();
             }
 
 
@@ -165,6 +167,17 @@ export default class PlayEvents extends Phase {
         
 
         return false;
+    }
+
+    otherEvents(){
+        switch (this.card.category) {
+            case value:
+                
+                break;
+        
+            default:
+                break;
+        }
     }
 
     getOtherTurn(){

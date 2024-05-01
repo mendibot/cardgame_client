@@ -375,6 +375,44 @@ export default class Deck {
         return cardStatsChanging; 
     }
 
+    isAnyCardEvent()
+    {
+        let isCardStatsChanging = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.USING)
+            {
+                
+                isCardStatsChanging = true;
+
+            }
+            
+            
+        }
+
+        return isCardStatsChanging; 
+    }
+    getEventCard()
+    {
+        let card;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.USING)
+            {
+                
+                card = this.deck[i];
+                
+
+            }
+            
+            
+        }
+
+        return card; 
+    }
+
 
 
     isAnyEventUsed()

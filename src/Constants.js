@@ -85,6 +85,7 @@ export const CardStates ={
     JOSEPH:        11,
     STATSCHANGING: 12,
     EVENT_USED:    13,
+    USING:         14
 }
 
 export const Players ={
@@ -121,6 +122,14 @@ export const MessageStates = {
 }
 
 export const MovePhases ={
+    CARD_SELECTION: 0,
+    CELL_HOVER:     3,
+    CELL_SELECTION: 1,
+    MOVE:           2
+
+}
+
+export const GraseBarrelStates ={
     CARD_SELECTION: 0,
     CELL_HOVER:     3,
     CELL_SELECTION: 1,

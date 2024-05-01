@@ -14,7 +14,5 @@ export default class Event extends Card {
 
     }
 
-    //getEventDuration() {
-        //return this.duration;
-    //}
+
 }
