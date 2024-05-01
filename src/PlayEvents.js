@@ -35,11 +35,15 @@ export default class PlayEvents extends Phase {
             else if(this.preparationDeck.isAnyCardEquipping()){
                 return this.Weapon();
             }
-            else if(this.preparationDeck.isAnyEventUsing()){
+            else if(this.preparationDeck.isAnyEventCommonUsing()){ ///Event son los que a nivel codigo tienen valores los efectos
                 
-                return this.eventUsing();
-
+                return this.eventCommonUsing();
             }
+            else if(this.preparationDeck.isAnyRareEventUsing()){ //Event rare son los que como codigo No tienen valor (se diferencia por como se mete datod en la BD)
+
+                return this.eventRareUsing();
+            }
+
 
 
 
@@ -118,7 +122,15 @@ export default class PlayEvents extends Phase {
             }
         
     }
-    eventUsing(){
+
+    ////eventCommonUsing
+    
+
+
+
+
+
+    eventRareUsing(){
         let eventCard;
         let effect;
         let currentSelectedMinion;
@@ -130,7 +142,7 @@ export default class PlayEvents extends Phase {
 
         
 
-                eventCard = this.preparationDeck.getEventUsing();
+                eventCard = this.preparationDeck.getEventRareUsing();
 
 
                 if ((card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected()) ||

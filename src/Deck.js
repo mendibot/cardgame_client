@@ -333,7 +333,7 @@ export default class Deck {
 
     }
 
-    isAnyEventUsing()
+    isAnyEventCommonUsing()
     {
         let isEventUsing = false;
 
@@ -355,7 +355,7 @@ export default class Deck {
     
 
 
-    getEventUsing()
+    getEventCommonUsing()
     {
         let eventUsing;
 
@@ -374,6 +374,49 @@ export default class Deck {
 
         return eventUsing; 
     }
+
+    isAnyEventRareUsing()
+    {
+        let isEventUsing = false;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.EVENT_RARE_USING)
+            {
+                
+                isEventUsing = true;
+
+            }
+            
+            
+        }
+
+        return isEventUsing; 
+    }
+
+    
+
+
+    getEventRareUsing()
+    {
+        let eventUsing;
+
+        for(let i = 0;i < this.deck.length ;i++){  
+            
+            if (this.deck[i].state === CardStates.EVENT_RARE_USING)
+            {
+                
+                eventUsing = this.deck[i];
+                
+
+            }
+            
+            
+        }
+
+        return eventUsing; 
+    }
+
 
 
 

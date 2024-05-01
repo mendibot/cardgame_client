@@ -84,11 +84,12 @@ export const CardStates ={
     EQUIPPING:     10,
     JOSEPH:        11,
     EVENT_USING:   12,
-    OILED:         13,
-    EVENT_USED:    14,
-    CONFUSED:      15,
-    ROOT:          16,
-    STUN:          17,
+    EVENT_RARE_USING: 13,
+    OILED:         14,
+    EVENT_USED:    15,
+    CONFUSED:      16,
+    ROOT:          17,
+    STUN:          18,
 }
 
 export const Players ={
