@@ -58,7 +58,7 @@ export default class CardFactory {
             
            //for(let j = 0; j < this.cardData[i].quantity; j++)
                     
-                
+           
 
                 if (cardId === this.cardData[i].cardsid)
                 {
@@ -83,7 +83,7 @@ export default class CardFactory {
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            attributes = this.cardData[i].attributes;
+                            attributes = this.cardData[i].attributes.slice();
                             attack = attributes[0].atk;
                             defense = attributes[1].def;
                             hp = attributes[2].hp;
@@ -107,12 +107,8 @@ export default class CardFactory {
                             rarity = this.cardData[i].rarity;
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
-                
-                            for (let index = 0; index < this.cardData[i].attributes.length; index++) {
-                                attributes.push( this.cardData[i].attributes[index]) ;
-                                
-                            }
-                           
+                            let atributescopy = JSON.parse(JSON.stringify(this.cardData[i].attributes));
+
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
@@ -125,7 +121,7 @@ export default class CardFactory {
 
                             
 
-                            card = Event.create(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity,attributes);
+                            card = Event.create(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity,atributescopy);
                             card.baseDuration = card.getDuration();
                             console.log(card);
                             break;
