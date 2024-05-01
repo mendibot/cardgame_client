@@ -21,7 +21,7 @@ export default class EventJoseph extends Events
     execute ()
     {
 
-        console.log("eventJoseph working");
+
 
         let numeroRandom = Math.floor(Math.random() * 10);
 

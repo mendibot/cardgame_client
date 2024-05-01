@@ -14,7 +14,7 @@ export default class Button{
     }
 
     static create(xPos,yPos,xSize,ySize, text){
-        //console.log("button created");
+
         return new Button(xPos,yPos,xSize,ySize,text);
     }
 
@@ -31,7 +31,7 @@ export default class Button{
                 
                 break;
             case ButtonStates.HOVER:
-               //console.log(this.buttonContainer);        
+                    
 
                     if(this.isPressed && !this.buttonContainer.isAnyButtonSelected()){
                         

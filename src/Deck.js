@@ -16,19 +16,6 @@ export default class Deck {
 
         const factory = new CardFactory(cardData);
 
-        /*let cardId= 0;
-        console.log(cardData.length);
-        for (let i = 1; i <= cardData.length; i++)
-        let cardId= 0;
-        for (let i = 0; i < cardData.length - 1; i++)
-
-        {
-            cardId ++; //saca todos los Id con el length del array del database
-
-            card = factory.createCard(cardId); //le mando el pedido (cardId) a la factoria de cartas y este me devuelve la carta
-            generalDeck.push(card); //todas las cartas las meto en una general deck
-        }*/
-
         let cardId = 0;
         let id = 0;
         let quantity;
@@ -38,11 +25,11 @@ export default class Deck {
         for (let i = 1; i <= cardData.length; i++)
         {
             cardId++;
-            //console.log(cardId);
+            
             card = factory.createCard(cardId); //en console saldra este de extra y no tendra id
-            console.log(card);
+            
             quantity = card.quantity;
-            //console.log(card);
+           
 
 
             for (let j = 0; j < quantity; j++) 
@@ -56,9 +43,6 @@ export default class Deck {
 
         ///////////////////////////////////////////////////////
 
-        //console.log(generalDeck[5].id)
-        // console.log(generalDeck);
-        //this.generalDeck = generalDeck;
         return generalDeck;
 
     }
@@ -91,7 +75,7 @@ export default class Deck {
     isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
 
-        //console.log(this.deck);
+     
         let isCardSelected = false;
 
         for(let i = 0;i < this.deck.length ;i++){  
@@ -150,7 +134,7 @@ export default class Deck {
     isAnyCardZoom() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
     {
 
-        ///console.log(this.deck);
+        
         let isCardZoom = false;
 
         for(let i = 0;i < this.deck.length ;i++){  
@@ -447,7 +431,7 @@ export default class Deck {
             {
                 
                 eventUsed[i] = this.deck[i];
-                console.log(eventUsed);
+               
                 
 
             }

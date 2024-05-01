@@ -71,7 +71,7 @@ export default class PlayEvents extends Phase {
                     if (this.card.weapon === undefined){
                         this.event = this.preparationDeck.getCardEquipping();
                         this.card.weapon = this.event;
-                        console.log(this.event);
+                       
                         const index = this.preparationDeck.deck.indexOf(this.event);
                         this.preparationDeck.deck.splice(index,1);
                         this.state = PlayEventsPhases.EVENT_SELECTION;

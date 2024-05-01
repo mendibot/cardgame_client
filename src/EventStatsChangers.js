@@ -20,37 +20,20 @@ export default class EventStatsChanger extends Events
 
     execute ()
     {
-        console.log("se ejecuta el evento");
 
-        console.log(this.selectedMinion);
+
             if (this.selectedEvent.state != CardStates.EVENT_USED)
             {
                 this.selectedMinion.eventId.push(this.selectedEvent.id);
-                console.log(this.selectedMinion.eventId);
+     
 
                 this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.attack
-                console.log(this.selectedEvent.attack);
+    
                 this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.defense
     
                 this.selectedEvent.state = CardStates.EVENT_USED;
                 this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 
-                // if (this.selectedEvent.duration > 0)
-                // {
-                //     this.selectedEvent.duration --;
-                //     this.selectedEvent.state = CardStates.PREPARED; /////
-                // }
-                // if (this.selectedEvent.duration === 0)
-                // {
-                //     this.selectedEvent.duration = this.selectedEvent.baseDuration;
-                //     this.deckEvents.push(selectedEvent);
-
-                //     console.log(this.selectedEvent.parentDeck);
-
-                //     let index = this.selectedEvent.parentDeck.deck.indexOf(selectedEvent);
-                //     console.log(index);
-                //     this.selectedEvent.parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo                 
-                // }
                 return true;
                 
 
@@ -58,11 +41,7 @@ export default class EventStatsChanger extends Events
             
             return false;
 
-            // if (this.selectedEvent.positionModifier > 0) ////Esto quitalo porque seleccionas que sitio poner el minion y no simplemente -1 posoition
-            // {
-            //     this.applyPositionModifier(this.selectedEvent.positionModifier, this.selectedMinion);
-            // }
-           
+          
 
     }
 

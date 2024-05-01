@@ -51,7 +51,7 @@ export default class CardFactory {
         let baseDuration;
         let positionModifier;
 
-console.log(this.cardData);
+
         for (let i = 0; i < this.cardData.length; ++i)
         {
             
@@ -107,7 +107,7 @@ console.log(this.cardData);
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
-                            console.log(attributes);
+                           
                             attack = attributes[0].atk;
                             defense = attributes[1].def;
                             duration =  attributes[2].duration;
@@ -144,7 +144,7 @@ console.log(this.cardData);
                             attributes = this.cardData[i].attributes;
                             duration =  attributes[0].duration;
                             effects = this.cardData[i].effects;
-                            console.log(effects);
+                           
 
 
                             smallBorder = this.cardData[i].border_small;
@@ -241,7 +241,7 @@ console.log(this.cardData);
                 
         }
         
-        console.log(card);
+  
         return card;   
     }
 

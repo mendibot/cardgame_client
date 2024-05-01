@@ -30,102 +30,10 @@ export default class Card{
     }
 
     update(){
-        //console.log("update");
-        switch (this.state) {  
-            case CardStates.NOT_SELECTED:
-                
-                    if (this.isCollidingWithMouse) {
-                        this.state = CardStates.HOVER
-                        this.timer.value = 1;
-                    }
-                
-                break;
-            case CardStates.HOVER:
-
-                    this.timer.update();
-
-                    if(this.isPressedLeft && !this.parentDeck.isAnyCardSelected()){
-                        this.state = CardStates.SELECTED;
-                        //console.log(this.parentDeck.isAnyCardSelected());
-                    }
-                    else if(!this.isCollidingWithMouse){
-                        
-                        this.state = CardStates.NOT_SELECTED;
-                    }
-                
-                break;
-            case CardStates.SELECTED:
-
-                    if(this.isPressedLeft && this.isCollidingWithMouse){
-                        this.state = CardStates.NOT_SELECTED;
-                    }
-
-                break;
-            case CardStates.BACK:
-
-                    if(this.isPressedLeft){
-                        this.state = CardStates.NOT_SELECTED;
-                    }
-
-                break;
-            case CardStates.HIDDEN:
-                
-                break;
-
-            case CardStates.PREPARING:
-
-                break;
-
-            case CardStates.MOVED:
-
-            break;
-
-            case CardStates.INACTIVE:
-
-            break;
-
-            case CardStates.PREPARED:
-                if(this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping() && this.category === "weapon")
-                {
-                    this.state = CardStates.EQUIPPING;
-                }
-
-                if (this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping() && this.category === "event")
-                {
-                    this.state = CardStates.STATSCHANGING;
-                }
-
-            break;
-
-            case CardStates.EQUIPPING:
-                if(this.isPressedLeft && this.isCollidingWithMouse){
-                    this.state = CardStates.PREPARED;
-                }
-                break;
-
-
-            case CardStates.STATSCHANGING:
-                if(this.isPressedLeft && this.isCollidingWithMouse){
-                    this.state = CardStates.PREPARED;
-                }
-                break;
-
-            case CardStates.EVENT_USED:
-                if(this.isPressedLeft && this.isCollidingWithMouse){
-                    this.state = CardStates.EVENT_USED;
-                }
-                else if(this.isPressedRight && this.isCollidingWithMouse){
-                    this.state = CardStates.EVENT_USED;
-                }
-
-            
-            default:
-                break;
-        } 
     }
 
     updateZoom(){
-        //console.log("update");
+        
         switch (this.zoomState) {  
             case CardStates.NOT_SELECTED:
                 
@@ -147,7 +55,7 @@ export default class Card{
 
                break;
             case CardStates.HOVER:
-                //console.log(this.parentDeck.isAnyCardSelected());
+               
                     if(this.isPressedLeft  && !this.parentDeck.isAnyCardSelected()){
                         this.zoomState = CardStates.SELECTED;
                         
@@ -182,20 +90,6 @@ export default class Card{
     
                 break;
 
-            case CardStates.EVENT_USED:
-
-                if(this.isPressedLeft && this.isCollidingWithMouse){
-                    this.zoomState = CardStates.NOT_SELECTED;
-                }
-                else if(this.isPressedRight && this.isCollidingWithMouse){
-                    this.zoomState = CardStates.NOT_SELECTED;
-                }
-
-                break;
-
-               
-            default:
-                break;
         } 
     }
 

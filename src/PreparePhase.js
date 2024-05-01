@@ -32,7 +32,7 @@ export default class PreparePhase extends Phase {
         {
             selectedCard = this.deckHands.getCardSelected();
 
-            console.log(selectedCard.category);
+        
 
             if (this.gridEvent.isAnyCellSelected() && selectedCard.category != "joseph")
             {
@@ -44,17 +44,8 @@ export default class PreparePhase extends Phase {
                     selectedCard.xSize = cell.xSize;
                     selectedCard.ySize = cell.ySize;
 
-                  
-
-        
-                        //selectedCard.setParentDeck(this.preparationDeck);
-                        //this.setParentDeck(selectedCard, this.preparationDeck);
-                       
-                        
-                    
                         this.preparationDeck.deck.push(selectedCard);
 
-                        console.log(this.preparationDeck.deck);
 
                       
                         
@@ -62,7 +53,7 @@ export default class PreparePhase extends Phase {
                         this.deckHands.deck.splice(index,1);
 
                         selectedCard.setParentDeck(this.preparationDeck); ///cambiar la baraja que pertenece
-                        console.log(selectedCard);
+                        
 
                         
 

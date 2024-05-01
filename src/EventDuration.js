@@ -23,24 +23,22 @@ export default class EventDuration extends Events
         let affectedBoard;
         let affectedMinion;
 
-        console.log(this.preparedDeck)
-        console.log(this.preparedDeck.isAnyEventUsed())
         if (this.preparedDeck.isAnyEventUsed())
         {
             selectedEvent = this.preparedDeck.getEventUsed();
-            console.log(selectedEvent);
+           
             for (let i = 0; i < selectedEvent.length; i++) {
-                console.log(this.phase);
+                
                 if (selectedEvent[i].duration > 0 && this.phase === 0)
                 {
                     selectedEvent[i].duration --;
                     //selectedEvent[i].state = CardStates.PREPARED; /////
-                    console.log(selectedEvent);
+                    
         
                 }
                 if (selectedEvent[i].duration === 0 && this.phase === 1)
                     {
-                        console.log("is in zero");
+                        
 
                         if (selectedEvent[i].type === "buff")
                         {
@@ -49,7 +47,7 @@ export default class EventDuration extends Events
 
                         if (selectedEvent[i].type === "debuff")
                         {
-                            console.log(this.foeBoardMinions);
+                          
                             affectedBoard = this.foeBoardMinions;
                         }
 

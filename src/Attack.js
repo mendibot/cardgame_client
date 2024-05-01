@@ -72,7 +72,7 @@ export default class Attack extends Phase {
                     else{
                         let notPosible =  TemporalMessage.create("Out of Range",900,500,40,2,"red",MessageCategory.DAMAGE)
                         this.messages.temporalText.push(notPosible);
-                        console.log("no posible");
+                      
 
                         return -1;
                     }
@@ -180,10 +180,10 @@ w
         return this.damageDealed;
     }
     defend(){
-        console.log(this.buttons);
+       
     if(this.defenderMinion.weapon != undefined){
         this.display = true;
-        console.log(this.buttons);
+        
             if(this.buttons[1][0].isPressed === true ){
                 console.log("pressed not defend");
                 this.display = false;

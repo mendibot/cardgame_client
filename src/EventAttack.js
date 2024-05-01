@@ -18,7 +18,7 @@ export default class EventAttack extends Events
 
     damageCalculation(D20) {
         // Implementar cálculo de daño
-        console.log("calculando daño");
+    
         
         let damage;
         
@@ -190,7 +190,7 @@ export default class EventAttack extends Events
                 }
                 
                 this.attackerMinion.weapon.durability -= durReduction;
-                // console.log(durReduction);
+                
 
                 break;
 
@@ -230,7 +230,7 @@ export default class EventAttack extends Events
             this.attackerWeaponDurabilityReduction(D20);
         }
         
-        // console.log(damage );
+      
         return damage ;
     }
 

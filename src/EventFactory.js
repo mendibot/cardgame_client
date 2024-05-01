@@ -11,7 +11,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
         constructor (arrayDeck)
         {
             this.arrayDeck = arrayDeck //lo coge desde Game (this.deckArray)
-            //console.log(eventData);
+
         }
     
         createEvent (name, currentTurn, otherPlayer, condition)
@@ -22,13 +22,13 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let minionDefender;
             let tableMinionDeck = this.arrayDeck[6]; 
             let eventPreparation = this.arrayDeck[5][currentTurn];
-            console.log(otherPlayer);
+
 
             let starterDeckCurrent = this.arrayDeck[4][currentTurn];
             let starterDeckFoe = this.arrayDeck[4][otherPlayer];
             let boardDeckCurrent = this.arrayDeck[6][currentTurn];
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
-            //console.log(eventPreparation);
+  
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
             let foeSelectedMinion;
@@ -74,7 +74,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             break;
 
                         case "joseph":
-                            console.log(starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe);
+   
 
                         event = new EventJoseph (name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe)
 
@@ -84,7 +84,6 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         case "statsChanger":
 
 
-                            console.log(eventPreparation);
                             let selectedEvent = eventPreparation.getStatsChangingCard();
 
                             if (selectedEvent.type === "buff")
@@ -98,9 +97,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             if (selectedEvent.type === "debuff")
                             {
                                 foeSelectedMinion = boardDeckFoe.getCardSelected();
-                                console.log(otherPlayer);
-                                console.log(boardDeckFoe);
-                                console.log(boardDeckFoe.getCardSelected());
+
                                 event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
                             }
 

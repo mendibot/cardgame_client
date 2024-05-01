@@ -89,22 +89,16 @@ export default class DeckContainer
 
         }
         
-        //codigo para randomizar las cartas
-        // deckCharacter.sort(() => Math.random() - 0.5);
-
-        //Create the players hands
-
-        // console.log(deckEvents);
         for (let i = 0; i < 5; i++){
 
             let random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
 
             hand1.push(deckEvents[random]);
             deckEvents.splice(random,1);
-            //console.log(deckEvents[random]);
+           
             
             random = Math.floor(Math.random() * deckEvents.length - 1)+ 1;
-            //console.log(deckEvents[random]);
+     
             hand2.push(deckEvents[random]);
             deckEvents.splice(random,1);
 
@@ -154,11 +148,6 @@ export default class DeckContainer
         //////////////////////////////////////////////////////
 
         hands.push(this.handPlayer2);
-        //hands.push(hand2);
-        // console.log(hand1,hand2);
-
-      
-
 
         //create the minions decks for the table
         let minion = 0;
@@ -370,7 +359,6 @@ export default class DeckContainer
 
         this.arrayDecks = [ deckEvent,charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck, josephDeck]; ////////const??????? //en los calculos no cojas deckEvent
 
-        console.log(this.arrayDecks)
         
         return this.arrayDecks;
        
