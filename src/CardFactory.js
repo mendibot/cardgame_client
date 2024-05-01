@@ -189,7 +189,7 @@ export default class CardFactory {
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
                             
-                            console.log(this.cardData[i]);
+                           
                            
                             card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount)
 
@@ -241,7 +241,7 @@ export default class CardFactory {
                 }
                 
         }
-        
+        console.log(card);
   
         return card;   
     }
