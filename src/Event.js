@@ -2,16 +2,13 @@ import Card from "./Card.js";
 import { CardStates } from "./Constants.js";
 
 export default class Event extends Card {
-    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, attack, defense, duration, baseDuration, positionModifier) { //duration
+    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, type, smallImg, bigImg, rarity ,atributes) { //duration
         super(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg);
 
         this.rarity = rarity;
         this.type = type;
-        this.attack = attack;
-        this.defense = defense;
-        this.duration = duration;
-        this.baseDuration = baseDuration;
-        this.positionModifier = positionModifier;
+        this.baseDuration;
+        this.atributes  = atributes;
 
     }
 
@@ -86,6 +83,52 @@ export default class Event extends Card {
 
         } 
     }
+    static create(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, type, smallImg, bigImg, rarity ,atributes){
+        return new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity,atributes);
+                            
+    }
 
 
+    getDuration(){
+        for (let index = 0; index < this.atributes.length; index++) {
+           if(this.atributes[index].duration != null){
+            return this.atributes[index].duration ;
+           }
+            
+        }   
+       }
+    getAtk(){
+        for (let index = 0; index < this.atributes.length; index++) {
+           if(this.atributes[index].atk != null){
+            return this.atributes[index].atk ;
+           }
+            
+        }   
+       }
+    getDef(){
+        for (let index = 0; index < this.atributes.length; index++) {
+           if(this.atributes[index].def != null){
+            return this.atributes[index].def ;
+           }
+            
+        }   
+       }
+       reduceDuration(){
+        for (let index = 0; index < this.atributes.length; index++) {
+           if(this.atributes[index].duration != null){
+            this.atributes[index].duration--;
+            break ;
+           }
+            
+        }   
+       }
+       setToBaseDuration(){
+        for (let index = 0; index < this.atributes.length; index++) {
+            if(this.atributes[index].duration != null){
+             this.atributes[index].duration = this.baseDuration;
+             break ;
+            }
+             
+         }   
+       }
 }

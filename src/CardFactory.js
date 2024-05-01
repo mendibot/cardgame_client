@@ -4,6 +4,7 @@ import Weapon from "./Weapon.js";
 import Joseph from "./Joseph.js";
 import Character from "./Character.js";
 import RareEvents from "./RareEvent.js";
+import Atributo from "./Atributes.js";
 
 //export let repeats = 0;
 export default class CardFactory {
@@ -106,13 +107,12 @@ export default class CardFactory {
                             rarity = this.cardData[i].rarity;
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
-                            attributes = this.cardData[i].attributes;
+                
+                            for (let index = 0; index < this.cardData[i].attributes.length; index++) {
+                                attributes.push( this.cardData[i].attributes[index]) ;
+                                
+                            }
                            
-                            attack = attributes[0].atk;
-                            defense = attributes[1].def;
-                            duration =  attributes[2].duration;
-                            baseDuration = attributes[2].duration;
-                            positionModifier = attributes[3].positionModifier;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
@@ -125,8 +125,9 @@ export default class CardFactory {
 
                             
 
-                            card = new Event (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, attack, defense, duration, baseDuration, positionModifier);
-            
+                            card = Event.create(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity,attributes);
+                            card.baseDuration = card.getDuration();
+                            console.log(card);
                             break;
 
 
@@ -174,16 +175,16 @@ export default class CardFactory {
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
-                            attack = attributes[1].atk;
-                            block = attributes[2].blk;
-                            durability = attributes[3].dur;
-                            turnForUse = attributes[4].turns_for_use;
-                            amount = attributes[0].amount;
-                            baseAttack = attributes[1].atk;
-                            baseBlock = attributes[2].blk;
-                            baseDurability = attributes[3].dur;
-                            baseTurnForUse = attributes[4].turns_for_use;
-                            baseAmount = attributes[0].amount;
+                            attack = attributes[0].atk;
+                            block = attributes[1].blk;
+                            durability = attributes[2].dur;
+                            turnForUse = attributes[3].turns_for_use;
+                            amount = attributes[4].amount;
+                            baseAttack = attributes[0].atk;
+                            baseBlock = attributes[1].blk;
+                            baseDurability = attributes[2].dur;
+                            baseTurnForUse = attributes[3].turns_for_use;
+                            baseAmount = attributes[4].amount;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
@@ -191,7 +192,9 @@ export default class CardFactory {
                             bigImg = this.cardData[i].img_big;
                             
                             
+                           
                             card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount)
+                           console.log(card);
                             break;
 
 

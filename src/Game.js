@@ -43,10 +43,10 @@ export default class Game {
     }
 
     initGame(){ ////static que lo coge en game.js
-        
+        //console.log(cardData);
         
         this.assets = new Assets(this.cardData);  ////dataa
-        
+        //console.log(this.assets);
 
         this.assets.loadassets();
 
@@ -152,7 +152,7 @@ export default class Game {
                 this.renderPhaseCounter();
                 this.renderSkipButton();
                 this.RenderCardsZoomedGrid();
-               
+               // console.log(this.decksArray[1][0]);
                 break;
 
             case State.GAMEOVER:
@@ -241,7 +241,7 @@ export default class Game {
                     break;
                 case MessageStates.PRINTING:
                 this.context.fillStyle = this.messages.textos[i].color;
-                
+                //console.log(this.messages.textos[i].color);
                 this.context.font = this.messages.textos[i].fontSize + 'px Enchanted_Lands';
                 this.context.fillText(this.messages.textos[i].texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
                      
@@ -271,7 +271,7 @@ export default class Game {
                     break;
 
                     case MessageStates.FADING:
-                      
+                        console.log("fading");
                        
                 this.context.font = this.messages.temporalText[i].fontSize + 'px Enchanted_Lands';
                 this.context.fillStyle = this.messages.temporalText[i].color;
@@ -300,7 +300,9 @@ export default class Game {
         for(let j = 0;j < grid.length ;j++){
             
             for(let u = 0;u < grid[0].length;u++){
-  
+                //console.log("i " + i +"j "+ j);
+            
+                // console.log(grid[j][u]);
                 const x1 = grid[j][u].xPos - 20;
                 const y1 = grid[j][u].yPos;
                 const w1 = grid[j][u].xSize * 1.6;
@@ -358,11 +360,11 @@ export default class Game {
                         if( this.decksArray[j][u].deck[index] != undefined ){
                             
                             this.renderCardZoomed(this.decksArray[j][u].deck[index]);
-                          
+                            //console.log(this.decksArray[4][0].deck[0].xPos);
                            }
 
                     }
-                }        
+                }         //( this.decksArray[j][u]); 
         }
     }
 
@@ -378,11 +380,11 @@ export default class Game {
                         if( this.decksArray[j][u].deck[index] != undefined ){
                             
                             this.renderCard(this.decksArray[j][u].deck[index]);
-                        
+                            //console.log(this.decksArray[4][0].deck[0].xPos);
                            }
 
                     }
-                }        
+                }         //( this.decksArray[j][u]); 
         }
     }
 
@@ -435,7 +437,7 @@ export default class Game {
 
         switch(card.zoomState){
             case CardStates.ZOOM:
-      
+               // console.log(card);
                 this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width/3 + 60, this.canvas.height/6  + 70,  bigImgXSize * 9, bigImgYSize * 9);
                 this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width/3 + 40, this.canvas.height/12 , 63 * 9, 100 * 9);
                 if (card.category === "minion" || card.category === "weapon"){
@@ -497,7 +499,7 @@ export default class Game {
                         this.context.fillStyle = 'violet';
                         this.context.fillText(card.baseDuration, 1250, 610);
 
-                       
+                        console.log(card.type);
 
                         if (card.type === "buff"){
                             this.context.drawImage(this.assets.icons[3], 625, 555, 70, 70);
@@ -516,7 +518,7 @@ export default class Game {
 
                 case CardStates.HOVER:
                     if (card.category === "minion"){// pintar el ataque minion
-                  
+                        console.log(card.timer.value);
                         if (card.weapon != undefined){
 
                             if (card.timer.value < 0){
@@ -618,11 +620,17 @@ export default class Game {
     renderCard(card)
     {
          
- 
+        // cell = this.board.grids.Grid[0][0][2];
+        
+    //    cell.card = this.decksArray[0][0];
+      // console.log(cell);
         
         let offset = 12;
 
-
+        //this.board.grids.Grid[0][0][0].card = card;
+        //(this.board.grids.Grid[0][0].card);
+        
+        // console.log(card);
 
         let littleImgXSize = 54;
         let littleImgYSize = 78;
@@ -704,7 +712,7 @@ export default class Game {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
                     this.context.font = '25px Enchanted_Lands';
                     this.context.fillStyle = 'violet';
-                    this.context.fillText(card.duration, card.xPos + card.xSize + 7, card.yPos + card.ySize - 47);
+                    this.context.fillText(card.getDuration(), card.xPos + card.xSize + 7, card.yPos + card.ySize - 47);
                 }
 
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
@@ -796,7 +804,7 @@ export default class Game {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30* 1.3, 30* 1.3);
                     this.context.font = '35px Enchanted_Lands';
                     this.context.fillStyle = 'violet';
-                    this.context.fillText(card.duration, card.xPos + card.xSize + 10, card.yPos + card.ySize - 41);
+                    this.context.fillText(card.getDuration(), card.xPos + card.xSize + 10, card.yPos + card.ySize - 41);
                 }
 
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
@@ -826,7 +834,8 @@ export default class Game {
                 break;
 
             case CardStates.SELECTED:
-                    
+                    // console.log(card);
+
                     if (card.category != "character"){
                         this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos -18 + offset, card.yPos -5 + offset, littleImgXSize * 1.4, littleImgYSize * 1.4);
                     }
@@ -893,7 +902,7 @@ export default class Game {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize + 3, card.yPos + card.ySize - 70, 30* 1.4, 30* 1.4);
                     this.context.font = '40px Enchanted_Lands';
                     this.context.fillStyle = 'violet';
-                    this.context.fillText(card.duration, card.xPos + card.xSize + 18, card.yPos + card.ySize - 38);
+                    this.context.fillText(card.getDuration(), card.xPos + card.xSize + 18, card.yPos + card.ySize - 38);
                 }
 
                 if (card.category === "minion" || card.category === "weapon"){// pintar la defensa y el bloqueo
@@ -1064,13 +1073,13 @@ this.context.fillText(line, x, y);
     drawCardBorder(rarity,imgType){
      
         if(rarity === "common"){
-     
+            //console.log("common");
             if(imgType === 0){return 0;}
             else{return 4;}
             
         }
         else if(rarity === "rare"){
-       
+           // console.log("rare");
            if(imgType === 0){return 1;}
            else{return 5;}
         }
@@ -1123,7 +1132,7 @@ this.context.fillText(line, x, y);
         for(let i = 0;i < this.board.grids.length ;i++){
             for (let j = 0; j< this.board.grids[i].length; j++)
             {
-            
+                //console.log(this.board.grids[i][j].grid);
                 this.updateCell(this.board.grids[i][j].grid);
             }
             
@@ -1157,7 +1166,9 @@ this.context.fillText(line, x, y);
 
 
     asingCards(){
-
+        //console.log(this.decksArray[0][0].deck);
+        //( this.board.grids.Grid[6][0].length);
+ 
         let deck  = this.decksArray[2][0].deck;
         let deck2  = this.decksArray[2][1].deck;
         let startingMinions1 = this.decksArray[4][0].deck;
@@ -1167,7 +1178,7 @@ this.context.fillText(line, x, y);
         let character2 = this.decksArray[1][0].deck[1];
         
 
- 
+        //console.log(this.board.grids[3][0].grid[0][0]);
 
         for(let i = 0; i< this.board.grids[3][0].grid[0].length;i++){  //this.board.grids[que grupo de grid][que turno].grid[que cell]
             ///cartas de la mano player 1
@@ -1179,7 +1190,7 @@ this.context.fillText(line, x, y);
             deck[i].xSize = this.board.grids[3][0].grid[0][i].xSize;
             
         }
-       
+        //console.log(this.board.grids.Grid);
         for(let i = 0; i< this.board.grids[3][1].grid[0].length;i++){
             //cartas de la mano de player 2
           
@@ -1198,7 +1209,7 @@ this.context.fillText(line, x, y);
             startingMinions1[i].yPos  = this.board.grids[1][0].grid[0][i].yPos;
             startingMinions1[i].ySize = this.board.grids[1][0].grid[0][i].ySize;
             startingMinions1[i].xSize = this.board.grids[1][0].grid[0][i].xSize;
-     
+            //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
 
@@ -1209,7 +1220,7 @@ this.context.fillText(line, x, y);
             startingMinions2[i].yPos  = this.board.grids[1][1].grid[0][i].yPos;
             startingMinions2[i].ySize = this.board.grids[1][1].grid[0][i].ySize;
             startingMinions2[i].xSize = this.board.grids[1][1].grid[0][i].xSize;
-         
+            //console.log( this.board.grids.Grid[6][0][i].card);
             
         }
 
@@ -1240,7 +1251,7 @@ this.context.fillText(line, x, y);
 
     this.board.grids[4][0].grid[0].card =  this.decksArray[1][0].deck; //character 1
     this.board.grids[4][1].grid[0].card =  this.decksArray[1][0].deck; //cahracter 2
-
+    //console.log(this.board.grids.Grid[8][0][0]);
 
     
     }

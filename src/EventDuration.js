@@ -26,17 +26,17 @@ export default class EventDuration extends Events
         if (this.preparedDeck.isAnyEventUsed())
         {
             selectedEvent = this.preparedDeck.getEventUsed();
-           
+           console.log(selectedEvent);
             for (let i = 0; i < selectedEvent.length; i++) {
                 
-                if (selectedEvent[i].duration > 0 && this.phase === 0)
+                if (selectedEvent[i].getDuration() > 0 && this.phase === 0)
                 {
-                    selectedEvent[i].duration --;
+                    selectedEvent[i].reduceDuration();
                     //selectedEvent[i].state = CardStates.PREPARED; /////
                     
         
                 }
-                if (selectedEvent[i].duration === 0 && this.phase === 1)
+                if (selectedEvent[i].getDuration() === 0 && this.phase === 1)
                     {
                         
 
@@ -57,7 +57,7 @@ export default class EventDuration extends Events
                         affectedMinion.attack = affectedMinion.attack - selectedEvent[i].attack;
                         affectedMinion.defense = affectedMinion.defense - selectedEvent[i].defense;
                         
-                        selectedEvent[i].duration = selectedEvent[i].baseDuration;
+                        selectedEvent[i].setToBaseDuration();
                         this.deckEvents.deck.push(selectedEvent[i]);
 
                         let index = selectedEvent[i].parentDeck.deck.indexOf(selectedEvent[i]);
