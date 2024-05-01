@@ -133,14 +133,13 @@ export const MovePhases ={
 }
 
 export const EventEffects ={
-    STATS_CHANGER: 0,
-    DESPLACED:     1,
-    OILED:         2,
-    BURN:          3,
-    CONFUSION:     4,
-    ROOT:          5,
-    STUN:          6,
-
+    STATS_CHANGER:  0,
+    STUN:           1,
+    BURN:           2,
+    CONFUSION:      3,
+    OILED:          4,
+    ROOT:           5,
+    DISPLACED:      7,
 }
 
 

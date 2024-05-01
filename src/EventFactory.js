@@ -90,7 +90,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
 
                             console.log(eventPreparation);
-                            let selectedEvent = eventPreparation.getEventUsing();
+                            let selectedEvent = eventPreparation.getEventCommonUsing();
 
                             if (selectedEvent.type === "buff")
                             {
@@ -106,7 +106,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                                 console.log(otherPlayer);
                                 console.log(boardDeckFoe);
                                 console.log(boardDeckFoe.getCardSelected());
-                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents, foeBoardGrid);
+                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
                             }
 
 
@@ -153,6 +153,8 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             event = new Root (name, selectedEvent, foeSelectedMinion, deckEvents);
 
                             break;
+
+
     
                     }
     

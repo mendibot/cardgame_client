@@ -66,7 +66,7 @@ export default class PreparePhase extends Phase {
 
                         
 
-                        if (selectedCard.category === "event")
+                        if (selectedCard.category === "event" || selectedCard.category === "rare event")
                         {
                             selectedCard.state = CardStates.PREPARED;
                             selectedCard.zoomState = CardStates.NOT_SELECTED;

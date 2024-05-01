@@ -83,6 +83,7 @@ console.log(this.cardData);
                             bigImg = this.cardData[i].img_big;
 
                             attributes = this.cardData[i].attributes;
+                            console.log(this.cardData[i].attributes);
                             attack = attributes[0].atk;
                             defense = attributes[1].def;
                             hp = attributes[2].hp;

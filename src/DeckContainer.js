@@ -72,7 +72,11 @@ export default class DeckContainer
             case "event":
                 deckEvents.push(card);
                 break;
-
+            
+            case "rare event":
+                deckEvents.push(card);
+                break;
+                
             case "weapon":
                 deckEvents.push(card);
                 break;

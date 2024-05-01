@@ -3,7 +3,7 @@ import { CardStates, CellStates } from "./Constants.js";
 
 export default class EventStatsChanger extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, deckEvents, foeBoardGrid) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents) 
     {
     super (name);
 
@@ -13,9 +13,6 @@ export default class EventStatsChanger extends Events
         this.selectedMinion = selectedMinion;
 
         this.deckEvents = deckEvents;
-
-        this.foeBoardGrid = foeBoardGrid;
-
         
     }
 

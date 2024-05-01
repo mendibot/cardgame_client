@@ -25,9 +25,12 @@ export default class PlayEvents extends Phase {
 
     }
 
+
+
     execute() {
         this.other = this.getOtherTurn(); 
-            
+           
+        console.log(this.preparationDeck.isAnyEventRareUsing())
 
             if (this.hand.isAnyJosephSelected()) {
                 return this.joseph();
@@ -39,7 +42,7 @@ export default class PlayEvents extends Phase {
                 
                 return this.eventCommonUsing();
             }
-            else if(this.preparationDeck.isAnyRareEventUsing()){ //Event rare son los que como codigo No tienen valor (se diferencia por como se mete datod en la BD)
+            else if(this.preparationDeck.isAnyEventRareUsing()){ //Event rare son los que como codigo No tienen valor (se diferencia por como se mete datod en la BD)
 
                 return this.eventRareUsing();
             }
@@ -123,8 +126,35 @@ export default class PlayEvents extends Phase {
         
     }
 
-    ////eventCommonUsing
     
+    eventCommonUsing(){
+        let card;
+        let eventCommon;
+        let factory = new EventFactory (this.decksArray);
+
+
+        
+            
+                card = this.preparationDeck.getEventCommonUsing();
+
+                if ((card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected()) ||
+                    (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())) 
+                {
+
+
+                        eventCommon = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
+
+                        eventCommon.execute();
+
+                
+
+                        return true;
+
+                }
+                   
+
+        return false;
+    }
 
 
 
@@ -133,33 +163,29 @@ export default class PlayEvents extends Phase {
     eventRareUsing(){
         let eventCard;
         let effect;
-        let currentSelectedMinion;
-        let eventStatsChangerCurrent;
-        let foeSelectedMinion;
-        let eventStatsChangerFoe;
         let factory = new EventFactory (this.decksArray);
 
-
         
-
                 eventCard = this.preparationDeck.getEventRareUsing();
-
-
-                if ((card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected()) ||
-                    (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())) 
+                console.log(eventCard);
+                
+                if ((eventCard.type === "defensive" && this.boardDeckCurrent.isAnyCardSelected()) ||
+                    (eventCard.type === "offensive" && this.boardDeckFoe.isAnyCardSelected())) 
                 {
 
+                    
+                    for (let i = 0; i < eventCard.effects.length; ++i)
+                    {
+                        
+                    effect = eventCard.effects[i];
+                    console.log(effect);
+                    
+                    effectOfTheEventCard = factory.createEvent(effect, this.current, this.otherPlayer);
 
-                for (let i = 0; i < eventCard.effectId.length; ++i)
-                {
-                   effect = eventCard.effectId[i];
-                   
-                   effectOfTheEventCard = factory.createEvent(effect, this.current, this.otherPlayer);
+                    effectOfTheEventCard.execute();
 
-                   effectOfTheEventCard.execute();
-
-                   
-                }
+                    
+                    }
 
                 return true; //si no haz un contdown the length de effect
 

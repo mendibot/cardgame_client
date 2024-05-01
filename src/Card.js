@@ -95,6 +95,11 @@ export default class Card{
                     this.state = CardStates.EVENT_USING;
                 }
 
+                if (this.isCollidingWithMouse && this.isPressedLeft && !this.parentDeck.isAnyCardEquipping() && this.category === "rare event")
+                {
+                    this.state = CardStates.EVENT_RARE_USING;
+                }
+
             break;
 
             case CardStates.EQUIPPING:
