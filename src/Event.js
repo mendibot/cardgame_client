@@ -94,8 +94,10 @@ export default class Event extends Card {
            if(this.atributes[index].duration != null){
             return this.atributes[index].duration ;
            }
+
             
         }   
+       
        }
     getAtk(){
         for (let index = 0; index < this.atributes.length; index++) {

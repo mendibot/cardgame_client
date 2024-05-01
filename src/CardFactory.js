@@ -83,7 +83,7 @@ export default class CardFactory {
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
 
-                            attributes = this.cardData[i].attributes.slice();
+                            attributes = this.cardData[i].attributes;
                             attack = attributes[0].atk;
                             defense = attributes[1].def;
                             hp = attributes[2].hp;
@@ -92,7 +92,9 @@ export default class CardFactory {
                             baseHp = attributes[2].hp;
 
                             card = new Minion (cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg,bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
-                        
+                           
+                           
+        
                             break;
 
 
@@ -123,7 +125,7 @@ export default class CardFactory {
 
                             card = Event.create(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity,atributescopy);
                             card.baseDuration = card.getDuration();
-                            console.log(card);
+                          
                             break;
 
 
@@ -171,26 +173,26 @@ export default class CardFactory {
                             quantity = this.cardData[i].quantity;
                             type = this.cardData[i].type;
                             attributes = this.cardData[i].attributes;
-                            attack = attributes[0].atk;
-                            block = attributes[1].blk;
-                            durability = attributes[2].dur;
-                            turnForUse = attributes[3].turns_for_use;
-                            amount = attributes[4].amount;
-                            baseAttack = attributes[0].atk;
-                            baseBlock = attributes[1].blk;
-                            baseDurability = attributes[2].dur;
-                            baseTurnForUse = attributes[3].turns_for_use;
-                            baseAmount = attributes[4].amount;
+                            attack = attributes[1].atk;
+                            block = attributes[2].blk;
+                            durability = attributes[3].dur;
+                            turnForUse = attributes[4].turns_for_use;
+                            amount = attributes[0].amount;
+                            baseAttack = attributes[1].atk;
+                            baseBlock = attributes[2].blk;
+                            baseDurability = attributes[3].dur;
+                            baseTurnForUse = attributes[4].turns_for_use;
+                            baseAmount = attributes[0].amount;
 
                             smallBorder = this.cardData[i].border_small;
                             bigBorder = this.cardData[i].border_big;
                             smallImg = this.cardData[i].img_small;
                             bigImg = this.cardData[i].img_big;
                             
-                            
+                            console.log(this.cardData[i]);
                            
                             card = new Weapon (cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount)
-                           console.log(card);
+
                             break;
 
 
