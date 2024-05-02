@@ -9,6 +9,7 @@ import Restart from "./Restart.js";
 import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
 import EndOfTurn from "./EndOfTurn.js";
+import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 
 
 
@@ -270,6 +271,7 @@ export default class Turn{
                    this.timer.update();
                     done = this.phases[8].execute();
                     if(done){
+                        //this.postActivate();
                         this.phase++;
                     }
        
@@ -301,10 +303,67 @@ export default class Turn{
 
     }
 
+    postActivate()
+    {
+        const partida = {
+            players: [1, 3],
+            cantidad_de_turnos: 10,
+            fases: [
+              {nombre: "Fase1", "cantidad": 3},
+              {nombre: "Fase2", "cantidad": 2},
+              {nombre: "Fase3", "cantidad": 5}
+            ],
+            "ataques": [
+              {nombre: "Cuerpo a Cuerpo", "cantidad": 8},
+              {nombre: "Distancia", "cantidad": 12}
+            ],
+            cantidad_de_eventos: 20,
+            ganador: 1,
+            fecha: "2024-04-05T00:00:00Z"
+          };
+
+        axios.post('http://127.0.0.1:3000/Games', partida)
+        .then(function(response) {
+        })
+        .catch(function (error) {
+        
+        });
+    }
+
     gameOver(){
 
         if (this.decksArray[4][this.getOtherTurn()].deck.length === 0 && this.decksArray[6][this.getOtherTurn()].deck.length === 0){
+            /////se hace el post de los datos de la partida
+            
+            const partida = {
+                players: [1, 3],
+                cantidad_de_turnos: 10,
+                fases: [
+                  {nombre: "Fase1", "cantidad": 3},
+                  {nombre: "Fase2", "cantidad": 2},
+                  {nombre: "Fase3", "cantidad": 5}
+                ],
+                "ataques": [
+                  {nombre: "Cuerpo a Cuerpo", "cantidad": 8},
+                  {nombre: "Distancia", "cantidad": 12}
+                ],
+                cantidad_de_eventos: 20,
+                ganador: 1,
+                fecha: "2024-04-05T00:00:00Z"
+              };
+
+            axios.post('http://127.0.0.1:3000/Games', partida)
+            .then(function(response) {
+            })
+            .catch(function (error) {
+            
+            });
+            
+            
+            
             globals.gameState = State.GAMEOVER;
+
+
         }       
     }
 

@@ -148,6 +148,7 @@ function onload(){
             stats.style.display = "block";
             stats.style.backgroundImage = "url('../img/stats.jpg')";
             btnBack.style.display = "block";
+            
 
             axios.get('http://127.0.0.1:3000/getGames')
             .then(function (response) {
@@ -158,8 +159,6 @@ function onload(){
             .catch(function (error) {
             
             });
-
-            axios.post()
 
         });
 
