@@ -143,3 +143,11 @@ export const PlayEventsPhases ={
     PLAY_EVENT:     2
 
 }
+
+export const EffectId={
+    STUN:       1,
+    BURN:       2,
+    CONFUSION:  3,
+    OILED:      4,
+    ROOT:       5
+}

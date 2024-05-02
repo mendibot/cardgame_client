@@ -51,8 +51,7 @@ function init(){
             window.requestAnimationFrame(gameLoop);
             
         }); //axxios DESCOMENTA
-    
-   
+  
   
 }
 
@@ -88,7 +87,7 @@ function onload(){
    const storedUsername = localStorage.getItem('username'); 
    const botonlogout =  document.getElementById("btnLogOut");
    const language = document.getElementById("language");
-   const statsButton = document.getElementById("btnStats");
+//    const statsButton = document.getElementById("btnStats");
    const stats = document.getElementById("stats");
    const btnBack = document.getElementById("btnBack");
   
@@ -138,7 +137,31 @@ function onload(){
               login.style.display = "block";
             }
           });
-          
+
+
+        //al hacer click del boton stats///////////////////////////////////////////////
+        const statsButton = document.getElementById("btnStats");
+        statsButton.addEventListener("click", function(event){
+            event.preventDefault();
+
+            lobby.style.display = "none";
+            stats.style.display = "block";
+            stats.style.backgroundImage = "url('../img/stats.jpg')";
+            btnBack.style.display = "block";
+
+            axios.get('http://127.0.0.1:3000/getGames')
+            .then(function (response) {
+            // handle success
+
+           console.log(response.data);
+            })
+            .catch(function (error) {
+            
+            });
+
+        });
+
+        //////////////////////////////////////////////////////////////////////////////////
         
         //botones de formulario log in primero hace get y luego post
         const botonSingin = document.getElementById("loginButton");
@@ -314,14 +337,14 @@ function onload(){
 
         });
     
-        statsButton.addEventListener("click", function() {
-            lobby.style.display = "none";
-            stats.style.display = "block";
-            stats.style.backgroundImage = "url('../img/stats.jpg')";
-            btnBack.style.display = "block";
+        // statsButton.addEventListener("click", function() {
+        //     lobby.style.display = "none";
+        //     stats.style.display = "block";
+        //     stats.style.backgroundImage = "url('../img/stats.jpg')";
+        //     btnBack.style.display = "block";
 
             
-        });
+        // });
 
         btnBack.addEventListener("click", function() {
 
