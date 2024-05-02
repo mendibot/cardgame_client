@@ -3,6 +3,7 @@ import EventAttack from "./EventAttack.js";
 import TemporalMessage from "./TemporalMessages.js";
 import { AttackPhases, EffectId, MessageCategory } from "./Constants.js";
 import Message from "./Message.js";
+import globals from "./globals.js";
 export default class Attack extends Phase {
     constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
         super(name);
@@ -116,6 +117,7 @@ w
                 this.defenderMinion.damageRecived = (trueDamage);
                 let attack;
                 if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
+                    globals.gameData.ataques[0].quantity++;
                     if (D20Attack <= 3){
                         attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"darkorange",MessageCategory.DAMAGE);
                     }
@@ -127,6 +129,7 @@ w
                     }
                 }
                 else{
+                    globals.gameData.ataques[1].quantity++;
                     if (D20Attack <= 3){
                         attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"#48C9B0",MessageCategory.DAMAGE);
                     }
