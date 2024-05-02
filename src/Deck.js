@@ -326,55 +326,15 @@ export default class Deck {
 
     }
 
-    isAnyCardStatsChanging()
-    {
-        let isCardStatsChanging = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.STATSCHANGING)
-            {
-                
-                isCardStatsChanging = true;
-
-            }
-            
-            
-        }
-
-        return isCardStatsChanging; 
-    }
-
     
 
-
-    getStatsChangingCard()
-    {
-        let cardStatsChanging;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.STATSCHANGING)
-            {
-                
-                cardStatsChanging = this.deck[i];
-                
-
-            }
-            
-            
-        }
-
-        return cardStatsChanging; 
-    }
-
-    isAnyCardEvent()
+    isAnyEventUsingCard()
     {
         let isCardStatsChanging = false;
 
         for(let i = 0;i < this.deck.length ;i++){  
             
-            if (this.deck[i].state === CardStates.USING)
+            if (this.deck[i].state === CardStates.EVENT_USING)
             {
                 
                 isCardStatsChanging = true;
@@ -386,13 +346,13 @@ export default class Deck {
 
         return isCardStatsChanging; 
     }
-    getEventCard()
+    getEventUsingCard()
     {
         let card;
 
         for(let i = 0;i < this.deck.length ;i++){  
             
-            if (this.deck[i].state === CardStates.USING)
+            if (this.deck[i].state === CardStates.EVENT_USING)
             {
                 
                 card = this.deck[i];

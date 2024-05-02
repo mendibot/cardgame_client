@@ -37,7 +37,7 @@ export default class PlayEvents extends Phase {
             else if(this.preparationDeck.isAnyCardEquipping()){
                 return this.Weapon();
             }
-            else if(this.preparationDeck.isAnyCardEvent()){
+            else if(this.preparationDeck.isAnyEventUsingCard()){
                 console.log("event ");
                 return this.otherEvents();
             }
@@ -105,13 +105,15 @@ export default class PlayEvents extends Phase {
                 ////////JOSEPH goes to state JOSEPH
 
                 selectedJoseph.state = CardStates.JOSEPH;
+                selectedJoseph.zoomState = CardStates.NOT_SELECTED;
 
 
                 //////////////execute the event
                 console.log(this.gridBoard);
-                let factory = new EventFactory (this.decksArray,this.gridBoard);
 
-                let eventJoseph = factory.createEvent("joseph", this.current, other);
+                let eventJoseph = this.factory.createEvent(EffectId.JOSEPH, this.current, this.other);
+
+                console.log(eventJoseph);
 
                 eventJoseph.execute();
 
@@ -128,7 +130,7 @@ export default class PlayEvents extends Phase {
         let eventFoe;
 
 
-        card = this.preparationDeck.getEventCard();
+        card = this.preparationDeck.getEventUsingCard();
         
         if (this.boardDeckCurrent.isAnyCardSelected() || this.boardDeckFoe.isAnyCardSelected() )  //this.current tiene que ser numero y no objeto deck
         {
@@ -137,7 +139,7 @@ export default class PlayEvents extends Phase {
                     if(this.boardDeckCurrent.isAnyCardSelected()){
                     currentSelectedMinion = this.boardDeckCurrent.getCardSelected()
 
-                    eventCurrent = this.factory.createEvent(EffectId.STATS_CHANGER, card, currentSelectedMinion); //current y foe sacalo de la class attack
+                    eventCurrent = this.factory.createEvent(EffectId.STATS_CHANGER, this.current, this.other); //current y foe sacalo de la class attack
 
                     eventCurrent.execute();
 
@@ -152,7 +154,7 @@ export default class PlayEvents extends Phase {
                     
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
                     console.log(foeSelectedMinion);
-                    eventFoe = this.factory.createEvent(EffectId.STATS_CHANGER, card, foeSelectedMinion);
+                    eventFoe = this.factory.createEvent(EffectId.STATS_CHANGER, this.current, this.other);
 
                     eventFoe.execute();
 
@@ -171,7 +173,7 @@ export default class PlayEvents extends Phase {
                         
                         if(card.effects[index].value !== 1){ // este if es por que aun no hay stun hecho una vez este hecho se quita
                     console.log(this.other);
-                            arrayEffectos[index-1] = this.factory.createEvent(card.effects[index].value, this.current,this.other, foeSelectedMinion);
+                            arrayEffectos[index-1] = this.factory.createEvent(card.effects[index].value, this.current, this.other);
                         }
                          
                     }

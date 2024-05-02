@@ -3,13 +3,13 @@ import Events from "./Events.js";
 
 export default class EventJoseph extends Events
 {
-    constructor(name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe) 
+    constructor(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe) 
     {
     super (name);
 
     
-        this.starterDeckCurrent = starterDeckCurrent;
-        this.starterDeckFoe = starterDeckFoe;
+        this.eventPreparation = eventPreparation;
+        this.eventPreparationFoe = eventPreparationFoe;
 
         this.boardDeckCurrent = boardDeckCurrent;
         this.boardDeckFoe = boardDeckFoe;
@@ -21,46 +21,30 @@ export default class EventJoseph extends Events
     execute ()
     {
 
-
-
-        let numeroRandom = Math.floor(Math.random() * 10);
-
-        if (numeroRandom > 3){
-            for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
-                this.starterDeckCurrent.deck[i].defense -= 1;
-                this.starterDeckCurrent.deck[i].attack -= 1;
-            }
-            for (let i = 0; i < this.boardDeckCurrent.deck.length; i++) {
-                this.boardDeckCurrent.deck[i].defense -= 1;
-                this.boardDeckCurrent.deck[i].attack -= 1;
-            }
-            for (let i = 0; i < this.starterDeckFoe.deck.length; i++) {
-                this.starterDeckFoe.deck[i].defense += 1;
-                this.starterDeckFoe.deck[i].attack += 1;
-            }
-            for (let i = 0; i < this.boardDeckFoe.deck.length; i++) {
-                this.boardDeckFoe.deck[i].defense += 1;
-                this.boardDeckFoe.deck[i].attack += 1;
-            } 
-        }
-        else if(numeroRandom <= 3){
-            for (let i = 0; i < this.starterDeckCurrent.deck.length; i++) {
-                this.starterDeckCurrent.deck[i].defense += 1;
-                this.starterDeckCurrent.deck[i].attack += 1;
-            }
-            for (let i = 0; i < this.boardDeckCurrent.deck.length; i++) {
-                this.boardDeckCurrent.deck[i].defense += 1;
-                this.boardDeckCurrent.deck[i].attack += 1;
-            }
-            for (let i = 0; i < this.starterDeckFoe.deck.length; i++) {
-                this.starterDeckFoe.deck[i].defense -= 1;
-                this.starterDeckFoe.deck[i].attack -= 1;
-            }
-            for (let i = 0; i < this.boardDeckFoe.deck.length; i++) {
-                this.boardDeckFoe.deck[i].defense -= 1;
-                this.boardDeckFoe.deck[i].attack -= 1;
+        this.eventPreparation.deck.splice(0);
+        this.eventPreparationFoe.deck.splice(0); ///recuerda haz un push a la baraja deckEvents para que se pueda volver a utilizar
+        
+        for (let i = 0; i < this.boardDeckCurrent.deck.length; ++i)
+        {
+            this.boardDeckCurrent.deck[i].weapon = null;
+            
+            if(this.boardDeckCurrent.deck[i].eventId.length > 0)
+            {
+                this.boardDeckCurrent.deck[i].eventId.splice(0);
             }
         }
+
+        for (let i = 0; i < this.boardDeckFoe.deck.length; ++i)
+        {
+            this.boardDeckFoe.deck[i].weapon = null;
+
+            if(this.boardDeckFoe.deck[i].eventId.length > 0)
+            {
+                this.boardDeckFoe.deck[i].eventId.splice(0);
+            }
+        }
+
+        //splice minion eventId atributo array
 
     }
 
