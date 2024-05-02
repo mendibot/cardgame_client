@@ -34,12 +34,8 @@ export default class PlayEvents extends Phase {
             else if(this.preparationDeck.isAnyCardEquipping()){
                 return this.Weapon();
             }
-            else if(this.preparationDeck.isAnyCardStatsChanging()){
-                
-                return this.statsChangers();
-            }
             else if(this.preparationDeck.isAnyCardEvent()){
-                this.otherEvents();
+                return this.otherEvents();
             }
 
 
@@ -119,7 +115,8 @@ export default class PlayEvents extends Phase {
             }
         
     }
-    statsChangers(){
+
+    otherEvents(){
         let card;
         let currentSelectedMinion;
         let eventStatsChangerCurrent;
@@ -127,57 +124,39 @@ export default class PlayEvents extends Phase {
         let eventStatsChangerFoe;
         let factory = new EventFactory (this.decksArray);
 
+        card = this.preparationDeck.getEventCard();
 
-        
+
+        console.log(card);
+        if (this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
+        {
+            switch (card.type) {
+                case "buff":
+
+                    eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
+
+                    eventStatsChangerCurrent.execute();
+
+                    return true;
+
+                    break;
+                
+                case "debuff":
+                    foeSelectedMinion = this.boardDeckFoe.getCardSelected()
+
+                    eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
+
+                    eventStatsChangerFoe.execute();
+
+                    return true;
+
+                    break;
             
-                card = this.preparationDeck.getStatsChangingCard();
-
-
-
-                    if (card.type === "buff" && this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
-                    {
-                        eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
-
-                        eventStatsChangerCurrent.execute();
-
-                
-
-                        return true;
-
-                    }
-                   
-
-
-                    if (card.type === "debuff" && this.boardDeckFoe.isAnyCardSelected())
-                    {
-                        foeSelectedMinion = this.boardDeckFoe.getCardSelected()
-
-                        eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
-
-                        eventStatsChangerFoe.execute();
-
-                        return true;
-                    }
-
-
-                
-                   
-            
-        
-        
-
-        return false;
-    }
-
-    otherEvents(){
-        switch (this.card.category) {
-            case value:
-                
-                break;
-        
-            default:
-                break;
+                default:
+                    break;
+            }
         }
+        return false;
     }
 
     getOtherTurn(){

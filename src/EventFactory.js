@@ -87,7 +87,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         case "statsChanger":
 
 
-                            let selectedEvent = eventPreparation.getStatsChangingCard();
+                            let selectedEvent = eventPreparation.getEventCard();
 
                             if (selectedEvent.type === "buff")
                             {
