@@ -16,18 +16,22 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             this.gridsArray = gridsArray;
         }
     
-        createEvent (name, currentTurn, otherPlayer, condition)
+        createEvent (name, currentTurn, otherPlayer, phase)
         {
             
             let event;
             let minionAttacker;
             let minionDefender;
+            
             let tableMinionDeck = this.arrayDeck[6]; 
+
             let eventPreparation = this.arrayDeck[5][currentTurn];
+            let eventPreparationFoe = this.arrayDeck[5][otherPlayer];
 
 
             let starterDeckCurrent = this.arrayDeck[4][currentTurn];
             let starterDeckFoe = this.arrayDeck[4][otherPlayer];
+
             let boardDeckCurrent = this.arrayDeck[6][currentTurn];
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
             
@@ -73,14 +77,14 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                         case EffectId.EVENT_DURATION:
 
-                            event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, condition)
+                            event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, phase)
 
                             break;
 
                         case EffectId.JOSEPH:
    
 
-                        event = new EventJoseph (name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe)
+                        event = new EventJoseph (name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe)
 
                             break;
 
@@ -95,7 +99,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             
                             minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
                             console.log(otherPlayer); 
-                        event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
+                            event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
 
                             break;
     
