@@ -691,11 +691,13 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
                     this.context.font = '25px Enchanted_Lands';
-                    this.context.fillStyle = 'violet';
+                    
                     if (card.turnForUse > 0){
+                        this.context.fillStyle = 'violet';
                         this.context.fillText(card.turnForUse, card.xPos + card.xSize + 7, card.yPos + card.ySize - 47);
                     }
                     else{
+                        this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 9, card.yPos + card.ySize - 47);
                     }
 
@@ -713,11 +715,13 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
                     this.context.font = '25px Enchanted_Lands';
-                    this.context.fillStyle = 'violet';
+                    
                     if (card.state === CardStates.PREPARED){
+                        this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 9, card.yPos + card.ySize - 47);
                     }   
                     else{
+                        this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 7, card.yPos + card.ySize - 47);
                     } 
                 }
@@ -793,12 +797,13 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30* 1.3, 30* 1.3);
                     this.context.font = '35px Enchanted_Lands';
-                    this.context.fillStyle = 'violet';
                     
                     if (card.turnForUse > 0){
+                        this.context.fillStyle = 'violet';
                         this.context.fillText(card.turnForUse, card.xPos + card.xSize + 10, card.yPos + card.ySize - 41);
                     }
                     else{
+                        this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 13, card.yPos + card.ySize - 41);
                     }
 
@@ -816,11 +821,12 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30* 1.3, 30* 1.3);
                     this.context.font = '35px Enchanted_Lands';
-                    this.context.fillStyle = 'violet';
                     if (card.state === CardStates.PREPARED){
+                        this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 13, card.yPos + card.ySize - 41);
                     }   
                     else{
+                        this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 10, card.yPos + card.ySize - 41);
                     } 
                 }
@@ -902,11 +908,12 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize + 3, card.yPos + card.ySize - 70, 30* 1.4, 30* 1.4);
                     this.context.font = '40px Enchanted_Lands';
-                    this.context.fillStyle = 'violet';
                     if (card.turnForUse > 0){
+                        this.context.fillStyle = 'violet';
                         this.context.fillText(card.turnForUse, card.xPos + card.xSize + 18, card.yPos + card.ySize - 38);
                     }
                     else{
+                        this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 22, card.yPos + card.ySize - 38);
                     }
                     
@@ -925,11 +932,12 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize + 3, card.yPos + card.ySize - 70, 30* 1.4, 30* 1.4);
                     this.context.font = '40px Enchanted_Lands';
-                    this.context.fillStyle = 'violet';
-                    if (card.state === CardStates.STATSCHANGING){
+                    if (card.state === CardStates.USING){
+                        this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 21, card.yPos + card.ySize - 38);
                     }   
                     else{
+                        this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 18, card.yPos + card.ySize - 38);
                     } 
                 }
