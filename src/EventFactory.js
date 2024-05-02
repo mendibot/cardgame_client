@@ -83,24 +83,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         
                         case "statsChanger":
 
-
-                            let selectedEvent = eventPreparation.getEventCard();
-
-                            if (selectedEvent.type === "buff")
-                            {
-                                let currentSelectedMinion = boardDeckCurrent.getCardSelected();
-                                event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion, deckEvents);
-
-                            }
-
-                            
-                            if (selectedEvent.type === "debuff")
-                            {
-                                foeSelectedMinion = boardDeckFoe.getCardSelected();
-
-                                event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
-                            }
-
+                                event = new EventStatsChanger (name, currentTurn, otherPlayer, deckEvents);
 
                             break;
     
