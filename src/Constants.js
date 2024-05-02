@@ -145,9 +145,17 @@ export const PlayEventsPhases ={
 }
 
 export const EffectId={
-    STUN:       1,
-    BURN:       2,
-    CONFUSION:  3,
-    OILED:      4,
-    ROOT:       5
+    STUN:               1,
+    BURN:               2,
+    CONFUSION:          3,
+    OILED:              4,
+    ROOT:               5,
+    STATS_CHANGER:      6,
+    POSITION_MODIFIERS: 7,
+    JOSEPH:            14, 
+    EVENT_DURATION:    15,
+    COOLDOWN:          16,
+    ATTACK:            17,
+
+
 }

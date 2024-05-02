@@ -149,6 +149,22 @@ export default class Grid{
 
         return cellSelected; 
     }
+    getRandomEmptyCell() {
+        let emptyCells = [];
+    
+        for (let i = 0; i < this.grid.length; i++) {
+            for (let j = 0; j < this.grid[i].length; j++) {
+                if (this.grid[i][j].state === CellStates.NOT_SELECTED) {
+                    emptyCells.push(this.grid[i][j]);
+                }
+            }
+        }
+        
+        const randomIndex = Math.floor(Math.random() * emptyCells.length);
+    
+        return emptyCells[randomIndex];
+    }
+    
 
     setAllCellNormal(){
         for(let i = 0;i < this.grid.length ;i++){  

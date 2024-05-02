@@ -1,3 +1,4 @@
+import { EffectId } from "./Constants.js";
 import EventFactory from "./EventFactory.js";
 import Phase from "./Phase.js";
 
@@ -21,9 +22,9 @@ export default class Restart extends Phase{
         
         let factory = new EventFactory (this.arrayDeck);
 
-        let coolDown = factory.createEvent("coolDown", this.currentTurn);
+        let coolDown = factory.createEvent(EffectId.COOLDOWN, this.currentTurn);
 
-        let eventDuration = factory.createEvent("eventDuration", this.currentTurn, this.otherTurn, 0);
+        let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, this.currentTurn, this.otherTurn, 0);
 
             
 

@@ -69,6 +69,7 @@ function initHTMLelements(){
 }
 
 
+
 function onload(){
     document.addEventListener("DOMContentLoaded", function() {
 
