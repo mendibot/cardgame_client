@@ -152,6 +152,11 @@ export default class PlayEvents extends Phase {
                     break;
 
                 case "offensive":
+                    foeSelectedMinion = this.boardDeckFoe.getCardSelected()
+
+                    eventFoe = factory.createEvent(card.nameEn, card, foeSelectedMinion);
+
+                    eventFoe.execute();
 
                     return true;
 
