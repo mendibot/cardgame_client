@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 import EventAttack from "./EventAttack.js";
 import TemporalMessage from "./TemporalMessages.js";
-import { AttackPhases, MessageCategory } from "./Constants.js";
+import { AttackPhases, EffectId, MessageCategory } from "./Constants.js";
 import Message from "./Message.js";
 export default class Attack extends Phase {
     constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
@@ -93,7 +93,7 @@ w
 
                 
 
-                let eventAttack = new EventAttack("attack", this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
+                let eventAttack = new EventAttack(EffectId.ATTACK, this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
                 let D20Attack = eventAttack.D20();
                 this.damageDealed = eventAttack.execute(D20Attack);
                 let D20Block = eventAttack.D20();

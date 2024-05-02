@@ -1,67 +1,28 @@
-import Events from "./Events";
-import { GraseBarrelStates } from "./Constants";
+import Events from "./Events.js";
+import { GraseBarrelStates } from "./Constants.js";
 
 export default class GraseBarrel extends Events {
     
-    constructor(name, boardGrid) {
+    constructor(name, boardGrid,card) {
         super(name)
-        this.card
+        this.card = card;
         this.boardGrid = boardGrid;
         this.cell;
-        this.state;
+        this.state = GraseBarrelStates.CELL_SELECTION;
         
     }
 
-    execute(card){
-        this.card = card;
-        switch (this.state) {
+    execute(){
+        
+        console.log("GRASELBARREL");
 
-            case GraseBarrelStates.CELL_HOVER:
-                this.boardGrid.setAllCellNormal();
-                this.cell = this.boardGrid.getCellHover();
-
-                if(this.cell != undefined){
-                if(this.isPosibleToMove(this.card,this.cell)){
-                    this.cell.setCellPosible();
-
-                    }
-                
-                else{
-                    this.cell.setCellNotPosible();
+             
+    
                    
-                }
-                
-                }
-                if(this.boardGrid.isAnyCellSelected() === true ){
-                    this.state = GraseBarrelStates.CELL_SELECTION;
-                }
+             this.cell = this.boardGrid.getRandomEmptyCell();
 
-                break;
-
-                case GraseBarrelStates.CELL_SELECTION:
-                      
-                   
-                        this.cell = this.boardGrid.getCellSelected();
-
-                        if(this.isPosibleToMove(this.card, this.cell)){
-                           
-                            this.state = GraseBarrelStates.MOVE;
-                        }
-                        else{
-
-                            this.card = undefined;
-                            this.cell.setCellNotSelected();
-                            this.cell = undefined;
-                            this.state = GraseBarrelStates.CARD_SELECTION;
-
-                        }
                         
-                    
-                    break;
-
-                case GraseBarrelStates.MOVE:
-                
-
+                           console.log(this.card);
                 this.card.xPos = this.cell.xPos;
                 this.card.yPos = this.cell.yPos;
                 this.card.xSize = this.cell.xSize;
@@ -69,16 +30,15 @@ export default class GraseBarrel extends Events {
 
                 this.card = undefined;
                 this.cell = undefined;
-                this.state = GraseBarrelStates.CARD_SELECTION;
+                            
+                    
 
                  return true;
                 
                 
-            
-        }
-
+  
         
-        return false;
+       
     }
 
 

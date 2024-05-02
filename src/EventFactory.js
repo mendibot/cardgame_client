@@ -3,15 +3,17 @@ import EventCoolDown from "./EventCoolDown.js";
 import EventAttack from "./EventAttack.js";
 import EventStatsChanger from "./EventStatsChangers.js";
 import EventDuration from "./EventDuration.js";
+import GraseBarrel from "./GraseBarrel.js";
+import { EffectId } from "./Constants.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
 
-        constructor (arrayDeck)
+        constructor (arrayDeck,gridsArray)
         {
-            this.arrayDeck = arrayDeck //lo coge desde Game (this.deckArray)
-
+            this.arrayDeck = arrayDeck; //lo coge desde Game (this.deckArray)
+            this.gridsArray = gridsArray;
         }
     
         createEvent (name, currentTurn, otherPlayer, condition)
@@ -28,7 +30,9 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let starterDeckFoe = this.arrayDeck[4][otherPlayer];
             let boardDeckCurrent = this.arrayDeck[6][currentTurn];
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
-  
+            
+            let boardGrid =  this.gridsArray;
+
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
             let foeSelectedMinion;
@@ -39,7 +43,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                     switch(name)
                     {
 
-                        case "attack": ///in this demo only statsChangers are available  
+                        case EffectId.ATTACK: ///in this demo only statsChangers are available  
 
                         ///y poner deckEvent[i], los extras que quieres
     
@@ -50,7 +54,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             
                             break;
 
-                        case "coolDown":
+                        case EffectId.COOLDOWN:
 
                         // for (let i = 0; i < this.eventPreparation.deck.length; ++i) //esto en la factory
                         // {
@@ -67,13 +71,13 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                         
                             break;
 
-                        case "eventDuration":
+                        case EffectId.EVENT_DURATION:
 
                             event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, condition)
 
                             break;
 
-                        case "joseph":
+                        case EffectId.JOSEPH:
    
 
                         event = new EventJoseph (name, starterDeckCurrent, starterDeckFoe, boardDeckCurrent, boardDeckFoe)
@@ -81,9 +85,17 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             break;
 
                         
-                        case "statsChanger":
+                        case EffectId.STATS_CHANGER:
 
                                 event = new EventStatsChanger (name, currentTurn, otherPlayer, deckEvents);
+
+                            break;
+                        
+                        case EffectId.POSITION_MODIFIERS:
+                            
+                            minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
+                            console.log(otherPlayer); 
+                        event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
 
                             break;
     
