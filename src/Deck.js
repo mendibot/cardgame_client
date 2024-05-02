@@ -98,7 +98,7 @@ export default class Deck {
     {
        
         for(let i = 0;i < this.deck.length ;i++){  
-            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED && this.deck[i].state != CardStates.STATSCHANGING)
+            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED && this.deck[i].state != CardStates.USING)
             {
                 if (this.deck[i].zoomState === CardStates.HIDDEN){
                     this.deck[i].zoomState = CardStates.HIDDEN;
@@ -109,7 +109,7 @@ export default class Deck {
                 }
                 
             }
-            if (this.deck[i].state === CardStates.STATSCHANGING){
+            if (this.deck[i].state === CardStates.USING){
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
                 this.deck[i].state = CardStates.PREPARED;
             }
@@ -123,14 +123,14 @@ export default class Deck {
     {
 
         for(let i = 0;i < this.deck.length ;i++){  
-            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED && this.deck[i].state != CardStates.STATSCHANGING)
+            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED && this.deck[i].state != CardStates.USING)
             {
 
                 this.deck[i].state = CardStates.NOT_SELECTED;
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
 
             }   
-            if (this.deck[i].state === CardStates.STATSCHANGING){
+            if (this.deck[i].state === CardStates.USING){
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
                 this.deck[i].state = CardStates.PREPARED;
             }         

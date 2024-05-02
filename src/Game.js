@@ -932,7 +932,7 @@ export default class Game {
 
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize + 3, card.yPos + card.ySize - 70, 30* 1.4, 30* 1.4);
                     this.context.font = '40px Enchanted_Lands';
-                    if (card.state === CardStates.STATSCHANGING){
+                    if (card.state === CardStates.USING){
                         this.context.fillStyle = 'red';
                         this.context.fillText("!", card.xPos + card.xSize + 21, card.yPos + card.ySize - 38);
                     }   
