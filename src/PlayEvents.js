@@ -119,23 +119,22 @@ export default class PlayEvents extends Phase {
     otherEvents(){
         let card;
         let currentSelectedMinion;
-        let eventStatsChangerCurrent;
+        let eventCurrent;
         let foeSelectedMinion;
-        let eventStatsChangerFoe;
+        let eventFoe;
         let factory = new EventFactory (this.decksArray);
 
         card = this.preparationDeck.getEventCard();
 
-
-        console.log(card);
         if (this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
         {
             switch (card.type) {
                 case "buff":
+                    currentSelectedMinion = this.boardDeckCurrent.getCardSelected()
 
-                    eventStatsChangerCurrent = factory.createEvent("statsChanger", this.current, this.otherPlayer); //current y foe sacalo de la class attack
+                    eventCurrent = factory.createEvent("statsChanger", card, currentSelectedMinion); //current y foe sacalo de la class attack
 
-                    eventStatsChangerCurrent.execute();
+                    eventCurrent.execute();
 
                     return true;
 
@@ -144,9 +143,21 @@ export default class PlayEvents extends Phase {
                 case "debuff":
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
 
-                    eventStatsChangerFoe = factory.createEvent("statsChanger", this.current, this.otherPlayer);
+                    eventFoe = factory.createEvent("statsChanger", card, foeSelectedMinion);
 
-                    eventStatsChangerFoe.execute();
+                    eventFoe.execute();
+
+                    return true;
+
+                    break;
+
+                case "offensive":
+
+                    return true;
+
+                    break; 
+
+                case "defensive":                  
 
                     return true;
 
