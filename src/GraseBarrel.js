@@ -1,5 +1,5 @@
-import Events from "./Events";
-import { GraseBarrelStates } from "./Constants";
+import Events from "./Events.js";
+import { GraseBarrelStates } from "./Constants.js";
 
 export default class GraseBarrel extends Events {
     

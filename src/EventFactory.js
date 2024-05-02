@@ -3,15 +3,16 @@ import EventCoolDown from "./EventCoolDown.js";
 import EventAttack from "./EventAttack.js";
 import EventStatsChanger from "./EventStatsChangers.js";
 import EventDuration from "./EventDuration.js";
+import GraseBarrel from "./GraseBarrel.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
 
-        constructor (arrayDeck)
+        constructor (arrayDeck,gridsArray)
         {
-            this.arrayDeck = arrayDeck //lo coge desde Game (this.deckArray)
-
+            this.arrayDeck = arrayDeck; //lo coge desde Game (this.deckArray)
+            this.gridsArray = gridsArray;
         }
     
         createEvent (name, currentTurn, otherPlayer, condition)
@@ -28,6 +29,8 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let starterDeckFoe = this.arrayDeck[4][otherPlayer];
             let boardDeckCurrent = this.arrayDeck[6][currentTurn];
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
+            
+            let boardGrid =  this.gridsArray;
   
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
@@ -101,6 +104,13 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                                 event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
                             }
 
+
+                            break;
+                        
+                        case "Grease Barrel":
+   
+
+                        event =  new GraseBarrel (name,boardGrid);
 
                             break;
     
