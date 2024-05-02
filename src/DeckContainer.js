@@ -89,7 +89,7 @@ export default class DeckContainer
 
         }
 
-        deckEvents.splice(11);
+        //deckEvents.splice(11);
         
         for (let i = 0; i < 5; i++){
 
