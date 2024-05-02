@@ -34,7 +34,7 @@ export default class PlayEvents extends Phase {
             else if(this.preparationDeck.isAnyCardEquipping()){
                 return this.Weapon();
             }
-            else if(this.preparationDeck.isAnyCardEvent()){
+            else if(this.preparationDeck.isAnyCardEventUsing()){
                 return this.otherEvents();
             }
 
@@ -117,16 +117,20 @@ export default class PlayEvents extends Phase {
     }
 
     otherEvents(){
-        let card;
+        let eventCard;
         let currentSelectedMinion;
         let eventCurrent;
         let foeSelectedMinion;
         let eventFoe;
         let factory = new EventFactory (this.decksArray);
 
-        card = this.preparationDeck.getEventCard();
-
-        if (this.boardDeckCurrent.isAnyCardSelected())  //this.current tiene que ser numero y no objeto deck
+        eventCard = this.preparationDeck.getEventUsingCard();
+        console.log(eventCard);
+                
+        if ((eventCard.type === "buff" && this.boardDeckCurrent.isAnyCardSelected()) ||
+            (eventCard.type === "defensive" && this.boardDeckCurrent.isAnyCardSelected()) ||
+            (eventCard.type === "debuff" && this.boardDeckFoe.isAnyCardSelected()) ||
+            (eventCard.type === "offensive" && this.boardDeckFoe.isAnyCardSelected())) 
         {
             switch (card.type) {
                 case "buff":

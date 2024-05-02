@@ -72,7 +72,7 @@ export default class Event extends Card {
 
             break;
 
-            case CardStates.USING:
+            case CardStates.EVENT_USING:
                 if(this.isPressedLeft && this.isCollidingWithMouse){
                     this.state = CardStates.PREPARED;
                 }
