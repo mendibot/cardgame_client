@@ -11,6 +11,7 @@ export default class EventStatsChanger extends Events
         this.selectedEvent = selectedEvent;
 
         this.selectedMinion = selectedMinion;
+        console.log(this.selectedMinion);
 
         this.deckEvents = deckEvents;
 
@@ -23,7 +24,8 @@ export default class EventStatsChanger extends Events
 
 
             if (this.selectedEvent.state != CardStates.EVENT_USED)
-            {
+            {console.log("enetro"); 
+                console.log(this.selectedMinion);
                 this.selectedMinion.events.push(this.selectedEvent);
      
 
@@ -33,6 +35,8 @@ export default class EventStatsChanger extends Events
     
                 this.selectedEvent.state = CardStates.EVENT_USED;
                 this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
+
+                console.log("aplicado buff");
 
                 return true;
                 

@@ -3,14 +3,16 @@ import Phase from "./Phase.js"
 import MessagePhases from "./MessagePhases.js";
 import EventFactory from "./EventFactory.js";
 export default class PlayEvents extends Phase {
-    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeckCurrent, gridBoard, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
+    constructor(name, /*actionsAllowed,*/ preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
         super(name /*actionsAllowed*/);
         this.decksArray = decksArray;
+        this.gridArray = gridArray;
+        console.log(this.gridArray);
         this.hand = hand; ///current player hand
         this.gridJoseph = gridJoseph;
-        this.gridBoard = gridBoard[current];
-        this.enemiGridBoard = gridBoard[otherPlayer];
-        this.allGridBoard = gridBoard;
+        // this.gridBoard = gridArray[0][current];
+        // this.enemiGridBoard = gridArray[0][otherPlayer];
+        // this.allGridBoard = gridArray[0];
         this.boardDeckCurrent = boardDeckCurrent;
         this.preparationDeck = preparationDeck;
         this.messages = messages;
@@ -23,7 +25,7 @@ export default class PlayEvents extends Phase {
         this.event;
         this.eventType
         this.state = PlayEventsPhases.CARD_SELECTION;
-        this.factory = new EventFactory (this.decksArray,this.allGridBoard);
+        this.factory = new EventFactory (this.decksArray,this.gridArray);
 
     }
 
@@ -128,6 +130,7 @@ export default class PlayEvents extends Phase {
         let eventCurrent;
         let foeSelectedMinion;
         let eventFoe;
+        let done;
 
 
         card = this.preparationDeck.getEventUsingCard();
@@ -174,7 +177,7 @@ export default class PlayEvents extends Phase {
                         console.log(this.other);
                         effects = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
                         
-                        effects.execute();
+                       done =  effects.execute();
                     }
                     
                     // for (let j = 0; j < arrayEffectos.length; j++) {
@@ -182,11 +185,22 @@ export default class PlayEvents extends Phase {
                     //     this.preparationDeck.deck.splice(index,1);
                     //     return arrayEffectos[j].execute();
                     // }
-                          
+                          return done;
 
                 case "defensive":                  
 
-                    return true;
+                    currentSelectedMinion = this.boardDeckCurrent.getCardSelected();
+                    // let arrayEffectos = [];
+                    let effectDefensive;
+                    for (let index = 0; index < card.effects.length; index++) {
+                        console.log("card effects");
+                        console.log(this.other);
+                        effectDefensive = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
+                        
+                        done = effectDefensive.execute();
+                    }
+
+                        return done;
 
             
                 default:

@@ -19,6 +19,7 @@ export default class Turn{
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
+        console.log(this.gridsArray);
         this.player             = player;
         this.phases             = phases;
         
@@ -57,6 +58,8 @@ export default class Turn{
         
 
         this.deckEvents             = decksArray[0];
+       
+        console.log(gridsArray);
         this.currentTurn            = currentTurn;
         this.playableCharactersDeck = decksArray[1];
         this.hands                  = decksArray[2];
@@ -79,11 +82,11 @@ export default class Turn{
         let otherTurn = this.getOtherTurn(currentTurn);
 
         
-        let restart = new Restart ("Restart", decksArray, currentTurn, otherTurn);
+        let restart = new Restart ("Restart", decksArray, gridsArray, currentTurn, otherTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
        
-        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], this.playingGrid, this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn]);
+        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn]);
         
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages);
         let attackPhase;
@@ -101,7 +104,7 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, currentTurn, otherTurn);
+        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, gridsArray, currentTurn, otherTurn);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 

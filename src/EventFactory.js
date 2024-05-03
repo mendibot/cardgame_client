@@ -18,10 +18,11 @@ import { EffectId } from "./Constants.js";
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
 
-        constructor (arrayDeck,gridsArray)
+        constructor (arrayDeck, gridsArray)
         {
             this.arrayDeck = arrayDeck; //lo coge desde Game (this.deckArray)
             this.gridsArray = gridsArray;
+            console.log(this.gridsArray);
         }
     
         createEvent (name, currentTurn, otherPlayer, phase)
@@ -36,6 +37,8 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let eventPreparation = this.arrayDeck[5][currentTurn];
             let eventPreparationFoe = this.arrayDeck[5][otherPlayer];
 
+            let minionsdeck = this.arrayDeck[3][currentTurn];
+
 
             let starterDeckCurrent = this.arrayDeck[4][currentTurn];
             let starterDeckFoe = this.arrayDeck[4][otherPlayer];
@@ -43,7 +46,9 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let boardDeckCurrent = this.arrayDeck[6][currentTurn];
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
             
-            let boardGrid =  this.gridsArray;
+            let boardGrid =  this.gridsArray[0][otherPlayer];
+            console.log(boardGrid);
+            let starterMinionGrid = this.gridsArray[1][currentTurn];
 
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
@@ -99,17 +104,36 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             break;
 
                         
-                        case EffectId.STATS_CHANGER:
+                        case EffectId.STATS_CHANGER: ////hacer otro case de stats_changer_buff y otro de case stats_changer_debuff
 
-                                event = new EventStatsChanger (name, currentTurn, otherPlayer, deckEvents);
+                        selectedEvent = eventPreparation.getEventUsingCard();
 
+                        if (selectedEvent.type === "buff")
+                        {
+                            console.log("buff");
+                            currentSelectedMinion = boardDeckCurrent.getCardSelected();
+                            console.log(currentSelectedMinion);
+                            event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion, deckEvents);
+                            
                             break;
+                        }
+
+                        else if (selectedEvent.type === "debuff")
+                        {
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+                            event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            break;
+                        }
+
+                        break;
+
+                           
                         
                         case EffectId.POSITION_MODIFIERS:
                             
                             minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
-                            console.log(otherPlayer); 
-                            event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
+                           
+                            event =  new GraseBarrel (name, boardGrid,minionDefender);
 
                             break;
 
@@ -178,7 +202,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                             currentSelectedMinion = boardDeckCurrent.getCardSelected();
 
-                            event = new EventFriend(name, selectedEvent, currentSelectedMinion, deckEvents);
+                            event = new EventFriend(name, selectedEvent, currentSelectedMinion, starterDeckCurrent, minionsdeck, starterMinionGrid);
 
                             break;
 

@@ -6,11 +6,12 @@ import Phase from "./Phase.js";
 
 export default class Restart extends Phase{
 
-    constructor (name, arrayDeck, currentTurn, otherTurn)
+    constructor (name, arrayDeck, gridsArray, currentTurn, otherTurn)
     {
         super (name);
 
         this.arrayDeck = arrayDeck;
+        this.gridsArray = gridsArray;
        
         this.currentTurn = currentTurn;
         this.otherTurn = otherTurn;
@@ -20,7 +21,7 @@ export default class Restart extends Phase{
     execute()
     {
         
-        let factory = new EventFactory (this.arrayDeck);
+        let factory = new EventFactory (this.arrayDeck, this.gridsArray);
 
         let coolDown = factory.createEvent(EffectId.COOLDOWN, this.currentTurn);
 

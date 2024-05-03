@@ -24,6 +24,8 @@ export default class EventRoot extends Events
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 
+        return true;
+
     }
 
 }
