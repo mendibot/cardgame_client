@@ -154,6 +154,8 @@ export const EffectId={
     DIRECT_DAMAGE:      8,
     FRIEND:             10,
     WATER_BUCKET:       11,
+    BOOK:               12,
+    SUMMON_CHARACTER:   13,
     JOSEPH:            14, 
     EVENT_DURATION:    15,
     COOLDOWN:          16,
