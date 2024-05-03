@@ -206,7 +206,7 @@ input[type="submit"]:active {
   .lobby{
     display: none;
     width: 100%;
-    height: 1200px;
+    height: 1400px;
     background-size: cover;
   }
 
@@ -216,6 +216,7 @@ input[type="submit"]:active {
     background-size:100%;
     height: 300px;
     margin-left: 10%;
+    margin-top: 10%;
     width: 20%;
     font-size: 50px;
     text-align: center;
@@ -232,7 +233,7 @@ input[type="submit"]:active {
     background-position:100% 0%;
     background-size:cover;
     border-radius: 6px;
-    height: 800px;
+    height: 950px;
     margin-left: 60%;
     margin-top: -10%;
     width: 35%;
@@ -341,8 +342,8 @@ input[type="submit"]:active {
 
   #btn {
     position: fixed;
-    top: 700px;
-    right: 1230px;
+    top: 900px;
+    right: 1630px;
     display: none;
   }
 
@@ -361,13 +362,16 @@ input[type="submit"]:active {
 
 #pie{
 position: fixed;
-top:30%;
-left: 20%;
+top:10%;
+left: 10%;
+height: 400px;
+width: 800px;
+
 }
 
 #bars{
   position: fixed;
-  top:30%;
+  top:10%;
   left: 60%;
   background-color: grey;
   }
@@ -375,11 +379,29 @@ left: 20%;
 #games {
   position: fixed;
   top: 60%;
-  left: 18%;
+  left: 10%;
   overflow-y: auto; /* Agrega desbordamiento vertical */
-  max-height: 250px; /* Establece una altura máxima para activar el desplazamiento */
+  max-height: 400px; /* Establece una altura máxima para activar el desplazamiento */
   background-color: grey;
 }
+
+.games::-webkit-scrollbar {
+  width: 10px; /* Ancho de la barra de desplazamiento */
+}
+
+.games::-webkit-scrollbar-track {
+  background: #80673d; /* Color de fondo de la barra de desplazamiento */
+}
+
+.games::-webkit-scrollbar-thumb {
+  background: #d29357; /* Color del pulgar de la barra de desplazamiento */
+  border-radius: 5px; /* Radio de borde del pulgar */
+}
+
+.games::-webkit-scrollbar-thumb:hover {
+  background: #a57d46; /* Cambio de color al pasar el ratón */
+}
+
 #linechart_div{
   position: fixed;
   top:60%;

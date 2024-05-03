@@ -23,6 +23,9 @@ export default {
     mouse:{},
 
     gameData:{},
+    
+    playerGames:[],
+    username: [],
 
 
 
