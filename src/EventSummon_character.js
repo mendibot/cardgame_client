@@ -77,6 +77,7 @@ export default class EventSummon_character extends Events
             {
                 this.starterDeckFoe.deck[i].defense -= 2;
                 this.starterDeckFoe.deck[i].events.push(this.selectedEvent)
+                
             }
 
                 break;
@@ -106,9 +107,10 @@ export default class EventSummon_character extends Events
         }
         console.log("stun");
         console.log(this.selectedEvent);
-        ;
-        this.selectedEvent.state = CardStates.EVENT_USED;
-        this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
+
+        let index = this.selectedEvent.parentDeck.deck.indexOf(this.selectedEvent);
+
+        this.selectedEvent.parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo
 
         return true;
 
