@@ -106,29 +106,32 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                         selectedEvent = eventPreparation.getEventUsingCard();
 
-                        if (selectedEvent.type = "buff")
+                        if (selectedEvent.type === "buff")
                         {
+                            console.log("buff");
                             currentSelectedMinion = boardDeckCurrent.getCardSelected();
                             console.log(currentSelectedMinion);
                             event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion, deckEvents);
-                            console.log(event); 
+                            
+                            break;
                         }
 
-                        if (selectedEvent.type = "debuff")
+                        else if (selectedEvent.type === "debuff")
                         {
                             foeSelectedMinion = boardDeckFoe.getCardSelected();
                             event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            break;
                         }
 
-                        
+                        break;
 
-                            break;
+                           
                         
                         case EffectId.POSITION_MODIFIERS:
-                            console.log(tableMinionDeck[otherPlayer]); 
-                            minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
                             
-                            event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
+                            minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
+                           
+                            event =  new GraseBarrel (name, boardGrid,minionDefender);
 
                             break;
 
