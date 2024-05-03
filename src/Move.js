@@ -1,4 +1,4 @@
-import { CellStates, MovePhases } from "./Constants.js";
+import { CellStates, MovePhases, EffectId, CardStates } from "./Constants.js";
 import Phase from "./Phase.js";
 
 export default class Move extends Phase {
@@ -70,31 +70,52 @@ export default class Move extends Phase {
                     
                     break;
             case MovePhases.MOVE:
-              
 
-            this.card.xPos = this.cell.xPos;
-            this.card.yPos = this.cell.yPos;
-            this.card.xSize = this.cell.xSize;
-            this.card.ySize = this.cell.ySize;
+            let countdown = 0;
 
-           
-            if(this.card.parentDeck === this.startMinionDeck){
-                this.boardMinionDeck.deck.push(this.card);
-                this.boardMinionDeck.setDeck(this.card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
-          
-                const index = this.startMinionDeck.deck.indexOf(this.card);
-                this.startMinionDeck.deck.splice(index,1);
-                this.setParentDeck(this.card,this.boardMinionDeck);
-            }
+                for (let i = 0; i < this.card.events.length; ++i)
+                {
+                    for (let j = 0; j < this.card.events[i].effects.length; ++j)
+                    {
+                        console.log(this.card.events[i].effects[j]);
+                        if (this.card.events[i].effects[j].value === EffectId.ROOT || this.card.events[i].effects[j].value === EffectId.STUN)
+                        {
+                            countdown ++;
+                            console.log(countdown);
+                        }
+                    } 
+                }
 
-            this.card = undefined;
-            this.cell = undefined;
-            this.state = MovePhases.CARD_SELECTION;
+                if (countdown > 0)
+                {
+                    this.state = MovePhases.CARD_SELECTION;
+                }
 
-           return true;
+                if (countdown === 0)
+                {
+                    this.card.xPos = this.cell.xPos;
+                    this.card.yPos = this.cell.yPos;
+                    this.card.xSize = this.cell.xSize;
+                    this.card.ySize = this.cell.ySize;
+
                 
+                    if(this.card.parentDeck === this.startMinionDeck){
+                        this.boardMinionDeck.deck.push(this.card);
+                        this.boardMinionDeck.setDeck(this.card,this.boardMinionDeck); //pasa la carta a la nueva deck de raiz
                 
-            
+                        const index = this.startMinionDeck.deck.indexOf(this.card);
+                        this.startMinionDeck.deck.splice(index,1);
+                        this.setParentDeck(this.card,this.boardMinionDeck);
+                    }
+
+                    this.card = undefined;
+                    this.cell = undefined;
+                    this.state = MovePhases.CARD_SELECTION;
+
+                    return true;
+
+                }
+                            
         }
 
         

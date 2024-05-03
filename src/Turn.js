@@ -147,6 +147,7 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
+                console.log(this.decksArray[6]);
                 this.phase = this.phases[7].execute();
 
                 break;

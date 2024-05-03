@@ -417,9 +417,9 @@ export default class Deck {
 
         for (let i = 0; i < this.deck.length; ++i)
         {
-            for (let j = 0; j < this.deck[i].eventId.length; ++j)
+            for (let j = 0; j < this.deck[i].events.length; ++j)
             {
-                if (this.deck[i].eventId[j] === selectedEvent.id)
+                if (this.deck[i].events[j].id === selectedEvent.id)
                 {
                     affectedMinion = this.deck[i]
                 }

@@ -40,12 +40,12 @@ export default class EventDuration extends Events
                     {
                         
 
-                        if (selectedEvent[i].type === "buff")
+                        if (selectedEvent[i].type === "buff" || selectedEvent[i].type === "defensive")
                         {
                             affectedBoard = this.currentBoardMinions;
                         }
 
-                        if (selectedEvent[i].type === "debuff")
+                        if (selectedEvent[i].type === "debuff" || selectedEvent[i].type === "offensive")
                         {
                           
                             affectedBoard = this.foeBoardMinions;
@@ -53,9 +53,14 @@ export default class EventDuration extends Events
 
 
                         affectedMinion = affectedBoard.findSelectedEventInMinion(selectedEvent[i]);
+
+                        if (selectedEvent[i].type === "buff" || selectedEvent[i].type === "debuff")
+                        {
+                            affectedMinion.attack = affectedMinion.attack - selectedEvent[i].getAtk();
+                            affectedMinion.defense = affectedMinion.defense - selectedEvent[i].getDef();
+                        }
                         
-                        affectedMinion.attack = affectedMinion.attack - selectedEvent[i].getAtk();
-                        affectedMinion.defense = affectedMinion.defense - selectedEvent[i].getDef();
+                        
                         
                         selectedEvent[i].setToBaseDuration();
                         this.deckEvents.deck.push(selectedEvent[i]);

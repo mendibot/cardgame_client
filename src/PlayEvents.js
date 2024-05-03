@@ -166,26 +166,23 @@ export default class PlayEvents extends Phase {
                 case "offensive":
                     console.log("OFFENSIVE");
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
-                    let arrayEffectos = [];
+                    // let arrayEffectos = [];
+                    let effects;
 
                     for (let index = 0; index < card.effects.length; index++) {
                         console.log("card effects");
+                        console.log(this.other);
+                        effects = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
                         
-                        if(card.effects[index].value !== 1){ // este if es por que aun no hay stun hecho una vez este hecho se quita
-                    console.log(this.other);
-                            arrayEffectos[index-1] = this.factory.createEvent(card.effects[index].value, this.current, this.other);
-                        }
-                         
+                        effects.execute();
                     }
                     
-                    for (let j = 0; j < arrayEffectos.length; j++) {
-                        const index = this.preparationDeck.deck.indexOf(this.event);
-                        this.preparationDeck.deck.splice(index,1);
-                        return arrayEffectos[j].execute();
-                    }
-                    
-
-                    
+                    // for (let j = 0; j < arrayEffectos.length; j++) {
+                    //     const index = this.preparationDeck.deck.indexOf(this.event);
+                    //     this.preparationDeck.deck.splice(index,1);
+                    //     return arrayEffectos[j].execute();
+                    // }
+                          
 
                 case "defensive":                  
 
