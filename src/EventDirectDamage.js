@@ -22,10 +22,15 @@ export default class EventDirectDamage extends Events
     {
         
         this.selectedMinion.hp -= 4;
+        if (this.selectedMinion.hp <= 0){
+            this.selectedMinion.hp = 1;
+        }
 
         this.selectedMinion.events.push(this.selectedEvent);
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
+
+        return true;
 
     }
 

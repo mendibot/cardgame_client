@@ -45,6 +45,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let boardDeckFoe = this.arrayDeck[6][otherPlayer];
             
             let boardGrid =  this.gridsArray[0][otherPlayer];
+            console.log(boardGrid);
             let starterMinionGrid = this.gridsArray[1][currentTurn];
 
             let weaponsInPreparation = [];
@@ -101,16 +102,32 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             break;
 
                         
-                        case EffectId.STATS_CHANGER:
+                        case EffectId.STATS_CHANGER: ////hacer otro case de stats_changer_buff y otro de case stats_changer_debuff
 
-                                event = new EventStatsChanger (name, currentTurn, otherPlayer, deckEvents);
+                        selectedEvent = eventPreparation.getEventUsingCard();
+
+                        if (selectedEvent.type = "buff")
+                        {
+                            currentSelectedMinion = boardDeckCurrent.getCardSelected();
+                            console.log(currentSelectedMinion);
+                            event = new EventStatsChanger (name, selectedEvent, currentSelectedMinion, deckEvents);
+                            console.log(event); 
+                        }
+
+                        if (selectedEvent.type = "debuff")
+                        {
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+                            event = new EventStatsChanger (name, selectedEvent, foeSelectedMinion, deckEvents);
+                        }
+
+                        
 
                             break;
                         
                         case EffectId.POSITION_MODIFIERS:
-                            
+                            console.log(tableMinionDeck[otherPlayer]); 
                             minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
-                            console.log(otherPlayer); 
+                            
                             event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
 
                             break;

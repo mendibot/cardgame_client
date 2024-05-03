@@ -60,7 +60,7 @@ export default class EventDuration extends Events
                             affectedMinion.defense = affectedMinion.defense - selectedEvent[i].getDef();
                         }
                         
-                        
+                        affectedMinion.events.splice(0);
                         
                         selectedEvent[i].setToBaseDuration();
                         this.deckEvents.deck.push(selectedEvent[i]);

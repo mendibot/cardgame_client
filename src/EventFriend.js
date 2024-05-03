@@ -56,14 +56,7 @@ export default class EventFriend extends Events
             }
 
             return false;
-            
-    
-        
-
-
-
-        
-        
+              
 
     }
 

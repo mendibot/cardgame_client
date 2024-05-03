@@ -130,6 +130,7 @@ export default class PlayEvents extends Phase {
         let eventCurrent;
         let foeSelectedMinion;
         let eventFoe;
+        let done;
 
 
         card = this.preparationDeck.getEventUsingCard();
@@ -176,7 +177,7 @@ export default class PlayEvents extends Phase {
                         console.log(this.other);
                         effects = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
                         
-                        effects.execute();
+                       done =  effects.execute();
                     }
                     
                     // for (let j = 0; j < arrayEffectos.length; j++) {
@@ -184,7 +185,7 @@ export default class PlayEvents extends Phase {
                     //     this.preparationDeck.deck.splice(index,1);
                     //     return arrayEffectos[j].execute();
                     // }
-                          
+                          return done;
 
                 case "defensive":                  
 
@@ -196,8 +197,10 @@ export default class PlayEvents extends Phase {
                         console.log(this.other);
                         effectDefensive = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
                         
-                        effectDefensive.execute();
+                        done = effectDefensive.execute();
                     }
+
+                        return done;
 
             
                 default:
