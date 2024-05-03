@@ -12,6 +12,7 @@ import EventFriend from "./EventFriend.js";
 import EventWaterBucket from "./EventWaterBucket.js";
 import EventOiled from "./EventOiled.js";
 import EventBurn from "./EventBurn.js";
+import EventSummon_character from "./EventSummon_character.js";
 import { EffectId } from "./Constants.js";
 
 
@@ -36,6 +37,8 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
             let eventPreparation = this.arrayDeck[5][currentTurn];
             let eventPreparationFoe = this.arrayDeck[5][otherPlayer];
+            console.log(this.arrayDeck[1][0].deck[currentTurn]);
+            let characterDeck = this.arrayDeck[1][0].deck[currentTurn];
 
             let minionsdeck = this.arrayDeck[3][currentTurn];
 
@@ -215,6 +218,11 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                             break;
 
+                        case EffectId.SUMMON_CHARACTER:
+
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            event = new EventSummon_character (name, selectedEvent, boardDeckCurrent, boardDeckFoe, characterDeck, starterDeckCurrent, starterDeckFoe)
                         
 
     
