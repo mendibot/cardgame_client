@@ -44,13 +44,7 @@ export default class Event extends Card {
                     }
 
                 break;
-            case CardStates.BACK:
 
-                    if(this.isPressedLeft){
-                        this.state = CardStates.NOT_SELECTED;
-                    }
-
-                break;
             case CardStates.HIDDEN:
                 
                 break;
@@ -74,6 +68,9 @@ export default class Event extends Card {
 
             case CardStates.EVENT_USING:
                 if(this.isPressedLeft && this.isCollidingWithMouse){
+                    this.state = CardStates.PREPARED;
+                }
+                else if (this.isPressedRight && this.isCollidingWithMouse){
                     this.state = CardStates.PREPARED;
                 }
                 break;
