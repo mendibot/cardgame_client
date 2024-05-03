@@ -24,7 +24,7 @@ export default class EventOiled extends Events
         this.selectedMinion.events.push(this.selectedEvent);
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
-
+        return true;
     }
 
 }

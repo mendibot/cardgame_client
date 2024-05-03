@@ -45,10 +45,12 @@ export default class EventBurn extends Events
             this.selectedMinion.events.push(this.selectedEvent);
             this.selectedEvent.state = CardStates.EVENT_USED;
             this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
+            
         }
         else{
             this.selectedMinion.hp -= 3;
             console.log("LOLKLKLK");
         }
+        return true;
     }
 }
