@@ -20,7 +20,7 @@ export default class EventStun extends Events
 
     execute ()
     {
-        console.log("stun");
+
         this.selectedMinion.events.push(this.selectedEvent);
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;

@@ -229,20 +229,20 @@ export default class Grid{
      
 
         let eventcells= []; 
-        for(let i = 0;i < 2;i++){
+        for(let i = 0;i < 3;i++){
             eventcells[i] = []; // Initialize as empty array
-            for(let j = 0; j < 2;j++){
-                eventcells[i][j] = Cell.create(id,null,(i + 2.2)*105,(j + 5.30)*140,63,100,Players.PLAYER1,Grids.EVENT_GRID1);
+            for(let j = 0; j < 3;j++){
+                eventcells[i][j] = Cell.create(id,null,(i + 2.2)*105,(j + 4.30)*140,63,100,Players.PLAYER1,Grids.EVENT_GRID1);
                 id++;
             }
         }
 
 
         let eventcells2= []; 
-        for(let i = 0;i < 2;i++){
+        for(let i = 0;i < 3;i++){
             eventcells2[i] = []; // Initialize as empty array
-            for(let j = 0; j < 2;j++){
-                eventcells2[i][j] = Cell.create(id,null,(i + 14.83)*105,(j + 5.30)*140,63,100,Players.PLAYER2,Grids.EVENT_GRID2);
+            for(let j = 0; j < 3;j++){
+                eventcells2[i][j] = Cell.create(id,null,(i + 13.6)*105,(j + 4.30)*140,63,100,Players.PLAYER2,Grids.EVENT_GRID2);
                 id++;
             }
         }
@@ -292,7 +292,7 @@ export default class Grid{
         for(let i = 0;i < 1;i++){
             joseph[i] = []; // Initialize as empty array
             for(let j = 0; j < 1;j++){
-                joseph[i][j] = Cell.create(id,null, 430, 430,130,200,null,Grids.JOSEPH);
+                joseph[i][j] = Cell.create(id,null, 430, 280,130,200,null,Grids.JOSEPH);
                 id++;
             }
         }

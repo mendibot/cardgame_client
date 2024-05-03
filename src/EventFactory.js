@@ -10,6 +10,8 @@ import EventConfusion from "./EventConfusion.js";
 import EventDirectDamage from "./EventDirectDamage.js";
 import EventFriend from "./EventFriend.js";
 import EventWaterBucket from "./EventWaterBucket.js";
+import EventOiled from "./EventOiled.js";
+import EventBurn from "./EventBurn.js";
 import { EffectId } from "./Constants.js";
 
 
@@ -121,6 +123,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             break;
                         
                         case EffectId.OILED: //for burn
+                            selectedEvent = eventPreparation.getEventUsingCard();
 
                             foeSelectedMinion = boardDeckFoe.getCardSelected();
 
@@ -130,9 +133,11 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
 
                         case EffectId.BURN: //damage +3 start turn
 
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
                             foeSelectedMinion = boardDeckFoe.getCardSelected();
 
-                            event = new EventBurn (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            event = new EventBurn (name, selectedEvent, foeSelectedMinion, deckEvents, eventPreparation);
 
                             break;
 
