@@ -217,7 +217,7 @@ export default class Game {
     renderPhaseCounter(){
         this.context.font = '30px Enchanted_Lands';
         this.context.fillStyle = 'white';
-        this.context.fillText("Actions left: "+this.currentTurn.phaseCounter, 1500,  600);
+        this.context.fillText("Actions left: "+this.currentTurn.phaseCounter, 1500,  580);
     }
     
 
