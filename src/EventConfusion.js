@@ -1,7 +1,7 @@
 import Events from "./Events.js";
 import { CardStates } from "./Constants.js";
 
-export default class EventStatsChanger extends Events
+export default class EventConfusion extends Events
 {
     constructor(name, selectedEvent, selectedMinion, deckEvents) 
     {

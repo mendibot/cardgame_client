@@ -7,6 +7,9 @@ import GraseBarrel from "./GraseBarrel.js";
 import EventRoot from "./EventRoot.js";
 import EventStun from "./EventStun.js";
 import EventConfusion from "./EventConfusion.js";
+import EventDirectDamage from "./EventDirectDamage.js";
+import EventFriend from "./EventFriend.js";
+import EventWaterBucket from "./EventWaterBucket.js";
 import { EffectId } from "./Constants.js";
 
 
@@ -43,6 +46,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
             let foeSelectedMinion;
+            let currentSelectedMinion;
             let selectedEvent;
             
     
@@ -154,6 +158,36 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             event = new EventRoot (name, selectedEvent, foeSelectedMinion, deckEvents);
 
                             break;
+
+                        case EffectId.DIRECT_DAMAGE:
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventDirectDamage (name, selectedEvent, foeSelectedMinion, deckEvents);
+
+                            break;
+
+                        case EffectId.FRIEND:
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            currentSelectedMinion = boardDeckCurrent.getCardSelected();
+
+                            event = new EventFriend(name, selectedEvent, currentSelectedMinion, deckEvents);
+
+                            break;
+
+                        case EffectId.WATER_BUCKET:
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            currentSelectedMinion = boardDeckCurrent.getCardSelected();
+
+                            event = new EventWaterBucket (name, selectedEvent, currentSelectedMinion, deckEvents);
+
+                            break;
+
+                        
+
     
                     }
     
