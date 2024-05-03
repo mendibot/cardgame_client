@@ -24,7 +24,7 @@ export default class EventStatsChanger extends Events
 
             if (this.selectedEvent.state != CardStates.EVENT_USED)
             {
-                this.selectedMinion.eventId.push(this.selectedEvent.id);
+                this.selectedMinion.events.push(this.selectedEvent);
      
 
                 this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.getAtk()

@@ -4,6 +4,9 @@ import EventAttack from "./EventAttack.js";
 import EventStatsChanger from "./EventStatsChangers.js";
 import EventDuration from "./EventDuration.js";
 import GraseBarrel from "./GraseBarrel.js";
+import EventRoot from "./EventRoot.js";
+import EventStun from "./EventStun.js";
+import EventConfusion from "./EventConfusion.js";
 import { EffectId } from "./Constants.js";
 
 
@@ -40,6 +43,7 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
             let weaponsInPreparation = [];
             let deckEvents = this.arrayDeck[0][0];
             let foeSelectedMinion;
+            let selectedEvent;
             
     
             
@@ -100,6 +104,54 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
                             console.log(otherPlayer); 
                             event =  new GraseBarrel (name, boardGrid[otherPlayer],minionDefender);
+
+                            break;
+
+                        case EffectId.STUN: //cant move or attack
+
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventStun (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            break;
+                        
+                        case EffectId.OILED: //for burn
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventOiled (name, selectedEvent, foeSelectedMinion, deckEvents);
+                            break;
+
+
+                        case EffectId.BURN: //damage +3 start turn
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventBurn (name, selectedEvent, foeSelectedMinion, deckEvents);
+
+                            break;
+
+
+                        case EffectId.CONFUSION: //want action to happen %50 (you select action like play event and goes to done directy)
+
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventConfusion (name, selectedEvent, foeSelectedMinion, deckEvents);
+
+                            break;
+
+                        
+
+                        case EffectId.ROOT: // can't move but can attack . xPos and yPos can't change, stays base pos
+
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            foeSelectedMinion = boardDeckFoe.getCardSelected();
+
+                            event = new EventRoot (name, selectedEvent, foeSelectedMinion, deckEvents);
 
                             break;
     
