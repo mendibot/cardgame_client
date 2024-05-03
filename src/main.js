@@ -406,6 +406,31 @@ function forzarZoom() {
     document.body.style.zoom = "100%";
 }
 
+export function getids(name){
+    const nombreUsuario = name; // Aquí asigna el nombre de usuario que deseas consultar
+
+ axios.get('http://127.0.0.1:3000/getids', {
+    params: {
+        username: nombreUsuario
+    }
+})
+.then(response => {
+    for (let index = 0; index < response.data.rows.length; index++) {
+        
+        if(response.data.rows[index].username === name){
+            console.log(response.data.rows[index].id);
+            globals.gameData.players.push(response.data.rows[index].id) ;
+
+        }
+        
+    }
+      // Aquí puedes manejar la respuesta del servidor que contiene los IDs de los usuarios
+})
+.catch(error => {
+    console.error('Error al obtener IDs de usuarios:', error);
+});
+}
+
 
 
 function gameLoop(timeStamp){

@@ -12,6 +12,9 @@ import ImputMouse from "./ImputMouse.js";
 import ButtonContainer from "./ButtonContainer.js";
 import MessageContainer from "./MessageContainer.js";
 import Timer from "./Timer.js";
+import Games from "./Games.js";
+import {getids} from "./main.js" 
+
 
 
 
@@ -78,12 +81,16 @@ export default class Game {
         this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores);
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores);
         this.currentTurn = this.turns[0];
-        
+
+        globals.gameData = new Games()
+        getids(this.playername);
+        getids(this.contrincant)
 
         this.asingCards();
 
        
     }
+
     updateGame(){
         switch(globals.gameState){
 
@@ -92,7 +99,7 @@ export default class Game {
                 break;
     
             case State.PLAYING:
-
+                
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
 
                 
@@ -162,7 +169,7 @@ export default class Game {
                 this.context.fillStyle = 'white';
                 this.context.fillText("GAME OVER ", 800, 500);  
                 this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn + " WINS", 760, 550);
-                
+                globals.gameData.winner = this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn; 
                 break;
 
             default:

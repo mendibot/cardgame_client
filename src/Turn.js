@@ -10,6 +10,7 @@ import DiscardPhase from "./discardPhase.js";
 import SelectPhase from "./SelectPhase.js";
 import EndOfTurn from "./EndOfTurn.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
+import Games from "./Games.js";
 
 
 
@@ -158,6 +159,7 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     this.resetCardsInPhase();
                     this.phaseCounter--;
+                    globals.gameData.phases[0].count++;
                     
                 break;
                 
@@ -172,6 +174,7 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase(); //al empezar la fase de select fase que se ejecute esta funcion
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
+                    globals.gameData.phases[1].count++;
                 }
 
                 else {
@@ -194,6 +197,7 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
+                    globals.gameData.phases[2].count++;
                 }
 
                 else {
@@ -211,6 +215,7 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
+                    globals.gameData.phases[3].count++;
                 }
                 else {
                     this.goToSelectPhase(this.phase);  
@@ -229,6 +234,7 @@ export default class Turn{
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
                     console.log("done attack");
+                    globals.gameData.phases[4].count++;
                 }
                 else if(done === -1) {
                     this.resetCardsInPhase();
@@ -274,6 +280,7 @@ export default class Turn{
                     if(done){
                         //this.postActivate();
                         this.phase++;
+                        globals.gameData.turnsCount++;
                     }
        
                    
@@ -307,24 +314,18 @@ export default class Turn{
     postActivate()
     {
         const partida = {
-            players: [1, 3],
-            cantidad_de_turnos: 10,
-            fases: [
-              {nombre: "Fase1", "cantidad": 3},
-              {nombre: "Fase2", "cantidad": 2},
-              {nombre: "Fase3", "cantidad": 5}
-            ],
-            "ataques": [
-              {nombre: "Cuerpo a Cuerpo", "cantidad": 8},
-              {nombre: "Distancia", "cantidad": 12}
-            ],
-            cantidad_de_eventos: 20,
-            ganador: 1,
-            fecha: "2024-04-05T00:00:00Z"
+            players: globals.gameData.players,
+            cantidad_de_turnos: globals.gameData.turnsCount,
+            fases: globals.gameData.phases,
+            "ataques": globals.gameData.ataques,
+            cantidad_de_eventos: globals.gameData.eventCounts,
+            ganador: globals.gameData.winner,
+            fecha: globals.gameData.date
           };
 
         axios.post('http://127.0.0.1:3000/Games', partida)
         .then(function(response) {
+            console.log(response);
         })
         .catch(function (error) {
         
@@ -334,34 +335,9 @@ export default class Turn{
     gameOver(){
 
         if (this.decksArray[4][this.getOtherTurn()].deck.length === 0 && this.decksArray[6][this.getOtherTurn()].deck.length === 0){
-            /////se hace el post de los datos de la partida
-            
-            const partida = {
-                players: [1, 3],
-                cantidad_de_turnos: 10,
-                fases: [
-                  {nombre: "Fase1", "cantidad": 3},
-                  {nombre: "Fase2", "cantidad": 2},
-                  {nombre: "Fase3", "cantidad": 5}
-                ],
-                "ataques": [
-                  {nombre: "Cuerpo a Cuerpo", "cantidad": 8},
-                  {nombre: "Distancia", "cantidad": 12}
-                ],
-                cantidad_de_eventos: 20,
-                ganador: 1,
-                fecha: "2024-04-05T00:00:00Z"
-              };
-
-            axios.post('http://127.0.0.1:3000/Games', partida)
-            .then(function(response) {
-            })
-            .catch(function (error) {
-            
-            });
             
             
-            
+            this.postActivate();
             globals.gameState = State.GAMEOVER;
 
 
