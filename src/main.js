@@ -52,7 +52,7 @@ function init(){
             
         }); //axxios DESCOMENTA
   
-  
+      
 }
 
 
@@ -74,10 +74,6 @@ function onload(){
     document.addEventListener("DOMContentLoaded", function() {
 
 
-
-
-
-
    //boton start
    const canvasDiv = document.getElementById("gameScreen");
    const btnDiv = document.getElementById("btn");
@@ -95,9 +91,24 @@ function onload(){
 
 
         window.addEventListener('load', function() {
+            axios.get('http://127.0.0.1:3000/getGames')
+            .then(function (response) {
+            // handle success
+    
+           
+            globals.playerGames = response.data;
+            console.log(globals.playerGames);
             // Comprobar si hay algún dato almacenado en localStorage
             google.charts.load('current',{packages:['corechart']});
             google.charts.setOnLoadCallback(drawCharts);
+            // Llamamos a la función para que cree las partidas y las agregue al div existente:
+            getName();
+            
+            })
+            .catch(function (error) {
+            
+            });
+            
             
             if (storedUsername) {
               // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
@@ -151,15 +162,7 @@ function onload(){
             btnBack.style.display = "block";
             
 
-            axios.get('http://127.0.0.1:3000/getGames')
-            .then(function (response) {
-            // handle success
 
-           console.log(response.data);
-            })
-            .catch(function (error) {
-            
-            });
 
         });
 
@@ -401,6 +404,85 @@ async function createLobby() {
         console.error("Error al obtener jugadores:", error);
     }
 }
+function crearListaPartidas() {
+    var listaOrdenada = document.getElementById('games').querySelector('ol');
+
+    for (var i = 0; i < globals.playerGames[0].partidas.length; i++) { // Creamos tres partidas
+
+        var partida = document.createElement('li');
+        partida.style.backgroundColor = '#3b2923';
+        partida.style.padding = '5px';
+        partida.style.marginBottom = '5px';
+
+        var imagenIon = document.createElement('img');
+        imagenIon.src = '../img/Avatars/pazos.png';
+        imagenIon.alt = 'Imagen de Ion';
+        imagenIon.style.borderRadius = '50%';
+        imagenIon.style.width = '30px';
+        imagenIon.style.height = '30px';
+
+        var spanIon = document.createElement('span');
+        spanIon.style.color = 'white';
+        let name = getCurrentUsername(globals.playerGames[0].partidas[i].players[0])
+       spanIon.textContent = name ;
+
+        var spanVs = document.createElement('span');
+        spanVs.style.color = 'white';
+        spanVs.textContent = ' vs ';
+
+        var spanLander = document.createElement('span');
+        spanLander.style.color = 'white';
+        name = getCurrentUsername(globals.playerGames[0].partidas[i].players[1])
+        spanLander.textContent = name;
+
+        var imagenLander = document.createElement('img');
+        imagenLander.src = '../img/Avatars/lander.png';
+        imagenLander.alt = 'Imagen del otro';
+        imagenLander.style.borderRadius = '50%';
+        imagenLander.style.width = '30px';
+        imagenLander.style.height = '30px';
+
+        var spanGanador = document.createElement('span');
+        spanGanador.style.color = 'white';
+        name = getCurrentUsername(globals.playerGames[0].partidas[i].ganador);
+        spanGanador.textContent = 'Winner: ' + name;
+
+        partida.appendChild(imagenIon);
+        partida.appendChild(spanIon);
+        partida.appendChild(spanVs);
+        partida.appendChild(spanLander);
+        partida.appendChild(imagenLander);
+        partida.appendChild(spanGanador);
+
+        listaOrdenada.appendChild(partida);
+    }
+}
+function getCurrentUsername(id){
+    for (let i = 0; i < globals.username.length; i++) {
+            if(globals.username[i][0] === id){
+                return globals.username[i][1];
+            }
+        
+    }
+}
+
+function getName(id){
+    axios.get('http://127.0.0.1:3000/getids', {
+
+})
+.then(response => {
+    for (let index = 0; index < response.data.rows.length; index++) {
+
+            globals.username.push([response.data.rows[index].id,response.data.rows[index].username]);
+
+    }
+    crearListaPartidas(); 
+})
+.catch(error => {
+    console.error('Error al obtener IDs de usuarios:', error);
+});
+}
+
 
 function forzarZoom() {
     document.body.style.zoom = "100%";
@@ -429,6 +511,8 @@ export function getids(name){
 .catch(error => {
     console.error('Error al obtener IDs de usuarios:', error);
 });
+
+
 }
 
 
@@ -469,6 +553,8 @@ function gameLoop(timeStamp){
      globals.deltaTime = 0;
      
  }
+
+ 
 
 
 }
