@@ -21,6 +21,7 @@ export default class Assets
         this.buttons = [];
         this.buttons;
         this.healthbar;
+        this.cellsHoverImgs = [];
         
 
     }
@@ -80,6 +81,7 @@ export default class Assets
         this.cellsHoverImg.src = "./img/huecos_hover.png"; //La ruta es relativa al HTML no al JS
         this.cellsHoverImg = this.cellsHoverImg;
         this.asssetsToLoad.push(this.cellsHoverImg);
+        this.cellsHoverImgs.push(this.cellsHoverImg);
     
         this.cellsSelectedImg = new Image();
         this.cellsSelectedImg.addEventListener("load", this.loadHandler.bind(this), false);
@@ -127,7 +129,19 @@ export default class Assets
 
         this.healthbar = new Image();
         this.healthbar.addEventListener("load", this.loadHandler.bind(this), false);
-        this.healthbar.src = "./img/barradevida/barradevida.png"; //La ruta es relativa al HTML no al JS
+        this.healthbar.src = "./img/barradevida/barradevida.png"; //La ruta es relativa al HTML no al JS     
+        
+        this.cellsHoverImg = new Image();
+        this.cellsHoverImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsHoverImg.src = "./img/huecos_verde.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(this.cellsHoverImg);
+        this.cellsHoverImgs.push(this.cellsHoverImg);
+
+        this.cellsHoverImg = new Image();
+        this.cellsHoverImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsHoverImg.src = "./img/huecos_rojo.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(this.cellsHoverImg);
+        this.cellsHoverImgs.push(this.cellsHoverImg);
         
 
 

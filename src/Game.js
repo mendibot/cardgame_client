@@ -319,19 +319,15 @@ export default class Game {
 
                 if(grid[j][u].state === CellStates.HOVER){
                     if (grid[j][u].posibleToMove === CellRange.NORMAL) {
-                        this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
+                        this.context.drawImage(this.assets.cellsHoverImgs[0], x1, y1, w1, h1);
                     }
                     else if(grid[j][u].posibleToMove === CellRange.POSIBLE){
-                        this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
-                        this.context.strokeStyle = 'green'; // Color del borde
-                        this.context.lineWidth = 2; // Ancho del borde
-                        this.context.strokeRect(x1, y1, w1, h1);
+                        this.context.drawImage(this.assets.cellsHoverImgs[1], x1, y1, w1, h1);
+            
                     }
                     else if(grid[j][u].posibleToMove === CellRange.NOT_POSIBLE){
-                        this.context.drawImage(this.assets.cellsHoverImg, x1, y1, w1, h1);
-                        this.context.strokeStyle = 'red'; // Color del borde
-                        this.context.lineWidth = 2; // Ancho del borde
-                        this.context.strokeRect(x1, y1, w1, h1);
+                        this.context.drawImage(this.assets.cellsHoverImgs[2], x1, y1, w1, h1);
+
 
                     }
                     
