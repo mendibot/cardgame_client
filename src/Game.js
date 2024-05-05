@@ -676,17 +676,19 @@ export default class Game {
                 
                 if (card.category != "character"){
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
+                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
                 }
 
                 else{
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3); 
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos , littleImgXSize * 2.3, littleImgYSize * 2.3); 
+                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos-10, card.xSize, card.ySize);
                 }
                 if (card.category === "joseph" && card.xPos === 430 ) {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize *2.3 , littleImgYSize * 2.3 );
-                    
+                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
                 }
                 
-                this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
+                
 
 
                 //pintar los iconos

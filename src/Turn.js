@@ -523,7 +523,7 @@ setParentDeck(card,objectDeck)
 }
 
 ParticlesOfCharacter(){
-    let x = this.decksArray[1][0].deck[this.currentTurn].xPos + 60
+    let x = this.decksArray[1][0].deck[this.currentTurn].xPos + 75
     let y = this.decksArray[1][0].deck[this.currentTurn].yPos + 35
     Particles.initExplosion(x,y,this.particles)
 }
