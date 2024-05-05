@@ -1,17 +1,17 @@
 import { ButtonStates, CardRange, CellRange, CellStates, State } from "./Constants.js";
 import globals from "./globals.js";
-import Board from "./Board.js";
+import Board from "./Board/Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
 //import { cardData } from "./client.js";
-import DeckContainer from "./DeckContainer.js";
+import DeckContainer from "./Deck/DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates,MessageStates } from "./Constants.js";
 import Turn  from "./Turn.js";
 import { Players } from "./Constants.js";
-import ImputMouse from "./ImputMouse.js";
-import ButtonContainer from "./ButtonContainer.js";
-import MessageContainer from "./MessageContainer.js";
-import Timer from "./Timer.js";
+import ImputMouse from "./Mouse/ImputMouse.js";
+import ButtonContainer from "./Buttons/ButtonContainer.js";
+import MessageContainer from "./Messages/MessageContainer.js";
+import Timer from "./Time/Timer.js";
 import Games from "./Games.js";
 import {getids} from "./main.js" 
 

@@ -1,14 +1,14 @@
-import PreparePhase from "./PreparePhase.js";
+import PreparePhase from "./Phases/PreparePhase.js";
 import {CardStates, Phases, ButtonStates, State, CellStates} from "./Constants.js";
-import Move from "./Move.js";
-import Attack from "./Attack.js";
-import PlayEvents from "./PlayEvents.js";
-import StealCard from "./StealCard.js";
+import Move from "./Phases/Move.js";
+import Attack from "./Phases/Attack.js";
+import PlayEvents from "./Phases/PlayEvents.js";
+import StealCard from "./Phases/StealCard.js";
 import globals from "./globals.js";
-import Restart from "./Restart.js";
-import DiscardPhase from "./discardPhase.js";
-import SelectPhase from "./SelectPhase.js";
-import EndOfTurn from "./EndOfTurn.js";
+import Restart from "./Phases/Restart.js";
+import DiscardPhase from "./Phases/discardPhase.js";
+import SelectPhase from "./Phases/SelectPhase.js";
+import EndOfTurn from "./Phases/EndOfTurn.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 import Games from "./Games.js";
 
