@@ -163,3 +163,12 @@ export const EffectId={
 
 
 }
+export const ParticleType ={
+    EXPLOSION:0,
+}
+export const particleState = {
+    ON:1,
+    OFF:0,
+    FADE: -1
+
+}

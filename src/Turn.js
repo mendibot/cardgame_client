@@ -11,11 +11,12 @@ import SelectPhase from "./Phases/SelectPhase.js";
 import EndOfTurn from "./Phases/EndOfTurn.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 import Games from "./Games.js";
+import Particles from "./Particles/Particles.js"
 
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -51,15 +52,17 @@ export default class Turn{
 
         this.otherTurn = otherTurn;
 
+        this.particles = particles;
+
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle){
 
         
 
         this.deckEvents             = decksArray[0];
        
-        console.log(gridsArray);
+        
         this.currentTurn            = currentTurn;
         this.playableCharactersDeck = decksArray[1];
         this.hands                  = decksArray[2];
@@ -104,7 +107,7 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, gridsArray, currentTurn, otherTurn);
+        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, gridsArray, currentTurn, otherTurn,particle);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
@@ -113,7 +116,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle);
     }
     
 
@@ -126,7 +129,9 @@ export default class Turn{
 
         this.messages.updatePhaseTexts(this.phase);
         this.messages.updateTemporalTexts();
-
+        this.ParticlesOfCharacter()
+        
+        
         
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
@@ -150,7 +155,7 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                console.log(this.decksArray[6]);
+               
                 this.phase = this.phases[7].execute();
 
                 break;
@@ -277,11 +282,12 @@ export default class Turn{
                 
             case Phases.FINAL_TURN:
                 {
-
+                
                    this.timer.update();
                     done = this.phases[8].execute();
                     if(done){
                         //this.postActivate();
+                        
                         this.phase++;
                         globals.gameData.turnsCount++;
                     }
@@ -514,6 +520,12 @@ setParentDeck(card,objectDeck)
 {
     card.parentDeck = objectDeck; 
                                                
+}
+
+ParticlesOfCharacter(){
+    let x = this.decksArray[1][0].deck[this.currentTurn].xPos + 60
+    let y = this.decksArray[1][0].deck[this.currentTurn].yPos + 35
+    Particles.initExplosion(x,y,this.particles)
 }
        
 

@@ -25,6 +25,7 @@ export default class endOfTurn extends Phase {
             let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, this.currentTurn, this.otherTurn, 1);
             eventDuration.execute();
             
+            
             this.timer.value = 2;
             return true;
         }

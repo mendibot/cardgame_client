@@ -1,4 +1,4 @@
-import { ButtonStates, CardRange, CellRange, CellStates, State } from "./Constants.js";
+import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State,Players,particleState } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board/Board.js";
 //import { cardData1 } from "../fakeDataBase/cardData.js";
@@ -7,7 +7,6 @@ import DeckContainer from "./Deck/DeckContainer.js";
 import Assets from "./Assets.js";
 import { CardStates,MessageStates } from "./Constants.js";
 import Turn  from "./Turn.js";
-import { Players } from "./Constants.js";
 import ImputMouse from "./Mouse/ImputMouse.js";
 import ButtonContainer from "./Buttons/ButtonContainer.js";
 import MessageContainer from "./Messages/MessageContainer.js";
@@ -36,7 +35,8 @@ export default class Game {
         this.timer;
         this.buttons     = [];
         this.contrincant = contrincant;
-        this.playername  = playername;    
+        this.playername  = playername;   
+        this.particles   = []; 
     }
 
     static create(canvas, context, cardData,contrincant,playername){ //data
@@ -78,8 +78,8 @@ export default class Game {
         let jugadores = [this.playername, this.contrincant];
     
 
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores,this.particles);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray ,this.board.grids,Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores,this.particles);
         this.currentTurn = this.turns[0];
 
         globals.gameData = new Games()
@@ -122,6 +122,8 @@ export default class Game {
                 this.mouse.update();
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
+                this.updateParticles();
+                
 
 
                 break;
@@ -147,10 +149,8 @@ export default class Game {
     
             case State.PLAYING:
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
-
+                this.renderParticles()
                 this.drawgrids()
-               
-                
                 this.renderDamageNumber();
                 this.rendernames();
                 this.RenderCardsGrid();
@@ -159,6 +159,8 @@ export default class Game {
                 this.renderPhaseCounter();
                 this.renderSkipButton();
                 this.RenderCardsZoomedGrid();
+                
+                
                // console.log(this.decksArray[1][0]);
                 break;
 
@@ -388,6 +390,38 @@ export default class Game {
 
                     }
                 }         //( this.decksArray[j][u]); 
+        }
+    }
+
+    renderParticles(){
+        for(let i = 0; i< this.particles.length;i++){
+            const particle = this.particles[i];
+            this.renderParticle(particle);
+        }
+    }
+
+    renderParticle(particle){
+        const type = particle.id;
+    
+        switch(type){
+            case ParticleType.EXPLOSION:
+                this.renderExplosion(particle);
+                break;
+            default:
+                break;
+        }
+    }
+
+    renderExplosion(particle){
+        if (particle.state === particleState.ON) {
+            this.context.fillStyle = particle.color;
+            this.context.globalAlpha = particle.alpha;
+            this.context.beginPath();
+            this.context.rect(particle.xPos, particle.yPos,2,2);
+            this.context.fill();
+            this.context.globalAlpha = 1.0;
+        } else {
+            console.log("particle off");
         }
     }
 
@@ -1202,7 +1236,12 @@ this.context.fillText(line, x, y);
             this.currentTurn = this.turns[1]
         }
     }
-
+    updateParticles(){
+        for (let i = 0; i < this.particles.length; i++) {
+          
+            this.particles[i].update(this.particles)
+        }
+    }
 
 
     asingCards(){
