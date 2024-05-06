@@ -98,10 +98,14 @@ w
                 {
                     for (let j = 0; j < this.attackerMinion.events[i].effects.length; ++j)
                     {
-                        if (this.attackerMinion.events[i].effects[j].value === EffectId.CONFUSION || this.attackerMinion.eventId[i].effects[j].value === EffectId.STUN)
-                        {
-                            countdown ++;
+                        console.log(this.attackerMinion.events);
+                        if (this.attackerMinion.events.length != 0) {
+                            if (this.attackerMinion.events[i].effects[j].value === EffectId.CONFUSION || this.attackerMinion.events[i].effects[j].value === EffectId.STUN)
+                            {
+                                countdown ++;
+                            }
                         }
+                        
                     } 
                 }
 
