@@ -91,7 +91,7 @@ export default class Move extends Phase {
                     this.state = MovePhases.CARD_SELECTION;
                 }
 
-                if (countdown === 0)
+                if (countdown === 0 && this.isConfused() === false)
                 {
                     this.card.xPos = this.cell.xPos;
                     this.card.yPos = this.cell.yPos;
@@ -115,6 +115,9 @@ export default class Move extends Phase {
                     return true;
 
                 }
+                else{
+                    return true;
+                }
                             
         }
 
@@ -122,6 +125,23 @@ export default class Move extends Phase {
         return false;
     }
 
+    isConfused(){
+        let confused = false;
+        let random = Math.floor(Math.random() * 2)
+        for (let i = 0; i < this.card.events.length; ++i)
+        {
+            for (let j = 0; j < this.card.events[i].effects.length; ++j)
+            {
+                if (this.card.events[i].effects[j].value === EffectId.CONFUSION){
+                    if (random === 0){
+                        confused = true;
+                    }
+                }
+                
+            } 
+        }
+        return confused;
+    }
 
     isPosibleToMove(card,cell){
 
