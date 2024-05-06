@@ -91,7 +91,7 @@ function onload(){
 
 
         window.addEventListener('load', function() {
-            axios.get('http://127.0.0.1:3000/getGames')
+            axios.get('https://server-cards.onrender.com/getGames')
             .then(function (response) {
             // handle success
     
@@ -467,7 +467,7 @@ function getCurrentUsername(id){
 }
 
 function getName(id){
-    axios.get('http://127.0.0.1:3000/getids', {
+    axios.get('https://server-cards.onrender.com/getids', {
 
 })
 .then(response => {
@@ -491,7 +491,7 @@ function forzarZoom() {
 export function getids(name){
     const nombreUsuario = name; // Aquí asigna el nombre de usuario que deseas consultar
 
- axios.get('http://127.0.0.1:3000/getids', {
+ axios.get('https://server-cards.onrender.com/getids', {
     params: {
         username: nombreUsuario
     }
