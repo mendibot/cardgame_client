@@ -91,7 +91,7 @@ function onload(){
 
 
         window.addEventListener('load', function() {
-            axios.get('http://127.0.0.1:3000/getGames')
+            axios.get('https://server-cards.onrender.com/getGames')
             .then(function (response) {
             // handle success
     
