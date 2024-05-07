@@ -12,7 +12,7 @@ import ButtonContainer from "./Buttons/ButtonContainer.js";
 import MessageContainer from "./Messages/MessageContainer.js";
 import Timer from "./Time/Timer.js";
 import Games from "./Games.js";
-import {getids} from "./main.js" 
+import {getUserId} from "./main.js" 
 
 
 
@@ -84,8 +84,8 @@ export default class Game {
         this.currentTurn = this.turns[0];
 
         globals.gameData = new Games()
-        getids(this.playername);
-        getids(this.contrincant)
+        getUserId(this.playername);
+        getUserId(this.contrincant)
 
         this.asingCards();
 
@@ -419,7 +419,6 @@ export default class Game {
             this.context.fill();
             this.context.globalAlpha = 1.0;
         } else {
-            console.log("particle off");
         }
     }
 

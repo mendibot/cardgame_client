@@ -15,8 +15,8 @@ export default class InitBurn extends Events
 
     execute (){
 
-        console.log(this.boardDeckFoe.deck);
-        console.log(this.eventPreparation.deck);
+        console.log(this.boardDeckFoe);
+        console.log(this.eventPreparation);
 
     }
 }
