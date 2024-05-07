@@ -160,6 +160,7 @@ export const EffectId={
     EVENT_DURATION:    15,
     COOLDOWN:          16,
     ATTACK:            17,
+    INIT_BURN:          18,
 
 
 }

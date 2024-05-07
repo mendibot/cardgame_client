@@ -14,6 +14,7 @@ import EventOiled from "./EventOiled.js";
 import EventBurn from "./EventBurn.js";
 import EventSummon_character from "./EventSummon_character.js";
 import { EffectId } from "../Constants.js";
+import InitBurn from "./InitBurn.js";
 
 
 export default class EventFactory {  //////////////DESPUES DE LA DEMO
@@ -223,6 +224,12 @@ export default class EventFactory {  //////////////DESPUES DE LA DEMO
                             selectedEvent = eventPreparation.getEventUsingCard();
 
                             event = new EventSummon_character (name, selectedEvent, boardDeckCurrent, boardDeckFoe, characterDeck, starterDeckCurrent, starterDeckFoe)
+
+                        case EffectId.INIT_BURN:
+
+                            selectedEvent = eventPreparation.getEventUsingCard();
+
+                            event = new InitBurn (name, eventPreparation, boardDeckFoe)
                         
 
     
