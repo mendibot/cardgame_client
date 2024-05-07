@@ -19,30 +19,31 @@ import {getids} from "./main.js"
 
 
 export default class Game {
-    constructor(canvas,context, cardData,contrincant,playername){ //data
-        this.turns       = [];
-        this.currentTurn = {};
-        this.canvas      = canvas;
-        this.context     = context;
-        this.board       = {};
-        this.decksArray  = [];
-        this.assets      = {};
-        this.mouse       = {};
-        this.cardData    = cardData; //data
-        this.turnCounter = 0;
-        this.messages    = []; 
-        this.temporalMessages = []; // temporal messages like attack damage
+    constructor(canvas,context, cardData,contrincant,playername,language){ //data
+        this.turns                  = [];
+        this.currentTurn            = {};
+        this.canvas                 = canvas;
+        this.context                = context;
+        this.board                  = {};
+        this.decksArray             = [];
+        this.assets                 = {};
+        this.mouse                  = {};
+        this.cardData               = cardData; //data
+        this.turnCounter            = 0;
+        this.messages               = []; 
+        this.temporalMessages       = []; // temporal messages like attack damage
         this.timer;
-        this.buttons     = [];
-        this.contrincant = contrincant;
-        this.playername  = playername;   
-        this.particles   = []; 
+        this.buttons                = [];
+        this.contrincant            = contrincant;
+        this.playername             = playername;   
+        this.particles              = []; 
+        this.language               = language;
     }
 
-    static create(canvas, context, cardData,contrincant,playername){ //data
+    static create(canvas, context, cardData,contrincant,playername,language){ //data
        
         
-        return new Game(canvas,context, cardData,contrincant,playername); //data
+        return new Game(canvas,context, cardData,contrincant,playername,language); //data
     }
 
     initGame(){ ////static que lo coge en game.js
@@ -101,9 +102,6 @@ export default class Game {
             case State.PLAYING:
                 
                 this.currentTurn.updateTurn(); ///para ejecutar las fases de cada turno
-
-                
-                
 
                 this.mouse.getMousePositionOnCell(this.currentTurn,this.board.grids);
                 this.mouse.getMousePositionOnCard(this.decksArray);

@@ -12,11 +12,22 @@ window.onload = onload();
 let canvas;
 let ctx;
 let play;
-let enemy;
+let selectedLanguage;
 
 //let cardData = cardData1; //fake dataBase
 
-
+  //botones de lenguaje
+  const languageLinks = document.querySelectorAll('.languageimg');
+    
+  languageLinks.forEach(function(link) {
+      link.addEventListener('click', function(event) {
+          event.preventDefault();
+          const language = this.getAttribute('data-lang');
+          console.log("Selected language: ", language);
+          selectedLanguage = language;
+          
+      });
+  });
 
 
 let cardData;  //DESCOMENTA PARA AXIOS
@@ -46,7 +57,7 @@ function init(){
             console.log(storedUsername);
             console.log(enemy);
             console.log(cardData);
-            play = Game.create(canvas, ctx, cardData ,enemy,storedUsername);
+            play = Game.create(canvas, ctx, cardData ,enemy,storedUsername,selectedLanguage);
             play.initGame();
            
             globals.gameState = State.PLAYING;
@@ -101,28 +112,28 @@ function onload(){
               // Si hay un nombre de usuario almacenado, puedes realizar la verificación del usuario aquí
               
                
-                    // Ocultar el div del botón
-                    btnDiv.style.display = "none";
-                    
-                    // Mostrar el div del canvas
-                    lobby.style.display = "block";
-                    
-                   
-                    login.style.display = "none";
+                // Ocultar el div del botón
+                btnDiv.style.display = "none";
+                
+                // Mostrar el div del canvas
+                lobby.style.display = "block";
+                
+                
+                login.style.display = "none";
 
-                    botonlogout.style.display = "block";
+                botonlogout.style.display = "block";
 
-                    statsButton.style.display = "block";
+                statsButton.style.display = "block";
 
-                    document.body.style.backgroundImage = "url('../img/insidetavern.png')";
-                    document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
-                    document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
-                    document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
+                document.body.style.backgroundImage = "url('../img/insidetavern.png')";
+                document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
+                document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
+                document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
 
-                    username.textContent = storedUsername;
+                username.textContent = storedUsername;
 
 
-              axios.post('https://server-cards.onrender.com/user', { username: storedUsername })
+                axios.post('https://server-cards.onrender.com/user', { username: storedUsername })
                 .then(function (response) {
                  
 
@@ -131,11 +142,11 @@ function onload(){
                 .catch(function (error) {
        
                 });
-            } else {
-              console.log('No hay nombre de usuario almacenado en localStorage.');
-              login.style.display = "block";
-            }
-          });
+                    } else {
+                    console.log('No hay nombre de usuario almacenado en localStorage.');
+                    login.style.display = "block";
+                    }
+                });
 
 
         //al hacer click del boton stats///////////////////////////////////////////////
@@ -164,34 +175,17 @@ function onload(){
                 
                 console.log(globals.playerGames);
                 // Comprobar si hay algún dato almacenado en localStorage
-                    
-                
 
-                
                 })
                 .catch(function (error) {
                 
                 });
  
-            
-
-
-
         });
 
         //////////////////////////////////////////////////////////////////////////////////
 
-        //botones de lenguaje
-        const languageLinks = document.querySelectorAll('.languageimg');
-    
-        languageLinks.forEach(function(link) {
-            link.addEventListener('click', function(event) {
-                event.preventDefault();
-                const language = this.getAttribute('data-lang');
-                console.log("Selected language: ", language);
-                // Aquí puedes hacer lo que quieras con el valor de "language"
-            });
-        });
+      
         
         //botones de formulario log in primero hace get y luego post
         const botonSingin = document.getElementById("loginButton");
@@ -202,70 +196,66 @@ function onload(){
            // Realizar solicitud GET para obtener los usuarios del servidor
             axios.get('https://server-cards.onrender.com/getusers')
             .then(function (response) {
-            // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
-            const formusername = document.getElementById('loginUsername').value;
-            const password = document.getElementById('loginPassword').value;
+                // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
+                const formusername = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
 
-            const userData = {
-                username: formusername,
-                password: password,
-                localStorage: storedUsername
-            };
-
-            
-            // Realizar solicitud POST con los datos del usuario
-            axios.post('https://server-cards.onrender.com/user', userData, {
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            })
-            .then(function (response) {
-              
-                if(response.data){
-                    // Ocultar el div del botón
-                    btnDiv.style.display = "none";
-                    
-                    // Mostrar el div del canvas
-                    lobby.style.display = "block";
-                    
-                   
-                    login.style.display = "none";
-
-                    botonlogout.style.display = "block";
-
-                    statsButton.style.display = "block";
-
-                    document.body.style.backgroundImage = "url('../img/insidetavern.png')";
-                    document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
-                    document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
-                    document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
-                    
-                    localStorage.setItem('username', userData.username);
-                    username.textContent = userData.username;
-
-                    
-                    //////////////////////GET ENEMY ROW////////////////
-                    axios.get('https://server-cards.onrender.com/getEnemies')
-                    .then(function (response) {
-
-
-                    createLobby();
+                const userData = {
+                    username: formusername,
+                    password: password,
+                    localStorage: storedUsername
+                };
+                // Realizar solicitud POST con los datos del usuario
+                axios.post('https://server-cards.onrender.com/user', userData, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(function (response) {
                 
-                    })
+                    if(response.data){
+                        // Ocultar el div del botón
+                        btnDiv.style.display = "none";
+                        
+                        // Mostrar el div del canvas
+                        lobby.style.display = "block";
+                        
+                    
+                        login.style.display = "none";
 
-                    //////////////////////
+                        botonlogout.style.display = "block";
+
+                        statsButton.style.display = "block";
+
+                        document.body.style.backgroundImage = "url('../img/insidetavern.png')";
+                        document.body.style.backgroundSize = "100% 100%"; // Ajustar el tamaño del fondo para cubrir todo el cuerpo
+                        document.body.style.backgroundPosition = "center"; // Centrar la imagen de fondo horizontalmente
+                        document.body.style.backgroundRepeat = "no-repeat"; // Evitar que la imagen de fondo se repita
+                        
+                        localStorage.setItem('username', userData.username);
+                        username.textContent = userData.username;
+
+                    
+                        //////////////////////GET ENEMY ROW////////////////
+                        axios.get('https://server-cards.onrender.com/getEnemies')
+                        .then(function (response) {
+
+
+                        createLobby();
+                
+                        })
                     
                 }
                 else{
                     window.alert("username or pasword wrong")
                 }
+                })
+                .catch(function (error) {
+                    console.log(error);
+                });
             })
             .catch(function (error) {
-                //console.log(error);
-            });
-            })
-            .catch(function (error) {
-            //console.log(error);
+            console.log(error);
             });
 
         });
@@ -305,7 +295,6 @@ function onload(){
                     }
                     else{
                         window.location.reload();
-                        console.log("bien");
                     }
                     
                 })
@@ -366,15 +355,6 @@ function onload(){
             init();
 
         });
-    
-        // statsButton.addEventListener("click", function() {
-        //     lobby.style.display = "none";
-        //     stats.style.display = "block";
-        //     stats.style.backgroundImage = "url('../img/stats.jpg')";
-        //     btnBack.style.display = "block";
-
-            
-        // });
 
         btnBack.addEventListener("click", function() {
 
@@ -429,7 +409,7 @@ async function createLobby() {
         console.error("Error al obtener jugadores:", error);
     }
 }
-function crearListaPartidas() {
+function createGameList() {
     var listaOrdenada = document.getElementById('games').querySelector('ol');
 
     for (var i = 0; i < globals.playerGames[0].partidas.length; i++) { // Creamos tres partidas
@@ -482,18 +462,17 @@ function crearListaPartidas() {
         listaOrdenada.appendChild(partida);
     }
 }
-function getCurrentUsername(id){
-    for (let i = 0; i < globals.username.length; i++) {
-            if(globals.username[i][0] === id){
-                return globals.username[i][1];
+        function getCurrentUsername(id){
+            for (let i = 0; i < globals.username.length; i++) {
+                    if(globals.username[i][0] === id){
+                        return globals.username[i][1];
+                    }
+                
             }
-        
-    }
-}
+        }
 
         function getName(id){
-                    axios.get('https://server-cards.onrender.com/getids', {
-
+                axios.get('https://server-cards.onrender.com/getUserId', {
                 })
                 .then(response => {
                     for (let index = 0; index < response.data.rows.length; index++) {
@@ -501,7 +480,7 @@ function getCurrentUsername(id){
                             globals.username.push([response.data.rows[index].id,response.data.rows[index].username]);
                             console.log(globals.playerGames);
                     }
-                    crearListaPartidas(); 
+                    createGameList(); 
                     
                 })
                 .catch(error => {
@@ -511,13 +490,14 @@ function getCurrentUsername(id){
 
 
 function forzarZoom() {
+
     document.body.style.zoom = "100%";
 }
 
-export function getids(name){
+export function getUsersId(name){
     const nombreUsuario = name; // Aquí asigna el nombre de usuario que deseas consultar
 
- axios.get('https://server-cards.onrender.com/getids', {
+ axios.get('https://server-cards.onrender.com/getUserId', {
     params: {
         username: nombreUsuario
     }
@@ -534,7 +514,7 @@ export function getids(name){
         }
         
     }
-      // Aquí puedes manejar la respuesta del servidor que contiene los IDs de los usuarios
+      
 })
 .catch(error => {
     console.error('Error al obtener IDs de usuarios:', error);
@@ -545,42 +525,42 @@ export function getids(name){
 
 
 
-function gameLoop(timeStamp){
+    function gameLoop(timeStamp){
+        
+
+    window.requestAnimationFrame(gameLoop);
+
+    //Tiempo real de ciclo de ejecucion
+    forzarZoom();
+    const elapsedCycleSeconds = (timeStamp - globals.previousCycleMilliSecons) / 1000; // seconds
+
+    //Tiempo anterior de ciclo de ejecucion
+    globals.previousCycleMilliSecons = timeStamp;
+
+    //Variable que corrige el tiempo de frame debido a retrasos con respecto al tiempo objetivo (frameTimeObj)
+    globals.deltaTime += elapsedCycleSeconds;
     
 
- window.requestAnimationFrame(gameLoop);
+    globals.cycleRealTime += elapsedCycleSeconds;
 
- //Tiempo real de ciclo de ejecucion
- forzarZoom();
- const elapsedCycleSeconds = (timeStamp - globals.previousCycleMilliSecons) / 1000; // seconds
+    if (globals.cycleRealTime >= globals.frameTimeObj){
 
- //Tiempo anterior de ciclo de ejecucion
- globals.previousCycleMilliSecons = timeStamp;
+        //Update the game logic. gameLogic.js
+        play.updateGame();
+        
 
- //Variable que corrige el tiempo de frame debido a retrasos con respecto al tiempo objetivo (frameTimeObj)
- globals.deltaTime += elapsedCycleSeconds;
- 
+        //Perform the drawing operation. gameRender.js
+        play.renderGame();
+        
+        //Corregimos los excesos de tiempo
+        //globals.deltaTime -= globals.frameTimeObj;
+        globals.deltaTime = 0;
+        
 
- globals.cycleRealTime += elapsedCycleSeconds;
-
- if (globals.cycleRealTime >= globals.frameTimeObj){
-
-     //Update the game logic. gameLogic.js
-     play.updateGame();
-    
-
-     //Perform the drawing operation. gameRender.js
-     play.renderGame();
-     
-     //Corregimos los excesos de tiempo
-     //globals.deltaTime -= globals.frameTimeObj;
-     globals.deltaTime = 0;
-    
-
-     globals.cycleRealTime -= globals.frameTimeObj;
-     globals.deltaTime = 0;
-     
- }
+        globals.cycleRealTime -= globals.frameTimeObj;
+        globals.deltaTime = 0;
+        
+    }
 
 
  
