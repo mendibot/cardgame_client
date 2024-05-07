@@ -332,7 +332,7 @@ export default class Turn{
             fecha: globals.gameData.date
           };
 
-        axios.post('http://127.0.0.1:3000/Games', partida)
+        axios.post('https://server-cards.onrender.com/Games', partida)
         .then(function(response) {
             console.log(response);
         })
