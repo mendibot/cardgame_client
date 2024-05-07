@@ -142,7 +142,10 @@ function onload(){
         const statsButton = document.getElementById("btnStats");
         statsButton.addEventListener("click", function(event){
             event.preventDefault();
-            axios.get('https://server-cards.onrender.com/getGames')
+            axios.get('https://server-cards.onrender.com/getGames',{    
+                 params: {
+                username: storedUsername
+            } })
 
                 .then(function (response) {
                     console.log(response.data);
