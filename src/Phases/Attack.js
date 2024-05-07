@@ -100,7 +100,7 @@ w
                     {
                         console.log(this.attackerMinion.events);
                         if (this.attackerMinion.events.length != 0) {
-                            if (this.attackerMinion.events[i].effects[j].value === EffectId.CONFUSION || this.attackerMinion.events[i].effects[j].value === EffectId.STUN)
+                            if (this.attackerMinion.events[i].effects[j].value === EffectId.STUN)
                             {
                                 countdown ++;
                             }
@@ -116,7 +116,7 @@ w
                     
                 }
 
-                if (countdown === 0)
+                if (countdown === 0 && this.isConfused() === false)
                 {
                     let eventAttack = new EventAttack(EffectId.ATTACK, this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
                     let D20Attack = eventAttack.D20();
@@ -174,6 +174,9 @@ w
                      this.state = AttackPhases.IS_ANY_MINION_DEAD;
                      
                 }
+                else{
+                    this.state = AttackPhases.IS_ANY_MINION_DEAD;
+                }
     
                     break;
 
@@ -203,7 +206,25 @@ w
         return false;
     }
 
+    isConfused(){
+        let confused = false;
+        let random = Math.floor(Math.random() * 2)
+        for (let i = 0; i < this.attackerMinion.events.length; ++i)
+        {
+            for (let j = 0; j < this.attackerMinion.events[i].effects.length; ++j)
+            {
+                if (this.attackerMinion.events[i].effects[j].value === EffectId.CONFUSION){
+                    if (random === 0){
+                        confused = true;
+                    }
+                }
+                
+            } 
+        }
 
+
+        return confused;
+    }
 
     returnDamageDealed(){
         return this.damageDealed;
@@ -219,9 +240,18 @@ w
                 return false;
             }
             else if(this.buttons[1][1].isPressed === true){
-                console.log("pressed defend");
-                this.display = false;
-                return true;
+
+                if (this.isConfused() === false){
+                    console.log("pressed defend");
+                    this.display = false;
+                    return true;
+                }  
+                else{
+                    console.log("you'r confused and fail the parry");
+                    this.display = false;
+                    return false;
+                }
+                    
 
             }
             else{
@@ -298,5 +328,23 @@ w
 
             return false;
         }
+    }
+
+    isConfused(){
+        let confused = false;
+        let random = Math.floor(Math.random() * 2)
+        for (let i = 0; i < this.card.events.length; ++i)
+        {
+            for (let j = 0; j < this.card.events[i].effects.length; ++j)
+            {
+                if (this.card.events[i].effects[j].value === EffectId.CONFUSION){
+                    if (random === 0){
+                        confused = true;
+                    }
+                }
+                
+            } 
+        }
+        return confused;
     }
 }
