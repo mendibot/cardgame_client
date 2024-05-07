@@ -180,6 +180,18 @@ function onload(){
         });
 
         //////////////////////////////////////////////////////////////////////////////////
+
+        //botones de lenguaje
+        const languageLinks = document.querySelectorAll('.languageimg');
+    
+        languageLinks.forEach(function(link) {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                const language = this.getAttribute('data-lang');
+                console.log("Selected language: ", language);
+                // Aquí puedes hacer lo que quieras con el valor de "language"
+            });
+        });
         
         //botones de formulario log in primero hace get y luego post
         const botonSingin = document.getElementById("loginButton");
