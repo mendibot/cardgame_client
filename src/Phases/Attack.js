@@ -240,9 +240,18 @@ w
                 return false;
             }
             else if(this.buttons[1][1].isPressed === true){
-                console.log("pressed defend");
-                this.display = false;
-                return true;
+
+                if (this.isConfused() === false){
+                    console.log("pressed defend");
+                    this.display = false;
+                    return true;
+                }  
+                else{
+                    console.log("you'r confused and fail the parry");
+                    this.display = false;
+                    return false;
+                }
+                    
 
             }
             else{
@@ -319,5 +328,23 @@ w
 
             return false;
         }
+    }
+
+    isConfused(){
+        let confused = false;
+        let random = Math.floor(Math.random() * 2)
+        for (let i = 0; i < this.card.events.length; ++i)
+        {
+            for (let j = 0; j < this.card.events[i].effects.length; ++j)
+            {
+                if (this.card.events[i].effects[j].value === EffectId.CONFUSION){
+                    if (random === 0){
+                        confused = true;
+                    }
+                }
+                
+            } 
+        }
+        return confused;
     }
 }
