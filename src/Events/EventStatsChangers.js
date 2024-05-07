@@ -15,6 +15,10 @@ export default class EventStatsChanger extends Events
 
         this.deckEvents = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
@@ -26,8 +30,6 @@ export default class EventStatsChanger extends Events
             if (this.selectedEvent.state != CardStates.EVENT_USED)
             {console.log("enetro"); 
                 console.log(this.selectedMinion);
-                this.selectedMinion.events.push(this.selectedEvent);
-     
 
                 this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.getAtk()
     

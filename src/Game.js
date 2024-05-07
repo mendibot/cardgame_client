@@ -12,7 +12,7 @@ import ButtonContainer from "./Buttons/ButtonContainer.js";
 import MessageContainer from "./Messages/MessageContainer.js";
 import Timer from "./Time/Timer.js";
 import Games from "./Games.js";
-import {getids} from "./main.js" 
+import {getids} from "./main.js"; 
 
 
 
@@ -421,7 +421,6 @@ export default class Game {
             this.context.fill();
             this.context.globalAlpha = 1.0;
         } else {
-            console.log("particle off");
         }
     }
 

@@ -14,6 +14,10 @@ export default class EventWaterBucket extends Events
 
         this.deckEvents = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
@@ -37,6 +41,8 @@ export default class EventWaterBucket extends Events
                 
                 eventEnemyMinion.xPos = -500;
                 eventEnemyMinion.yPos = -500;
+
+                this.selectedMinion.deleteDesiredEffect(eventEnemyMinion); //elimina el efecto al minion
 
             }
         }

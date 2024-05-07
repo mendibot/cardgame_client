@@ -9,6 +9,10 @@ export default class GraseBarrel extends Events {
         this.boardGrid = boardGrid;
         this.cell;
         this.state = GraseBarrelStates.CELL_SELECTION;
+
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
         
     }
 

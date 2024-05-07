@@ -14,6 +14,10 @@ export default class EventJoseph extends Events
         this.boardDeckCurrent = boardDeckCurrent;
         this.boardDeckFoe = boardDeckFoe;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
@@ -28,9 +32,9 @@ export default class EventJoseph extends Events
         {
             this.boardDeckCurrent.deck[i].weapon = null;
             
-            if(this.boardDeckCurrent.deck[i].eventId.length > 0)
+            if(this.boardDeckCurrent.deck[i].events.length > 0)
             {
-                this.boardDeckCurrent.deck[i].eventId.splice(0);
+                this.boardDeckCurrent.deck[i].events.splice(0);
             }
         }
 
@@ -38,9 +42,9 @@ export default class EventJoseph extends Events
         {
             this.boardDeckFoe.deck[i].weapon = null;
 
-            if(this.boardDeckFoe.deck[i].eventId.length > 0)
+            if(this.boardDeckFoe.deck[i].events.length > 0)
             {
-                this.boardDeckFoe.deck[i].eventId.splice(0);
+                this.boardDeckFoe.deck[i].events.splice(0);
             }
         }
 

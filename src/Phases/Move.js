@@ -75,15 +75,12 @@ export default class Move extends Phase {
 
                 for (let i = 0; i < this.card.events.length; ++i)
                 {
-                    for (let j = 0; j < this.card.events[i].effects.length; ++j)
-                    {
-                        console.log(this.card.events[i].effects[j]);
-                        if (this.card.events[i].effects[j].value === EffectId.ROOT || this.card.events[i].effects[j].value === EffectId.STUN)
+                        console.log(this.card.events[i]);
+                        if (this.card.events[i].name === EffectId.ROOT || this.card.events[i].name === EffectId.STUN)
                         {
                             countdown ++;
                             console.log(countdown);
                         }
-                    } 
                 }
 
                 if (countdown > 0)
@@ -130,15 +127,13 @@ export default class Move extends Phase {
         let random = Math.floor(Math.random() * 2)
         for (let i = 0; i < this.card.events.length; ++i)
         {
-            for (let j = 0; j < this.card.events[i].effects.length; ++j)
-            {
-                if (this.card.events[i].effects[j].value === EffectId.CONFUSION){
-                    if (random === 0){
-                        confused = true;
-                    }
+            if (this.card.events[i].value === EffectId.CONFUSION){
+                if (random === 0){
+                    confused = true;
                 }
-                
-            } 
+            }
+            
+             
         }
         return confused;
     }

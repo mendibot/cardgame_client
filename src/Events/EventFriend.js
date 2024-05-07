@@ -14,6 +14,10 @@ export default class EventFriend extends Events
         this.minionsdeck = minionsdeck;
         this.starterMinionGrid = starterMinionGrid;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
@@ -47,7 +51,7 @@ export default class EventFriend extends Events
                 cell.state = CellStates.OCCUPIED;
                 }
 
-                this.selectedMinion.events.push(this.selectedEvent);
+                //this.selectedMinion.events.push(this.selectedEvent);
                 this.selectedEvent.state = CardStates.EVENT_USED;
                 this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 

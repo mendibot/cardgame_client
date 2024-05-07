@@ -415,18 +415,19 @@ export default class Deck {
     {
         let affectedMinion;
 
-        for (let i = 0; i < this.deck.length; ++i)
-        {
-            for (let j = 0; j < this.deck[i].events.length; ++j)
+        for (let j = 0; j < this.deck.length; ++j)
             {
-                if (this.deck[i].events[j].id === selectedEvent.id)
+                for (let k = 0; k < this.deck[j].events.length; ++k)
                 {
-                    affectedMinion = this.deck[i]
+                        
+                    if (this.deck[j].events[k].parentEventCard === selectedEvent) ///busca aqui el parentDeck porqwue vento id se puede repetir
+                        {
+                            affectedMinion = this.deck[j];
+                        }
+                        
                 }
-
+                
             }
-            
-        }
 
         return affectedMinion;
 

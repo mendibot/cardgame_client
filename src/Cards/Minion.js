@@ -16,7 +16,7 @@ export default class Minion extends Card {
         this.passive;
         this.weapon;
         this.damageRecived = 0;
-        this.events = []; ///es un array porque al minion se le puede aplicar varios eventos
+        this.events = []; ///es un array porque al minion se le puede aplicar varios efectos
     }
     update(){
         
@@ -89,5 +89,22 @@ export default class Minion extends Card {
 
     getMinionWeapon() {
         return this.weapon;
+    }
+
+    deleteDesiredEffect(selectedEvent)
+    {
+        let index;
+        
+        for (let m = 0; m < this.events.length; ++m)
+            {
+                for (let z = 0; z < selectedEvent.events.length; ++z)
+                    {
+                        if (this.events[m].name === selectedEvent.events[z].value)
+                            {
+                                index = this.events.indexOf(this.events[m]);
+                                this.events.splice(index, 1);
+                            }
+                    }  
+            }
     }
 }

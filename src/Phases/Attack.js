@@ -96,17 +96,12 @@ w
 
                 for (let i = 0; i < this.attackerMinion.events.length; ++i)
                 {
-                    for (let j = 0; j < this.attackerMinion.events[i].effects.length; ++j)
-                    {
                         console.log(this.attackerMinion.events);
-                        if (this.attackerMinion.events.length != 0) {
-                            if (this.attackerMinion.events[i].effects[j].value === EffectId.STUN)
+                        // if (this.attackerMinion.effects.length != 0) 
+                            if (this.attackerMinion.events[i].name === EffectId.STUN)
                             {
                                 countdown ++;
-                            }
-                        }
-                        
-                    } 
+                            }               
                 }
 
                 if (countdown > 0)

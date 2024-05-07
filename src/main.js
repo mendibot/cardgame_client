@@ -122,7 +122,7 @@ function onload(){
                     username.textContent = storedUsername;
 
 
-              axios.post('https://server-cards.onrender.com/user', { username: storedUsername })
+              axios.post('https://server-cards.onrender.com/postUser', { username: storedUsername })
                 .then(function (response) {
                  
 
@@ -185,7 +185,7 @@ function onload(){
  
 
            // Realizar solicitud GET para obtener los usuarios del servidor
-            axios.get('https://server-cards.onrender.com/getusers')
+            axios.get('https://server-cards.onrender.com/getUsers')
             .then(function (response) {
             // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
             const formusername = document.getElementById('loginUsername').value;
@@ -199,7 +199,7 @@ function onload(){
 
             
             // Realizar solicitud POST con los datos del usuario
-            axios.post('https://server-cards.onrender.com/user', userData, {
+            axios.post('https://server-cards.onrender.com/postUser', userData, {
                 headers: {
                     'Content-Type': 'application/json'
                 }
@@ -264,7 +264,7 @@ function onload(){
             event.preventDefault();
         
             // Realizar solicitud GET para obtener los usuarios del servidor
-            axios.get('https://server-cards.onrender.com/getusers')
+            axios.get('https://server-cards.onrender.com/getUsers')
             .then(function (response) {
                 // Una vez que se hayan obtenido los usuarios, procede con la solicitud POST
                 const formusername = document.getElementById('singupUsername').value;
@@ -477,7 +477,7 @@ function getCurrentUsername(id){
 }
 
         function getName(id){
-                    axios.get('https://server-cards.onrender.com/getids', {
+                    axios.get('https://server-cards.onrender.com/getUserId', {
 
                 })
                 .then(response => {
@@ -502,7 +502,7 @@ function forzarZoom() {
 export function getids(name){
     const nombreUsuario = name; // Aquí asigna el nombre de usuario que deseas consultar
 
- axios.get('https://server-cards.onrender.com/getids', {
+ axios.get('https://server-cards.onrender.com/getUserId', {
     params: {
         username: nombreUsuario
     }

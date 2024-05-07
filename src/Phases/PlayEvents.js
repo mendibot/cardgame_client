@@ -144,6 +144,7 @@ export default class PlayEvents extends Phase {
 
                     eventCurrent = this.factory.createEvent(EffectId.STATS_CHANGER, this.current, this.other); //current y foe sacalo de la class attack
 
+                    currentSelectedMinion.events.push(eventCurrent); ///meterle al minion los efectos
                     eventCurrent.execute();
 
                     return true;
@@ -158,7 +159,8 @@ export default class PlayEvents extends Phase {
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
                     console.log(foeSelectedMinion);
                     eventFoe = this.factory.createEvent(EffectId.STATS_CHANGER, this.current, this.other);
-
+                    
+                    foeSelectedMinion.events.push(eventFoe); ///////////////meterle al minion los efectos
                     eventFoe.execute();
 
                     return true;
@@ -167,41 +169,40 @@ export default class PlayEvents extends Phase {
                 break;
 
                 case "offensive":
+                    if (this.boardDeckFoe.isAnyCardSelected()) {
                     console.log("OFFENSIVE");
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
                     // let arrayEffectos = [];
                     let effects;
 
-                    for (let index = 0; index < card.effects.length; index++) {
+                    for (let index = 0; index < card.events.length; index++) {
                         console.log("card effects");
                         console.log(this.other);
-                        effects = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
+                        effects = this.factory.createEvent(card.events[index].value, this.current, this.other); 
                         
+                       foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
                        done =  effects.execute();
                     }
                     
-                    // for (let j = 0; j < arrayEffectos.length; j++) {
-                    //     const index = this.preparationDeck.deck.indexOf(this.event);
-                    //     this.preparationDeck.deck.splice(index,1);
-                    //     return arrayEffectos[j].execute();
-                    // }
-                          return done;
+                        return done;
+                    }
 
                 case "defensive":                  
-
+                    if(this.boardDeckCurrent.isAnyCardSelected()){
                     currentSelectedMinion = this.boardDeckCurrent.getCardSelected();
                     // let arrayEffectos = [];
                     let effectDefensive;
-                    for (let index = 0; index < card.effects.length; index++) {
+                    for (let index = 0; index < card.events.length; index++) {
                         console.log("card effects");
                         console.log(this.other);
-                        effectDefensive = this.factory.createEvent(card.effects[index].value, this.current, this.other); 
+                        effectDefensive = this.factory.createEvent(card.events[index].value, this.current, this.other); 
                         
+                        currentSelectedMinion.events.push(effectDefensive); ///meterle al minion los efectos
                         done = effectDefensive.execute();
                     }
 
                         return done;
-
+                    }
             
                 default:
                     break;

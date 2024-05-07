@@ -1,5 +1,5 @@
 import Events from "./Events.js";
-import { CardStates } from "../Constants.js";
+import { CardStates} from "../Constants.js";
 
 export default class EventConfusion extends Events
 {
@@ -14,6 +14,10 @@ export default class EventConfusion extends Events
 
         this.deckEvents = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
@@ -22,8 +26,6 @@ export default class EventConfusion extends Events
     {
         if (this.selectedEvent.state != CardStates.EVENT_USED)
         {
-
-                this.selectedMinion.events.push(this.selectedEvent);
                 this.selectedEvent.state = CardStates.EVENT_USED;
                 this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 

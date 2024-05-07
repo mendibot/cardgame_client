@@ -14,6 +14,10 @@ export default class EventOiled extends Events
 
         this.deckEvents = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
