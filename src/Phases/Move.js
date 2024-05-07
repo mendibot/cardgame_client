@@ -78,7 +78,12 @@ export default class Move extends Phase {
                     for (let j = 0; j < this.card.events[i].effects.length; ++j)
                     {
                         console.log(this.card.events[i].effects[j]);
-                        if (this.card.events[i].effects[j].value === EffectId.ROOT || this.card.events[i].effects[j].value === EffectId.STUN)
+                        if (this.card.events[i].effects[j].value === EffectId.ROOT)
+                        {
+                            countdown ++;
+                            console.log(countdown);
+                        }
+                        if (this.card.events[i].effects[j].value === EffectId.STUN)
                         {
                             countdown ++;
                             console.log(countdown);

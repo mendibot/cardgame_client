@@ -231,7 +231,12 @@ w
     }
     defend(){
        
-    if(this.defenderMinion.weapon != undefined){
+    if(this.defenderMinion.weapon != undefined && this.isStuned() === true){
+        console.log("you'r stuned, you can't parry");
+        this.display = false;
+        return false;
+    }
+    else if(this.defenderMinion.weapon != undefined){
         this.display = true;
         
             if(this.buttons[1][0].isPressed === true ){
@@ -333,11 +338,11 @@ w
     isConfused(){
         let confused = false;
         let random = Math.floor(Math.random() * 2)
-        for (let i = 0; i < this.card.events.length; ++i)
+        for (let i = 0; i < this.defenderMinion.events.length; ++i)
         {
-            for (let j = 0; j < this.card.events[i].effects.length; ++j)
+            for (let j = 0; j < this.defenderMinion.events[i].effects.length; ++j)
             {
-                if (this.card.events[i].effects[j].value === EffectId.CONFUSION){
+                if (this.defenderMinion.events[i].effects[j].value === EffectId.CONFUSION){
                     if (random === 0){
                         confused = true;
                     }
@@ -346,5 +351,19 @@ w
             } 
         }
         return confused;
+    }
+    isStuned(){
+        let stuned = false;
+        for (let i = 0; i < this.defenderMinion.events.length; ++i)
+        {
+            for (let j = 0; j < this.defenderMinion.events[i].effects.length; ++j)
+            {
+                if (this.defenderMinion.events[i].effects[j].value === EffectId.STUN){
+                    stuned = true;
+                }
+                
+            } 
+        }
+        return stuned;
     }
 }
