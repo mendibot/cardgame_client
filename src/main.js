@@ -26,6 +26,7 @@ function init(){
    
     initHTMLelements();
 
+    
     ////////////////////AXIO REAL DATA BASE ////////////////// DESCOMENTA
 
     axios.get('https://server-cards.onrender.com/cards')
@@ -33,6 +34,7 @@ function init(){
             // handle success
 
             cardData = response.data;
+            
         })
         .catch(function (error) {
             
@@ -91,23 +93,8 @@ function onload(){
 
 
         window.addEventListener('load', function() {
-            axios.get('https://server-cards.onrender.com/getGames')
-            .then(function (response) {
-            // handle success
-    
+
            
-            globals.playerGames = response.data;
-            console.log(globals.playerGames);
-            // Comprobar si hay algún dato almacenado en localStorage
-            google.charts.load('current',{packages:['corechart']});
-            google.charts.setOnLoadCallback(drawCharts);
-            // Llamamos a la función para que cree las partidas y las agregue al div existente:
-            getName();
-            
-            })
-            .catch(function (error) {
-            
-            });
             
             
             if (storedUsername) {
@@ -155,11 +142,34 @@ function onload(){
         const statsButton = document.getElementById("btnStats");
         statsButton.addEventListener("click", function(event){
             event.preventDefault();
+            axios.get('https://server-cards.onrender.com/getGames')
 
-            lobby.style.display = "none";
-            stats.style.display = "block";
-            stats.style.backgroundImage = "url('../img/stats.jpg')";
-            btnBack.style.display = "block";
+                .then(function (response) {
+                    console.log(response.data);
+                    globals.playerGames = response.data;
+                    google.charts.load('current',{packages:['corechart']});
+                    google.charts.setOnLoadCallback(drawCharts);
+                    // Llamamos a la función para que cree las partidas y las agregue al div existente:
+                    getName();
+                   
+                        // handle success
+                lobby.style.display = "none";
+                stats.style.display = "block";
+                stats.style.backgroundImage = "url('../img/stats.jpg')";
+                btnBack.style.display = "block";
+            
+                
+                console.log(globals.playerGames);
+                // Comprobar si hay algún dato almacenado en localStorage
+                    
+                
+
+                
+                })
+                .catch(function (error) {
+                
+                });
+ 
             
 
 
@@ -466,22 +476,23 @@ function getCurrentUsername(id){
     }
 }
 
-function getName(id){
-    axios.get('https://server-cards.onrender.com/getids', {
+        function getName(id){
+                    axios.get('https://server-cards.onrender.com/getids', {
 
-})
-.then(response => {
-    for (let index = 0; index < response.data.rows.length; index++) {
+                })
+                .then(response => {
+                    for (let index = 0; index < response.data.rows.length; index++) {
 
-            globals.username.push([response.data.rows[index].id,response.data.rows[index].username]);
-
-    }
-    crearListaPartidas(); 
-})
-.catch(error => {
-    console.error('Error al obtener IDs de usuarios:', error);
-});
-}
+                            globals.username.push([response.data.rows[index].id,response.data.rows[index].username]);
+                            console.log(globals.playerGames);
+                    }
+                    crearListaPartidas(); 
+                    
+                })
+                .catch(error => {
+                    console.error('Error al obtener IDs de usuarios:', error);
+                });
+        }
 
 
 function forzarZoom() {
@@ -502,6 +513,8 @@ export function getids(name){
         if(response.data.rows[index].username === name){
             console.log(response.data.rows[index].id);
             globals.gameData.players.push(response.data.rows[index].id) ;
+
+            return true;
 
         }
         
@@ -554,8 +567,9 @@ function gameLoop(timeStamp){
      
  }
 
+
  
 
 
 }
-   
+
