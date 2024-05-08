@@ -121,10 +121,12 @@ export const MessageStates = {
 }
 
 export const MovePhases ={
-    CARD_SELECTION: 0,
-    CELL_HOVER:     3,
-    CELL_SELECTION: 1,
-    MOVE:           2
+    CARD_SELECTION:         0,
+    CELL_HOVER:             3,
+    CELL_SELECTION:         1,
+    MOVE:                   2,
+    MOVING:                 4,
+    EFFECTS_COMPROBATION:   5
 
 }
 
@@ -132,7 +134,8 @@ export const GraseBarrelStates ={
     CARD_SELECTION: 0,
     CELL_HOVER:     3,
     CELL_SELECTION: 1,
-    MOVE:           2
+    MOVE:           2,
+    
 
 }
 

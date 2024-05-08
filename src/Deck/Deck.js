@@ -234,7 +234,6 @@ export default class Deck {
                 break;
             }
         }
-    
         return card; 
     }
     

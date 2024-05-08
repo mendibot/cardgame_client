@@ -9,12 +9,12 @@ export default class EventRoot extends Events
     super (name,messages);
 
     
-        this.selectedEvent  = selectedEvent;
-        this.selectedMinion = selectedMinion;
-        this.deckEvents     = deckEvents;
-        this.messages       = messages;
+        this.selectedEvent   = selectedEvent;
+        this.selectedMinion  = selectedMinion;
+        this.deckEvents      = deckEvents;
+        this.messages        = messages;
         this.parentEventCard = selectedEvent;
-        this.duration = selectedEvent.duration;
+        this.duration        = selectedEvent.duration;
 
         
     }

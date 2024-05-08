@@ -80,7 +80,7 @@ export default class EventFactory {
         
                 case EffectId.POSITION_MODIFIERS:
                     selectedEvent = eventPreparation.getEventUsingCard();
-                    console.log(eventPreparation);
+                    console.log(selectedEvent);
                     minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
                     event = new GraseBarrel(name, boardGrid, minionDefender, selectedEvent,this.messages);
                     break;

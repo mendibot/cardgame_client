@@ -12,11 +12,13 @@ export default class Move extends Phase {
         this.state              = MovePhases.CARD_SELECTION;
         this.cell;
         this.card;
+        this.countdown          = 0;
 
     }
 
 
     execute() {
+        console.log(this.state);
         switch (this.state) {
             case MovePhases.CARD_SELECTION:
                 if (this.startMinionDeck.isAnyCardSelected() || this.boardMinionDeck.isAnyCardSelected()) {
@@ -43,7 +45,7 @@ export default class Move extends Phase {
             case MovePhases.CELL_SELECTION:
                 this.cell = this.boardGrid.getCellSelected();
                 if (this.isPosibleToMove(this.card, this.cell)) {
-                    this.state = MovePhases.MOVE;
+                    this.state = MovePhases.EFFECTS_COMPROBATION;
                 } else {
                     this.card = undefined;
                     this.cell.setCellNotSelected();
@@ -51,34 +53,50 @@ export default class Move extends Phase {
                     this.state = MovePhases.CARD_SELECTION;
                 }
                 break;
-    
-            case MovePhases.MOVE:
-                let countdown = 0;
+            case MovePhases.EFFECTS_COMPROBATION:
                 let random;
+                console.log("effects");
                 for (let i = 0; i < this.card.events.length; ++i) {
                     if (this.card.events[i].name === EffectId.ROOT)
                     {
-                        countdown ++;                           
+                        this.countdown ++;                           
                     }
                     if (this.card.events[i].name === EffectId.STUN)
                     {
-                        countdown ++;
-                        console.log(countdown);
+                        this.countdown ++;
+                        
                     }
                     if (this.card.events[i].name === EffectId.CONFUSION)
                     {
                         random = Math.floor(Math.random() * 2);
-                        countdown = countdown + random;
+                        this.countdown = countdown + random;
                     }
+                   
                 }
-                if (countdown > 0) {
+                this.state = MovePhases.MOVING;
+                    break;
+                    case MovePhases.MOVING:
+                        // Calcular el vector entre la posición actual y la posición de destino
+                        const deltaX = this.cell.xPos - this.card.xPos;
+                        const deltaY = this.cell.yPos - this.card.yPos;
+                        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                        const speed = 5; 
+                        const stepX = (deltaX / distance) * speed;
+                        const stepY = (deltaY / distance) * speed;
+                        this.card.xPos += stepX;
+                        this.card.yPos += stepY;                    
+                        const tolerance = 3; 
+                        if (Math.abs(this.card.xPos - this.cell.xPos) < tolerance && Math.abs(this.card.yPos - this.cell.yPos) < tolerance) {
+                            this.state = MovePhases.MOVE;
+                        }
+                        break;
+                    
+                
+            case MovePhases.MOVE:
+                if (this.countdown > 0) {
                     this.state = MovePhases.CARD_SELECTION;
                 }
-                // if (countdown === 0 && this.isConfused)
-                //     {
-                //         return true;
-                //     }
-                if (countdown === 0) {
+                if (this.countdown === 0) {
                     this.card.xPos = this.cell.xPos;
                     this.card.yPos = this.cell.yPos;
                     this.card.xSize = this.cell.xSize;
@@ -94,10 +112,11 @@ export default class Move extends Phase {
                     this.cell = undefined;
                     this.state = MovePhases.CARD_SELECTION;
                     return true;
-                } else {
+                } 
+                else {
                     return true;
                 }
-        }
+            }
         return false;
     }
     

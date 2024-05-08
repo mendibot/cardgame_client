@@ -158,7 +158,6 @@ export default class PlayEvents extends Phase {
                         console.log("card effects");
                         console.log(this.other);
                         effectDefensive = this.factory.createEvent(card.events[index].value, this.current, this.other); 
-                        
                         currentSelectedMinion.events.push(effectDefensive); ///meterle al minion los efectos
                         done = effectDefensive.execute();
                     }
