@@ -8,11 +8,9 @@ export default class EventStun extends Events
     super (name);
 
     
-        this.selectedEvent = selectedEvent;
-
-        this.selectedMinion = selectedMinion;
-
-        this.deckEvents = deckEvents;
+        this.selectedEvent      = selectedEvent;
+        this.selectedMinion     = selectedMinion;
+        this.deckEvents         = deckEvents;
 
         
     }

@@ -125,8 +125,6 @@ export default class Assets
         this.button = this.button;
         this.buttons.push(this.button);
 
-        
-
         this.healthbar = new Image();
         this.healthbar.addEventListener("load", this.loadHandler.bind(this), false);
         this.healthbar.src = "./img/barradevida/barradevida.png"; //La ruta es relativa al HTML no al JS     
@@ -142,11 +140,8 @@ export default class Assets
         this.cellsHoverImg.src = "./img/huecos_rojo.png"; //La ruta es relativa al HTML no al JS
         this.asssetsToLoad.push(this.cellsHoverImg);
         this.cellsHoverImgs.push(this.cellsHoverImg);
-        
-
 
         }  
-
 
     loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados
         {
@@ -174,9 +169,6 @@ export default class Assets
                     this.boardimg[i].removeEventListener("load", loadHandler, false );
                 }
 
-
-                //console.log("Assets finished loading");
-        
                 //Start the game
                 globals.gameState = State.PLAYING;
             }

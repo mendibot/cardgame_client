@@ -10,7 +10,7 @@ import DiscardPhase from "./Phases/discardPhase.js";
 import SelectPhase from "./Phases/SelectPhase.js";
 import EndOfTurn from "./Phases/EndOfTurn.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
-import Games from "./Games.js";
+
 import Particles from "./Particles/Particles.js"
 
 
@@ -332,7 +332,7 @@ export default class Turn{
             fecha: globals.gameData.date
           };
 
-        axios.post('https://server-cards.onrender.com/Games', partida)
+        axios.post('https://server-cards.onrender.com/PostGame', partida)
         .then(function(response) {
             console.log(response);
         })

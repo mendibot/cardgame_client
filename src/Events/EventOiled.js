@@ -8,11 +8,9 @@ export default class EventOiled extends Events
     super (name);
 
     
-        this.selectedEvent = selectedEvent;
-
+        this.selectedEvent  = selectedEvent;
         this.selectedMinion = selectedMinion;
-
-        this.deckEvents = deckEvents;
+        this.deckEvents     = deckEvents;
 
         
     }
@@ -20,7 +18,6 @@ export default class EventOiled extends Events
 
     execute ()
     {
-        
         this.selectedMinion.events.push(this.selectedEvent);
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;

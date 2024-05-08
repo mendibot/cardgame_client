@@ -10,8 +10,8 @@ export default class TemporalMessage extends Message {
     }
 
     static create(texto, xPos, yPos, fontSize, time,color,category) {
-            let timer = new Timer(time,1);
-            
+
+        let timer = new Timer(time,1);    
         return new TemporalMessage(texto, xPos, yPos, fontSize, timer,color,category);
     }
 

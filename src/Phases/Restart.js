@@ -9,32 +9,21 @@ export default class Restart extends Phase{
     constructor (name, arrayDeck, gridsArray, currentTurn, otherTurn)
     {
         super (name);
-
-        this.arrayDeck = arrayDeck;
-        this.gridsArray = gridsArray;
-       
-        this.currentTurn = currentTurn;
-        this.otherTurn = otherTurn;
+        this.arrayDeck      = arrayDeck;
+        this.gridsArray     = gridsArray;
+        this.currentTurn    = currentTurn;
+        this.otherTurn      = otherTurn;
     }
 
 
-    execute()
-    {
-        
-        let factory = new EventFactory (this.arrayDeck, this.gridsArray);
-
+    execute() {
+        let factory = new EventFactory(this.arrayDeck, this.gridsArray);
         let coolDown = factory.createEvent(EffectId.COOLDOWN, this.currentTurn);
-
         let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, this.currentTurn, this.otherTurn, 0);
-
-            
-
-        
-
         coolDown.execute();
         eventDuration.execute();
-
     }
+    
     
 
 

@@ -23,39 +23,24 @@ export default class Message
     }
 
 
-    cutInHalf(indexMax)
-    {
-        if (this.texto[0].length > indexMax) ///index Max el la longitud maxima que queremos de la frase
-    {
-        let correctIndex = this.findSpace(indexMax);
-
-        let texto1 = this.texto[0].substring(0, correctIndex + 1)
-        let texto2 = this.texto[0].substring(correctIndex +1)
-
-        this.texto = [texto1, texto2];
-        
-    }
-
+    cutInHalf(indexMax) {
+        if (this.texto[0].length > indexMax) { // `indexMax` es la longitud máxima que queremos para la frase
+            let correctIndex = this.findSpace(indexMax);
+            let texto1 = this.texto[0].substring(0, correctIndex + 1);
+            let texto2 = this.texto[0].substring(correctIndex + 1);
+            this.texto = [texto1, texto2];
+        }
     }
     
-
-
-    findSpace (index)
-    {
+    findSpace(index) {
         let correctIndex;
-            while (this.texto[0].substring(index, index +1) != " ")
-                {
-                    index ++
-                    correctIndex = index;
-
-                }
-
-        
-
+        while (this.texto[0].substring(index, index + 1) !== " ") {
+            index++;
+            correctIndex = index;
+        }
         return correctIndex;
-
-
     }
+    
 
 
 }

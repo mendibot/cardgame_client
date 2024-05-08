@@ -8,49 +8,33 @@ export default class StealCard extends Phase {
         this.gridHand   = gridHand;
         this.state      = -1;
     }
-
     execute() {
-
-
-switch (this.state) {
-    case StealStates.COMPROBATION:
-    
-        let needToSteal = this.playerHand.isNecesariToSteal();
-       
-        if(needToSteal){
-            this.state = StealStates.STEAL_CARD;
-            
+        switch (this.state) {
+            case StealStates.COMPROBATION:
+                let needToSteal = this.playerHand.isNecesariToSteal();
+                if (needToSteal) {
+                    this.state = StealStates.STEAL_CARD;
+                } else {
+                    return true;
+                }
+                break;
+            case StealStates.STEAL_CARD:
+                let cardsToSteal = this.playerHand.howMuchCardsNeeded();
+                for (let i = 0; i < cardsToSteal; i++) {
+                    this.stealOneCard();
+                }
+                if (this.playerHand.length >= 5) {
+                    this.state = StealStates.FINISH;
+                } else {
+                    this.state = StealStates.COMPROBATION;
+                }
+                break;
+            case StealStates.FINISH:
+                this.state = StealStates.COMPROBATION;
+                return true;
         }
-        else{
-            
-           return true;
-        }
-
-        break;
-    case StealStates.STEAL_CARD:
-      
-        let cardsToSteal = this.playerHand.howMuchCardsNeeded();
-
-        for(let i = 0;i < cardsToSteal;i++){
-            this.stealOneCard();
-           
-        }
-        if(this.playerHand.length >= 5){
-            this.state = StealStates.FINISH;
-        }
-        else{
-            this.state = StealStates.COMPROBATION;
-        }
-        
-        break;
-    case StealStates.FINISH:
-
-        this.state = StealStates.COMPROBATION;
-        return true;
-        
-}
-        
     }
+    
 
     stealOneCard() {
       

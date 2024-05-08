@@ -13,25 +13,15 @@ export default class Deck {
     {
         let card;
         const generalDeck = [];
-
         const factory = new CardFactory(cardData);
-
         let cardId = 0;
         let id = 0;
         let quantity;
-
-        ////////////////////////////////////////////////////////
-
         for (let i = 1; i <= cardData.length; i++)
         {
             cardId++;
-            
             card = factory.createCard(cardId); //en console saldra este de extra y no tendra id
-            
             quantity = card.quantity;
-           
-
-
             for (let j = 0; j < quantity; j++) 
             {
                 id++;
@@ -40,30 +30,20 @@ export default class Deck {
                 generalDeck.push(card);
             }
         }
-
-        ///////////////////////////////////////////////////////
-
         return generalDeck;
-
     }
+    
 
 
-    getCardSelected() ///los decks serian deckMiononFoe, deckMinionCurrent.....
-    {
-
-        let cardSelected;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-
-            if (this.deck[i].state === CardStates.SELECTED)
-            {
-                cardSelected = this.deck[i];
+    getCardSelected() {
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state === CardStates.SELECTED) {
+                return this.deck[i];
             }
-            
         }
-
-        return cardSelected; 
+        return undefined;
     }
+    
 
     setDeck(card,deck) ////para la modificacion de los deck en cada fase
     {
@@ -72,95 +52,63 @@ export default class Deck {
 
    
 
-    isAnyCardSelected() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
-    {
-
-     
-        let isCardSelected = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.SELECTED)
-            {
-                
-                isCardSelected = true;
-                break;
-
+    isAnyCardSelected() {
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state === CardStates.SELECTED) {
+                return true;
             }
-            
-            
         }
-
-        return isCardSelected; 
+        return false;
     }
+    
 
-    setAllCardsNotSelectedInPhase() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
-    {
-       
-        for(let i = 0;i < this.deck.length ;i++){  
-            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED && this.deck[i].state != CardStates.EVENT_USING)
-            {
-                if (this.deck[i].zoomState === CardStates.HIDDEN){
+    setAllCardsNotSelectedInPhase() {
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state !== CardStates.PREPARED &&
+                this.deck[i].state !== CardStates.EVENT_USED &&
+                this.deck[i].state !== CardStates.EVENT_USING) {
+                if (this.deck[i].zoomState === CardStates.HIDDEN) {
                     this.deck[i].zoomState = CardStates.HIDDEN;
-                }
-                else{
+                } else {
                     this.deck[i].state = CardStates.NOT_SELECTED;
                     this.deck[i].zoomState = CardStates.NOT_SELECTED;
                 }
-                
             }
-            if (this.deck[i].state === CardStates.EVENT_USING){
+            if (this.deck[i].state === CardStates.EVENT_USING) {
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
                 this.deck[i].state = CardStates.PREPARED;
             }
-            
         }
-
-     
     }
+    
 
-    setAllCardsNotSelectedEndOfTurn() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
-    {
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            if (this.deck[i].state != CardStates.PREPARED && this.deck[i].state != CardStates.EVENT_USED && this.deck[i].state != CardStates.USING)
-            {
-
+    setAllCardsNotSelectedEndOfTurn() {
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state !== CardStates.PREPARED &&
+                this.deck[i].state !== CardStates.EVENT_USED &&
+                this.deck[i].state !== CardStates.USING) {
                 this.deck[i].state = CardStates.NOT_SELECTED;
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
-
-            }   
-            if (this.deck[i].state === CardStates.EVENT_USING){
+            }
+            if (this.deck[i].state === CardStates.EVENT_USING) {
                 this.deck[i].zoomState = CardStates.NOT_SELECTED;
                 this.deck[i].state = CardStates.PREPARED;
-            }         
+            }
         }
-
-     
     }
+    
 
-
-    isAnyCardZoom() ////se llama desde class card is seria: (card.parentDeck).isAnyCardSelected() y el card.parentDeck seria el objeto deck que queremos y dentro de ese objeto deck pues sacamos el atriburto que tenee dentro this.deck
-    {
-
-        
+    isAnyCardZoom() {
         let isCardZoom = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-
-            if (this.deck[i].zoomState === CardStates.ZOOM)
-            {
-                
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].zoomState === CardStates.ZOOM) {
                 isCardZoom = true;
                 break;
-
             }
-            
-            
         }
-
         return isCardZoom; 
     }
+    
 
     getRandomCard(){
         let random = Math.floor(Math.random() * this.deck.length);
@@ -169,7 +117,6 @@ export default class Deck {
     
 
     isNecesariToSteal(){
-
         if(this.deck.length < 5){
             return true
         }
@@ -177,96 +124,56 @@ export default class Deck {
     }
 
     howMuchCardsNeeded(){
-
-
         let howMuch = 5 - this.deck.length;
-  
-        
         return howMuch;
 
     }
 
-    isAnyCardEquipping()
-    {
-
+    isAnyCardEquipping() {
         let isCardEquipping = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.EQUIPPING)
-            {
-                
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state === CardStates.EQUIPPING) {
                 isCardEquipping = true;
                 break;
-
             }
-            
-            
         }
-
         return isCardEquipping; 
     }
 
-    
-
-    
-
-    getCardEquipping()
-    {
+    getCardEquipping() {
         let cardEquipping;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.EQUIPPING)
-            {
-                
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state === CardStates.EQUIPPING) {
                 cardEquipping = this.deck[i];
                 break;
-
             }
-            
-            
         }
-
         return cardEquipping; 
-    }
+    }    
 
-    getCardHover()
-    {
+    getCardHover() {
         let card;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.HOVER)
-            {
-                
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state === CardStates.HOVER) {
                 card = this.deck[i];
                 break;
-
             }
-            
-            
         }
-
         return card; 
     }
+    
 
     SetAllCardToNormal()
     {
-   
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
+        for(let i = 0;i < this.deck.length ;i++){    
             this.deck[i].setCardNormal();
-
         }
-
     }
   
     getlifeplayer() {
         let life = 0; // Inicializa life con 0
         for (let index = 0; index < this.deck.length; index++) {
-            if (!isNaN(this.deck[index].modifiedBaseHp)) { // Verifica si hp es un número válido 
+            if (!isNaN(this.deck[index].modifiedBaseHp)) { 
                 life += this.deck[index].modifiedBaseHp;
                 
             }
@@ -275,163 +182,107 @@ export default class Deck {
         return life;
     }
 
-    isAnyJosephSelected()
-    {
+    isAnyJosephSelected() {
         let isAnyJosephSelected = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.SELECTED)
-            {
-                
-                if (this.deck[i].category === "joseph")
-                {
-                    isAnyJosephSelected = true;
-                    break;
-                }
-                
-
+    
+        for (let i = 0; i < this.deck.length; i++) {  
+            if (this.deck[i].state === CardStates.SELECTED && this.deck[i].category === "joseph") {
+                isAnyJosephSelected = true;
+                break;
             }
-            
-            
         }
-
+    
         return isAnyJosephSelected;
-
     }
+    
 
-    getJoseph()
-    {
+    getJoseph() {
         let joseph;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.SELECTED)
-            {
-                
-                if (this.deck[i].category === "joseph")
-                {
-                    joseph = this.deck[i];
-                    break;
-                }
-                
-
+    
+        for (let i = 0; i < this.deck.length; i++) {  
+            if (this.deck[i].state === CardStates.SELECTED && this.deck[i].category === "joseph") {
+                joseph = this.deck[i];
+                break;
             }
-            
-            
         }
-
+    
         return joseph;
-
-
     }
+    
 
     
 
-    isAnyEventUsingCard()
-    {
+    isAnyEventUsingCard() {
         let isCardStatsChanging = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.EVENT_USING)
-            {
-                
+    
+        for (let i = 0; i < this.deck.length; i++) {  
+            if (this.deck[i].state === CardStates.EVENT_USING) {
                 isCardStatsChanging = true;
-
+                break;
             }
-            
-            
         }
-
+    
         return isCardStatsChanging; 
     }
-    getEventUsingCard()
-    {
+    
+    getEventUsingCard() {
         let card;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.EVENT_USING)
-            {
-                
+    
+        for (let i = 0; i < this.deck.length; i++) {  
+            if (this.deck[i].state === CardStates.EVENT_USING) {
                 card = this.deck[i];
-                
-
+                break;
             }
-            
-            
         }
-
+    
         return card; 
     }
-
-
-
-    isAnyEventUsed()
-    {
+    
+    isAnyEventUsed() {
         let isEventUsed = false;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.EVENT_USED)
-            {
-                
+    
+        for (let i = 0; i < this.deck.length; i++) {  
+            if (this.deck[i].state === CardStates.EVENT_USED) {
                 isEventUsed = true;
-
+                break;
             }
-            
-            
         }
-
+    
         return isEventUsed; 
     }
-
+    
+    getEventUsed() {
+        let eventUsed = [];
+    
+        for (let i = 0; i < this.deck.length; i++) {  
+            if (this.deck[i].state === CardStates.EVENT_USED) {
+                eventUsed.push(this.deck[i]);
+            }
+        }
+    
+        return eventUsed; 
+    }
     
 
 
-    getEventUsed()
-    {
-        let eventUsed = [];
-        let j = 0;
-
-        for(let i = 0;i < this.deck.length ;i++){  
-            
-            if (this.deck[i].state === CardStates.EVENT_USED)
-            {
-                
-                eventUsed[j] = this.deck[i];
-                j++;
-            }
-            
-            
-        }
-
-        return eventUsed; 
-    }
-
-
-    findSelectedEventInMinion(selectedEvent)
-    {
+    findSelectedEventInMinion(selectedEvent) {
         let affectedMinion;
-
-        for (let i = 0; i < this.deck.length; ++i)
-        {
-            for (let j = 0; j < this.deck[i].events.length; ++j)
-            {
-                if (this.deck[i].events[j].id === selectedEvent.id)
-                {
-                    affectedMinion = this.deck[i]
+    
+        for (let i = 0; i < this.deck.length; ++i) {
+            for (let j = 0; j < this.deck[i].events.length; ++j) {
+                if (this.deck[i].events[j].id === selectedEvent.id) {
+                    affectedMinion = this.deck[i];
+                    break;
                 }
-
             }
-            
+            if (affectedMinion) {
+                break;
+            }
         }
-
+    
         return affectedMinion;
-
     }
-
+    
 
 
    

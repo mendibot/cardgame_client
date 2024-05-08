@@ -17,94 +17,66 @@ export default class Card{
         this.zoomState              = CardStates.NOT_SELECTED;
         this.isCollidingWithMouse   = false;
         this.isPressedLeft          = false;
-        this.isPressedRight         = false;
+        this.isPressedRight         = false;    
+        this.timer                  = new Timer (1,0.5);
+        this.posibleToAttack        = CardRange.NORMAL; 
         this.xSize;
         this.ySize;
         this.xPos;
         this.yPos;  
         this.id;
-        this.parentDeck;        //De que deck proviene
-        this.timer                  = new Timer (1,0.5);;
-        this.posibleToAttack        = CardRange.NORMAL;                    
+        this.parentDeck;                      
 
     }
 
     update(){
     }
 
-    updateZoom(){
-        
+    updateZoom() {
         switch (this.zoomState) {  
             case CardStates.NOT_SELECTED:
-                
-                    if (this.isCollidingWithMouse) {
-                        this.zoomState = CardStates.HOVER
-    
-                    }
-                
+                if (this.isCollidingWithMouse) {
+                    this.zoomState = CardStates.HOVER;
+                }
                 break;
             case CardStates.SELECTED:
-
-                if(this.isPressedLeft && this.isCollidingWithMouse){
+                if (this.isPressedLeft && this.isCollidingWithMouse) {
                     this.zoomState = CardStates.NOT_SELECTED;
-                }
-                else if(this.isPressedRight && this.isCollidingWithMouse){
+                } else if (this.isPressedRight && this.isCollidingWithMouse) {
                     this.zoomState = CardStates.ZOOM;
                 }
-
-
-               break;
+                break;
             case CardStates.HOVER:
-               
-                    if(this.isPressedLeft  && !this.parentDeck.isAnyCardSelected()){
-                        this.zoomState = CardStates.SELECTED;
-                        
-                    }
-                    else if(this.isPressedRight && !this.parentDeck.isAnyCardZoom()){
-                        this.zoomState = CardStates.ZOOM;
-                    }
-                    else if(!this.isCollidingWithMouse){
-                        
-                        this.zoomState = CardStates.NOT_SELECTED;
-                    }
-                
+                if (this.isPressedLeft && !this.parentDeck.isAnyCardSelected()) {
+                    this.zoomState = CardStates.SELECTED;
+                } else if (this.isPressedRight && !this.parentDeck.isAnyCardZoom()) {
+                    this.zoomState = CardStates.ZOOM;
+                } else if (!this.isCollidingWithMouse) {
+                    this.zoomState = CardStates.NOT_SELECTED;
+                }
                 break;
             case CardStates.BACK:
-
-                    if(this.isPressedLeft){
-                        this.zoomState = CardStates.NOT_SELECTED;
-                    }
-                    else if(this.isPressedRight){
-                        this.zoomState = CardStates.ZOOM;
-                    }
-
+                if (this.isPressedLeft) {
+                    this.zoomState = CardStates.NOT_SELECTED;
+                } else if (this.isPressedRight) {
+                    this.zoomState = CardStates.ZOOM;
+                }
                 break;
             case CardStates.ZOOM:
-                
-                    if(this.isPressedLeft){
-                        this.zoomState = CardStates.NOT_SELECTED;
-                    }
-                    else if(this.isPressedRight){
-                        this.zoomState = CardStates.NOT_SELECTED;
-                    }
-    
+                if (this.isPressedLeft || this.isPressedRight) {
+                    this.zoomState = CardStates.NOT_SELECTED;
+                }
                 break;
-
         } 
     }
-
-
     setPos(x,y){
         this.xPos = x;
         this.yPos = y;
     }
-
-    
     setParentDeck(objectDeck)
     {
         this.parentDeck = objectDeck;                                            
     }
-
     setCardPosible(){
         this.posibleToAttack = CardRange.POSIBLE;
     }
