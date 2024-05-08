@@ -1,5 +1,6 @@
 import Events from "./Events.js";
-import { CardStates } from "../Constants.js";
+import { CardStates,MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventStun extends Events
 {
@@ -23,9 +24,7 @@ export default class EventStun extends Events
         this.selectedMinion.events.push(this.selectedEvent);
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
-
-        console.log(this.selectedMinion.events);
-
+        this.messages.temporalText.push(TemporalMessage.create("Stuned" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "grey", MessageCategory.DAMAGE));
         return true;
 
     }

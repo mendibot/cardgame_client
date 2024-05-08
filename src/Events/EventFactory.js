@@ -80,19 +80,19 @@ export default class EventFactory {
         
                 case EffectId.POSITION_MODIFIERS:
                     minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
-                    event = new GraseBarrel(name, boardGrid, minionDefender);
+                    event = new GraseBarrel(name, boardGrid, minionDefender,this.messages);
                     break;
         
                 case EffectId.STUN:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventStun(name, selectedEvent, foeSelectedMinion, deckEvents);
+                    event = new EventStun(name, selectedEvent, foeSelectedMinion, deckEvents,this.messages);
                     break;
         
                 case EffectId.OILED:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventOiled(name, selectedEvent, foeSelectedMinion, deckEvents);
+                    event = new EventOiled(name, selectedEvent, foeSelectedMinion, deckEvents,this.messages);
                     break;
         
                 case EffectId.BURN:
@@ -104,7 +104,7 @@ export default class EventFactory {
                 case EffectId.CONFUSION:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventConfusion(name, selectedEvent, foeSelectedMinion, deckEvents);
+                    event = new EventConfusion(name, selectedEvent, foeSelectedMinion, deckEvents,this.messages);
                     break;
         
                 case EffectId.ROOT:
@@ -122,13 +122,13 @@ export default class EventFactory {
                 case EffectId.FRIEND:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     currentSelectedMinion = boardDeckCurrent.getCardSelected();
-                    event = new EventFriend(name, selectedEvent, currentSelectedMinion, starterDeckCurrent, minionsdeck, starterMinionGrid);
+                    event = new EventFriend(name, selectedEvent, currentSelectedMinion, starterDeckCurrent, minionsdeck, starterMinionGrid,this.messages);
                     break;
         
                 case EffectId.WATER_BUCKET:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     currentSelectedMinion = boardDeckCurrent.getCardSelected();
-                    event = new EventWaterBucket(name, selectedEvent, currentSelectedMinion, deckEvents);
+                    event = new EventWaterBucket(name, selectedEvent, currentSelectedMinion, deckEvents,this.messages);
                     break;
         
                 case EffectId.SUMMON_CHARACTER:
