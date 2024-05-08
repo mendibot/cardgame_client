@@ -5,7 +5,7 @@ import { AttackPhases, EffectId, MessageCategory } from "../Constants.js";
 import Message from "../Messages/Message.js";
 import globals from "../globals.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -20,6 +20,7 @@ export default class Attack extends Phase {
         this.defending = -1;
         this.attackerMinion;
         this.defenderMinion;
+        this.deckEvents = deckEvents;
         
 
         this.damageDealed;
@@ -177,9 +178,36 @@ w
 
             case AttackPhases.IS_ANY_MINION_DEAD:
 
+                let index;
+                let selectedEvent
+
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
                     if (this.defenderMinions.deck[i].hp <= 0){
+                      console.log("ataque controlado");  
+                        ////////////////////////////////////////////////////////////////
+                        for (let j = 0; j < this.defenderMinions.deck[i].events.length;)
+                            {
+                                selectedEvent = this.defenderMinions.deck[i].events[j].parentEventCard;
+                                console.log(selectedEvent);
+                                selectedEvent.xPos = -500;
+                                selectedEvent.yPos = -500;
+
+                                
+
+                                this.defenderMinions.deck[i].deleteDesiredEffect(selectedEvent);
+
+                                selectedEvent.setToBaseDuration();
+                                this.deckEvents[0].deck.push(selectedEvent);
+
+                                index = selectedEvent.parentDeck.deck.indexOf(selectedEvent);
+
+                                selectedEvent.parentDeck.deck.splice(index,1); ///splice con la parentDeck que termina al ultimo
+                        
+                                
+                            }
+
+                        ////////////////////////////////////////////////////////////////
                         this.defenderMinions.deck.splice(i,1);
                     }
                 } 
@@ -201,25 +229,25 @@ w
         return false;
     }
 
-    isConfused(){
-        let confused = false;
-        let random = Math.floor(Math.random() * 2)
-        for (let i = 0; i < this.attackerMinion.events.length; ++i)
-        {
-            for (let j = 0; j < this.attackerMinion.events[i].effects.length; ++j)
-            {
-                if (this.attackerMinion.events[i].effects[j].value === EffectId.CONFUSION){
-                    if (random === 0){
-                        confused = true;
-                    }
-                }
+    // isConfused(){
+    //     let confused = false;
+    //     let random = Math.floor(Math.random() * 2)
+    //     for (let i = 0; i < this.attackerMinion.events.length; ++i)
+    //     {
+    //         for (let j = 0; j < this.attackerMinion.events[i].effects.length; ++j)
+    //         {
+    //             if (this.attackerMinion.events[i].effects[j].value === EffectId.CONFUSION){
+    //                 if (random === 0){
+    //                     confused = true;
+    //                 }
+    //             }
                 
-            } 
-        }
+    //         } 
+    //     }
 
 
-        return confused;
-    }
+    //     return confused;
+    // }
 
     returnDamageDealed(){
         return this.damageDealed;
@@ -328,17 +356,14 @@ w
     isConfused(){
         let confused = false;
         let random = Math.floor(Math.random() * 2)
-        for (let i = 0; i < this.card.events.length; ++i)
+        for (let i = 0; i < this.defenderMinion.events.length; ++i)
         {
-            for (let j = 0; j < this.card.events[i].effects.length; ++j)
-            {
-                if (this.card.events[i].effects[j].value === EffectId.CONFUSION){
-                    if (random === 0){
-                        confused = true;
-                    }
+            if (this.defenderMinion.events[i].name === EffectId.CONFUSION){
+                if (random === 0){
+                    confused = true;
                 }
+            }
                 
-            } 
         }
         return confused;
     }
