@@ -32,9 +32,6 @@ export default class EventWaterBucket extends Events
                 this.selectedMinion.deleteDesiredEffect(eventEnemyMinion); //elimina el efecto al minion
             }
         }
-        this.selectedEvent.state = CardStates.EVENT_USED;
-        this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
-    
         return true;
     }
 }

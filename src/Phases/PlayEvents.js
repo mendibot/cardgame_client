@@ -101,6 +101,9 @@ export default class PlayEvents extends Phase {
                     currentSelectedMinion.events.push(eventCurrent); ///meterle al minion los efectos
                     eventCurrent.execute();
 
+                    card.state = CardStates.EVENT_USED;
+                    card.zoomState = CardStates.NOT_SELECTED;
+
                     return true;
                 }
                 break;
@@ -116,6 +119,9 @@ export default class PlayEvents extends Phase {
                     
                     foeSelectedMinion.events.push(eventFoe); ///////////////meterle al minion los efectos
                     eventFoe.execute();
+
+                    card.state = CardStates.EVENT_USED;
+                    card.zoomState = CardStates.NOT_SELECTED;
 
                     return true;
 
@@ -137,6 +143,9 @@ export default class PlayEvents extends Phase {
                        foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
                        done =  effects.execute();
                     }
+
+                    card.state = CardStates.EVENT_USED;
+                    card.zoomState = CardStates.NOT_SELECTED;
                     
                         return done;
                     }
@@ -153,6 +162,11 @@ export default class PlayEvents extends Phase {
                         currentSelectedMinion.events.push(effectDefensive); ///meterle al minion los efectos
                         done = effectDefensive.execute();
                     }
+
+            
+                    card.state = CardStates.EVENT_USED;
+                    card.zoomState = CardStates.NOT_SELECTED;
+            
 
                         return done;
                     }

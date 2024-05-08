@@ -54,6 +54,7 @@ export default class Move extends Phase {
     
             case MovePhases.MOVE:
                 let countdown = 0;
+                let random;
                 for (let i = 0; i < this.card.events.length; ++i) {
                     if (this.card.events[i].name === EffectId.ROOT)
                     {
@@ -64,11 +65,20 @@ export default class Move extends Phase {
                         countdown ++;
                         console.log(countdown);
                     }
+                    if (this.card.events[i].name === EffectId.CONFUSION)
+                    {
+                        random = Math.floor(Math.random() * 2);
+                        countdown = countdown + random;
+                    }
                 }
                 if (countdown > 0) {
                     this.state = MovePhases.CARD_SELECTION;
                 }
-                if (countdown === 0 && !this.isConfused()) {
+                // if (countdown === 0 && this.isConfused)
+                //     {
+                //         return true;
+                //     }
+                if (countdown === 0) {
                     this.card.xPos = this.cell.xPos;
                     this.card.yPos = this.cell.yPos;
                     this.card.xSize = this.cell.xSize;
@@ -94,7 +104,7 @@ export default class Move extends Phase {
 
     isConfused() {
         let confused = false;
-        let random = Math.floor(Math.random() * 2)
+        let random = 0; //Math.floor(Math.random() * 2)
         for (let i = 0; i < this.card.events.length; ++i)
         {
             if (this.card.events[i].name === EffectId.CONFUSION){

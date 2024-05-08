@@ -1,5 +1,5 @@
 import Events from "./Events.js";
-import { CardStates } from "../Constants.js";
+import { CardStates, EffectId } from "../Constants.js";
 
 export default class EventStun extends Events
 {
@@ -22,16 +22,7 @@ export default class EventStun extends Events
 
     execute ()
     {
-        console.log("stun");
-        console.log(this.selectedEvent);
-       
-        this.selectedEvent.state = CardStates.EVENT_USED;
-        this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
-
-        console.log(this.selectedMinion.events);
-
         return true;
-
     }
 
 }

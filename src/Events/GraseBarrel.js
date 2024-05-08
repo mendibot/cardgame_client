@@ -1,17 +1,18 @@
 import Events from "./Events.js";
-import { GraseBarrelStates } from "../Constants.js";
+import { GraseBarrelStates, CardStates, EffectId } from "../Constants.js";
 
 export default class GraseBarrel extends Events {
     
-    constructor(name, boardGrid,card) {
+    constructor(name, boardGrid,card, selectedEvent) {
         super(name)
-        this.card       = card;
-        this.boardGrid  = boardGrid;
-        this.state      = GraseBarrelStates.CELL_SELECTION;
+        this.card            = card;
+        this.boardGrid       = boardGrid;
+        this.state           = GraseBarrelStates.CELL_SELECTION;
         this.cell;
-        this.state = GraseBarrelStates.CELL_SELECTION;
+        this.state           = GraseBarrelStates.CELL_SELECTION;
         this.parentEventCard = selectedEvent;
-        this.duration = selectedEvent.duration;
+        this.duration        = selectedEvent.duration;
+        this.selectedEvent   = selectedEvent;
     }
 
     execute() {    

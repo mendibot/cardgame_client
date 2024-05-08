@@ -22,8 +22,8 @@ export default class EventBurn extends Events
         let id;
     
         for (let i = 0; i < this.selectedMinion.events.length; i++) {
-            if (this.selectedMinion.events[i].effects[0].value === EffectId.OILED) {
-                id = this.selectedMinion.events[i].id;
+            if (this.selectedMinion.events[i].name === EffectId.OILED) {
+                id = this.selectedMinion.events[i].name;
                 this.selectedMinion.events.splice(i, 1);
                 oiled = true;
                 break;
@@ -49,9 +49,6 @@ export default class EventBurn extends Events
                 this.selectedMinion.hp = 1;
             }
     
-            this.selectedMinion.events.push(this.selectedEvent);
-            this.selectedEvent.state = CardStates.EVENT_USED;
-            this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
         } else {
             this.selectedMinion.hp -= 3;
     

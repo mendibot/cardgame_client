@@ -8,7 +8,6 @@ export default class InitBurn extends Events
     super (name);
 
         this.eventPreparation = eventPreparation;
-
         this.boardDeckFoe = boardDeckFoe;
     }
 
