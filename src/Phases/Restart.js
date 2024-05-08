@@ -28,6 +28,7 @@ export default class Restart extends Phase{
 
         coolDown.execute();
         eventDuration.execute();
+        executeEffects.execute();
     }
     
     

@@ -137,7 +137,12 @@ export default class EventFactory {
                     selectedEvent = eventPreparation.getEventUsingCard();
                     event = new EventSummon_character(name, selectedEvent, boardDeckCurrent, boardDeckFoe, characterDeck, starterDeckCurrent, starterDeckFoe);
                     break;
-            }
+            
+                case EffectId.INIT_BURN:
+                    selectedEvent = eventPreparation.getEventUsingCard();
+                    event = new InitBurn (name, eventPreparation, boardDeckFoe);
+                    break;
+                }
         
             return event;   
         }

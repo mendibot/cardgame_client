@@ -4,7 +4,7 @@ import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventBurn extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, deckEvents, eventPreparation,messages) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents, eventPreparation, messages) 
     {
     super (name,messages);
 
@@ -43,8 +43,12 @@ export default class EventBurn extends Events
             if (this.selectedMinion.modifiedBaseHp < Math.ceil(this.selectedMinion.baseHp / 2)) {
                 this.selectedMinion.modifiedBaseHp += 1;
             }
+            else{
+                this.messages.temporalText.push(TemporalMessage.create("-" + 1 + " MaxHP",this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 40, 25, 2, "red", MessageCategory.DAMAGE));
+            }
     
             this.selectedMinion.hp -= 3;
+            
             this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 20, 25, 2, "red", MessageCategory.DAMAGE));
             this.messages.temporalText.push(TemporalMessage.create("Burned" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "red", MessageCategory.DAMAGE));
 
