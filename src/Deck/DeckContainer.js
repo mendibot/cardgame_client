@@ -109,18 +109,19 @@ export default class DeckContainer
     
         minionDecks.push(new Deck(minions1));
         minionDecks.push(new Deck(minions2));
-    
-        for (let i = 0; i < 2; i++) {
-            let temp = 0;
-            let character = 0;
-            while (character === temp) {
+        
+        let temp = 0;
+        let character = 0;
+
+        for (let i = 0; i < 2; i++){
+            while (character === temp){
                 character = Math.floor(Math.random() * 4);
             }
             temp = character;
-            playableCharactersDeck.push(deckCharacter[character]);
-        }
+            playableCharactersDeck.push(deckCharacter[character])
+        }          
     
-        const charactersDeck = [];
+        let charactersDeck = [];
         charactersDeck.push(new Deck(playableCharactersDeck));
     
         const preparationDeck = [];

@@ -59,8 +59,8 @@ export default class Game {
         this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles);
         this.currentTurn = this.turns[0];
         globals.gameData = new Games();
-        getUsersId(this.playername);
-        getUsersId(this.contrincant);
+        getUserId(this.playername);
+        getUserId(this.contrincant);
         this.asingCards();
         
     }
@@ -310,11 +310,11 @@ export default class Game {
         renderExplosion(particle) {
             if (particle.state === particleState.ON) {
                 this.context.fillStyle = particle.color;
-                this.context.globalAlpha = particle.alpha;
+                
                 this.context.beginPath();
                 this.context.rect(particle.xPos, particle.yPos, 2, 2);
                 this.context.fill();
-                this.context.globalAlpha = 1.0;
+              
             } 
         }
         
