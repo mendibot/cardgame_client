@@ -4,18 +4,17 @@ import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventStun extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, deckEvents) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents,messages) 
     {
-    super (name);
+    super (name,messages);
 
     
         this.selectedEvent      = selectedEvent;
         this.selectedMinion     = selectedMinion;
         this.deckEvents         = deckEvents;
-
-        this.parentEventCard = selectedEvent;
-
-        this.duration = selectedEvent.duration;
+        this.parentEventCard    = selectedEvent;
+        this.duration           = selectedEvent.duration;
+        this.messages           = messages;
 
         
     }
