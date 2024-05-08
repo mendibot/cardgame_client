@@ -19,7 +19,13 @@ export default class Restart extends Phase{
     execute() {
         let factory = new EventFactory(this.arrayDeck, this.gridsArray);
         let coolDown = factory.createEvent(EffectId.COOLDOWN, this.currentTurn);
+
         let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, this.currentTurn, this.otherTurn, 0);
+
+        let executeEffects = factory.createEvent(EffectId.INIT_BURN, this.currentTurn, this.otherTurn);
+
+        
+
         coolDown.execute();
         eventDuration.execute();
     }

@@ -10,7 +10,11 @@ import ButtonContainer from "./Buttons/ButtonContainer.js";
 import MessageContainer from "./Messages/MessageContainer.js";
 import Timer from "./Time/Timer.js";
 import Games from "./Games.js";
-import { getUsersId } from "./main.js";
+import {getUserId} from "./main.js" 
+
+
+
+
 
 export default class Game {
     constructor(canvas, context, cardData, contrincant, playername, language) {

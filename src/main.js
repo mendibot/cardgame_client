@@ -385,7 +385,7 @@ function forzarZoom() {
     document.body.style.zoom = "100%";
 }
 
-export function getUsersId(name){
+export function getUserId(name){
     const nombreUsuario = name; // Aquí asigna el nombre de usuario que deseas consultar
 
     axios.get('https://server-cards.onrender.com/getUserId', {
