@@ -12,13 +12,13 @@ export default class Move extends Phase {
         this.state              = MovePhases.CARD_SELECTION;
         this.cell;
         this.card;
-        this.countdown          = 0;
 
     }
 
 
     execute() {
-        console.log(this.state);
+        let countdown = 0;
+
         switch (this.state) {
             case MovePhases.CARD_SELECTION:
                 if (this.startMinionDeck.isAnyCardSelected() || this.boardMinionDeck.isAnyCardSelected()) {
@@ -59,17 +59,17 @@ export default class Move extends Phase {
                 for (let i = 0; i < this.card.events.length; ++i) {
                     if (this.card.events[i].name === EffectId.ROOT)
                     {
-                        this.countdown ++;                           
+                        countdown ++;                           
                     }
                     if (this.card.events[i].name === EffectId.STUN)
                     {
-                        this.countdown ++;
+                        countdown ++;
                         
                     }
                     if (this.card.events[i].name === EffectId.CONFUSION)
                     {
                         random = Math.floor(Math.random() * 2);
-                        this.countdown = countdown + random;
+                        countdown = countdown + random;
                     }
                    
                 }
@@ -93,10 +93,10 @@ export default class Move extends Phase {
                     
                 
             case MovePhases.MOVE:
-                if (this.countdown > 0) {
+                if (countdown > 0) {
                     this.state = MovePhases.CARD_SELECTION;
                 }
-                if (this.countdown === 0) {
+                if (countdown === 0) {
                     this.card.xPos = this.cell.xPos;
                     this.card.yPos = this.cell.yPos;
                     this.card.xSize = this.cell.xSize;
@@ -118,23 +118,6 @@ export default class Move extends Phase {
                 }
             }
         return false;
-    }
-    
-
-    isConfused() {
-        let confused = false;
-        let random = 0; //Math.floor(Math.random() * 2)
-        for (let i = 0; i < this.card.events.length; ++i)
-        {
-            if (this.card.events[i].name === EffectId.CONFUSION){
-                if (random === 0){
-                    confused = true;
-                }
-            }
-            
-             
-        }
-        return confused;
     }
     
 

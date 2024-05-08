@@ -22,9 +22,6 @@ export default class EventOiled extends Events
 
     execute ()
     {
-        this.selectedMinion.events.push(this.selectedEvent);
-        this.selectedEvent.state = CardStates.EVENT_USED;
-        this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
         this.messages.temporalText.push(TemporalMessage.create("Oiled" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "orange", MessageCategory.DAMAGE));
         return true;
     }
