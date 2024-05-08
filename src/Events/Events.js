@@ -1,8 +1,9 @@
 export default class Events{
 
-    constructor(name)
+    constructor(name,messages)
     {
-        this.name = name;
+        this.name               = name;
+        this.messages           = messages;
     }
 
 

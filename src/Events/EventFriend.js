@@ -1,22 +1,20 @@
 import Events from "./Events.js";
-import { CardStates, CellStates } from "../Constants.js";
+import { CardStates, CellStates,MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventFriend extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, startingDeckCurrent, minionsdeck, starterMinionGrid) 
+    constructor(name, selectedEvent, selectedMinion, startingDeckCurrent, minionsdeck, starterMinionGrid,messages) 
     {
-    super (name);
-
-    
-        this.selectedEvent = selectedEvent;
-        this.selectedMinion = selectedMinion;
-        this.startingDeckCurrent = startingDeckCurrent;
-        this.minionsdeck = minionsdeck;
-        this.starterMinionGrid = starterMinionGrid;
-        this.parentEventCard = selectedEvent;
-        this.duration = selectedEvent.duration;
-
-        
+    super (name,messages);
+        this.selectedEvent          = selectedEvent;
+        this.selectedMinion         = selectedMinion;
+        this.startingDeckCurrent    = startingDeckCurrent;
+        this.minionsdeck            = minionsdeck;
+        this.starterMinionGrid      = starterMinionGrid;  
+        this.messages               = messages;
+        this.parentEventCard        = selectedEvent;
+        this.duration               = selectedEvent.duration;
     }
 
 
@@ -36,6 +34,8 @@ export default class EventFriend extends Events
                 card.xSize = cell.xSize;
                 card.ySize = cell.ySize;
                 cell.state = CellStates.OCCUPIED;
+                this.messages.temporalText.push(TemporalMessage.create("+1 Minion" ,card.xPos + 20, card.yPos, 25, 2, "green", MessageCategory.DAMAGE));
+                
             }
     
             return true;

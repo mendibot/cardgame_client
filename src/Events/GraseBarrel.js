@@ -1,13 +1,15 @@
 import Events from "./Events.js";
-import { GraseBarrelStates, CardStates, EffectId } from "../Constants.js";
+import { GraseBarrelStates,MessageCategory, CardStates, EffectId } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class GraseBarrel extends Events {
     
-    constructor(name, boardGrid,card, selectedEvent) {
-        super(name)
+    constructor(name, boardGrid,card,messages, selectedEvent) {
+        super(name,messages)
         this.card            = card;
         this.boardGrid       = boardGrid;
         this.state           = GraseBarrelStates.CELL_SELECTION;
+        this.messages        = messages;
         this.cell;
         this.state           = GraseBarrelStates.CELL_SELECTION;
         this.parentEventCard = selectedEvent;
@@ -24,6 +26,9 @@ export default class GraseBarrel extends Events {
         this.card.ySize = this.cell.ySize;
         this.card = undefined;
         this.cell = undefined;
+
+        this.messages.temporalText.push(TemporalMessage.create("Minion Slips" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "ligthblue", MessageCategory.DAMAGE));
+        
     
         return true;
     }
