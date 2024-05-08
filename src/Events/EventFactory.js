@@ -20,16 +20,15 @@ import InitBurn from "./InitBurn.js";
 export default class EventFactory {
 
 
-        constructor (arrayDeck, gridsArray)
+        constructor (arrayDeck, gridsArray,messages)
         {
             this.arrayDeck  = arrayDeck;
             this.gridsArray = gridsArray;
+            this.messages   = messages;
         }
     
         createEvent(name, currentTurn, otherPlayer, phase) {
-            let event;
-            let minionAttacker;
-            let minionDefender;
+
             let tableMinionDeck         = this.arrayDeck[6]; 
             let eventPreparation        = this.arrayDeck[5][currentTurn];
             let eventPreparationFoe     = this.arrayDeck[5][otherPlayer];
@@ -45,6 +44,9 @@ export default class EventFactory {
             let foeSelectedMinion;
             let currentSelectedMinion;
             let selectedEvent;
+            let event;
+            let minionAttacker;
+            let minionDefender;
             
             switch(name) {
                 case EffectId.ATTACK:
@@ -96,7 +98,7 @@ export default class EventFactory {
                 case EffectId.BURN:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventBurn(name, selectedEvent, foeSelectedMinion, deckEvents, eventPreparation);
+                    event = new EventBurn(name, selectedEvent, foeSelectedMinion, deckEvents, eventPreparation,this.messages);
                     break;
         
                 case EffectId.CONFUSION:

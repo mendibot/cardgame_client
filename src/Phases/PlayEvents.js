@@ -17,7 +17,7 @@ export default class PlayEvents extends Phase {
         this.boardDeckFoe                   = boardDeckFoe;
         this.other                          = otherPlayer;
         this.state                          = PlayEventsPhases.CARD_SELECTION;
-        this.factory                        = new EventFactory (this.decksArray,this.gridArray);
+        this.factory                        = new EventFactory (this.decksArray,this.gridArray,messages);
         this.card;
         this.event;
         this.eventType

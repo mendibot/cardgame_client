@@ -1,17 +1,19 @@
 import Events from "./Events.js";
-import { CardStates, EffectId } from "../Constants.js";
+import { CardStates, EffectId,MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventBurn extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, deckEvents, eventPreparation) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents, eventPreparation,messages) 
     {
-    super (name);
+    super (name,messages);
 
     
         this.selectedEvent      = selectedEvent;
         this.selectedMinion     = selectedMinion;
         this.deckEvents         = deckEvents;
         this.eventPreparation   = eventPreparation;
+     
     }
 
 
@@ -42,7 +44,9 @@ export default class EventBurn extends Events
             }
     
             this.selectedMinion.hp -= 3;
-    
+            this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 20, 25, 2, "red", MessageCategory.DAMAGE));
+            this.messages.temporalText.push(TemporalMessage.create("Burned" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "red", MessageCategory.DAMAGE));
+
             if (this.selectedMinion.hp <= 0) {
                 this.selectedMinion.hp = 1;
             }
@@ -51,8 +55,10 @@ export default class EventBurn extends Events
             this.selectedEvent.state = CardStates.EVENT_USED;
             this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
         } else {
+
             this.selectedMinion.hp -= 3;
-    
+            this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 20, 25, 2, "red", MessageCategory.DAMAGE));
+            console.log( this.messages);
             if (this.selectedMinion.hp <= 0) {
                 this.selectedMinion.hp = 1;
             }
