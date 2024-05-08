@@ -69,4 +69,20 @@ export default class Minion extends Card {
     getMinionWeapon() {
         return this.weapon;
     }
+    deleteDesiredEffect(selectedEvent)
+    {
+        let index;
+        
+        for (let m = 0; m < this.events.length; ++m)
+            {
+                for (let z = 0; z < selectedEvent.events.length; ++z)
+                    {
+                        if (this.events[m].name === selectedEvent.events[z].value)
+                            {
+                                index = this.events.indexOf(this.events[m]);
+                                this.events.splice(index, 1);
+                            }
+                    }  
+            }
+    }
 }

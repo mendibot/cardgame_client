@@ -8,7 +8,9 @@ export default class EventWaterBucket extends Events
     super (name);
         this.selectedEvent  = selectedEvent;
         this.selectedMinion = selectedMinion;
-        this.deckEvents     = deckEvents;
+        this.deckEvents = deckEvents;
+        this.parentEventCard = selectedEvent;
+        this.duration = selectedEvent.duration;
 
         
     }
@@ -23,21 +25,16 @@ export default class EventWaterBucket extends Events
             if (eventEnemyMinion.type === "offensive") {
                 eventEnemyMinion.setToBaseDuration();
                 this.deckEvents.deck.push(eventEnemyMinion);
-    
                 index = eventEnemyMinion.parentDeck.deck.indexOf(eventEnemyMinion);
-    
                 eventEnemyMinion.parentDeck.deck.splice(index, 1); // Elimina el evento de la baraja padre
-                
                 eventEnemyMinion.xPos = -500;
                 eventEnemyMinion.yPos = -500;
+                this.selectedMinion.deleteDesiredEffect(eventEnemyMinion); //elimina el efecto al minion
             }
         }
-    
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
     
         return true;
     }
-    
-
 }

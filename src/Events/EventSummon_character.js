@@ -8,12 +8,14 @@ export default class EventSummon_character extends Events
     super (name);
 
     
-        this.selectedEvent          = selectedEvent;
-        this.currentBoardDeck       = currentBoardDeck;
-        this.foeBoardDeck           = foeBoardDeck;
-        this.currentCharacterDeck   = currentCharacterDeck;
-        this.starterDeckCurrent     = starterDeckCurrent;
-        this.starterDeckFoe         = starterDeckFoe;
+        this.selectedEvent = selectedEvent;
+        this.currentBoardDeck = currentBoardDeck;
+        this.foeBoardDeck = foeBoardDeck;
+        this.currentCharacterDeck = currentCharacterDeck;
+        this.starterDeckCurrent = starterDeckCurrent;
+        this.starterDeckFoe = starterDeckFoe;
+        this.parentEventCard = selectedEvent;
+        this.duration = selectedEvent.duration;
     }
 
     execute() {
@@ -65,8 +67,6 @@ export default class EventSummon_character extends Events
             default:
                 break;
         }
-        console.log("stun");
-        console.log(this.selectedEvent);
         let index = this.selectedEvent.parentDeck.deck.indexOf(this.selectedEvent);
         this.selectedEvent.parentDeck.deck.splice(index, 1); // Elimina el evento de la baraja padre
         return true;

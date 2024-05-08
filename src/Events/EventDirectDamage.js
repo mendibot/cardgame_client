@@ -8,7 +8,14 @@ export default class EventDirectDamage extends Events
     super (name);
         this.selectedEvent  = selectedEvent;
         this.selectedMinion = selectedMinion;
-        this.deckEvents     = deckEvents;  
+
+        this.deckEvents = deckEvents;
+
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
+        
     }
 
 

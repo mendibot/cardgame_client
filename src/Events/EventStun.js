@@ -12,6 +12,10 @@ export default class EventStun extends Events
         this.selectedMinion     = selectedMinion;
         this.deckEvents         = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
@@ -20,7 +24,7 @@ export default class EventStun extends Events
     {
         console.log("stun");
         console.log(this.selectedEvent);
-        this.selectedMinion.events.push(this.selectedEvent);
+       
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 

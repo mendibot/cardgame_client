@@ -9,20 +9,18 @@ export default class GraseBarrel extends Events {
         this.boardGrid  = boardGrid;
         this.state      = GraseBarrelStates.CELL_SELECTION;
         this.cell;
-        
+        this.state = GraseBarrelStates.CELL_SELECTION;
+        this.parentEventCard = selectedEvent;
+        this.duration = selectedEvent.duration;
     }
 
-    execute() {
-        console.log("GRASELBARREL");
-    
+    execute() {    
         this.cell = this.boardGrid.getRandomEmptyCell();
-    
         console.log(this.card);
         this.card.xPos = this.cell.xPos;
         this.card.yPos = this.cell.yPos;
         this.card.xSize = this.cell.xSize;
         this.card.ySize = this.cell.ySize;
-    
         this.card = undefined;
         this.cell = undefined;
     

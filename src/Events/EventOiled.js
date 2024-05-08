@@ -12,6 +12,10 @@ export default class EventOiled extends Events
         this.selectedMinion = selectedMinion;
         this.deckEvents     = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 

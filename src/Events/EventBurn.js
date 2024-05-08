@@ -12,6 +12,8 @@ export default class EventBurn extends Events
         this.selectedMinion     = selectedMinion;
         this.deckEvents         = deckEvents;
         this.eventPreparation   = eventPreparation;
+        this.parentEventCard    = selectedEvent;
+        this.duration           = selectedEvent.duration;
     }
 
 

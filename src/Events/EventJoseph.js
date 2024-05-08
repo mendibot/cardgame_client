@@ -8,8 +8,15 @@ export default class EventJoseph extends Events
     super (name);
         this.eventPreparation    = eventPreparation;
         this.eventPreparationFoe = eventPreparationFoe;
-        this.boardDeckCurrent    = boardDeckCurrent;
-        this.boardDeckFoe        = boardDeckFoe;
+
+        this.boardDeckCurrent = boardDeckCurrent;
+        this.boardDeckFoe = boardDeckFoe;
+
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
+        
     }
 
 

@@ -6,11 +6,19 @@ export default class EventFriend extends Events
     constructor(name, selectedEvent, selectedMinion, startingDeckCurrent, minionsdeck, starterMinionGrid) 
     {
     super (name);
-        this.selectedEvent          = selectedEvent;
-        this.selectedMinion         = selectedMinion;
-        this.startingDeckCurrent    = startingDeckCurrent;
-        this.minionsdeck            = minionsdeck;
-        this.starterMinionGrid      = starterMinionGrid;  
+
+    
+        this.selectedEvent = selectedEvent;
+        this.selectedMinion = selectedMinion;
+        this.startingDeckCurrent = startingDeckCurrent;
+        this.minionsdeck = minionsdeck;
+        this.starterMinionGrid = starterMinionGrid;
+
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
+        
     }
 
 

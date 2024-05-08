@@ -12,13 +12,16 @@ export default class EventRoot extends Events
         this.selectedMinion = selectedMinion;
         this.deckEvents     = deckEvents;
 
+        this.parentEventCard = selectedEvent;
+
+        this.duration = selectedEvent.duration;
+
         
     }
 
 
     execute ()
     {
-        this.selectedMinion.events.push(this.selectedEvent);
         this.selectedEvent.state = CardStates.EVENT_USED;
         this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
 

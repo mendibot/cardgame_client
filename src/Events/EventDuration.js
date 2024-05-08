@@ -18,8 +18,9 @@ export default class EventDuration extends Events
         let selectedEvent;
         let affectedBoard;
         let affectedMinion;
-    
-        if (this.preparedDeck.isAnyEventUsed()) {
+
+        if (this.preparedDeck.isAnyEventUsed())
+        {
             selectedEvent = this.preparedDeck.getEventUsed();
             console.log(selectedEvent);
             for (let i = 0; i < selectedEvent.length; i++) {
