@@ -109,7 +109,7 @@ export default class EventAttack extends Events
                 }
                 else if(this.attackerMinion.weapon === undefined && this.defenderMinion.weapon.amount != null ){
                         if (D20 <= 3){
-                        this.defenderMinion.weapon.durability -= Math.floor((this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block)*1.5)
+                        this.defenderMinion.weapon.durability -= Math.floor(Math.ceil(this.attackerMinion.attack / 2 - this.defenderMinion.weapon.block)*1.5)
                             if (this.defenderMinion.weapon.durability <= 0){
                                 this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
                                 this.defenderMinion.weapon.amount -= 1;
@@ -120,7 +120,7 @@ export default class EventAttack extends Events
                         return Math.floor(this.defenderMinion.weapon.block * 1.5);
                         }
                     else{
-                        this.defenderMinion.weapon.durability -= (this.attackerMinion.weapon.attack + Math.ceil(this.attackerMinion.attack / 2) - this.defenderMinion.weapon.block);
+                        this.defenderMinion.weapon.durability -= Math.ceil(this.attackerMinion.attack / 2 - this.defenderMinion.weapon.block);
                         if (this.defenderMinion.weapon.durability <= 0){
                             this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
                             this.defenderMinion.weapon.amount -= 1;

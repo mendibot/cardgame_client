@@ -14,11 +14,11 @@ export default class Move extends Phase {
         this.cell;
         this.card;
 
+
     }
 
 
     execute() {
-        let countdown = 0;
 
         switch (this.state) {
             case MovePhases.CARD_SELECTION:
@@ -39,12 +39,12 @@ export default class Move extends Phase {
                     }
                 }
                 if (this.boardGrid.isAnyCellSelected()) {
+                    this.cell = this.boardGrid.getCellSelected();
                     this.state = MovePhases.CELL_SELECTION;
                 }
                 break;
     
             case MovePhases.CELL_SELECTION:
-                this.cell = this.boardGrid.getCellSelected();
                 if (this.isPosibleToMove(this.card, this.cell)) {
                     this.state = MovePhases.EFFECTS_COMPROBATION;
                 } else {

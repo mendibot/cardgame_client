@@ -21,6 +21,9 @@ export default class Attack extends Phase {
         this.attackerMinion;
         this.defenderMinion;
         this.deckEvents = deckEvents;
+        this.countdown = 0;
+        this.Stuned = false;
+        this.Confused = false;
         
 
         this.damageDealed;
@@ -85,44 +88,65 @@ export default class Attack extends Phase {
                 break;
 
             case AttackPhases.DEFEND:
-                 this.defending = this.defend();
-                 if(this.defending != -1){
+                let attack;
+                if (this.isConfused() === false && this.isStuned() === false) {
+                    this.defending = this.defend();
+                }
+                else if (this.isConfused() === true){
+                    this.defending = true;
+                    attack = TemporalMessage.create("Confused", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    this.display = false;
+                    this.Confused = true;
+                }
+                else if (this.isStuned() === true){
+                    this.defending = true;
+                    attack = TemporalMessage.create("Stuned", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    this.display = false;
+                    this.Stuned = true;
+                }
+                this.messages.temporalText.push(attack);
+                if(this.defending != -1){
                     this.state = AttackPhases.ATTACK;
                  }
                 break;
 w 
             case AttackPhases.ATTACK:
 
-                let countdown = 0;
                 let random;
 
                 for (let i = 0; i < this.attackerMinion.events.length; ++i)
                 {
                     if (this.attackerMinion.events[i].name === EffectId.STUN)
                     {
-                        countdown ++;
+                        this.countdown ++;
                     }
                     
                     if (this.attackerMinion.events[i].name === EffectId.CONFUSION)
                     {
                         random = Math.floor(Math.random() * 2);
-                        countdown = countdown + random;
+                        this.countdown = this.countdown + random;
                     }
         }
 
-                if (countdown > 0)
+                if (this.countdown > 0)
                 {
                     this.state = AttackPhases.SELECTION;
                 }
 
-                if (countdown === 0)
+                if (this.countdown === 0)
                 {
                     let eventAttack = new EventAttack(EffectId.ATTACK, this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
                     let D20Attack = eventAttack.D20();
                     this.damageDealed = eventAttack.execute(D20Attack);
-                    let D20Block = eventAttack.D20();
-                    this.blockedDamage = eventAttack.blocking(D20Block);
-                    
+
+                    if (this.Confused === false && this.Stuned === false) {
+                        let D20Block = eventAttack.D20();
+                        this.blockedDamage = eventAttack.blocking(D20Block); 
+                    }
+                    else{
+                        this.blockedDamage = 0;
+                    }
+                    console.log(this.damageDealed , this.blockedDamage);
                     let trueDamage = (this.damageDealed - this.blockedDamage);
                     
                     if (this.blockedDamage > 0){
@@ -240,19 +264,9 @@ w
                 return false;
             }
             else if(this.buttons[1][1].isPressed === true){
-
-                if (this.isConfused() === false){
-                    console.log("pressed defend");
-                    this.display = false;
-                    return true;
-                }  
-                else{
-                    console.log("you'r confused and fail the parry");
-                    this.display = false;
-                    return false;
-                }
-                    
-
+                console.log("pressed defend");
+                this.display = false;
+                return true;
             }
             else{
                 return -1;
@@ -328,5 +342,29 @@ w
 
             return false;
         }
+    }
+
+    isConfused(){
+        let random = Math.floor(Math.random() * 2)
+        for (let i = 0; i < this.defenderMinion.events.length; ++i)
+        {
+            if (this.defenderMinion.events[i].name === EffectId.CONFUSION){
+                if (random === 0){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    isStuned(){
+        for (let i = 0; i < this.defenderMinion.events.length; ++i)
+        {
+            console.log("asdasdasd");
+            if (this.defenderMinion.events[i].name === EffectId.STUN){
+                console.log("esta turbo stuneado");
+                return true;
+            }
+        }
+        return false;
     }
 } 
