@@ -216,6 +216,9 @@ export default class Game {
     }
 
     renderTemporalTextos() {
+        this.context.strokeStyle = 'black';
+        this.context.lineWidth = 3;
+        this.context.textAlign = "center";
         for (let i = 0; i < this.messages.temporalText.length; ++i) {
             switch (this.messages.temporalText[i].state) {
                 case MessageStates.NOT_PRINTING:
@@ -224,12 +227,16 @@ export default class Game {
                 case MessageStates.PRINTING:
                     this.context.font = this.messages.temporalText[i].fontSize + 'px Enchanted_Lands';
                     this.context.fillStyle = this.messages.temporalText[i].color;
+                    this.context.strokeText(this.messages.temporalText[i].texto, this.messages.temporalText[i].xPos, this.messages.temporalText[i].yPos);
                     this.context.fillText(this.messages.temporalText[i].texto, this.messages.temporalText[i].xPos, this.messages.temporalText[i].yPos);
+                    
                     break;
                 case MessageStates.FADING:
                     this.context.font = this.messages.temporalText[i].fontSize + 'px Enchanted_Lands';
                     this.context.fillStyle = this.messages.temporalText[i].color;
+                    this.context.strokeText(this.messages.temporalText[i].texto, this.messages.temporalText[i].xPos, this.messages.temporalText[i].yPos);
                     this.context.fillText(this.messages.temporalText[i].texto, this.messages.temporalText[i].xPos, this.messages.temporalText[i].yPos);
+
                     break;
             }
         }
@@ -402,7 +409,7 @@ export default class Game {
         switch (card.zoomState) {
             case CardStates.ZOOM:
                 // console.log(card);
-                this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width / 3 + 60, this.canvas.height / 6 + 70, bigImgXSize * 9, bigImgYSize * 9);
+                this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width / 3 + 80, this.canvas.height / 6 + 70, bigImgXSize * 9, bigImgYSize * 9);
                 this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width / 3 + 40, this.canvas.height / 12, 63 * 9, 100 * 9);
                 if (card.category === "minion" || card.category === "weapon") {
                     this.context.drawImage(this.assets.icons[0], 700, 940, 100, 100);
@@ -421,46 +428,61 @@ export default class Game {
     
                 switch (card.category) {
                     case "minion":
+                        this.context.strokeStyle = 'black';
+                        this.context.lineWidth = 3;
                         this.context.font = '80px Enchanted_Lands';
-                        this.context.fillStyle = 'black';
-                        this.context.fillText(card.baseAttack, 737, 1015);
+                        this.context.fillStyle = 'white';
+                        this.context.fillText(card.baseAttack, 750, 1015);
+                        this.context.strokeText(card.baseAttack, 750, 1015);
     
                         this.context.fillStyle = 'darkblue';
-                        this.context.fillText(card.baseDefense, 952, 1015);
+                        this.context.fillText(card.baseDefense, 965, 1015);
+                        this.context.strokeText(card.baseDefense, 965, 1015);
     
                         this.context.fillStyle = 'crimson';
-                        this.context.fillText(card.baseHp, 1158, 1015);
+                        this.context.fillText(card.baseHp, 1180, 1015);
+                        this.context.strokeText(card.baseHp, 1180, 1015);
                         break;
     
                     case "weapon":
+                        this.context.strokeStyle = 'black';
+                        this.context.lineWidth = 3;
                         this.context.font = '80px Enchanted_Lands';
     
                         this.context.fillStyle = 'blue';
-                        this.context.fillText(card.baseBlock, 950, 1015);
+                        this.context.fillText(card.baseBlock, 965, 1015);
+                        this.context.strokeText(card.baseBlock, 965, 1015);
     
                         this.context.fillStyle = 'red';
-                        this.context.fillText(card.baseDurability, 1158, 1015);
+                        this.context.fillText(card.baseDurability, 1180, 1015);
+                        this.context.strokeText(card.baseDurability, 1180, 1015);
     
                         this.context.fillStyle = 'violet';
-                        this.context.fillText(card.baseTurnForUse, 1250, 610);
+                        this.context.fillText(card.baseTurnForUse, 1260, 610);
+                        this.context.strokeText(card.baseTurnForUse, 1260, 610); 
     
                         if (card.type === "range") {
                             this.context.drawImage(this.assets.icons[2], 625, 555, 70, 70);
                             this.context.fillStyle = 'green';
-                            this.context.fillText(card.baseAttack, 728, 1015);
+                            this.context.fillText(card.baseAttack, 750, 1015);
+                            this.context.strokeText(card.baseAttack, 750, 1015);
                         } else {
                             this.context.drawImage(this.assets.icons[1], 625, 555, 70, 70);
                             this.context.fillStyle = 'darkorange';
-                            this.context.fillText(card.baseAttack, 728, 1015);
+                            this.context.fillText(card.baseAttack, 750, 1015);
+                            this.context.strokeText(card.baseAttack, 750, 1015);
                         }
     
                         break;
     
                     case "event":
+                        this.context.strokeStyle = 'black';
+                        this.context.lineWidth = 3;
                         this.context.font = '80px Enchanted_Lands';
     
                         this.context.fillStyle = 'violet';
-                        this.context.fillText(card.baseDuration, 1250, 610);
+                        this.context.fillText(card.baseDuration, 1260, 610);
+                        this.context.strokeText(card.baseDuration, 1260, 610);
     
                         if (card.type === "buff") {
                             this.context.drawImage(this.assets.icons[3], 625, 555, 70, 70);
@@ -479,7 +501,7 @@ export default class Game {
                 if (card.category === "minion") { // pintar el ataque minion
     
                     if (card.weapon != undefined) {
-    
+                        this.context.textAlign = "left";
                         if (card.timer.value < 0) {
                             if (this.mouse.x > card.xPos + card.xSize / 2) {
                                 if (card.weapon.type === "melee") {
@@ -573,7 +595,9 @@ export default class Game {
         let offset = 12;
         let littleImgXSize = 54;
         let littleImgYSize = 78;
-    
+        this.context.strokeStyle = 'black';
+        this.context.lineWidth = 1;
+        this.context.textAlign = "center";
         switch (card.zoomState) {
             case CardStates.NOT_SELECTED:
                 if (card.category != "character") {
