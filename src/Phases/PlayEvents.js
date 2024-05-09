@@ -134,15 +134,57 @@ export default class PlayEvents extends Phase {
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
                     // let arrayEffectos = [];
                     let effects;
+                    console.log(card);
+                    if (card.cardId != 32)
+                        {
+                            for (let index = 0; index < card.events.length; index++) {
+                                console.log("card effects");
+                                console.log(this.other);
+                                effects = this.factory.createEvent(card.events[index].value, this.current, this.other); 
+                                
+                               foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
+                               done =  effects.execute();
+                            }
 
-                    for (let index = 0; index < card.events.length; index++) {
-                        console.log("card effects");
-                        console.log(this.other);
-                        effects = this.factory.createEvent(card.events[index].value, this.current, this.other); 
-                        
-                       foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
-                       done =  effects.execute();
-                    }
+                        }
+
+                    if (card.cardId === 32)
+                        {
+                            done = this.applyRandomBookEffect(card, foeSelectedMinion);
+                            // switch (random)
+                            // {
+                            //     case 0:
+                            //         index = [0,3]
+                            //         for (let i = 0; i < index.length; ++i)
+                            //             {
+                            //                 effects = this.factory.createEvent(card.events[index[i]].value, this.current, this.other); 
+                                
+                            //                 foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
+                            //                 done =  effects.execute();
+                            //             }
+                                
+                            //     case 1:
+                            //         index = [1,3]
+                            //         for (let i = 0; i < index.length; ++i)
+                            //             {
+                            //                 effects = this.factory.createEvent(card.events[index[i]].value, this.current, this.other); 
+                                
+                            //                 foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
+                            //                 done =  effects.execute();
+                            //             }
+
+                            //     case 2:
+                            //         index = [2,3]
+                            //         for (let i = 0; i < index.length; ++i)
+                            //             {
+                            //                 effects = this.factory.createEvent(card.events[index[i]].value, this.current, this.other); 
+                                
+                            //                 foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
+                            //                 done =  effects.execute();
+                            //             }
+                            // }
+
+                        }                   
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -187,4 +229,43 @@ export default class PlayEvents extends Phase {
         }
         return other;
     }
+
+    applyRandomBookEffect(card, foeSelectedMinion) {
+        let random = Math.floor(Math.random() * 5);
+        let index;
+        let effects;
+        let done;
+    
+        switch (random) {
+            case 0:
+            case 1:
+                index = [0, 3];
+                break;
+    
+            case 2:
+                index = [1, 3];
+                break;
+    
+            case 3:
+            case 4:
+                index = [2, 3];
+                break;
+    
+            default:
+                index = [];
+                break;
+        }
+    
+        for (let i = 0; i < index.length; i++) {
+            let eventIndex = index[i];
+            if (card.events[eventIndex]) {
+                effects = this.factory.createEvent(card.events[eventIndex].value, this.current, this.other);
+                foeSelectedMinion.events.push(effects); // Añadir los efectos al minion
+                done = effects.execute();
+            }
+        }
+    
+        return done;
+    }
+    
 }

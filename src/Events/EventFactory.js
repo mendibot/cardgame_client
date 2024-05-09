@@ -16,6 +16,7 @@ import EventSummon_character from "./EventSummon_character.js";
 import { EffectId } from "../Constants.js";
 import InitBurn from "./InitBurn.js";
 import EventSpellBook from "./EventSpellBook.js";
+import EventBook from "./EventBook.js";
 
 
 export default class EventFactory {
@@ -145,10 +146,17 @@ export default class EventFactory {
                     break;
                 
                 case EffectId.SPELL_BOOK:
+                    console.log(eventPreparation);
                     selectedEvent = eventPreparation.getEventUsingCard();
+                    console.log(selectedEvent);
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
                     event = new EventSpellBook(name, selectedEvent, foeSelectedMinion, deckEvents);
                     break;
+
+                case EffectId.BOOK:
+                    selectedEvent = eventPreparation.getEventUsingCard();
+                    currentSelectedMinion = boardDeckCurrent.getCardSelected();
+                    event = new EventBook(name, selectedEvent, currentSelectedMinion, deckEvents)
                 }
 
         

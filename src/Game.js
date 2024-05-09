@@ -36,9 +36,23 @@ export default class Game {
         this.playername = playername;
         this.particles = [];
         this.language = language;
+        console.log(this.language);
     }
 
     static create(canvas, context, cardData, contrincant, playername, language) {
+        if (language === "English")
+            {
+                language = 0
+            }
+
+        if (language === "Euskera")
+            {
+                language = 1
+            }
+        else 
+            {
+                language = 0;
+            }
         return new Game(canvas, context, cardData, contrincant, playername, language);
     }
 
@@ -51,7 +65,7 @@ export default class Game {
         this.decksArray = DeckContainer.createDecks(this.cardData);
         this.timer = new Timer(2, 1);
         this.buttons = ButtonContainer.createButtons();
-        this.messages = MessageContainer.createTextPhases();
+        this.messages = MessageContainer.createTextPhases(this.language);
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
         let jugadores = [this.playername, this.contrincant];
@@ -118,8 +132,8 @@ export default class Game {
                 this.context.font = '60 Enchanted_Lands';
                 this.context.fillStyle = 'white';
                 this.context.fillText("GAME OVER ", 800, 500);
-                this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn + " WINS", 760, 550);
-                globals.gameData.winner = this.decksArray[1][this.currentTurn.currentTurn].deck[0].nameEn;
+                this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].name[this.language] + " WINS", 760, 550);
+                globals.gameData.winner = this.decksArray[1][this.currentTurn.currentTurn].deck[0].name[this.language];
                 break;
             default:
                 console.error("Error: Game State invalid");
@@ -167,6 +181,9 @@ export default class Game {
     }
 
     renderTextos() {
+        let texto;
+        let addX = 0;
+        let addY = 0;
         for (let i = 0; i < this.messages.textos.length; ++i) {
             switch (this.messages.textos[i].state) {
                 case MessageStates.NOT_PRINTING:
@@ -175,7 +192,23 @@ export default class Game {
                 case MessageStates.PRINTING:
                     this.context.fillStyle = this.messages.textos[i].color;
                     this.context.font = this.messages.textos[i].fontSize + 'px Enchanted_Lands';
-                    this.context.fillText(this.messages.textos[i].texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
+                    ///////////////////////////////////
+                    texto = this.messages.textos[i].cutInHalf(35);
+                    if (texto.constructor === Array)
+                        {
+                            for (let j = 0; j < texto.length; ++j)
+                                {   
+                                    this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
+                                    addX += 30;
+                                    addY += 30;
+                                }
+                        }
+                    else 
+                    {
+                        this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
+                    }
+                    
+                    
                     break;
             }
         }
@@ -454,7 +487,7 @@ export default class Game {
                                     this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20, 3);
                                     this.context.fillStyle = 'black';
                                     this.context.font = '35px Enchanted_Lands';
-                                    this.context.fillText(card.weapon.nameEn, this.mouse.x + 30, this.mouse.y - 30);
+                                    this.context.fillText(card.weapon.name[this.language], this.mouse.x + 30, this.mouse.y - 30);
                                     this.context.fillText("ATK " + card.weapon.attack, this.mouse.x + 30, this.mouse.y + 10);
                                     this.context.fillText("BLK " + card.weapon.block, this.mouse.x + 30, this.mouse.y + 50);
                                     this.context.fillText("DUR " + card.weapon.durability, this.mouse.x + 30, this.mouse.y + 90);
@@ -464,7 +497,7 @@ export default class Game {
                                     this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20, 3);
                                     this.context.fillStyle = 'black';
                                     this.context.font = '35px Enchanted_Lands';
-                                    this.context.fillText(card.weapon.nameEn, this.mouse.x + 30, this.mouse.y - 30);
+                                    this.context.fillText(card.weapon.name[this.language], this.mouse.x + 30, this.mouse.y - 30);
                                     this.context.fillText("ATK " + card.weapon.attack, this.mouse.x + 30, this.mouse.y + 10);
                                     this.context.fillText("BLK " + card.weapon.block, this.mouse.x + 30, this.mouse.y + 50);
                                     this.context.fillText("DUR " + card.weapon.durability, this.mouse.x + 30, this.mouse.y + 90);
@@ -474,7 +507,7 @@ export default class Game {
                                     this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x + 190, this.mouse.y, littleImgXSize * 1.4, littleImgYSize * 1.4, 20, 3);
                                     this.context.fillStyle = 'black';
                                     this.context.font = '35px Enchanted_Lands';
-                                    this.context.fillText(card.weapon.nameEn, this.mouse.x + 30, this.mouse.y - 30);
+                                    this.context.fillText(card.weapon.name[this.language], this.mouse.x + 30, this.mouse.y - 30);
                                     this.context.fillText("ATK " + card.weapon.attack, this.mouse.x + 30, this.mouse.y + 10);
                                     this.context.fillText("BLK " + card.weapon.block, this.mouse.x + 30, this.mouse.y + 50);
                                     this.context.fillText("AMO " + card.weapon.amount, this.mouse.x + 30, this.mouse.y + 90);
@@ -488,7 +521,7 @@ export default class Game {
                                     this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20, 3);
                                     this.context.fillStyle = 'black';
                                     this.context.font = '35px Enchanted_Lands';
-                                    this.context.fillText(card.weapon.nameEn, this.mouse.x - 280, this.mouse.y - 30);
+                                    this.context.fillText(card.weapon.name[this.language], this.mouse.x - 280, this.mouse.y - 30);
                                     this.context.fillText("ATK " + card.weapon.attack, this.mouse.x - 280, this.mouse.y + 10);
                                     this.context.fillText("BLK " + card.weapon.block, this.mouse.x - 280, this.mouse.y + 50);
                                     this.context.fillText("DUR " + card.weapon.durability, this.mouse.x - 280, this.mouse.y + 90);
@@ -498,7 +531,7 @@ export default class Game {
                                     this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y - 15, littleImgXSize * 1.4, littleImgYSize * 1.4, 20, 3);
                                     this.context.fillStyle = 'black';
                                     this.context.font = '35px Enchanted_Lands';
-                                    this.context.fillText(card.weapon.nameEn, this.mouse.x - 280, this.mouse.y - 30);
+                                    this.context.fillText(card.weapon.name[this.language], this.mouse.x - 280, this.mouse.y - 30);
                                     this.context.fillText("ATK " + card.weapon.attack, this.mouse.x - 280, this.mouse.y + 10);
                                     this.context.fillText("BLK " + card.weapon.block, this.mouse.x - 280, this.mouse.y + 50);
                                     this.context.fillText("DUR " + card.weapon.durability, this.mouse.x - 280, this.mouse.y + 90);
@@ -508,7 +541,7 @@ export default class Game {
                                     this.drawRoundedImage(this.assets.ImageSmallArray[card.weapon.cardId - 1], this.mouse.x - 120, this.mouse.y, littleImgXSize * 1.4, littleImgYSize * 1.4, 20, 3);
                                     this.context.fillStyle = 'black';
                                     this.context.font = '35px Enchanted_Lands';
-                                    this.context.fillText(card.weapon.nameEn, this.mouse.x - 280, this.mouse.y - 30);
+                                    this.context.fillText(card.weapon.name[this.language], this.mouse.x - 280, this.mouse.y - 30);
                                     this.context.fillText("ATK " + card.weapon.attack, this.mouse.x - 280, this.mouse.y + 10);
                                     this.context.fillText("BLK " + card.weapon.block, this.mouse.x - 280, this.mouse.y + 50);
                                     this.context.fillText("AMO " + card.weapon.amount, this.mouse.x - 280, this.mouse.y + 90);
@@ -925,18 +958,18 @@ export default class Game {
     printText(card) {
         this.context.fillStyle = "white";
         this.context.font = '45px Enchanted_Lands';
-        this.context.fillText(card.nameEn, this.canvas.width / 2.41, this.canvas.height / 1.603);
+        this.context.fillText(card.name[this.language], this.canvas.width / 2.41, this.canvas.height / 1.603);
     
         this.context.fillStyle = "black";
         this.context.font = '45px Enchanted_Lands';
-        this.context.fillText(card.nameEn, this.canvas.width / 2.4, this.canvas.height / 1.6);
+        this.context.fillText(card.name[this.language], this.canvas.width / 2.4, this.canvas.height / 1.6);
         this.context.font = '30px Enchanted_Lands';
     
         var maxWidth = 340; // Ancho máximo de la línea
         var lineHeight = 40; // Altura de línea
         var x = this.canvas.width / 2.4; // Posición x del texto
         var y = this.canvas.height / 1.5; // Posición y del texto
-        var text = card.cardDescriptionEn; // Texto a dibujar
+        var text = card.cardDescription[this.language]; // Texto a dibujar
         var words = text.split(' ');
         var line = '';
         for (var i = 0; i < words.length; i++) {

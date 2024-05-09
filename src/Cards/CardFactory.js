@@ -15,9 +15,11 @@ export default class CardFactory {
 
     createCard(cardId) {
         let card;
+        let name = [];
         let nameEn;
         let nameEu;
         let category;
+        let cardDescription = [];
         let cardDescriptionEn;
         let cardDescriptionEu;
         let rarity;
@@ -56,8 +58,10 @@ export default class CardFactory {
                         cardId = this.cardData[i].cardsid;
                         nameEn = this.cardData[i].card_nameen;
                         nameEu = this.cardData[i].card_nameeu;
+                        name = [nameEn, nameEu];
                         cardDescriptionEn = this.cardData[i].card_descriptionen;
                         cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                        cardDescription= [cardDescriptionEn, cardDescriptionEu];
                         rarity = this.cardData[i].rarity;
                         quantity = this.cardData[i].quantity;                        
     
@@ -74,15 +78,17 @@ export default class CardFactory {
                         baseDefense = attributes[1].def;
                         baseHp = attributes[2].hp;
     
-                        card = new Minion(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg, bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
+                        card = new Minion(cardId, name, category, cardDescription, quantity, smallImg, bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
                         break;
     
                     case "event":
                         cardId = this.cardData[i].cardsid;
                         nameEn = this.cardData[i].card_nameen;
                         nameEu = this.cardData[i].card_nameeu;
+                        name = [nameEn, nameEu];
                         cardDescriptionEn = this.cardData[i].card_descriptionen;
                         cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                        cardDescription= [cardDescriptionEn, cardDescriptionEu];
                         rarity = this.cardData[i].rarity;
                         quantity = this.cardData[i].quantity;
                         type = this.cardData[i].type;
@@ -94,7 +100,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = Event.create(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, type, smallImg, bigImg, rarity, atributescopy, effectscopy);
+                        card = Event.create(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg, rarity, atributescopy, effectscopy);
                         card.baseDuration = card.getDuration();
                         break;
     
@@ -102,8 +108,10 @@ export default class CardFactory {
                         cardId = this.cardData[i].cardsid;
                         nameEn = this.cardData[i].card_nameen;
                         nameEu = this.cardData[i].card_nameeu;
+                        name = [nameEn, nameEu];
                         cardDescriptionEn = this.cardData[i].card_descriptionen;
                         cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                        cardDescription= [cardDescriptionEn, cardDescriptionEu];
                         rarity = this.cardData[i].rarity;
                         quantity = this.cardData[i].quantity;
                         type = this.cardData[i].type;
@@ -125,15 +133,17 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = new Weapon(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects2copy);
+                        card = new Weapon(cardId, name, category, cardDescription, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects2copy);
                         break;
     
                     case "joseph":
                         cardId = this.cardData[i].cardsid;
                         nameEn = this.cardData[i].card_nameen;
                         nameEu = this.cardData[i].card_nameeu;
+                        name = [nameEn, nameEu];
                         cardDescriptionEn = this.cardData[i].card_descriptionen;
                         cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                        cardDescription= [cardDescriptionEn, cardDescriptionEu];
                         quantity = this.cardData[i].quantity;
                         smallBorder = this.cardData[i].border_small;
                         bigBorder = this.cardData[i].border_big;
@@ -143,22 +153,24 @@ export default class CardFactory {
                         duration =  attributes[0].duration;
                         baseDuration = attributes[0].duration;
     
-                        card = new Joseph(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity,smallImg,bigImg, duration, baseDuration);
+                        card = new Joseph(cardId, name, category, cardDescription, quantity,smallImg,bigImg, duration, baseDuration);
                         break;
     
                     case "character":
                         cardId = this.cardData[i].cardsid;
                         nameEn = this.cardData[i].card_nameen;
                         nameEu = this.cardData[i].card_nameeu;
+                        name = [nameEn, nameEu];
                         cardDescriptionEn = this.cardData[i].card_descriptionen;
                         cardDescriptionEu = this.cardData[i].card_descriptioneu;
+                        cardDescription= [cardDescriptionEn, cardDescriptionEu];
                         quantity = this.cardData[i].quantity;
                         smallBorder = this.cardData[i].border_small;
                         bigBorder = this.cardData[i].border_big;
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = new Character(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg);
+                        card = new Character(cardId, name, category, cardDescription, quantity, smallImg, bigImg);
                         break;
                 }
             }
