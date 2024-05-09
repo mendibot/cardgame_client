@@ -36,7 +36,6 @@ export default class Game {
         this.playername = playername;
         this.particles = [];
         this.language = language;
-        console.log(this.language);
     }
 
     static create(canvas, context, cardData, contrincant, playername, language) {
@@ -187,12 +186,10 @@ export default class Game {
         for (let i = 0; i < this.messages.textos.length; ++i) {
             switch (this.messages.textos[i].state) {
                 case MessageStates.NOT_PRINTING:
-                    //nada
                     break;
                 case MessageStates.PRINTING:
                     this.context.fillStyle = this.messages.textos[i].color;
                     this.context.font = this.messages.textos[i].fontSize + 'px Enchanted_Lands';
-                    ///////////////////////////////////
                     texto = this.messages.textos[i].cutInHalf(35);
                     if (texto.constructor === Array)
                         {
