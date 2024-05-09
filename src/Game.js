@@ -49,6 +49,10 @@ export default class Game {
             {
                 language = 1
             }
+        else 
+            {
+                language = 0;
+            }
         return new Game(canvas, context, cardData, contrincant, playername, language);
     }
 
