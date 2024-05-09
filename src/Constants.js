@@ -110,7 +110,9 @@ export const AttackPhases ={
     COMPROBATION:               1,
     DEFEND:                     2,
     ATTACK:                     3,
-    IS_ANY_MINION_DEAD:         4
+    IS_ANY_MINION_DEAD:         4,
+    MELEE_ATTACK:               5,
+    GO_BACK:                    6
 }
 
 export const MessageStates = {
