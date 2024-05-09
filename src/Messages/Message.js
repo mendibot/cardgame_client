@@ -28,25 +28,23 @@ export default class Message
         let texto;
         if (this.texto[this.language].length > indexMax) { // `indexMax` es la longitud máxima que queremos para la frase
             let correctIndex = this.findSpace(indexMax);
-            let texto1 = this.texto[this.language].substring(0, correctIndex + 1);
+            let texto1 = this.texto[this.language].substring(0, correctIndex);
             let texto2 = this.texto[this.language].substring(correctIndex + 1);
             texto = [texto1, texto2];
-        }
-        else 
-        {
-            texto = this.texto[this.language]
+        } else {
+            texto = this.texto[this.language];
         }
         return texto;
     }
     
     findSpace(index) {
-        let correctIndex;
-        while (this.texto[this.language].substring(index, index + 1) !== " ") {
-            index++;
-            correctIndex = index;
+        let correctIndex = index;
+        while (correctIndex > 0 && this.texto[this.language].charAt(correctIndex) !== " ") {
+            correctIndex--;
         }
         return correctIndex;
     }
+    
     
 
 
