@@ -17,6 +17,7 @@ import { EffectId } from "../Constants.js";
 import InitBurn from "./InitBurn.js";
 import EventSpellBook from "./EventSpellBook.js";
 import EventBook from "./EventBook.js";
+import EventBlackOut from "./EventBlackOut.js";
 
 
 export default class EventFactory {
@@ -62,7 +63,7 @@ export default class EventFactory {
                     break;
         
                 case EffectId.EVENT_DURATION:
-                    event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, phase);
+                    event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, phase, starterDeckFoe);
                     break;
         
                 case EffectId.JOSEPH:
@@ -157,9 +158,9 @@ export default class EventFactory {
                     selectedEvent = eventPreparation.getEventUsingCard();
                     currentSelectedMinion = boardDeckCurrent.getCardSelected();
                     event = new EventBook(name, selectedEvent, currentSelectedMinion, deckEvents)
+                    break;
                 }
-
-        
+                
             return event;   
         }
         

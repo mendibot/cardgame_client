@@ -160,13 +160,12 @@ export const EffectId={
     WATER_BUCKET:       11,
     BOOK:               12,
     SUMMON_CHARACTER:   13,
-    JOSEPH:            14, 
-    EVENT_DURATION:    15,
-    COOLDOWN:          16,
-    ATTACK:            17,
+    JOSEPH:             14, 
+    EVENT_DURATION:     15,
+    COOLDOWN:           16,
+    ATTACK:             17,
     INIT_BURN:          18,
-
-
+    
 }
 export const ParticleType ={
     EXPLOSION:0,

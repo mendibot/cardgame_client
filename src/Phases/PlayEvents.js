@@ -135,7 +135,7 @@ export default class PlayEvents extends Phase {
                     // let arrayEffectos = [];
                     let effects;
                     console.log(card);
-                    if (card.cardId != 32)
+                    if (card.cardId != 32 && card.cardId != 34)
                         {
                             for (let index = 0; index < card.events.length; index++) {
                                 console.log("card effects");
@@ -148,43 +148,26 @@ export default class PlayEvents extends Phase {
 
                         }
 
-                    if (card.cardId === 32)
+                    if (card.cardId === 32) //spell book
                         {
                             done = this.applyRandomBookEffect(card, foeSelectedMinion);
-                            // switch (random)
-                            // {
-                            //     case 0:
-                            //         index = [0,3]
-                            //         for (let i = 0; i < index.length; ++i)
-                            //             {
-                            //                 effects = this.factory.createEvent(card.events[index[i]].value, this.current, this.other); 
-                                
-                            //                 foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
-                            //                 done =  effects.execute();
-                            //             }
-                                
-                            //     case 1:
-                            //         index = [1,3]
-                            //         for (let i = 0; i < index.length; ++i)
-                            //             {
-                            //                 effects = this.factory.createEvent(card.events[index[i]].value, this.current, this.other); 
-                                
-                            //                 foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
-                            //                 done =  effects.execute();
-                            //             }
-
-                            //     case 2:
-                            //         index = [2,3]
-                            //         for (let i = 0; i < index.length; ++i)
-                            //             {
-                            //                 effects = this.factory.createEvent(card.events[index[i]].value, this.current, this.other); 
-                                
-                            //                 foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
-                            //                 done =  effects.execute();
-                            //             }
-                            // }
-
-                        }                   
+                        }
+                        
+                    if (card.cardId === 34) //black out
+                        {
+                            effects = this.factory.createEvent(card.events[0].value, this.current, this.other);
+                            for (let i = 0; i < this.decksArray[4][this.other].deck.length; ++i)
+                                {
+                                    this.decksArray[4][this.other].deck[i].events.push(effects); 
+                                    done =  effects.execute(); 
+                                }
+                            for (let i = 0; i < this.boardDeckFoe.deck.length; ++i)
+                                {
+                                    this.boardDeckFoe.deck[i].events.push(effects); 
+                                    done =  effects.execute(); 
+                                } 
+                            
+                        }
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;

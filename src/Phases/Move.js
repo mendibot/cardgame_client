@@ -70,7 +70,7 @@ export default class Move extends Phase {
                     {
                         random = Math.floor(Math.random() * 2);
                         console.log("random = " + random);
-                        this.countdown = countdown + random;
+                        this.countdown = this.countdown + random;
                         console.log(this.countdown);
                     }
                    
