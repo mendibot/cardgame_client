@@ -88,7 +88,23 @@ export default class Attack extends Phase {
                 break;
 
             case AttackPhases.DEFEND:
-                this.defending = this.defend();
+                let attack;
+                if (this.isConfused() === false && this.isStuned() === false) {
+                    this.defending = this.defend();
+                }
+                else if (this.isConfused() === true){
+                    this.defending = true;
+                    attack = TemporalMessage.create("Confused", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    this.display = false;
+                    this.Confused = true;
+                }
+                else if (this.isStuned() === true){
+                    this.defending = true;
+                    attack = TemporalMessage.create("Stuned", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    this.display = false;
+                    this.Stuned = true;
+                }
+                this.messages.temporalText.push(attack);
                 if(this.defending != -1){
                     this.state = AttackPhases.ATTACK;
                  }
@@ -248,25 +264,9 @@ w
                 return false;
             }
             else if(this.buttons[1][1].isPressed === true){
-
-                if (this.isConfused() === false && this.isStuned() === false){
-                    console.log("pressed defend");
-                    this.display = false;
-                    return true;
-                }  
-                else if (this.isConfused() === true){
-                    console.log("you'r confused and fail the parry");
-                    this.display = false;
-                    this.isConfused = true;
-                    return false;
-                }       
-                else if (this.isStuned() === true){
-                    console.log("you'r stuned and fail the parry");
-                    this.display = false;
-                    this.isStuned = true;
-                    return false;
-                }             
-
+                console.log("pressed defend");
+                this.display = false;
+                return true;
             }
             else{
                 return -1;
