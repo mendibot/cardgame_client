@@ -155,6 +155,7 @@ export const EffectId={
     STATS_CHANGER:      6,
     POSITION_MODIFIERS: 7,
     DIRECT_DAMAGE:      8,
+    SPELL_BOOK:         9,
     FRIEND:             10,
     WATER_BUCKET:       11,
     BOOK:               12,
