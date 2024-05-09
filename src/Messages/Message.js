@@ -31,7 +31,6 @@ export default class Message
             let texto1 = this.texto[this.language].substring(0, correctIndex + 1);
             let texto2 = this.texto[this.language].substring(correctIndex + 1);
             texto = [texto1, texto2];
-            console.log(this.texto);
         }
         else 
         {

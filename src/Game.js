@@ -193,8 +193,8 @@ export default class Game {
                     this.context.fillStyle = this.messages.textos[i].color;
                     this.context.font = this.messages.textos[i].fontSize + 'px Enchanted_Lands';
                     ///////////////////////////////////
+                    console.log(this.messages.textos);
                     texto = this.messages.textos[i].cutInHalf(35);
-                    console.log(texto); //da un array
                     if (texto.constructor === Array)
                         {
                             for (let j = 0; j < texto.length; ++j)

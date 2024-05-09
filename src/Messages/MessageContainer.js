@@ -30,7 +30,7 @@ export default class MessageContainer{
         messageObject = Message.create(text, 700, 550, 40, "white", language);
         phaseMessages.push(messageObject);
     
-        text = ["choose foe minion and attack", "aukeratu aurkari miniona eta atakatu"];
+        text = ["choose foe minion to attack", "aukeratu atakatu nahih duzun aurkari miniona "];
         messageObject = Message.create(text, 700, 550, 40, "white", language);
         phaseMessages.push(messageObject);
     
