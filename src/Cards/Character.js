@@ -2,8 +2,8 @@ import Card from "./Card.js";
 import { CardStates } from "../Constants.js";
 
 export default class Character extends Card {
-    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg, bigImg) { 
-        super(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity, smallImg, bigImg);
+    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg) { 
+        super(cardId, name, category, cardDescription, quantity, smallImg, bigImg);
     }
 
     update() {
