@@ -269,7 +269,7 @@ export default class Turn{
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
                     
-                    this.messages.textos[Phases.FINAL_TURN].texto = "END OF THE TURN.  NOW, TURN OF " + otherplayer;
+                    this.messages.textos[Phases.FINAL_TURN].texto = ["END OF THE TURN.  NOW, TURN OF " + otherplayer, "TXANDA AMAIERA. ORAIN, HONEN TXANDA: " + otherplayer];
                     
                 }
 

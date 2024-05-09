@@ -1,14 +1,12 @@
 import Timer from "../Time/Timer.js";
 import { CardStates,CardRange } from "../Constants.js";
 export default class Card{
-    constructor(cardId, nameEn, nameEu, category, cardDescriptionEn, cardDescriptionEu, quantity, smallImg, bigImg){ 
+    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg){ 
         
         this.cardId                 = cardId;
-        this.nameEn                 = nameEn;
-        this.nameEu                 = nameEu;
+        this.name                   = name;
         this.category               = category;
-        this.cardDescriptionEn      = cardDescriptionEn;
-        this.cardDescriptionEu      = cardDescriptionEu;
+        this.cardDescription        = cardDescription;
         this.quantity               = quantity;
         this.smallImg               = smallImg;
         this.smallBorder            = 0;
