@@ -75,22 +75,22 @@ export default class Move extends Phase {
                 }
                 this.state = MovePhases.MOVING;
                     break;
-                    case MovePhases.MOVING:
-                        // Calcular el vector entre la posición actual y la posición de destino
-                        const deltaX = this.cell.xPos - this.card.xPos;
-                        const deltaY = this.cell.yPos - this.card.yPos;
-                        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-                        const speed = 5; 
-                        const stepX = (deltaX / distance) * speed;
-                        const stepY = (deltaY / distance) * speed;
-                        this.card.xPos += stepX;
-                        this.card.yPos += stepY;                    
-                        const tolerance = 3; 
-                        if (Math.abs(this.card.xPos - this.cell.xPos) < tolerance && Math.abs(this.card.yPos - this.cell.yPos) < tolerance) {
-                            this.state = MovePhases.MOVE;
-                        }
-                        break;
-                    
+            case MovePhases.MOVING:
+                // Calcular el vector entre la posición actual y la posición de destino
+                const deltaX = this.cell.xPos - this.card.xPos;
+                const deltaY = this.cell.yPos - this.card.yPos;
+                const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                const speed = 5; 
+                const stepX = (deltaX / distance) * speed;
+                const stepY = (deltaY / distance) * speed;
+                this.card.xPos += stepX;
+                this.card.yPos += stepY;                    
+                const tolerance = 3; 
+                if (Math.abs(this.card.xPos - this.cell.xPos) < tolerance && Math.abs(this.card.yPos - this.cell.yPos) < tolerance) {
+                    this.state = MovePhases.MOVE;
+                }
+                break;
+            
                 
             case MovePhases.MOVE:
                 if (countdown > 0) {
