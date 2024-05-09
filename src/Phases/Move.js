@@ -59,44 +59,51 @@ export default class Move extends Phase {
                 for (let i = 0; i < this.card.events.length; ++i) {
                     if (this.card.events[i].name === EffectId.ROOT)
                     {
-                        countdown ++;                           
+                        this.countdown ++;                           
                     }
                     if (this.card.events[i].name === EffectId.STUN)
                     {
-                        countdown ++;
-                        
+                        this.countdown ++;
                     }
                     if (this.card.events[i].name === EffectId.CONFUSION)
                     {
                         random = Math.floor(Math.random() * 2);
-                        countdown = countdown + random;
+                        console.log("random = " + random);
+                        this.countdown = countdown + random;
+                        console.log(this.countdown);
                     }
                    
                 }
                 this.state = MovePhases.MOVING;
                     break;
-                    case MovePhases.MOVING:
-                        // Calcular el vector entre la posición actual y la posición de destino
-                        const deltaX = this.cell.xPos - this.card.xPos;
-                        const deltaY = this.cell.yPos - this.card.yPos;
-                        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-                        const speed = 5; 
-                        const stepX = (deltaX / distance) * speed;
-                        const stepY = (deltaY / distance) * speed;
-                        this.card.xPos += stepX;
-                        this.card.yPos += stepY;                    
-                        const tolerance = 3; 
-                        if (Math.abs(this.card.xPos - this.cell.xPos) < tolerance && Math.abs(this.card.yPos - this.cell.yPos) < tolerance) {
-                            this.state = MovePhases.MOVE;
-                        }
-                        break;
-                    
-                
-            case MovePhases.MOVE:
-                if (countdown > 0) {
+            case MovePhases.MOVING:
+                if (this.countdown > 0) {
                     this.state = MovePhases.CARD_SELECTION;
                 }
-                if (countdown === 0) {
+                if (this.countdown === 0) {
+                    // Calcular el vector entre la posición actual y la posición de destino
+                    const deltaX = this.cell.xPos - this.card.xPos;
+                    const deltaY = this.cell.yPos - this.card.yPos;
+                    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                    const speed = 5; 
+                    const stepX = (deltaX / distance) * speed;
+                    const stepY = (deltaY / distance) * speed;
+                    this.card.xPos += stepX;
+                    this.card.yPos += stepY;                    
+                    const tolerance = 3; 
+                    if (Math.abs(this.card.xPos - this.cell.xPos) < tolerance && Math.abs(this.card.yPos - this.cell.yPos) < tolerance) {
+                        this.state = MovePhases.MOVE;
+                        this.countdown = 0;
+                    }
+                } 
+                else {
+                    this.countdown = 0;
+                    return true;
+                }
+                break;
+            
+                
+            case MovePhases.MOVE:
                     this.card.xPos = this.cell.xPos;
                     this.card.yPos = this.cell.yPos;
                     this.card.xSize = this.cell.xSize;
@@ -112,10 +119,7 @@ export default class Move extends Phase {
                     this.cell = undefined;
                     this.state = MovePhases.CARD_SELECTION;
                     return true;
-                } 
-                else {
-                    return true;
-                }
+
             }
         return false;
     }

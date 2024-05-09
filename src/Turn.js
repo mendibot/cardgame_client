@@ -156,7 +156,6 @@ export default class Turn{
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
                 this.phase = this.phases[7].execute();
-
                 break;
 
             case Phases.SKIP:
