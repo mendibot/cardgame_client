@@ -10,14 +10,15 @@ export default class Move extends Phase {
         this.messages           = messages;
         this.countdownTexts     = -1;
         this.state              = MovePhases.CARD_SELECTION;
+        this.countdown          = 0;
         this.cell;
         this.card;
+
 
     }
 
 
     execute() {
-        let countdown = 0;
 
         switch (this.state) {
             case MovePhases.CARD_SELECTION:
