@@ -115,7 +115,7 @@ export default class EventFactory {
                 case EffectId.ROOT:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventRoot(name, selectedEvent, foeSelectedMinion, deckEvents);
+                    event = new EventRoot(name, selectedEvent, foeSelectedMinion, deckEvents, this.messages);
                     break;
         
                 case EffectId.DIRECT_DAMAGE:
