@@ -48,31 +48,59 @@ import globals from "../globals.js";
 
     static initBlood(x, y, particlesArray) {
         const numparticles = 500;
-        const xInit = x + 50;
+        const xInit = x + 30;
         const yInit = y + 50;
-        const yMax = y + 50;
         const radius = 3;
-        const timeToFadeMax = 2;
         const alpha = 1.0;
-        const Y = Math.random() * (yMax - yInit) + yInit;
+    
+        // Definir el ángulo preferencial para la dirección de la salpicadura
+        const preferredAngle = Math.PI / 2; // Dirección preferencial hacia arriba
     
         for (let i = 0; i < numparticles; i++) {
-            const velocity = Math.random() * 50 + 5;
-            const aceleration = 2;
-            const physics = new Physics(velocity, aceleration);
-            const timeToFade = timeToFadeMax;
+            const velocity = Math.random() * 20 + 30; // Velocidad más realista entre 30 y 50
+            const angleVariation = (Math.random() - 0.5) * (Math.PI / 4); // Variación del ángulo de ±45 grados
+            const angle = preferredAngle + angleVariation;
     
-            const particle = new Particles(ParticleType.EXPLOSION, particleState.ON, xInit, Y, radius, alpha, physics, timeToFade, "Red");
+            // Crear la instancia de Physics con los parámetros necesarios
+            const physics = new Physics(
+                velocity, // vlimit
+                2, // aLimit
+                0, // omega
+                angle, // angle
+                0, // xRotorCenter (no usado aquí)
+                0, // yRotorCenter (no usado aquí)
+                0, // yRef (no usado aquí)
+                0, // jumpforce (no usado aquí)
+                0, // ax
+                0, // ay (gravedad)
+            );
     
-            const angle = Math.random() * Math.PI * 2;
-            particle.physics.vx = particle.physics.vlimit * Math.cos(angle);
-            particle.physics.vy = particle.physics.vlimit * Math.sin(angle);
-            particle.physics.ax = particle.physics.aLimit * Math.cos(angle);
-            particle.physics.ay = 100;
+            // Asignar las velocidades iniciales basadas en el ángulo calculado
+            physics.vx = velocity * Math.cos(angle);
+            physics.vy = velocity * Math.sin(angle);
     
+            const timeToFade = Math.random() * 1.5 + 2.5; // Tiempo de desvanecimiento entre 0.5 y 2 segundos
+    
+            // Crear la partícula con las propiedades inicializadas
+            const particle = new Particles(
+                ParticleType.BLOOD,
+                particleState.ON,
+                xInit,
+                yInit,
+                radius,
+                alpha,
+                physics,
+                timeToFade,
+                "DarkRed"
+            );
+    
+            // Añadir la partícula al array
             particlesArray.push(particle);
         }
     }
+    
+    
+    
 
     
     
@@ -83,7 +111,7 @@ import globals from "../globals.js";
             case ParticleType.EXPLOSION:
                 this.updateExplosion(particle,particlesArray);
                 break;
-            case ParticleType.EXPLOSION:
+            case ParticleType.BLOOD:
                 this.updateBlood(particle,particlesArray);
                 break;
             
@@ -132,16 +160,20 @@ import globals from "../globals.js";
         particle.yPos += particle.physics.vy * globals.deltaTime;
     }
 
-    updateBlood(particle,particlesArray){
+    updateBlood(particle, particlesArray) {
+    
         switch (particle.state) {
             case particleState.ON:
                 if (particle.fadeCounter > particle.timeToFade) {
                     particle.fadeCounter = 0;
                     particle.state = particleState.FADE;
+                } else {
+                    particle.fadeCounter += globals.deltaTime;
                 }
                 break;
+    
             case particleState.FADE:
-                particle.alpha -= 0.25;
+                particle.alpha -= 0.01; // Hacer que el desvanecimiento sea más gradual
                 if (particle.alpha <= 0) {
                     particle.state = particleState.OFF;
                 }
@@ -149,24 +181,34 @@ import globals from "../globals.js";
     
             case particleState.OFF:
                 const indexSpriteRemove1 = particlesArray.indexOf(particle);
-                particlesArray.splice(indexSpriteRemove1, 1);
+                if (indexSpriteRemove1 !== -1) {
+                    particlesArray.splice(indexSpriteRemove1, 1);
+                }
                 break;
     
             default:
+                break;
         }
     
+        // Aplicar física
         particle.physics.vx += particle.physics.ax * globals.deltaTime;
-        particle.physics.vy += particle.physics.ay * globals.deltaTime;
-        const velModule = Math.sqrt(Math.pow(particle.physics.vx, 2) + Math.pow(particle.physics.vy, 2));
+        particle.physics.vy += (particle.physics.ay) * globals.deltaTime; // Aplicar gravedad
+    
+        // Verificar si la velocidad es muy baja para detener la partícula
+        const velModule = Math.sqrt(particle.physics.vx ** 2 + particle.physics.vy ** 2);
     
         if (velModule < 1) {
             particle.physics.vx = 0;
             particle.physics.vy = 0;
         }
     
+        // Actualizar la posición
         particle.xPos += particle.physics.vx * globals.deltaTime;
         particle.yPos += particle.physics.vy * globals.deltaTime;
     }
+    
+    
+    
 
  }
 
