@@ -1,6 +1,7 @@
-import { CardStates, EffectId, PlayEventsPhases } from "../Constants.js";
+import { CardStates, EffectId, PlayEventsPhases, MessageCategory } from "../Constants.js";
 import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 export default class PlayEvents extends Phase {
     constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
         super(name);
@@ -44,7 +45,19 @@ export default class PlayEvents extends Phase {
             case PlayEventsPhases.CARD_SELECTION:
                 if (this.boardDeckCurrent.isAnyCardSelected()) {
                     this.card = this.boardDeckCurrent.getCardSelected();
-                    this.state = PlayEventsPhases.PLAY_EVENT;
+
+                    if (this.card.weapon != undefined)
+                        {
+                            this.messages.temporalText.push(TemporalMessage.create("Already has weapon",this.card.xPos + 10, this.card.yPos + 20, 40, 2, "yellow", MessageCategory.DAMAGE));
+                            this.card.state = CardStates.NOT_SELECTED;
+                            this.card.zoomState = CardStates.NOT_SELECTED;
+                            return false;
+                        }
+                    
+                    if (this.card.weapon === undefined)
+                        {
+                            this.state = PlayEventsPhases.PLAY_EVENT;
+                        }
                 }
                 break;
             case PlayEventsPhases.PLAY_EVENT:
