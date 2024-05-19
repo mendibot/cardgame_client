@@ -39,7 +39,7 @@ export default class MessageContainer{
         phaseMessages.push(messageObject);
     
         text = ["END OF THE TURN.   NOW, TURN OF ", "TXANDA AMAIERA.  ORAIN HONEN TXANDA: "];
-        messageObject = Message.create(text, 170, 70, 60, "white", language);
+        messageObject = Message.create(text, 450, 450, 120, "white", language);
         phaseMessages.push(messageObject);
     
         return new MessageContainer(phaseMessages);

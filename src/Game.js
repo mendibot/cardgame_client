@@ -1,4 +1,4 @@
-import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState } from "./Constants.js";
+import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board/Board.js";
 import DeckContainer from "./Deck/DeckContainer.js";
@@ -194,12 +194,31 @@ export default class Game {
                     texto = this.messages.textos[i].cutInHalf(25);
                     if (texto.constructor === Array)
                         {
-                            for (let j = 0; j < texto.length; ++j)
-                                {   
-                                    this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
-                                    addX += 30;
-                                    addY += 50;
+                            if (this.currentTurn.phase != Phases.FINAL_TURN)
+                                {
+                                    for (let j = 0; j < texto.length; ++j)
+                                        {   
+                                            this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
+                                            addX += 30;
+                                            addY += 50;
+                                        }
                                 }
+
+                            if (this.currentTurn.phase === Phases.FINAL_TURN)
+                                {
+                                    this.context.fillStyle = 'rgba(128, 128, 128, 0.5)';
+                                    this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                                    texto = this.messages.textos[i].cutInHalf(20);
+                                    for (let j = 0; j < texto.length; ++j)
+                                        {   
+                                            this.context.fillStyle = "white";
+                                            this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
+                                            addX += 30;
+                                            addY += 150;
+                                        }
+                                }
+                            
                         }
                     else 
                     {
