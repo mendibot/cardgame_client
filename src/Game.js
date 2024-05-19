@@ -115,7 +115,7 @@ export default class Game {
                 break;
             case State.PLAYING:
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
-                this.renderParticles();
+                this.renderBackgroundParticles();
                 this.drawgrids();
                 this.renderDamageNumber();
                 this.rendernames();
@@ -125,6 +125,7 @@ export default class Game {
                 this.renderPhaseCounter();
                 this.renderSkipButton();
                 this.RenderCardsZoomedGrid();
+                this.renderGameParticles();
                 break;
             case State.GAMEOVER:
                 this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
@@ -316,14 +317,14 @@ export default class Game {
     }
     
 
-    renderParticles(){
+    renderBackgroundParticles(){
         for(let i = 0; i< this.particles.length;i++){
             const particle = this.particles[i];
-            this.renderParticle(particle);
+            this.renderBackgroundParticle(particle);
             }
         }
 
-        renderParticle(particle) {
+        renderBackgroundParticle(particle) {
             const type = particle.id;
         
             switch (type) {
@@ -334,6 +335,28 @@ export default class Game {
                     break;
             }
         }
+
+        renderGameParticles(){
+            for(let i = 0; i< this.particles.length;i++){
+                const particle = this.particles[i];
+                this.renderGameParticle(particle);
+                }
+            }
+    
+            renderGameParticle(particle) {
+                const type = particle.id;
+            
+                switch (type) {
+                    case ParticleType.BLOOD:
+                        this.renderExplosion(particle);
+                        console.log("render game explosion");
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+    
         
 
         renderExplosion(particle) {

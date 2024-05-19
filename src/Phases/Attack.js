@@ -4,8 +4,9 @@ import TemporalMessage from "../Messages/TemporalMessages.js";
 import { AttackPhases, EffectId, MessageCategory } from "../Constants.js";
 import Message from "../Messages/Message.js";
 import globals from "../globals.js";
+import Particles from "../Particles/Particles.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -26,6 +27,7 @@ export default class Attack extends Phase {
         this.Confused = false;
         this.startingXpos = 0;
         this.startingYpos = 0;
+        this.particlesArray = particlesArray;
         
 
         this.damageDealed;
@@ -113,7 +115,8 @@ export default class Attack extends Phase {
                  console.log("xPos: " + deltaX);
                  console.log("yPos: " + deltaY);
                  if (Math.abs(this.attackerMinion.xPos - this.defenderMinion.xPos) < tolerance && Math.abs(this.attackerMinion.yPos - this.defenderMinion.yPos) < tolerance) {
-                     this.state = AttackPhases.GO_BACK;
+                    Particles.initBlood(this.defenderMinion.xPos, this.defenderMinion.yPos, this.particlesArray);
+                    this.state = AttackPhases.GO_BACK;
                  }
                 break;
                 case AttackPhases.GO_BACK:
@@ -186,6 +189,7 @@ export default class Attack extends Phase {
                     this.defenderMinion.hp -= trueDamage;
                     this.defenderMinion.damageRecived = (trueDamage);
                     let attack;
+                    console.log(this.particlesArray);
                     if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
                         globals.gameData.ataques[0].quantity++;
                         if (D20Attack <= 3){
@@ -210,6 +214,7 @@ export default class Attack extends Phase {
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
+                        Particles.initBlood(this.defenderMinion.xPos + 20, this.defenderMinion.xPos + 20, this.particlesArray)
                         this.state = AttackPhases.IS_ANY_MINION_DEAD;
                     }
                     this.messages.temporalText.push(attack);
