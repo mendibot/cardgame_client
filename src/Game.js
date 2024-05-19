@@ -209,7 +209,7 @@ export default class Game {
                                     this.context.fillStyle = 'rgba(128, 128, 128, 0.5)';
                                     this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-                                    texto = this.messages.textos[i].cutInHalf(20);
+                                    texto = this.messages.textos[i].cutInHalf(22);
                                     for (let j = 0; j < texto.length; ++j)
                                         {   
                                             this.context.fillStyle = "white";
