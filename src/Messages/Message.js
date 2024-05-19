@@ -32,17 +32,19 @@ export default class Message
             let texto2 = this.texto[this.language].substring(correctIndex + 1);
             texto = [texto1, texto2];
 
-            if (texto2.length > indexMax)
+            let textToModify = texto[1];
+
+            while (textToModify.length > indexMax)
                 {
-                    let correctIndex1 = this.findSpace(indexMax, texto[1]);
-                    let texto4 = texto[1].substring(correctIndex1 + 1);
-                    texto[1] = texto[1].substring(0, correctIndex1);
-                    texto.push(texto4);
+                    let correctIndex1 = this.findSpace(indexMax, textToModify);
+                    let textoExtra = textToModify.substring(correctIndex1 + 1);
+                    texto[texto.length - 1] = textToModify.substring(0, correctIndex1);
+                    texto.push(textoExtra);
+                    textToModify = texto[texto.length - 1];
                 }
         } else {
             texto = this.texto[this.language];
         }
-        console.log(texto)
         return texto;
     }
     
