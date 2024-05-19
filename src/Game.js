@@ -190,22 +190,21 @@ export default class Game {
                 case MessageStates.PRINTING:
                     this.context.fillStyle = this.messages.textos[i].color;
                     this.context.font = this.messages.textos[i].fontSize + 'px Enchanted_Lands';
-                    texto = this.messages.textos[i].cutInHalf(35);
+                    texto = this.messages.textos[i].cutInHalf(25);
                     if (texto.constructor === Array)
                         {
                             for (let j = 0; j < texto.length; ++j)
                                 {   
                                     this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
                                     addX += 30;
-                                    addY += 30;
+                                    addY += 50;
                                 }
                         }
                     else 
                     {
                         this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
                     }
-                    
-                    
+
                     break;
             }
         }
