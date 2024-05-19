@@ -270,9 +270,12 @@ export default class Turn{
                     let otherTurn = this.getOtherTurn()
                     let otherplayer = this.jugadores[otherTurn];
 
-                    console.log(otherplayer);
+                    console.log(otherplayer); //quita luego
+
+                    otherplayer = "iñakifffffff"; //quita luego
+                    let mayus = otherplayer.toUpperCase();
                     
-                    this.messages.textos[Phases.FINAL_TURN].texto = ["END OF THE TURN.  NOW, TURN OF " + otherplayer, "TXANDA AMAIERA. ORAIN, HONEN TXANDA: " + otherplayer];
+                    this.messages.textos[Phases.FINAL_TURN].texto = ["Now is turn of " + mayus, "Orain honen txanda: " + mayus];
                     
                 }
 

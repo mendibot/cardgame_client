@@ -209,20 +209,32 @@ export default class Game {
                                     this.context.fillStyle = 'rgba(128, 128, 128, 0.5)';
                                     this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-                                    texto = this.messages.textos[i].cutInHalf(22);
                                     for (let j = 0; j < texto.length; ++j)
                                         {   
                                             this.context.fillStyle = "white";
                                             this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
                                             addX += 30;
-                                            addY += 150;
+                                            addY += 120;
                                         }
+
                                 }
                             
                         }
                     else 
                     {
-                        this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
+                        if (this.currentTurn.phase === Phases.FINAL_TURN)
+                            {
+                                this.context.fillStyle = 'rgba(128, 128, 128, 0.5)';
+                                this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                                this.context.fillStyle = "white";
+                                this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
+                            }
+
+                        else {
+                            this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
+                        }
+                       
                     }
 
                     break;
