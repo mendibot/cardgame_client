@@ -26,11 +26,11 @@ export default class MessageContainer{
         messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
-        text = ["choose a prepared weapon and apply to one of your minions", "aukeratu prestatu dagoen arma bat eta aplikatu zure minion batean"];
+        text = ["choose a prepared weapon and apply to one of your minions", "aukeratu prestatuta dagoen arma bat eta aplikatu zure minion batean"];
         messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
-        text = ["choose foe minion to attack", "aukeratu atakatu nahih duzun aurkari miniona "];
+        text = ["choose foe minion to attack", "aukeratu atakatu nahi duzun aurkari miniona "];
         messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
