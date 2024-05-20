@@ -184,11 +184,11 @@ export default class Game {
         this.context.fillStyle = "green"
         this.context.fillRect(200, 1042, lifeplayer1 * 2.95, 20);
         this.context.fillStyle = "white"
-        this.context.fillText(this.contrincant, 1260, 1020);    
-        this.context.fillText(lifeplayer2, 1170, 1060);
-        let barraX = 1420 + (300 - lifeplayer2 * 2.95);
+        this.context.fillText(this.contrincant, 1300, 1020);    
+        this.context.fillText(lifeplayer2, 1210, 1060);
+        let barraX = 1460 + (300 - lifeplayer2 * 2.95);
         this.context.fillStyle = 'rgba(128, 128, 128, 0.3)';
-        this.context.fillRect(1224.4, 1042, 168 * 2.95, 20);
+        this.context.fillRect(1264.4, 1042, 168 * 2.95, 20);
         this.context.fillStyle = "green";
         this.context.drawImage(this.assets.healthbar, 1420, 1030, 300, 40);
         this.context.fillRect(barraX, 1042, lifeplayer2 * 2.95, 20);
@@ -198,7 +198,10 @@ export default class Game {
     renderPhaseCounter() {
         this.context.font = '40px Enchanted_Lands';
         this.context.fillStyle = 'white';
-        this.context.fillText("Actions left:  " + this.currentTurn.phaseCounter, 1480, 500);
+        this.context.fillText("Actions left:  " , 1480, 500);
+        this.context.font = '60px Enchanted_Lands';
+        this.context.fillStyle = 'white';
+        this.context.fillText(this.currentTurn.phaseCounter, 1630, 500);
     }
 
     renderDamageNumber() {
