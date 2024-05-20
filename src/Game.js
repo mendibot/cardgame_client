@@ -1,4 +1,4 @@
-import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases } from "./Constants.js";
+import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases, EffectId } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board/Board.js";
 import DeckContainer from "./Deck/DeckContainer.js";
@@ -10,7 +10,8 @@ import ButtonContainer from "./Buttons/ButtonContainer.js";
 import MessageContainer from "./Messages/MessageContainer.js";
 import Timer from "./Time/Timer.js";
 import Games from "./Games.js";
-import {getUserId} from "./main.js" 
+import {getUserId} from "./main.js" ;
+import EventFactory from "./Events/EventFactory.js";
 
 
 
@@ -62,7 +63,7 @@ export default class Game {
         this.mouse.attachListeners();
         this.board = Board.create();
         this.decksArray = DeckContainer.createDecks(this.cardData);
-        this.timer = new Timer(2, 1);
+        this.timer = new Timer(3, 1);
         this.buttons = ButtonContainer.createButtons();
         this.messages = MessageContainer.createTextPhases(this.language);
         let currentTurnPlayer1 = 0;
@@ -79,6 +80,7 @@ export default class Game {
     }
 
     updateGame() {
+        let worked;
         switch (globals.gameState) {
             case State.LOADING:
                 loading();
@@ -100,6 +102,9 @@ export default class Game {
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
                 this.updateParticles();
+                break;
+            case State.END_TURN:
+                this.turnEnd();
                 break;
             case State.GAMEOVER:
                 this.Game();
@@ -127,17 +132,38 @@ export default class Game {
                 this.RenderCardsZoomedGrid();
                 this.renderGameParticles();
                 break;
+            case State.END_TURN:
+                this.renderEndTurn();
+                break;
             case State.GAMEOVER:
-                this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
-                this.context.font = '60 Enchanted_Lands';
-                this.context.fillStyle = 'white';
-                this.context.fillText("GAME OVER ", 800, 500);
-                this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].name[this.language] + " WINS", 760, 550);
-                globals.gameData.winner = this.decksArray[1][this.currentTurn.currentTurn].deck[0].name[this.language];
+                this.renderGameOver();
                 break;
             default:
                 console.error("Error: Game State invalid");
         }
+    }
+
+    renderEndTurn()
+    {
+        let players = [this.playername, this.contrincant];
+        let other = this.currentTurn.getOtherTurn();
+        let otherPlayerCapital = players[other].toUpperCase();
+        this.context.fillStyle = 'rgba(128, 128, 128, 0.02)';
+        this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.context.fillStyle = "white";
+        this.context.font = '120px Enchanted_Lands';
+        let message = ["now is turn of " + otherPlayerCapital, "orain, honen txanda: " + otherPlayerCapital];
+        this.context.fillText(message[this.language], 470, 570);
+    }
+
+    renderGameOver()
+    {
+        this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
+        this.context.font = '60 Enchanted_Lands';
+        this.context.fillStyle = 'white';
+        this.context.fillText("GAME OVER ", 800, 500);
+        this.context.fillText(this.decksArray[1][this.currentTurn.currentTurn].deck[0].name[this.language] + " WINS", 760, 550);
+        globals.gameData.winner = this.decksArray[1][this.currentTurn.currentTurn].deck[0].name[this.language];
     }
 
     rendernames() {
@@ -194,48 +220,17 @@ export default class Game {
                     texto = this.messages.textos[i].cutInHalf(25);
                     if (texto.constructor === Array)
                         {
-                            if (this.currentTurn.phase != Phases.FINAL_TURN)
-                                {
-                                    for (let j = 0; j < texto.length; ++j)
-                                        {   
-                                            this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
-                                            addX += 30;
-                                            addY += 50;
-                                        }
-                                }
-
-                            if (this.currentTurn.phase === Phases.FINAL_TURN)
-                                {
-                                    this.context.fillStyle = 'rgba(128, 128, 128, 0.5)';
-                                    this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
-
-                                    for (let j = 0; j < texto.length; ++j)
-                                        {   
-                                            this.context.fillStyle = "white";
-                                            this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
-                                            addX += 30;
-                                            addY += 120;
-                                        }
-
-                                }
-                            
+                            for (let j = 0; j < texto.length; ++j)
+                                {   
+                                    this.context.fillText(texto[j], this.messages.textos[i].xPos + addX, this.messages.textos[i].yPos + addY);
+                                    addX += 30;
+                                    addY += 50;
+                                }                           
                         }
                     else 
-                    {
-                        if (this.currentTurn.phase === Phases.FINAL_TURN)
-                            {
-                                this.context.fillStyle = 'rgba(128, 128, 128, 0.5)';
-                                this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
-
-                                this.context.fillStyle = "white";
-                                this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
-                            }
-
-                        else {
+                        {
                             this.context.fillText(texto, this.messages.textos[i].xPos, this.messages.textos[i].yPos);
                         }
-                       
-                    }
 
                     break;
             }
@@ -1205,7 +1200,23 @@ export default class Game {
     }
 
     
-
+    turnEnd()
+    {
+        this.timer.update();
+     
+        if (this.timer.value === 0) {
+            console.log("funsona");
+            let factory = new EventFactory(this.decksArray, this.board.grids);
+            let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, 0/*this.currentTurn*/, 1/*this.otherTurn*/, 1);
+            eventDuration.execute();
+            console.log(eventDuration);
+                
+            this.timer.value = 3;
+            this.currentTurn.phase = 7;
+            globals.gameData.turnsCount++;
+            globals.gameState = State.PLAYING;
+        }
+    }
 
 
 

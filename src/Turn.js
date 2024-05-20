@@ -8,7 +8,6 @@ import globals from "./globals.js";
 import Restart from "./Phases/Restart.js";
 import DiscardPhase from "./Phases/discardPhase.js";
 import SelectPhase from "./Phases/SelectPhase.js";
-import EndOfTurn from "./Phases/EndOfTurn.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 
 import Particles from "./Particles/Particles.js"
@@ -107,11 +106,10 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, gridsArray, currentTurn, otherTurn,particle);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
-        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase, endOfTurn];
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase];
 
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
@@ -150,7 +148,6 @@ export default class Turn{
                     this.phase = Phases.SELECT_PHASE; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
-
 
                 break;
 
@@ -261,46 +258,11 @@ export default class Turn{
                 
                 if(done){
                     this.resetCardsInPhase();
-                    //this.messages.splice(0);
-                    this.phase ++;
+                    globals.gameData.turnsCount++;
                     this.deselectButtonAtTheEndOfThePhase();
-                    //this.phaseCounter = 4;
                     this.healMinions();
-
-                    let otherTurn = this.getOtherTurn()
-                    let otherplayer = this.jugadores[otherTurn];
-
-                    console.log(otherplayer); //quita luego
-
-                    otherplayer = "iñakifffffff"; //quita luego
-                    let mayus = otherplayer.toUpperCase();
-                    
-                    this.messages.textos[Phases.FINAL_TURN].texto = ["Now is turn of " + mayus, "Orain honen txanda: " + mayus];
-                    
-                }
-
-                break;
-
-
-
-                
-            case Phases.FINAL_TURN:
-                {
-                
-                   this.timer.update();
-                    done = this.phases[8].execute();
-                    if(done){
-                        //this.postActivate();
-                        
-                        this.phase++;
-                        globals.gameData.turnsCount++;
-                    }
-       
-                   
-                }
-
-                
-            
+                    globals.gameState = State.END_TURN;
+                }            
         }
 
         this.gameOver()

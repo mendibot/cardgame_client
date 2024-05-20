@@ -3,6 +3,7 @@ export const State = {
     LOADING:      0,
     PLAYING:      1,
     GAMEOVER:     2,
+    END_TURN:     3,
 }
 
 export const Grids = {

@@ -38,10 +38,6 @@ export default class MessageContainer{
         messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
-        text = [];
-        messageObject = Message.create(text, 470, 570, 120, "white", language);
-        phaseMessages.push(messageObject);
-    
         return new MessageContainer(phaseMessages);
     }
     
