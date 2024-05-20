@@ -1000,7 +1000,9 @@ export default class Game {
                 // Dibuja el texto sobre la imagen con la transparencia establecida
                 this.context.globalAlpha = 1
                 this.context.fillStyle = "white";
-                this.context.fillText(text, x1 + 25, y1 + h1 / 2);
+                this.context.font = '30px Enchanted_Lands ';
+                let xPosCorrect = x1 + this.adjustTextWithLocation(text, 240);
+                this.context.fillText(text, xPosCorrect, y1 + h1 / 2);
                 this.context.globalAlpha = alpha;
             }
     
