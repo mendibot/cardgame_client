@@ -24,6 +24,13 @@ export default class Assets
         this.cellsHoverImgs = [];
         this.gameMusic;
         this.move;
+        this.zoom;
+        this.preparation;
+        this.apply;
+        this.fist;
+        this.melee;
+        this.missile;
+        this.joseph;
         this.sounds = [];
         this.currentSound = -1;
     }
@@ -157,6 +164,47 @@ export default class Assets
         this.sounds.push(this.move);
         this.asssetsToLoad.push(this.move);
 
+        this.zoom = document.querySelector("#zoom");
+        this.zoom.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.zoom.load();
+        this.sounds.push(this.zoom);
+        this.asssetsToLoad.push(this.zoom);
+
+        this.preparation = document.querySelector("#preparation");
+        this.preparation.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.preparation.load();
+        this.sounds.push(this.preparation);
+        this.asssetsToLoad.push(this.preparation);
+
+        this.apply = document.querySelector("#apply");
+        this.apply.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.apply.load();
+        this.sounds.push(this.apply);
+        this.asssetsToLoad.push(this.apply);
+
+        this.fist = document.querySelector("#fist");
+        this.fist.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.fist.load();
+        this.sounds.push(this.fist);
+        this.asssetsToLoad.push(this.fist);
+
+        this.melee = document.querySelector("#melee");
+        this.melee.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.melee.load();
+        this.sounds.push(this.melee);
+        this.asssetsToLoad.push(this.melee);
+
+        this.missile = document.querySelector("#missile");
+        this.missile.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.missile.load();
+        this.sounds.push(this.missile);
+        this.asssetsToLoad.push(this.missile);
+
+        this.joseph = document.querySelector("#joseph");
+        this.joseph.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.joseph.load();
+        this.sounds.push(this.joseph);
+        this.asssetsToLoad.push(this.joseph);
         }  
 
     loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados

@@ -34,7 +34,7 @@ export default class EventFriend extends Events
                 card.xSize = cell.xSize;
                 card.ySize = cell.ySize;
                 cell.state = CellStates.OCCUPIED;
-                this.messages.temporalText.push(TemporalMessage.create("+1 Minion" ,card.xPos + 20, card.yPos, 25, 2, "green", MessageCategory.DAMAGE));
+                this.messages.temporalText.push(TemporalMessage.create("+1 Minion" ,card.xPos + 20, card.yPos, 40, 2, "green", MessageCategory.DAMAGE));
                 
             }
     

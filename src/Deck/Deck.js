@@ -9,11 +9,11 @@ export default class Deck {
     }
     
 
-    static createGeneralDeck(cardData) //creara el mazo general con todas las cartas y STATIC no hay objetos creados de antes (se hace dentro de la funcion pero es local function)
+    static createGeneralDeck(cardData, assets) //creara el mazo general con todas las cartas y STATIC no hay objetos creados de antes (se hace dentro de la funcion pero es local function)
     {
         let card;
         const generalDeck = [];
-        const factory = new CardFactory(cardData);
+        const factory = new CardFactory(cardData, assets);
         let cardId = 0;
         let id = 0;
         let quantity;

@@ -1,9 +1,9 @@
-import { CardStates, EffectId, PlayEventsPhases, MessageCategory } from "../Constants.js";
+import { CardStates, EffectId, PlayEventsPhases, MessageCategory, Sound } from "../Constants.js";
 import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
 export default class PlayEvents extends Phase {
-    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
+    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, assets) {
         super(name);
         this.decksArray                     = decksArray;
         this.gridArray                      = gridArray;
@@ -17,6 +17,7 @@ export default class PlayEvents extends Phase {
         this.countdownTexts                 = -1;
         this.boardDeckFoe                   = boardDeckFoe;
         this.other                          = otherPlayer;
+        this.assets                         = assets;
         this.state                          = PlayEventsPhases.CARD_SELECTION;
         this.factory                        = new EventFactory (this.decksArray,this.gridArray,messages);
         this.card;
@@ -62,6 +63,7 @@ export default class PlayEvents extends Phase {
                 break;
             case PlayEventsPhases.PLAY_EVENT:
                 if (this.card.weapon === undefined) {
+                    this.soundApply();
                     this.event = this.preparationDeck.getCardEquipping();
                     this.card.weapon = this.event;
                     const index = this.preparationDeck.deck.indexOf(this.event);
@@ -113,6 +115,7 @@ export default class PlayEvents extends Phase {
 
                     currentSelectedMinion.events.push(eventCurrent); ///meterle al minion los efectos
                     eventCurrent.execute();
+                    this.soundApply();
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -132,6 +135,7 @@ export default class PlayEvents extends Phase {
                     
                     foeSelectedMinion.events.push(eventFoe); ///////////////meterle al minion los efectos
                     eventFoe.execute();
+                    this.soundApply();
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -157,6 +161,7 @@ export default class PlayEvents extends Phase {
                                 
                                foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
                                done =  effects.execute();
+                               if(done){this.soundApply()}
                             }
 
                         }
@@ -164,6 +169,7 @@ export default class PlayEvents extends Phase {
                     if (card.cardId === 32) //spell book
                         {
                             done = this.applyRandomBookEffect(card, foeSelectedMinion);
+                            if(done){this.soundApply()}
                         }
                         
                     if (card.cardId === 34) //black out
@@ -172,12 +178,14 @@ export default class PlayEvents extends Phase {
                             for (let i = 0; i < this.decksArray[4][this.other].deck.length; ++i)
                                 {
                                     this.decksArray[4][this.other].deck[i].events.push(effects); 
-                                    done =  effects.execute(); 
+                                    done =  effects.execute();
+                                    if(done){this.soundApply()} 
                                 }
                             for (let i = 0; i < this.boardDeckFoe.deck.length; ++i)
                                 {
                                     this.boardDeckFoe.deck[i].events.push(effects); 
-                                    done =  effects.execute(); 
+                                    done =  effects.execute();
+                                    if(done){this.soundApply()} 
                                 } 
                             
                         }
@@ -198,13 +206,13 @@ export default class PlayEvents extends Phase {
                         effectDefensive = this.factory.createEvent(card.events[index].value, this.current, this.other); 
                         currentSelectedMinion.events.push(effectDefensive); ///meterle al minion los efectos
                         done = effectDefensive.execute();
+                        if(done){this.soundApply()}
                     }
 
             
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
             
-
                         return done;
                     }
             
@@ -262,6 +270,11 @@ export default class PlayEvents extends Phase {
         }
     
         return done;
+    }
+
+    soundApply() {
+        this.assets.currentSound = Sound.APPLY;
+        this.assets.sounds[Sound.APPLY].volume = 0.7;
     }
     
 }

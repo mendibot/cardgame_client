@@ -184,4 +184,11 @@ export const Sound = {
     NO_SOUND:  -1,
     GAME_MUSIC: 0,
     MOVE:       1,
+    ZOOM:       2,
+    PREPARATION:3,
+    APPLY:      4,
+    FIST:       5,
+    MELEE:      6,
+    MISSILE:    7,
+    JOSEPH:     8
 }

@@ -22,7 +22,7 @@ export default class EventOiled extends Events
 
     execute ()
     {
-        this.messages.temporalText.push(TemporalMessage.create("Oiled" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "orange", MessageCategory.DAMAGE));
+        this.messages.temporalText.push(TemporalMessage.create("Oiled" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "orange", MessageCategory.DAMAGE));
         return true;
     }
 

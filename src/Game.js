@@ -62,7 +62,7 @@ export default class Game {
         this.mouse = new InputMouse(this.canvas);
         this.mouse.attachListeners();
         this.board = Board.create();
-        this.decksArray = DeckContainer.createDecks(this.cardData);
+        this.decksArray = DeckContainer.createDecks(this.cardData, this.assets);
         this.timer = new Timer(3, 1);
         this.buttons = ButtonContainer.createButtons();
         this.messages = MessageContainer.createTextPhases(this.language);

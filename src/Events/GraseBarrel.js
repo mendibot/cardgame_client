@@ -24,7 +24,7 @@ export default class GraseBarrel extends Events {
         this.card.yPos = this.cell.yPos;
         this.card.xSize = this.cell.xSize;
         this.card.ySize = this.cell.ySize;
-        this.messages.temporalText.push(TemporalMessage.create("Minion Slips" ,this.card.xPos + 20, this.card.yPos, 25, 2, "ligthblue", MessageCategory.DAMAGE));   
+        this.messages.temporalText.push(TemporalMessage.create("Minion Slips" ,this.card.xPos + 20, this.card.yPos, 40, 2, "ligthblue", MessageCategory.DAMAGE));   
         this.card = undefined;
         this.cell = undefined;
         return true;

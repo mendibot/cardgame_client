@@ -2,8 +2,8 @@ import Card from "./Card.js";
 import { CardStates } from "../Constants.js";
 
 export default class Minion extends Card {
-    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, modifiedBaseHp) {
-        super(cardId, name, category, cardDescription, quantity, smallImg, bigImg);
+    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg, assets, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, modifiedBaseHp) {
+        super(cardId, name, category, cardDescription, quantity, smallImg, bigImg, assets);
         this.rarity = rarity;
         this.attack = attack;
         this.defense = defense;

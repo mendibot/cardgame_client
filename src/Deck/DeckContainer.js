@@ -20,7 +20,7 @@ export default class DeckContainer
         this.prepareEventDeck2;
     }
 
-    static createDecks(cardData) {
+    static createDecks(cardData, assets) {
         const deckMinion = [];
         const deckEvents = [];
         const deckCharacter = [];
@@ -48,7 +48,7 @@ export default class DeckContainer
     
         const josephDeck = [];
     
-        const generalDeck = Deck.createGeneralDeck(cardData);
+        const generalDeck = Deck.createGeneralDeck(cardData, assets);
     
         for (let i = 0; i < generalDeck.length; i++) {
             const card = generalDeck[i];
