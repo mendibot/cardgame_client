@@ -77,7 +77,7 @@ export default class Game {
         getUserId(this.contrincant);
         this.asingCards();
         this.assets.sounds[Sound.GAME_MUSIC].play();
-        this.assets.sounds[Sound.GAME_MUSIC].volume = 0.5;
+        this.assets.sounds[Sound.GAME_MUSIC].volume = 0.3;
         
     }
 

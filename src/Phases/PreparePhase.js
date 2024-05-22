@@ -61,7 +61,7 @@ export default class PreparePhase extends Phase {
 
     soundPreparation() {
         this.assets.currentSound = Sound.PREPARATION;
-        this.assets.sounds[Sound.PREPARATION].volume = 0.4;
+        this.assets.sounds[Sound.PREPARATION].volume = 0.6;
     }
     
 

@@ -74,10 +74,10 @@ export default class EventFactory {
                     selectedEvent = eventPreparation.getEventUsingCard();
                     if (selectedEvent.type === "buff") {
                         currentSelectedMinion = boardDeckCurrent.getCardSelected();
-                        event = new EventStatsChanger(name, selectedEvent, currentSelectedMinion, deckEvents);
+                        event = new EventStatsChanger(name, selectedEvent, currentSelectedMinion, deckEvents, this.messages);
                     } else if (selectedEvent.type === "debuff") {
                         foeSelectedMinion = boardDeckFoe.getCardSelected();
-                        event = new EventStatsChanger(name, selectedEvent, foeSelectedMinion, deckEvents);
+                        event = new EventStatsChanger(name, selectedEvent, foeSelectedMinion, deckEvents, this.messages);
                     }
                     break;
         
@@ -121,7 +121,7 @@ export default class EventFactory {
                 case EffectId.DIRECT_DAMAGE:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventDirectDamage(name, selectedEvent, foeSelectedMinion, deckEvents);
+                    event = new EventDirectDamage(name, selectedEvent, foeSelectedMinion, deckEvents, this.messages);
                     break;
         
                 case EffectId.FRIEND:
@@ -151,13 +151,13 @@ export default class EventFactory {
                     selectedEvent = eventPreparation.getEventUsingCard();
                     console.log(selectedEvent);
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
-                    event = new EventSpellBook(name, selectedEvent, foeSelectedMinion, deckEvents);
+                    event = new EventSpellBook(name, selectedEvent, foeSelectedMinion, deckEvents, this.messages);
                     break;
 
                 case EffectId.BOOK:
                     selectedEvent = eventPreparation.getEventUsingCard();
                     currentSelectedMinion = boardDeckCurrent.getCardSelected();
-                    event = new EventBook(name, selectedEvent, currentSelectedMinion, deckEvents)
+                    event = new EventBook(name, selectedEvent, currentSelectedMinion, deckEvents, this.messages)
                     break;
                 }
                 

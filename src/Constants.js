@@ -42,7 +42,8 @@ export const Phases={
 
 }
 export const MessageCategory = {
-    DAMAGE: 0,
+    NORMAL: 0,
+    DAMAGE: 1,
 }
 
 export const CellStates ={

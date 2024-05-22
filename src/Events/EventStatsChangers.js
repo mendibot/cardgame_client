@@ -1,9 +1,10 @@
 import Events from "./Events.js";
-import { CardStates } from "../Constants.js";
+import { CardStates, MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventStatsChanger extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, deckEvents) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents, messages) 
     {
     super (name);
 
@@ -17,6 +18,8 @@ export default class EventStatsChanger extends Events
 
         this.duration = selectedEvent.duration;
 
+        this.messages = messages;
+
         
     }
 
@@ -24,8 +27,24 @@ export default class EventStatsChanger extends Events
     {
             if (this.selectedEvent.state != CardStates.EVENT_USED)
             { 
-                this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.getAtk()    
-                this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.getDef()    
+                if (this.selectedEvent.type === "buff" && this.selectedEvent.getAtk() > 0)
+                    {
+                        this.messages.temporalText.push(TemporalMessage.create("atk +" +  this.selectedEvent.getAtk(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                    }
+                if (this.selectedEvent.type === "debuff" && this.selectedEvent.getAtk() < 0)
+                    {
+                        this.messages.temporalText.push(TemporalMessage.create("atk " +  this.selectedEvent.getAtk(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                    }
+                if (this.selectedEvent.type === "buff" && this.selectedEvent.getDef() > 0)
+                    {
+                        this.messages.temporalText.push(TemporalMessage.create("def +" +  this.selectedEvent.getDef(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                    }
+                if (this.selectedEvent.type === "debuff" && this.selectedEvent.getDef() < 0)
+                    {
+                        this.messages.temporalText.push(TemporalMessage.create("def " +  this.selectedEvent.getDef(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                    }
+                this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.getAtk();    
+                this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.getDef();    
                 return true;
             }
             return false;

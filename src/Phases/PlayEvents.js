@@ -178,16 +178,17 @@ export default class PlayEvents extends Phase {
                             for (let i = 0; i < this.decksArray[4][this.other].deck.length; ++i)
                                 {
                                     this.decksArray[4][this.other].deck[i].events.push(effects); 
-                                    done =  effects.execute();
-                                    if(done){this.soundApply()} 
+                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.decksArray[4][this.other].deck[i].xPos + 20, this.decksArray[4][this.other].deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                                    this.soundApply();
+                                    done = true; 
                                 }
                             for (let i = 0; i < this.boardDeckFoe.deck.length; ++i)
                                 {
                                     this.boardDeckFoe.deck[i].events.push(effects); 
-                                    done =  effects.execute();
-                                    if(done){this.soundApply()} 
+                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.boardDeckFoe.deck[i].xPos + 20, this.boardDeckFoe.deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                                    this.soundApply();
+                                    done = true;
                                 } 
-                            
                         }
 
                     card.state = CardStates.EVENT_USED;

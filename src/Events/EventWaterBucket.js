@@ -1,9 +1,10 @@
 import Events from "./Events.js";
-import { CardStates } from "../Constants.js";
+import { CardStates, MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventWaterBucket extends Events
 {
-    constructor(name, selectedEvent, selectedMinion, deckEvents) 
+    constructor(name, selectedEvent, selectedMinion, deckEvents, messages) 
     {
     super (name);
         this.selectedEvent  = selectedEvent;
@@ -11,6 +12,7 @@ export default class EventWaterBucket extends Events
         this.deckEvents = deckEvents;
         this.parentEventCard = selectedEvent;
         this.duration = selectedEvent.duration;
+        this.messages = messages;
 
         
     }
@@ -46,6 +48,8 @@ export default class EventWaterBucket extends Events
 
             }
         }
+
+        this.messages.temporalText.push(TemporalMessage.create("bad effects gone" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
         return true;
     }
 }
