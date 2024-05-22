@@ -1,5 +1,7 @@
 import Phase from "./Phase.js";
 import { CardStates} from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
+import { MessageCategory } from "../Constants.js";
 
 export default class PreparePhase extends Phase {
     constructor(name,deckHands,preparationDeck,gridEvent,messages){
@@ -39,6 +41,12 @@ export default class PreparePhase extends Phase {
                 if (selectedCard.category === "event") {
                     selectedCard.state = CardStates.PREPARED;
                     selectedCard.zoomState = CardStates.NOT_SELECTED;
+                    this.messages.temporalText.push(TemporalMessage.create("Prepared" ,selectedCard.xPos, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE));
+                }
+
+                else 
+                {
+                    this.messages.temporalText.push(TemporalMessage.create("Preparing" ,selectedCard.xPos, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE)); 
                 }
     
                 return true;
