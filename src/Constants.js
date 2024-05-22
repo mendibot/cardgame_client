@@ -180,3 +180,8 @@ export const particleState = {
     FADE: -1
 
 }
+export const Sound = {
+    NO_SOUND:  -1,
+    GAME_MUSIC: 0,
+    MOVE:       1,
+}

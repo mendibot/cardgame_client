@@ -15,7 +15,7 @@ import Particles from "./Particles/Particles.js"
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles, assets){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -53,9 +53,11 @@ export default class Turn{
 
         this.particles = particles;
 
+        this.assets = assets;
+
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets){
 
         
 
@@ -90,7 +92,7 @@ export default class Turn{
        
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn]);
         
-        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages);
+        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages, assets);
         let attackPhase;
 
         if (currentTurn === 1){
@@ -114,7 +116,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets);
     }
     
 

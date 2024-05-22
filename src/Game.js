@@ -1,4 +1,4 @@
-import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases, EffectId } from "./Constants.js";
+import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases, EffectId, Sound } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board/Board.js";
 import DeckContainer from "./Deck/DeckContainer.js";
@@ -69,13 +69,15 @@ export default class Game {
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
         let jugadores = [this.playername, this.contrincant];
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets);
         this.currentTurn = this.turns[0];
         globals.gameData = new Games();
         getUserId(this.playername);
         getUserId(this.contrincant);
         this.asingCards();
+        this.assets.sounds[Sound.GAME_MUSIC].play();
+        this.assets.sounds[Sound.GAME_MUSIC].volume = 0.5;
         
     }
 
@@ -102,6 +104,7 @@ export default class Game {
                 this.board.isAnyCellOcupated(this.decksArray);
                 this.updateTurn();
                 this.updateParticles();
+                this.playSound();
                 break;
             case State.END_TURN:
                 this.turnEnd();
@@ -148,7 +151,7 @@ export default class Game {
         let players = [this.playername, this.contrincant];
         let other = this.currentTurn.getOtherTurn();
         let otherPlayerCapital = players[other].toUpperCase();
-        this.context.fillStyle = 'rgba(128, 128, 128, 0.02)';
+        this.context.fillStyle = 'rgba(139, 69, 19, 0.04)';
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
         this.context.fillStyle = "white";
         this.context.font = '120px Enchanted_Lands';
@@ -1085,7 +1088,7 @@ export default class Game {
         globals.gameState = State.LOADING;
     
 
-        globals.currentSound = Sounds.NO_SOUND;
+        this.assets.currentSound = Sounds.NO_SOUND;
 
     }
     updateCards(){
@@ -1249,9 +1252,14 @@ export default class Game {
         return xPosAdjusted;
     }
 
+    playSound()
+    {
+        if (this.assets.currentSound != Sound.NO_SOUND)
+            {
+                this.assets.sounds[this.assets.currentSound].currentTime = 0;
+                this.assets.sounds[this.assets.currentSound].play();
 
-
-    
-
-
+                this.assets.currentSound = Sound.NO_SOUND;
+            }
+    }
 }

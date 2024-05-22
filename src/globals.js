@@ -26,7 +26,5 @@ export default {
     
     playerGames:[],
     username: [],
-
-
-
+    
 };

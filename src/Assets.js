@@ -1,4 +1,4 @@
-import { ImgRoutes } from "./Constants.js";
+import { ImgRoutes, Sound} from "./Constants.js";
 export default class Assets
 {
     constructor(cardData)  ////////se ejecuta en LOADING 
@@ -22,8 +22,10 @@ export default class Assets
         this.buttons;
         this.healthbar;
         this.cellsHoverImgs = [];
-        
-
+        this.gameMusic;
+        this.move;
+        this.sounds = [];
+        this.currentSound = -1;
     }
 
     loadassets(){
@@ -141,6 +143,20 @@ export default class Assets
         this.asssetsToLoad.push(this.cellsHoverImg);
         this.cellsHoverImgs.push(this.cellsHoverImg);
 
+        //Load sounds
+        this.gameMusic = document.querySelector("#gameMusic");
+        this.gameMusic.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.gameMusic.addEventListener("timeupdate", this.updateMusic.bind(this), false); //para repetir en bucle si se quiere
+        this.gameMusic.load();
+        this.sounds.push(this.gameMusic);
+        this.asssetsToLoad.push(this.gameMusic);
+
+        this.move = document.querySelector("#move");
+        this.move.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.move.load();
+        this.sounds.push(this.move);
+        this.asssetsToLoad.push(this.move);
+
         }  
 
     loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados
@@ -169,10 +185,34 @@ export default class Assets
                     this.boardimg[i].removeEventListener("load", loadHandler, false );
                 }
 
+                //Remove the load event listener from sounds
+                for (let i = 0; i < globals.sounds.length; ++i)
+                {
+                    this.sounds[i].removeEventListener("canplaythrough", loadHandler, false );
+                }
+
                 //Start the game
                 globals.gameState = State.PLAYING;
             }
 
         }
+
+        updateMusic()
+        {
+            const buffer = 0.28;
+            const music = this.sounds[Sound.GAME_MUSIC];
+            const game_over = this.sounds[Sound.GAME_OVER];
+        
+            if(music.currentTime > music.duration - buffer) {
+
+                music.currentTime = 0;
+                music.play();
+        
+                //game_over.currentTime = 0;
+                //game_over.play();
+            }
+        }
+    
+        
 
 }
