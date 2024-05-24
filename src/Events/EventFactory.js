@@ -44,6 +44,7 @@ export default class EventFactory {
             let boardGrid               = this.gridsArray[0][otherPlayer];
             let starterMinionGrid       = this.gridsArray[1][currentTurn];
             let deckEvents              = this.arrayDeck[0][0];
+            let deckJoseph              = this.arrayDeck[7][currentTurn];
             let foeSelectedMinion;
             let currentSelectedMinion;
             let selectedEvent;
@@ -63,11 +64,11 @@ export default class EventFactory {
                     break;
         
                 case EffectId.EVENT_DURATION:
-                    event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, phase, starterDeckFoe);
+                    event = new EventDuration(name, deckEvents, eventPreparation, boardDeckCurrent, boardDeckFoe, phase, starterDeckCurrent, starterDeckFoe, deckJoseph);
                     break;
         
                 case EffectId.JOSEPH:
-                    event = new EventJoseph(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe);
+                    event = new EventJoseph(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe, deckEvents, starterDeckCurrent, starterDeckFoe);
                     break;
         
                 case EffectId.STATS_CHANGER:

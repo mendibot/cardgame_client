@@ -151,8 +151,8 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
                         attributes = this.cardData[i].attributes;
-                        duration =  attributes[0].duration;
-                        baseDuration = attributes[0].duration;
+                        duration =  attributes[0].dur;
+                        baseDuration = attributes[0].dur;
     
                         card = new Joseph(cardId, name, category, cardDescription, quantity,smallImg,bigImg,this.assets ,duration, baseDuration);
                         break;

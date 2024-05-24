@@ -90,7 +90,7 @@ export default class Turn{
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages, assets);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
        
-        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn], assets);
+        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid, otherTurn, this.boardMinionDeck[otherTurn], assets);
         
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages, assets);
         let attackPhase;
@@ -368,8 +368,13 @@ export default class Turn{
            
             if(minionsdeck.deck.length > 0){
                  card = minionsdeck.getRandomCard();
+
+                 let josephGrid = this.gridsArray[5];
             
-            
+                if(josephGrid[this.currentTurn].isAnyCellOccupied())
+                    {
+                        card.hp = 2;
+                    }
 
             minionsstarting.deck.push(card);
 
@@ -434,15 +439,16 @@ export default class Turn{
     healMinions(){
 
     let other = this.getOtherTurn();
+    let josephGrid = this.gridsArray[5];
 
-
-       
-        for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
+        if(!josephGrid[this.currentTurn].isAnyCellOccupied()){
+            for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
         
-            this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].modifiedBaseHp ;
-            this.decksArray[6][other].deck[index].damageRecived = 0; 
-            
+                this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].modifiedBaseHp ;
+                this.decksArray[6][other].deck[index].damageRecived = 0; 
+            }
         }
+        
     }
    
 

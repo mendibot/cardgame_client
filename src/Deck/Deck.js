@@ -283,9 +283,26 @@ export default class Deck {
 
         return affectedMinion;
     }
-    
 
+    isAnySelectedEventInMinion(selectedEvent) {
+        let isAnyAffectedMinion = false;
 
-   
+        for (let j = 0; j < this.deck.length; ++j)
+            {
+                for (let k = 0; k < this.deck[j].events.length; ++k)
+                {
+                        
+                    if (this.deck[j].events[k].parentEventCard === selectedEvent) ///busca aqui el parentDeck porqwue vento id se puede repetir
+                        {
+                            isAnyAffectedMinion = true;
+                        }
+                        
+                }
+                
+            }
+
+        return isAnyAffectedMinion;
+
+    }  
     
 }

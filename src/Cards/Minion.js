@@ -51,6 +51,9 @@ export default class Minion extends Card {
                 break;
             case CardStates.INACTIVE:
                 break;
+            case CardStates.BATTLEFIELD_JOSEPH:
+                this.battlefield_joseph();
+                break;
         } 
     }
 

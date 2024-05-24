@@ -1,9 +1,10 @@
 export const State = {
-    INVALID:     -1,
-    LOADING:      0,
-    PLAYING:      1,
-    GAMEOVER:     2,
-    END_TURN:     3,
+    INVALID:            -1,
+    LOADING:             0,
+    PLAYING:             1,
+    GAMEOVER:            2,
+    END_TURN:            3,
+    BATTLEFIELD:         4,
 }
 
 export const Grids = {
@@ -72,21 +73,22 @@ export const ButtonStates ={
 }
 
 export const CardStates ={
-    NOT_SELECTED: -1,
-    HOVER: 0,
-    SELECTED: 1,
-    ZOOM: 2,
-    BACK: 3,
-    HIDDEN:4,
-    MOVED: 5,
-    PREPARING: 6,
-    PREPARING_HOVER : 7,
-    PREPARED:       8,
-    INACTIVE:      9,
-    EQUIPPING:     10,
-    JOSEPH:        11,
-    EVENT_USED:    12,
-    EVENT_USING:   13
+    NOT_SELECTED:      -1,
+    HOVER:              0,
+    SELECTED:           1,
+    ZOOM:               2,
+    BACK:               3,
+    HIDDEN:             4,
+    MOVED:              5,
+    PREPARING:          6,
+    PREPARING_HOVER :   7,
+    PREPARED:           8,
+    INACTIVE:           9,
+    EQUIPPING:          10,
+    JOSEPH:             11,
+    EVENT_USED:         12,
+    EVENT_USING:        13,
+    BATTLEFIELD_JOSEPH: 14,
 }
 
 export const Players ={

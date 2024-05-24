@@ -3,7 +3,7 @@ import Events from "./Events.js";
 
 export default class EventDuration extends Events
 {
-    constructor(name, deckEvents, preparedDeck, currentBoardMinions, foeBoardMinions, phase, starterDeckFoe) 
+    constructor(name, deckEvents, preparedDeck, currentBoardMinions, foeBoardMinions, phase, starterDeckCurrent, starterDeckFoe, josephDeck) 
     {
     super (name);
         this.deckEvents             = deckEvents;
@@ -11,7 +11,9 @@ export default class EventDuration extends Events
         this.currentBoardMinions    = currentBoardMinions;
         this.foeBoardMinions        = foeBoardMinions;
         this.phase                  = phase;
+        this.starterDeckCurrent     =starterDeckCurrent;
         this.starterDeckFoe         = starterDeckFoe;
+        this.josephDeck             = josephDeck;
     }
 
 
@@ -94,6 +96,26 @@ export default class EventDuration extends Events
 
                    }
             }      
+        }
+
+        if (this.josephDeck.deck.length > 0){
+            if (this.josephDeck.deck[0].duration > 0 && this.phase === 0)
+                {
+                    this.josephDeck.deck[0].duration -= 1;
+                }
+            if (this.josephDeck.deck[0].duration === 0 && this.phase === 1)
+                {
+                    this.josephDeck.deck.splice(0);
+
+                    const decks = [this.currentBoardMinions, this.foeBoardMinions, this.starterDeckCurrent, this.starterDeckFoe]
+                    for (let i = 0; i < decks.length; ++i)
+                        {
+                            for (let j = 0; j < decks[i].deck.length; ++j)
+                                {
+                                    decks[i].deck[j].hp = 10;
+                                }
+                        }
+                }
         }
     }       
 }

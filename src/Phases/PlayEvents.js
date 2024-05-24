@@ -1,4 +1,4 @@
-import { CardStates, EffectId, PlayEventsPhases, MessageCategory, Sound } from "../Constants.js";
+import { CardStates, EffectId, PlayEventsPhases, MessageCategory, Sound, CellStates } from "../Constants.js";
 import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
@@ -28,14 +28,25 @@ export default class PlayEvents extends Phase {
     }
 
     execute() {
-        if (this.hand.isAnyJosephSelected()) {
-            return this.joseph();
-        } else if (this.preparationDeck.isAnyCardEquipping()) {
-            return this.Weapon();
-        } else if (this.preparationDeck.isAnyEventUsingCard()) {
-            console.log("event ");
-            return this.otherEvents();
+        if (!this.gridJoseph[this.current].isAnyCellOccupied() || !this.gridJoseph[this.current].isAnyCellOccupied())
+            {
+                if (this.hand.isAnyJosephSelected()) {
+                    return this.joseph();
+                } else if (this.preparationDeck.isAnyCardEquipping()) {
+                    return this.Weapon();
+                } else if (this.preparationDeck.isAnyEventUsingCard()) {
+                    console.log("event ");
+                    return this.otherEvents();
+                }
+            }
+        else {
+
         }
+        
+        
+        
+
+        ///// else mensaje desde Joseph diciendo no te dejo coger ni un arma
     }
     
     Weapon() {
@@ -77,18 +88,21 @@ export default class PlayEvents extends Phase {
     
     joseph() {
         let selectedJoseph = this.hand.getJoseph();
-    
-        if (this.gridJoseph.isAnyCellSelected()) {
-            let cell = this.gridJoseph.getCellSelected();
+        if (this.gridJoseph[this.current].isAnyCellSelected()) {
+            let cell = this.gridJoseph[this.current].getCellSelected();
             selectedJoseph.xPos = cell.xPos;
             selectedJoseph.yPos = cell.yPos;
             selectedJoseph.xSize = cell.xSize;
             selectedJoseph.ySize = cell.ySize;
-            selectedJoseph.state = CardStates.JOSEPH;
+            selectedJoseph.state = CardStates.NOT_SELECTED;
             selectedJoseph.zoomState = CardStates.NOT_SELECTED;
     
             let eventJoseph = this.factory.createEvent(EffectId.JOSEPH, this.current, this.other);
             eventJoseph.execute();
+
+            this.decksArray[7][this.current].deck.push(selectedJoseph);
+            const index = this.hand.deck.indexOf(selectedJoseph);
+            this.hand.deck.splice(index, 1);
             return true;
         }
         return false;

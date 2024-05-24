@@ -112,6 +112,7 @@ export default class Game {
             case State.GAMEOVER:
                 this.Game();
                 break;
+            case State.BATTLEFIELD:
             default:
                 console.error("Error: Game State invalid");
         }
@@ -1261,5 +1262,10 @@ export default class Game {
 
                 this.assets.currentSound = Sound.NO_SOUND;
             }
+    }
+
+    updateBattlefield_Joseph()
+    {
+        
     }
 }

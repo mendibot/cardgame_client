@@ -46,8 +46,6 @@ export default class DeckContainer
         const boardDeck = [];
         const boardDeck2 = [];
     
-        const josephDeck = [];
-    
         const generalDeck = Deck.createGeneralDeck(cardData, assets);
     
         for (let i = 0; i < generalDeck.length; i++) {
@@ -132,7 +130,13 @@ export default class DeckContainer
         boardMinionDeck.push(new Deck(boardDeck));
         boardMinionDeck.push(new Deck(boardDeck2));
 
-        const arrayDecks = [deckEvent, charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck, josephDeck];
+        const joseph = [];
+        const joseph1 = [];
+        const joseph2 = [];
+        joseph.push(new Deck(joseph1));
+        joseph.push(new Deck(joseph2));
+
+        const arrayDecks = [deckEvent, charactersDeck, hands, minionDecks, startMinionsDeck, preparationDeck, boardMinionDeck, joseph];
         
         for (let i = 0; i < arrayDecks.length; i++) {
             for (let j = 0; j < arrayDecks[i].length; j++) {
