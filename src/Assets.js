@@ -151,6 +151,12 @@ export default class Assets
         this.asssetsToLoad.push(this.cellsHoverImg);
         this.cellsHoverImgs.push(this.cellsHoverImg);
 
+        let fork  = new Image();
+        fork.addEventListener("load", this.loadHandler.bind(this), false);
+        fork.src = "./img/sprites/tenedor.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(fork);
+        this.sprites.push(fork);
+
         //Load sounds
         this.gameMusic = document.querySelector("#gameMusic");
         this.gameMusic.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
