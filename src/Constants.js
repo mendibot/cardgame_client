@@ -175,7 +175,8 @@ export const EffectId={
 }
 export const ParticleType ={
     EXPLOSION:  0,
-    BLOOD:      1
+    BLOOD:      1,
+    FORK:   2,
 }
 export const particleState = {
     ON:1,

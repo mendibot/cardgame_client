@@ -359,8 +359,8 @@ export default class Game {
         for(let i = 0; i< this.particles.length;i++){
             const particle = this.particles[i];
             this.renderBackgroundParticle(particle);
-            }
         }
+    }
 
         renderBackgroundParticle(particle) {
             const type = particle.id;
@@ -380,23 +380,21 @@ export default class Game {
                 this.renderGameParticle(particle);
                 }
             }
-    
-            renderGameParticle(particle) {
-                const type = particle.id;
-            
-                switch (type) {
-                    case ParticleType.BLOOD:
-                        this.renderExplosion(particle);
-                        console.log("render game explosion");
-                        break;
-                    default:
-                        break;
-                }
-            }
 
-    
+        renderGameParticle(particle) {
+            const type = particle.id;
         
-
+            switch (type) {
+                case ParticleType.BLOOD:
+                    this.renderExplosion(particle);
+                    break;
+                case ParticleType.FORK:
+                    this.renderFork(particle);
+                    break;
+                default:
+                    break;
+            }
+        }
         renderExplosion(particle) {
             if (particle.state === particleState.ON) {
                 this.context.fillStyle = particle.color;
@@ -406,6 +404,9 @@ export default class Game {
                 this.context.fill();
               
             } 
+        }
+        renderFork(particle) {
+            this.context.drawImage(this.assets.sprites[0],particle.xPos - 30,particle.yPos - 30 ,100,100);
         }
         
 

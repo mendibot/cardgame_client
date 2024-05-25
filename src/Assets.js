@@ -22,6 +22,7 @@ export default class Assets
         this.buttons;
         this.healthbar;
         this.cellsHoverImgs = [];
+        this.sprites = [];
         this.gameMusic;
         this.move;
         this.zoom;
