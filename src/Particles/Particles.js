@@ -14,6 +14,8 @@ import globals from "../globals.js";
         this.color          = color;
         this.fadeCounter    = 0;
         this.timeToFade     = timeToFade;
+        this.destinationX   = 0;
+        this.destinationY   = 0;
 
 
     }
@@ -98,11 +100,29 @@ import globals from "../globals.js";
             particlesArray.push(particle);
         }
     }
-    
-    
-    
+    static initFork(initX, initY, particlesArray,destinationX,destinationY) {
+        const xInit = initX + 30;
+        const yInit = initY + 50;
+        const radius = 3;
+        const alpha = 1.0;
 
-    
+            // Crear la partícula con las propiedades inicializadas
+            const particle = new Particles(
+                ParticleType.FORK,
+                particleState.ON,
+                xInit,
+                yInit,
+                radius,
+                alpha,
+                null, 
+                1,
+                null
+            );
+            particle.destinationX = destinationX;
+            particle.destinationY = destinationY;
+            // Añadir la partícula al array
+            particlesArray.push(particle);  
+    }
     
     update(particlesArray) {
         let particle = this;
@@ -114,14 +134,12 @@ import globals from "../globals.js";
             case ParticleType.BLOOD:
                 this.updateBlood(particle,particlesArray);
                 break;
-            
-        
+            case ParticleType.FORK:
+                this.updateDistanceAttack(particle,particlesArray);
+                break;
             default:
                 break;
         }
-       
-    
-
     }
     updateExplosion(particle,particlesArray){
         switch (particle.state) {
@@ -205,6 +223,52 @@ import globals from "../globals.js";
         // Actualizar la posición
         particle.xPos += particle.physics.vx * globals.deltaTime;
         particle.yPos += particle.physics.vy * globals.deltaTime;
+    }
+
+    updateDistanceAttack(particle, particlesArray){
+        switch (particle.state) {
+            case particleState.ON:
+                if (particle.fadeCounter > particle.timeToFade) {
+                    particle.fadeCounter = 0;
+                    particle.state = particleState.FADE;
+                } else {
+                    particle.fadeCounter += globals.deltaTime;
+                }
+                console.log("fork on");
+                break;
+    
+            case particleState.FADE:
+                // Calcular el vector entre la posición actual y la posición de destino
+                const deltaX = this.destinationX - particle.xPos;
+                const deltaY = this.destinationY - particle.yPos;
+                const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                const speed = 10; 
+                const stepX = (deltaX / distance) * speed;
+                const stepY = (deltaY / distance) * speed;
+                particle.xPos += stepX;
+                particle.yPos += stepY;  
+                const tolerance = 40; 
+                if (Math.abs(particle.xPos - this.destinationX) < tolerance && Math.abs(particle.yPos - this.destinationY) < tolerance){
+                    particle.state = particleState.OFF;
+                    Particles.initBlood(this.destinationX, this.destinationY, particlesArray);
+                }
+                break;
+    
+            case particleState.OFF:
+                const indexSpriteRemove1 = particlesArray.indexOf(particle);
+                if (indexSpriteRemove1 !== -1) {
+                    particlesArray.splice(indexSpriteRemove1, 1);
+                    console.log("gork removed");
+                }
+                break;
+    
+            default:
+                break;
+        }
+
+
+                  
+
     }
     
     

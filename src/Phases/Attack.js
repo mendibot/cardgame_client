@@ -172,7 +172,6 @@ export default class Attack extends Phase {
                     else{
                         this.blockedDamage = 0;
                     }
-                    console.log(this.damageDealed , this.blockedDamage);
                     let trueDamage = (this.damageDealed - this.blockedDamage);
                     
                     if (this.blockedDamage > 0){
@@ -189,7 +188,6 @@ export default class Attack extends Phase {
                     this.defenderMinion.hp -= trueDamage;
                     this.defenderMinion.damageRecived = (trueDamage);
                     let attack;
-                    console.log(this.particlesArray);
                     if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
                         globals.gameData.ataques[0].quantity++;
                         if (D20Attack <= 3){
@@ -214,8 +212,8 @@ export default class Attack extends Phase {
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
-                        Particles.initBlood(this.defenderMinion.xPos + 20, this.defenderMinion.xPos + 20, this.particlesArray)
-                        this.state = AttackPhases.IS_ANY_MINION_DEAD;
+                        Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                        this.state = AttackPhases.IS_ANY_MINION_DEAD;   
                     }
                     this.messages.temporalText.push(attack);
                 }
