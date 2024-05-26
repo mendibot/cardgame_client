@@ -6,7 +6,7 @@ export default class Joseph extends Card {
         super(cardId, nameEn, nameEu, category, cardDescriptionEn ,cardDescriptionEu, quantity,smallImg,bigImg);
 
         this.duration     = duration;
-        this.baseDuration = baseDuration;
+        this.baseDuration = 3;
     }
 
     update() {
@@ -16,6 +16,7 @@ export default class Joseph extends Card {
                     this.state = CardStates.HOVER;
                     this.timer.value = 1;
                 }
+                //if ()
                 break;
             case CardStates.HOVER:
                 this.timer.update();
@@ -41,7 +42,16 @@ export default class Joseph extends Card {
                 break;
             case CardStates.INACTIVE:
                 break;
+            case CardStates.BATTLEFIELD_JOSEPH:
+                this.battlefield_joseph();
+                break;
         } 
+    }
+
+    battlefield_joseph() ///en game primero pasalo estado joseph esta carta y cards.update se encarga de lo otro
+    {
+        this.xPos = 600;
+        this.yPos = 500;
     }
     
 

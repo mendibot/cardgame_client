@@ -28,6 +28,19 @@ export default class Grid {
         }
     }
 
+    isAnyCellOccupied()
+    {
+        let isOccupied = false;
+        for (let i = 0; i < this.grid.length; i++) {
+            for (let index = 0; index < this.grid[i].length; index++) {
+                if (this.grid[i][index].state === CellStates.OCCUPIED) {
+                    isOccupied = true;
+                }
+            }
+        }
+        return isOccupied;
+    }
+
     getCellSelected() {
         let cellSelected;
 
@@ -68,6 +81,20 @@ export default class Grid {
         }
 
         return cellSelected;
+    }
+
+    areAllCellEmpty() {
+        let allCellEmpty = false;
+
+        for (let i = 0; i < this.grid.length; i++) {
+            for (let index = 0; index < this.grid[i].length; index++) {
+                if (this.grid[i][index].state === CellStates.NOT_SELECTED) {
+                    allCellEmpty = true;
+                }
+            }
+        }
+
+        return allCellEmpty;
     }
 
     getRandomEmptyCell() {
@@ -302,7 +329,7 @@ export default class Grid {
             joseph[i] = [];
 
             for (let j = 0; j < 1; j++) {
-                joseph[i][j] = Cell.create(id, null, 430, 280, 130, 200, null, Grids.JOSEPH);
+                joseph[i][j] = Cell.create(id, null, 310, 280, 130, 200, null, Grids.JOSEPH);
                 id++;
             }
         }

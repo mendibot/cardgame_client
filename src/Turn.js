@@ -8,7 +8,6 @@ import globals from "./globals.js";
 import Restart from "./Phases/Restart.js";
 import DiscardPhase from "./Phases/discardPhase.js";
 import SelectPhase from "./Phases/SelectPhase.js";
-import EndOfTurn from "./Phases/EndOfTurn.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 
 import Particles from "./Particles/Particles.js"
@@ -16,7 +15,7 @@ import Particles from "./Particles/Particles.js"
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles, assets){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -54,9 +53,11 @@ export default class Turn{
 
         this.particles = particles;
 
+        this.assets = assets;
+
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets){
 
         
 
@@ -86,19 +87,19 @@ export default class Turn{
 
         
         let restart = new Restart ("Restart", decksArray, gridsArray, currentTurn, otherTurn);
-        let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
+        let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages, assets);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
        
        
-        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid[currentTurn], otherTurn, this.boardMinionDeck[otherTurn]);
+        let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid, otherTurn, this.boardMinionDeck[otherTurn], assets);
         
-        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages);
+        let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages, assets);
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer,this.buttons, this.deckEvents)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer,this.buttons, this.deckEvents,particle)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages,  this.timer,this.buttons, this.deckEvents)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages,  this.timer,this.buttons, this.deckEvents,particle)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -107,16 +108,15 @@ export default class Turn{
 
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
 
-        let endOfTurn = new EndOfTurn("End of Turn", this.timer, decksArray, gridsArray, currentTurn, otherTurn,particle);
 
         ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
 
-        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase, endOfTurn];
+        let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase];
 
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets);
     }
     
 
@@ -150,7 +150,6 @@ export default class Turn{
                     this.phase = Phases.SELECT_PHASE; //se aplica automaticamente
                     this.deselectButtonAtTheEndOfThePhase()
                 }
-
 
                 break;
 
@@ -260,41 +259,11 @@ export default class Turn{
                 
                 if(done){
                     this.resetCardsInPhase();
-                    //this.messages.splice(0);
-                    this.phase ++;
+                    globals.gameData.turnsCount++;
                     this.deselectButtonAtTheEndOfThePhase();
-                    //this.phaseCounter = 4;
                     this.healMinions();
-
-                    let otherTurn = this.getOtherTurn()
-                    let otherplayer = this.jugadores[otherTurn];
-                    
-                    this.messages.textos[Phases.FINAL_TURN].texto = ["END OF THE TURN.  NOW, TURN OF " + otherplayer, "TXANDA AMAIERA. ORAIN, HONEN TXANDA: " + otherplayer];
-                    
-                }
-
-                break;
-
-
-
-                
-            case Phases.FINAL_TURN:
-                {
-                
-                   this.timer.update();
-                    done = this.phases[8].execute();
-                    if(done){
-                        //this.postActivate();
-                        
-                        this.phase++;
-                        globals.gameData.turnsCount++;
-                    }
-       
-                   
-                }
-
-                
-            
+                    globals.gameState = State.END_TURN;
+                }            
         }
 
         this.gameOver()
@@ -398,8 +367,13 @@ export default class Turn{
            
             if(minionsdeck.deck.length > 0){
                  card = minionsdeck.getRandomCard();
+
+                 let josephGrid = this.gridsArray[5];
             
-            
+                if(josephGrid[this.currentTurn].isAnyCellOccupied())
+                    {
+                        card.hp = 2;
+                    }
 
             minionsstarting.deck.push(card);
 
@@ -464,15 +438,16 @@ export default class Turn{
     healMinions(){
 
     let other = this.getOtherTurn();
+    let josephGrid = this.gridsArray[5];
 
-
-       
-        for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
+        if(!josephGrid[this.currentTurn].isAnyCellOccupied()){
+            for (let index = 0; index < this.decksArray[6][other].deck.length; index++) {
         
-            this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].modifiedBaseHp ;
-            this.decksArray[6][other].deck[index].damageRecived = 0; 
-            
+                this.decksArray[6][other].deck[index].hp = this.decksArray[6][other].deck[index].modifiedBaseHp ;
+                this.decksArray[6][other].deck[index].damageRecived = 0; 
+            }
         }
+        
     }
    
 

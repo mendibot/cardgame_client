@@ -22,7 +22,7 @@ export default class EventStun extends Events
 
     execute ()
     {
-        this.messages.temporalText.push(TemporalMessage.create("Stuned" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "grey", MessageCategory.DAMAGE));
+        this.messages.temporalText.push(TemporalMessage.create("Stuned" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "grey", MessageCategory.DAMAGE));
         return true;
     }
 

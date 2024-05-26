@@ -1,8 +1,9 @@
-import { CardStates, EffectId, PlayEventsPhases } from "../Constants.js";
+import { CardStates, EffectId, PlayEventsPhases, MessageCategory, Sound, CellStates } from "../Constants.js";
 import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 export default class PlayEvents extends Phase {
-    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe) {
+    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, assets) {
         super(name);
         this.decksArray                     = decksArray;
         this.gridArray                      = gridArray;
@@ -16,6 +17,7 @@ export default class PlayEvents extends Phase {
         this.countdownTexts                 = -1;
         this.boardDeckFoe                   = boardDeckFoe;
         this.other                          = otherPlayer;
+        this.assets                         = assets;
         this.state                          = PlayEventsPhases.CARD_SELECTION;
         this.factory                        = new EventFactory (this.decksArray,this.gridArray,messages);
         this.card;
@@ -26,14 +28,25 @@ export default class PlayEvents extends Phase {
     }
 
     execute() {
-        if (this.hand.isAnyJosephSelected()) {
-            return this.joseph();
-        } else if (this.preparationDeck.isAnyCardEquipping()) {
-            return this.Weapon();
-        } else if (this.preparationDeck.isAnyEventUsingCard()) {
-            console.log("event ");
-            return this.otherEvents();
+        if (!this.gridJoseph[this.current].isAnyCellOccupied() || !this.gridJoseph[this.current].isAnyCellOccupied())
+            {
+                if (this.hand.isAnyJosephSelected()) {
+                    return this.joseph();
+                } else if (this.preparationDeck.isAnyCardEquipping()) {
+                    return this.Weapon();
+                } else if (this.preparationDeck.isAnyEventUsingCard()) {
+                    console.log("event ");
+                    return this.otherEvents();
+                }
+            }
+        else {
+
         }
+        
+        
+        
+
+        ///// else mensaje desde Joseph diciendo no te dejo coger ni un arma
     }
     
     Weapon() {
@@ -44,11 +57,24 @@ export default class PlayEvents extends Phase {
             case PlayEventsPhases.CARD_SELECTION:
                 if (this.boardDeckCurrent.isAnyCardSelected()) {
                     this.card = this.boardDeckCurrent.getCardSelected();
-                    this.state = PlayEventsPhases.PLAY_EVENT;
+
+                    if (this.card.weapon != undefined)
+                        {
+                            this.messages.temporalText.push(TemporalMessage.create("Already has weapon",this.card.xPos + 10, this.card.yPos + 20, 40, 2, "yellow", MessageCategory.DAMAGE));
+                            this.card.state = CardStates.NOT_SELECTED;
+                            this.card.zoomState = CardStates.NOT_SELECTED;
+                            return false;
+                        }
+                    
+                    if (this.card.weapon === undefined)
+                        {
+                            this.state = PlayEventsPhases.PLAY_EVENT;
+                        }
                 }
                 break;
             case PlayEventsPhases.PLAY_EVENT:
                 if (this.card.weapon === undefined) {
+                    this.soundApply();
                     this.event = this.preparationDeck.getCardEquipping();
                     this.card.weapon = this.event;
                     const index = this.preparationDeck.deck.indexOf(this.event);
@@ -62,18 +88,21 @@ export default class PlayEvents extends Phase {
     
     joseph() {
         let selectedJoseph = this.hand.getJoseph();
-    
-        if (this.gridJoseph.isAnyCellSelected()) {
-            let cell = this.gridJoseph.getCellSelected();
+        if (this.gridJoseph[this.current].isAnyCellSelected()) {
+            let cell = this.gridJoseph[this.current].getCellSelected();
             selectedJoseph.xPos = cell.xPos;
             selectedJoseph.yPos = cell.yPos;
             selectedJoseph.xSize = cell.xSize;
             selectedJoseph.ySize = cell.ySize;
-            selectedJoseph.state = CardStates.JOSEPH;
+            selectedJoseph.state = CardStates.NOT_SELECTED;
             selectedJoseph.zoomState = CardStates.NOT_SELECTED;
     
             let eventJoseph = this.factory.createEvent(EffectId.JOSEPH, this.current, this.other);
             eventJoseph.execute();
+
+            this.decksArray[7][this.current].deck.push(selectedJoseph);
+            const index = this.hand.deck.indexOf(selectedJoseph);
+            this.hand.deck.splice(index, 1);
             return true;
         }
         return false;
@@ -100,6 +129,7 @@ export default class PlayEvents extends Phase {
 
                     currentSelectedMinion.events.push(eventCurrent); ///meterle al minion los efectos
                     eventCurrent.execute();
+                    this.soundApply();
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -119,6 +149,7 @@ export default class PlayEvents extends Phase {
                     
                     foeSelectedMinion.events.push(eventFoe); ///////////////meterle al minion los efectos
                     eventFoe.execute();
+                    this.soundApply();
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -134,15 +165,45 @@ export default class PlayEvents extends Phase {
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
                     // let arrayEffectos = [];
                     let effects;
+                    console.log(card);
+                    if (card.cardId != 32 && card.cardId != 34)
+                        {
+                            for (let index = 0; index < card.events.length; index++) {
+                                console.log("card effects");
+                                console.log(this.other);
+                                effects = this.factory.createEvent(card.events[index].value, this.current, this.other); 
+                                
+                               foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
+                               done =  effects.execute();
+                               if(done){this.soundApply()}
+                            }
 
-                    for (let index = 0; index < card.events.length; index++) {
-                        console.log("card effects");
-                        console.log(this.other);
-                        effects = this.factory.createEvent(card.events[index].value, this.current, this.other); 
+                        }
+
+                    if (card.cardId === 32) //spell book
+                        {
+                            done = this.applyRandomBookEffect(card, foeSelectedMinion);
+                            if(done){this.soundApply()}
+                        }
                         
-                       foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
-                       done =  effects.execute();
-                    }
+                    if (card.cardId === 34) //black out
+                        {
+                            effects = this.factory.createEvent(card.events[0].value, this.current, this.other);
+                            for (let i = 0; i < this.decksArray[4][this.other].deck.length; ++i)
+                                {
+                                    this.decksArray[4][this.other].deck[i].events.push(effects); 
+                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.decksArray[4][this.other].deck[i].xPos + 20, this.decksArray[4][this.other].deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                                    this.soundApply();
+                                    done = true; 
+                                }
+                            for (let i = 0; i < this.boardDeckFoe.deck.length; ++i)
+                                {
+                                    this.boardDeckFoe.deck[i].events.push(effects); 
+                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.boardDeckFoe.deck[i].xPos + 20, this.boardDeckFoe.deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                                    this.soundApply();
+                                    done = true;
+                                } 
+                        }
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -160,13 +221,13 @@ export default class PlayEvents extends Phase {
                         effectDefensive = this.factory.createEvent(card.events[index].value, this.current, this.other); 
                         currentSelectedMinion.events.push(effectDefensive); ///meterle al minion los efectos
                         done = effectDefensive.execute();
+                        if(done){this.soundApply()}
                     }
 
             
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
             
-
                         return done;
                     }
             
@@ -187,4 +248,48 @@ export default class PlayEvents extends Phase {
         }
         return other;
     }
+
+    applyRandomBookEffect(card, foeSelectedMinion) {
+        let random = Math.floor(Math.random() * 5);
+        let index;
+        let effects;
+        let done;
+    
+        switch (random) {
+            case 0:
+            case 1:
+                index = [0, 3];
+                break;
+    
+            case 2:
+                index = [1, 3];
+                break;
+    
+            case 3:
+            case 4:
+                index = [2, 3];
+                break;
+    
+            default:
+                index = [];
+                break;
+        }
+    
+        for (let i = 0; i < index.length; i++) {
+            let eventIndex = index[i];
+            if (card.events[eventIndex]) {
+                effects = this.factory.createEvent(card.events[eventIndex].value, this.current, this.other);
+                foeSelectedMinion.events.push(effects); // Añadir los efectos al minion
+                done = effects.execute();
+            }
+        }
+    
+        return done;
+    }
+
+    soundApply() {
+        this.assets.currentSound = Sound.APPLY;
+        this.assets.sounds[Sound.APPLY].volume = 0.7;
+    }
+    
 }

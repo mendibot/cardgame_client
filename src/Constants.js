@@ -1,8 +1,10 @@
 export const State = {
-    INVALID:     -1,
-    LOADING:      0,
-    PLAYING:      1,
-    GAMEOVER:     2,
+    INVALID:            -1,
+    LOADING:             0,
+    PLAYING:             1,
+    GAMEOVER:            2,
+    END_TURN:            3,
+    BATTLEFIELD:         4,
 }
 
 export const Grids = {
@@ -41,7 +43,8 @@ export const Phases={
 
 }
 export const MessageCategory = {
-    DAMAGE: 0,
+    NORMAL: 0,
+    DAMAGE: 1,
 }
 
 export const CellStates ={
@@ -70,21 +73,22 @@ export const ButtonStates ={
 }
 
 export const CardStates ={
-    NOT_SELECTED: -1,
-    HOVER: 0,
-    SELECTED: 1,
-    ZOOM: 2,
-    BACK: 3,
-    HIDDEN:4,
-    MOVED: 5,
-    PREPARING: 6,
-    PREPARING_HOVER : 7,
-    PREPARED:       8,
-    INACTIVE:      9,
-    EQUIPPING:     10,
-    JOSEPH:        11,
-    EVENT_USED:    12,
-    EVENT_USING:   13
+    NOT_SELECTED:      -1,
+    HOVER:              0,
+    SELECTED:           1,
+    ZOOM:               2,
+    BACK:               3,
+    HIDDEN:             4,
+    MOVED:              5,
+    PREPARING:          6,
+    PREPARING_HOVER :   7,
+    PREPARED:           8,
+    INACTIVE:           9,
+    EQUIPPING:          10,
+    JOSEPH:             11,
+    EVENT_USED:         12,
+    EVENT_USING:        13,
+    BATTLEFIELD_JOSEPH: 14,
 }
 
 export const Players ={
@@ -110,7 +114,9 @@ export const AttackPhases ={
     COMPROBATION:               1,
     DEFEND:                     2,
     ATTACK:                     3,
-    IS_ANY_MINION_DEAD:         4
+    IS_ANY_MINION_DEAD:         4,
+    MELEE_ATTACK:               5,
+    GO_BACK:                    6
 }
 
 export const MessageStates = {
@@ -155,24 +161,38 @@ export const EffectId={
     STATS_CHANGER:      6,
     POSITION_MODIFIERS: 7,
     DIRECT_DAMAGE:      8,
+    SPELL_BOOK:         9,
     FRIEND:             10,
     WATER_BUCKET:       11,
     BOOK:               12,
     SUMMON_CHARACTER:   13,
-    JOSEPH:            14, 
-    EVENT_DURATION:    15,
-    COOLDOWN:          16,
-    ATTACK:            17,
+    JOSEPH:             14, 
+    EVENT_DURATION:     15,
+    COOLDOWN:           16,
+    ATTACK:             17,
     INIT_BURN:          18,
-
-
+    
 }
 export const ParticleType ={
-    EXPLOSION:0,
+    EXPLOSION:  0,
+    BLOOD:      1,
+    FORK:   2,
 }
 export const particleState = {
     ON:1,
     OFF:0,
     FADE: -1
 
+}
+export const Sound = {
+    NO_SOUND:  -1,
+    GAME_MUSIC: 0,
+    MOVE:       1,
+    ZOOM:       2,
+    PREPARATION:3,
+    APPLY:      4,
+    FIST:       5,
+    MELEE:      6,
+    MISSILE:    7,
+    JOSEPH:     8
 }

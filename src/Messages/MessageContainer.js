@@ -15,31 +15,27 @@ export default class MessageContainer{
         let messageObject;
     
         text = ["select a phase", "aukeratu fasea"];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
+        messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
         text = ["choose a weapon from your hand and put it in your preparation area", "aukeratu arma bat zure eskutik eta jarri ezazu prestaketa eremuan"];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
+        messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
         text = ["choose your own minion and move one space", "aukeratu zure miniona eta mugitu espazio bat"];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
+        messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
-        text = ["choose a prepared weapon and apply to one of your minions", "aukeratu prestatu dagoen arma bat eta aplikatu zure minion batean"];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
+        text = ["choose a prepared weapon and apply to one of your minions", "aukeratu prestatuta dagoen arma bat eta aplikatu zure minion batean"];
+        messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
-        text = ["choose foe minion to attack", "aukeratu atakatu nahih duzun aurkari miniona "];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
+        text = ["choose foe minion to attack", "aukeratu atakatu nahi duzun aurkari miniona "];
+        messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
         text = ["discard a card from your hand", "deskartatu karta bat zure eskutik"];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
-        phaseMessages.push(messageObject);
-    
-        text = ["END OF THE TURN.   NOW, TURN OF ", "TXANDA AMAIERA.  ORAIN HONEN TXANDA: "];
-        messageObject = Message.create(text, 700, 550, 40, "white", language);
+        messageObject = Message.create(text, 170, 70, 60, "white", language);
         phaseMessages.push(messageObject);
     
         return new MessageContainer(phaseMessages);

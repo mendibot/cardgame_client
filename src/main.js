@@ -296,7 +296,7 @@ async function createLobby() {
                 li.classList.add('selected');
                 btnDiv.style.display = "block";
                 // Aquí puedes realizar acciones adicionales al seleccionar el jugador
-                // enemy = localStorage.setItem('enemy', player.username);
+                let enemy = localStorage.setItem('enemy', player.username);
             });
             playerList.appendChild(li);
         });

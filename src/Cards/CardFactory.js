@@ -8,9 +8,10 @@ import Character from "./Character.js";
 export default class CardFactory {
 
 
-    constructor (cardData)
+    constructor (cardData, assets)
     {
         this.cardData = cardData;
+        this.assets = assets;
     }
 
     createCard(cardId) {
@@ -78,7 +79,7 @@ export default class CardFactory {
                         baseDefense = attributes[1].def;
                         baseHp = attributes[2].hp;
     
-                        card = new Minion(cardId, name, category, cardDescription, quantity, smallImg, bigImg, rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
+                        card = new Minion(cardId, name, category, cardDescription, quantity, smallImg, bigImg,this.assets ,rarity, attack, defense, hp, baseAttack, baseDefense, baseHp, baseHp);
                         break;
     
                     case "event":
@@ -100,7 +101,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = Event.create(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg, rarity, atributescopy, effectscopy);
+                        card = Event.create(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg,this.assets ,rarity, atributescopy, effectscopy);
                         card.baseDuration = card.getDuration();
                         break;
     
@@ -133,7 +134,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = new Weapon(cardId, name, category, cardDescription, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects2copy);
+                        card = new Weapon(cardId, name, category, cardDescription, quantity, smallImg, bigImg,this.assets ,type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects2copy);
                         break;
     
                     case "joseph":
@@ -150,10 +151,10 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
                         attributes = this.cardData[i].attributes;
-                        duration =  attributes[0].duration;
-                        baseDuration = attributes[0].duration;
+                        duration =  attributes[0].dur;
+                        baseDuration = attributes[0].dur;
     
-                        card = new Joseph(cardId, name, category, cardDescription, quantity,smallImg,bigImg, duration, baseDuration);
+                        card = new Joseph(cardId, name, category, cardDescription, quantity,smallImg,bigImg,this.assets ,duration, baseDuration);
                         break;
     
                     case "character":
@@ -170,7 +171,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = new Character(cardId, name, category, cardDescription, quantity, smallImg, bigImg);
+                        card = new Character(cardId, name, category, cardDescription, quantity, smallImg, bigImg, this.assets);
                         break;
                 }
             }

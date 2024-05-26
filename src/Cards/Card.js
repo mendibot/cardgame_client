@@ -1,7 +1,7 @@
 import Timer from "../Time/Timer.js";
-import { CardStates,CardRange } from "../Constants.js";
+import { CardStates,CardRange, Sound } from "../Constants.js";
 export default class Card{
-    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg){ 
+    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg, assets){ 
         
         this.cardId                 = cardId;
         this.name                   = name;
@@ -11,6 +11,7 @@ export default class Card{
         this.smallImg               = smallImg;
         this.smallBorder            = 0;
         this.bigImg                 = bigImg;
+        this.assets                 = assets;
         this.state                  = CardStates.NOT_SELECTED;
         this.zoomState              = CardStates.NOT_SELECTED;
         this.isCollidingWithMouse   = false;
@@ -41,6 +42,7 @@ export default class Card{
                 if (this.isPressedLeft && this.isCollidingWithMouse) {
                     this.zoomState = CardStates.NOT_SELECTED;
                 } else if (this.isPressedRight && this.isCollidingWithMouse) {
+                    this.soundZoom();
                     this.zoomState = CardStates.ZOOM;
                 }
                 break;
@@ -48,6 +50,7 @@ export default class Card{
                 if (this.isPressedLeft && !this.parentDeck.isAnyCardSelected()) {
                     this.zoomState = CardStates.SELECTED;
                 } else if (this.isPressedRight && !this.parentDeck.isAnyCardZoom()) {
+                    this.soundZoom();
                     this.zoomState = CardStates.ZOOM;
                 } else if (!this.isCollidingWithMouse) {
                     this.zoomState = CardStates.NOT_SELECTED;
@@ -84,10 +87,9 @@ export default class Card{
     setCardNormal(){
         this.posibleToAttack = CardRange.NORMAL;
     }
-
-
-
-
-   
+    soundZoom() {
+        this.assets.currentSound = Sound.ZOOM;
+        this.assets.sounds[Sound.ZOOM].volume = 1;
+    } 
 }
 

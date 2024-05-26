@@ -1,12 +1,14 @@
-import { CellStates, MovePhases, EffectId, CardStates } from "../Constants.js";
+import { CellStates, MovePhases, EffectId, CardStates, Sound } from "../Constants.js";
+import globals from "../globals.js";
 import Phase from "./Phase.js";
 
 export default class Move extends Phase {
-    constructor(name, boardGrid, startMinionDeck, boardMinionDeck, messages) {
+    constructor(name, boardGrid, startMinionDeck, boardMinionDeck, messages, assets) {
         super(name);
         this.boardGrid          = boardGrid;
         this.startMinionDeck    = startMinionDeck;
         this.boardMinionDeck    = boardMinionDeck;
+        this.assets             = assets;
         this.messages           = messages;
         this.countdownTexts     = -1;
         this.state              = MovePhases.CARD_SELECTION;
@@ -70,7 +72,7 @@ export default class Move extends Phase {
                     {
                         random = Math.floor(Math.random() * 2);
                         console.log("random = " + random);
-                        this.countdown = countdown + random;
+                        this.countdown = this.countdown + random;
                         console.log(this.countdown);
                     }
                    
@@ -83,6 +85,7 @@ export default class Move extends Phase {
                 }
                 if (this.countdown === 0) {
                     // Calcular el vector entre la posición actual y la posición de destino
+                    this.soundMove();
                     const deltaX = this.cell.xPos - this.card.xPos;
                     const deltaY = this.cell.yPos - this.card.yPos;
                     const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
@@ -96,6 +99,7 @@ export default class Move extends Phase {
                         this.state = MovePhases.MOVE;
                         this.countdown = 0;
                     }
+                    
                 } 
                 else {
                     this.countdown = 0;
@@ -143,6 +147,11 @@ export default class Move extends Phase {
         if (this.card === undefined) {
             this.card = this.boardMinionDeck.getCardSelected();
         }
+    }
+
+    soundMove() {
+        this.assets.currentSound = Sound.MOVE;
+        this.assets.sounds[Sound.MOVE].volume = 1;
     }
     
 

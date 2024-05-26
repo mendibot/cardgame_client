@@ -3,7 +3,7 @@ import Events from "./Events.js";
 
 export default class EventDuration extends Events
 {
-    constructor(name, deckEvents, preparedDeck, currentBoardMinions, foeBoardMinions, phase) 
+    constructor(name, deckEvents, preparedDeck, currentBoardMinions, foeBoardMinions, phase, starterDeckCurrent, starterDeckFoe, josephDeck) 
     {
     super (name);
         this.deckEvents             = deckEvents;
@@ -11,6 +11,9 @@ export default class EventDuration extends Events
         this.currentBoardMinions    = currentBoardMinions;
         this.foeBoardMinions        = foeBoardMinions;
         this.phase                  = phase;
+        this.starterDeckCurrent     =starterDeckCurrent;
+        this.starterDeckFoe         = starterDeckFoe;
+        this.josephDeck             = josephDeck;
     }
 
 
@@ -33,18 +36,46 @@ export default class EventDuration extends Events
 
                 if (selectedEvent[i].getDuration() === 0 && this.phase === 1)
                     {
-                         
-                            if (selectedEvent[i].type === "buff" || selectedEvent[i].type === "defensive")
+                            if (selectedEvent[i].cardId != 34)
                                 {
-                                    affectedBoard = this.currentBoardMinions;
-                                }
-                            
-                            if (selectedEvent[i].type === "debuff" || selectedEvent[i].type === "offensive")
-                                {
-                                    affectedBoard = this.foeBoardMinions;
+                                    if (selectedEvent[i].type === "buff" || selectedEvent[i].type === "defensive")
+                                        {
+                                            affectedBoard = this.currentBoardMinions;
+                                        }
+                                    
+                                    if (selectedEvent[i].type === "debuff" || selectedEvent[i].type === "offensive")
+                                        {
+                                            affectedBoard = this.foeBoardMinions;
+                                        }
+        
+                                    affectedMinion = affectedBoard.findSelectedEventInMinion(selectedEvent[i]);
+        
+                                    affectedMinion.deleteDesiredEffect(selectedEvent[i]);
+
                                 }
 
-                            affectedMinion = affectedBoard.findSelectedEventInMinion(selectedEvent[i]);
+                            ///////////////////////////////////////////////////////////////////////////////
+
+                            if (selectedEvent[i].cardId === 34)
+                                {
+                                    for (let j = 0; j < this.foeBoardMinions.deck.length; ++j)
+                                        {
+                                            affectedMinion = this.foeBoardMinions.findSelectedEventInMinion(selectedEvent[i]);
+
+                                            affectedMinion.deleteDesiredEffect(selectedEvent[i]);
+                                        }
+
+                                    for (let k = 0; k < this.starterDeckFoe.deck.length; ++k)
+                                        {
+                                            affectedMinion = this.starterDeckFoe.findSelectedEventInMinion(selectedEvent[i]);
+
+                                            affectedMinion.deleteDesiredEffect(selectedEvent[i]);
+
+                                        } 
+
+                                }
+
+                            ///////////////////////////////////////////////////////////////////////////////
                             
                             if (selectedEvent[i].type === "buff" || selectedEvent[i].type === "debuff")
                                 {
@@ -52,7 +83,7 @@ export default class EventDuration extends Events
                                     affectedMinion.defense = affectedMinion.defense - selectedEvent[i].getDef();
                                 }
 
-                            affectedMinion.deleteDesiredEffect(selectedEvent[i]);
+                            // affectedMinion.deleteDesiredEffect(selectedEvent[i]);
 
                             /////PARA HACER:si es joseph o alguna carta de solo aparecer una vez, no se devuelve a la baraja deckEvents
                             selectedEvent[i].setToBaseDuration();
@@ -65,6 +96,26 @@ export default class EventDuration extends Events
 
                    }
             }      
+        }
+
+        if (this.josephDeck.deck.length > 0){
+            if (this.josephDeck.deck[0].duration > 0 && this.phase === 0)
+                {
+                    this.josephDeck.deck[0].duration -= 1;
+                }
+            if (this.josephDeck.deck[0].duration === 0 && this.phase === 1)
+                {
+                    this.josephDeck.deck.splice(0);
+
+                    const decks = [this.currentBoardMinions, this.foeBoardMinions, this.starterDeckCurrent, this.starterDeckFoe]
+                    for (let i = 0; i < decks.length; ++i)
+                        {
+                            for (let j = 0; j < decks[i].deck.length; ++j)
+                                {
+                                    decks[i].deck[j].hp = 10;
+                                }
+                        }
+                }
         }
     }       
 }

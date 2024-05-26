@@ -9,11 +9,11 @@ export default class Deck {
     }
     
 
-    static createGeneralDeck(cardData) //creara el mazo general con todas las cartas y STATIC no hay objetos creados de antes (se hace dentro de la funcion pero es local function)
+    static createGeneralDeck(cardData, assets) //creara el mazo general con todas las cartas y STATIC no hay objetos creados de antes (se hace dentro de la funcion pero es local function)
     {
         let card;
         const generalDeck = [];
-        const factory = new CardFactory(cardData);
+        const factory = new CardFactory(cardData, assets);
         let cardId = 0;
         let id = 0;
         let quantity;
@@ -283,9 +283,26 @@ export default class Deck {
 
         return affectedMinion;
     }
-    
 
+    isAnySelectedEventInMinion(selectedEvent) {
+        let isAnyAffectedMinion = false;
 
-   
+        for (let j = 0; j < this.deck.length; ++j)
+            {
+                for (let k = 0; k < this.deck[j].events.length; ++k)
+                {
+                        
+                    if (this.deck[j].events[k].parentEventCard === selectedEvent) ///busca aqui el parentDeck porqwue vento id se puede repetir
+                        {
+                            isAnyAffectedMinion = true;
+                        }
+                        
+                }
+                
+            }
+
+        return isAnyAffectedMinion;
+
+    }  
     
 }

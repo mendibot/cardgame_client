@@ -2,8 +2,8 @@ import Card from "./Card.js";
 import { CardStates } from "../Constants.js";
 
 export default class Weapon extends Card {
-    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects) {
-        super(cardId, name, category, cardDescription, quantity, smallImg, bigImg);
+    constructor(cardId, name, category, cardDescription, quantity, smallImg, bigImg, assets, type, rarity, attack, block, durability, turnForUse, amount, baseAttack, baseBlock, baseDurability, baseTurnForUse, baseAmount, effects) {
+        super(cardId, name, category, cardDescription, quantity, smallImg, bigImg, assets);
         this.type = type;
         this.rarity = rarity;
         this.attack = attack;

@@ -4,8 +4,9 @@ import TemporalMessage from "../Messages/TemporalMessages.js";
 import { AttackPhases, EffectId, MessageCategory } from "../Constants.js";
 import Message from "../Messages/Message.js";
 import globals from "../globals.js";
+import Particles from "../Particles/Particles.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -24,6 +25,9 @@ export default class Attack extends Phase {
         this.countdown = 0;
         this.Stuned = false;
         this.Confused = false;
+        this.startingXpos = 0;
+        this.startingYpos = 0;
+        this.particlesArray = particlesArray;
         
 
         this.damageDealed;
@@ -38,38 +42,27 @@ export default class Attack extends Phase {
                 this.defenderMinions.SetAllCardToNormal();
                 if(this.attackerMinions.isAnyCardSelected()){
                     this.attackerMinion = this.attackerMinions.getCardSelected();
-
                     this.defenderMinion = this.defenderMinions.getCardHover()
                     if(this.defenderMinion != undefined){
-
                         if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
                             this.defenderMinion.setCardPosible()
                         }
                         else{
                             this.defenderMinion.setCardNotPosible()
                         }
-                        
-
                     }
                     if(this.defenderMinions.isAnyCardSelected()){
                         this.state = AttackPhases.COMPROBATION;
-                    }
-                   
-                    
+                    } 
                 }
-                
                 break;
 
             case AttackPhases.COMPROBATION:
-
                 if(!this.attackerMinions.isAnyCardSelected() || !this.defenderMinions.isAnyCardSelected()){
-
                     this.state = AttackPhases.SELECTION;
                 }
                 else{
-                   
                     this.defenderMinion = this.defenderMinions.getCardSelected();
-                    //this.isPosibleToAttackHover();
                     if(this.isPosibleToAttack(this.attackerMinion, this.defenderMinion)){
                         this.defenderMinion.setCardNormal();
                         this.state = AttackPhases.DEFEND;
@@ -77,16 +70,10 @@ export default class Attack extends Phase {
                     else{
                         let notPosible =  TemporalMessage.create("Out of Range",900,500,40,2,"red",MessageCategory.DAMAGE)
                         this.messages.temporalText.push(notPosible);
-                      
-
                         return -1;
                     }
                 }
-
-
-
                 break;
-
             case AttackPhases.DEFEND:
                 let attack;
                 if (this.isConfused() === false && this.isStuned() === false) {
@@ -95,21 +82,62 @@ export default class Attack extends Phase {
                 else if (this.isConfused() === true){
                     this.defending = true;
                     attack = TemporalMessage.create("Confused", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    this.messages.temporalText.push(attack);
                     this.display = false;
                     this.Confused = true;
                 }
                 else if (this.isStuned() === true){
                     this.defending = true;
                     attack = TemporalMessage.create("Stuned", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    this.messages.temporalText.push(attack);
                     this.display = false;
                     this.Stuned = true;
                 }
-                this.messages.temporalText.push(attack);
+                
                 if(this.defending != -1){
+                    this.startingXpos = this.attackerMinion.xPos;
+                    this.startingYpos = this.attackerMinion.yPos;
                     this.state = AttackPhases.ATTACK;
                  }
                 break;
-w 
+            case AttackPhases.MELEE_ATTACK:
+                console.log("meeleee attack");
+                 // Calcular el vector entre la posición actual y la posición de destino
+                 const deltaX = this.defenderMinion.xPos - this.attackerMinion.xPos;
+                 const deltaY = this.defenderMinion.yPos - this.attackerMinion.yPos;
+                 const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                 const speed = 15; 
+                 const stepX = (deltaX / distance) * speed;
+                 const stepY = (deltaY / distance) * speed;
+                 this.attackerMinion.xPos += stepX;
+                 this.attackerMinion.yPos += stepY;                    
+                 const tolerance = 10; 
+                 console.log("xPos: " + deltaX);
+                 console.log("yPos: " + deltaY);
+                 if (Math.abs(this.attackerMinion.xPos - this.defenderMinion.xPos) < tolerance && Math.abs(this.attackerMinion.yPos - this.defenderMinion.yPos) < tolerance) {
+                    Particles.initBlood(this.defenderMinion.xPos, this.defenderMinion.yPos, this.particlesArray);
+                    this.state = AttackPhases.GO_BACK;
+                 }
+                break;
+                case AttackPhases.GO_BACK:
+                    console.log("meeleee attack");
+                     // Calcular el vector entre la posición actual y la posición de destino
+                     const DX = this.startingXpos - this.attackerMinion.xPos;
+                     const DY = this.startingYpos - this.attackerMinion.yPos;
+                     const D = Math.sqrt(DX * DX + DY * DY);
+                     const S = 5; 
+                     const X = (DX / D) * S;
+                     const Y = (DY / D) * S;
+                     this.attackerMinion.xPos += X;
+                     this.attackerMinion.yPos += Y;                    
+                     const T = 5; 
+                     console.log("xPos: " + DX);
+                     console.log("yPos: " + DY);
+                     if (Math.abs(this.attackerMinion.xPos - this.startingXpos) < T && Math.abs(this.attackerMinion.yPos - this.startingYpos) < T) {
+                        this.state = AttackPhases.IS_ANY_MINION_DEAD;
+                     }
+                     
+                    break;
             case AttackPhases.ATTACK:
 
                 let random;
@@ -126,13 +154,11 @@ w
                         random = Math.floor(Math.random() * 2);
                         this.countdown = this.countdown + random;
                     }
-        }
-
+                }
                 if (this.countdown > 0)
                 {
                     this.state = AttackPhases.SELECTION;
                 }
-
                 if (this.countdown === 0)
                 {
                     let eventAttack = new EventAttack(EffectId.ATTACK, this.attackerMinion, this.defenderMinion,this.defending); //"attack" lo utilizamos mediante constantes???               
@@ -146,7 +172,6 @@ w
                     else{
                         this.blockedDamage = 0;
                     }
-                    console.log(this.damageDealed , this.blockedDamage);
                     let trueDamage = (this.damageDealed - this.blockedDamage);
                     
                     if (this.blockedDamage > 0){
@@ -174,6 +199,7 @@ w
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
                         }
+                        this.state = AttackPhases.MELEE_ATTACK;
                     }
                     else{
                         globals.gameData.ataques[1].quantity++;
@@ -186,28 +212,19 @@ w
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
+                        Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                        this.state = AttackPhases.IS_ANY_MINION_DEAD;   
                     }
-     
-                    
-                        //  this.messages.temporalText.push(attack2);
-                         this.messages.temporalText.push(attack);
-    
-                  
-                    
-                     this.state = AttackPhases.IS_ANY_MINION_DEAD;
-                     
+                    this.messages.temporalText.push(attack);
                 }
                 else{
                     this.state = AttackPhases.IS_ANY_MINION_DEAD;
                 }
-    
-                    break;
+            break;
 
             case AttackPhases.IS_ANY_MINION_DEAD:
-
                 let index;
                 let selectedEvent
-
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
                     if (this.defenderMinions.deck[i].hp <= 0){
@@ -216,19 +233,12 @@ w
                                 selectedEvent = this.defenderMinions.deck[i].events[j].parentEventCard;
                                 selectedEvent.xPos = -500;
                                 selectedEvent.yPos = -500;
-
                                 this.defenderMinions.deck[i].deleteDesiredEffect(selectedEvent);
-
                                 selectedEvent.setToBaseDuration();
                                 this.deckEvents[0].deck.push(selectedEvent);
-
                                 index = selectedEvent.parentDeck.deck.indexOf(selectedEvent);
-
-                                selectedEvent.parentDeck.deck.splice(index,1); 
-                        
-                                
+                                selectedEvent.parentDeck.deck.splice(index,1);   
                             }
-
                         this.defenderMinions.deck.splice(i,1);
                     }
                 } 
@@ -238,23 +248,16 @@ w
                 if (this.defenderMinion.weapon != undefined && (this.defenderMinion.weapon.durability <= 0 || (this.defenderMinion.weapon.amount <= 0 && this.defenderMinion.weapon.amount != null))){
                     this.defenderMinion.weapon = undefined;
                 } 
-               
                 this.state = AttackPhases.SELECTION;
                 return true;            
         }
-
-               
-
-
-        
         return false;
     }
 
     returnDamageDealed(){
         return this.damageDealed;
     }
-    defend(){
-       
+    defend(){     
     if(this.defenderMinion.weapon != undefined){
         this.display = true;
         
