@@ -24,11 +24,8 @@ export default class BattlefieldContainer {
         const AldakusWithJoseph = BattlefieldCard.create(assets.ImageBigArray[26 - 1], assets.borderImgBigArray[26 - 1], messages[3], canvas.width / 2 + 200, canvas.height / 10, timer);
         const OzantusWithJoseph = BattlefieldCard.create(assets.ImageBigArray[12 - 1], assets.borderImgBigArray[12 - 1], messages[4], canvas.width / 2 + 200, canvas.height / 10, timer);                                 
 
-
         const battlefieldArrayJoseph = [battlefieldCardJoseph, AitostusWithJoseph, PazusWithJoseph, AldakusWithJoseph, OzantusWithJoseph] ///estos y de los demas casos se crean en otra clase
         battlefieldArray.push(battlefieldArrayJoseph);
-
-
 
         return new BattlefieldContainer (assets, canvas, messages, timer, battlefieldArray)
     }
@@ -36,11 +33,10 @@ export default class BattlefieldContainer {
 
     update (battleId) {
         this.timer.update();
-        //console.log(this.timer.value);
         let done;
         switch (battleId) {
             case Battlefield.JOSEPH:
-                let battlefieldCards = this.battlefieldArray[battleId]; ///array de battlefieldCards objects de solo Joseph
+                let battlefieldCards = this.battlefieldArray[battleId]; 
                 battlefieldCards[0].toPrint = true;
 
                 done = battlefieldCards[this.index].execute(); //ejecuta aqui la carta necesaria que se quiere en el render
@@ -82,7 +78,6 @@ export default class BattlefieldContainer {
 
             //     break;
                     
-
         }
     }
 

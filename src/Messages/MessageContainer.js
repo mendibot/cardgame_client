@@ -41,23 +41,23 @@ export default class MessageContainer{
 
         ///////////////////////////////////BATTLEFIELD MESSAGES////////////////////////////////////////////
 
-        text = ["I AM HERE. IS TIME FOR YOU ALL TO FIGHT LIKE A PIG .   .   .   ", "HEMEN NAGO. BADA GARAIA ZUEN ARTEAN TXERRIAK BEZALA BORROKATZEA .   .   .   "];
+        text = ["I  AM  HERE.  IS  TIME  FOR  YOU  ALL  TO  FIGHT  LIKE  A  PIG  .    .    .    ", "HEMEN  NAGO.  BADA  GARAIA  ZUEN  ARTEAN  TXERRIAK  BEZALA  BORROKATZEA  .    .    .    "];
         messageObject = Message.create(text, 330, 900, 45, "white", language);
         battlefieldMessages.push(messageObject);
     
-        text = ["DOES IT MEAN MORE KALIMOTXO ?? .   .   .   ", "HORREK ZER ESAN NAHI DU? KALIMOTXO GEHIAGO? .   .   .   "];
+        text = ["DOES  IT  MEAN  MORE  KALIMOTXO  ??  .    .    .    ", "HORREK  ZER  ESAN  NAHI  DU?  KALIMOTXO  GEHIAGO?  .    .    .    "];
         messageObject = Message.create(text, 170, 70, 45, "white", language);
         battlefieldMessages.push(messageObject);
     
-        text = ["WHAT IS GOING ON? DON'T WORRY, MY MUSCLES WILL . . . . WAIT, JOSEPH?? AHHHHHHHHHH .   .   .   ", "ZER GERTATZEN DA? EZ KEZKATU, NIRE MUSKULOEK . . . . ITXARON, JOSEPH?? AHHHHHHHH What is going on?? Don worry, my muscles will . . . . Joseph??? AHHHHHHHHHH .   .   .   "];
+        text = ["WHAT  IS  GOING  ON?  DON'T  WORRY,  MY  MUSCLES  WILL  .  .  .  .  WAIT,  JOSEPH??  AHHHHHHHHHH  .    .    .    ", "ZER  GERTATZEN  DA?  EZ  KEZKATU,  NIRE  MUSKULOEK  .  .  .  .  ITXARON,  JOSEPH??  AHHHHHHHH  "];
         messageObject = Message.create(text, 170, 70, 45, "white", language);
         battlefieldMessages.push(messageObject);
     
-        text = ["NO ONE IS MOVING ME FROM THE CHAIR .   .   .   ", "INORK EZ NAU MUGITUKO AULKITIK .   .   .   "];
+        text = ["NO  ONE  IS  MOVING  ME  FROM  THE  CHAIR  .    .    .    ", "INORK  EZ  NAU  MUGITUKO  AULKITIK  .    .    .    "];
         messageObject = Message.create(text, 170, 70, 45, "white", language);
         battlefieldMessages.push(messageObject);
-    
-        text = ["PUFF, TERRORIFIC? NO ONE IS EVEN CLOSE TO MY DEAR LORD: FREDY MERKKKKURY .   .   .   ", "PUFF, TERRORIFIKOA? INOR EZ DAGO EZTA GERTU ERE NIRE LORD MAITEAREKIN: FREDY MERKKKURY .   .   .   "];
+     
+        text = ["PUFF,  TERRORIFIC?  NO  ONE  IS  EVEN  CLOSE  TO  MY  DEAR  LORD:  FREDY  MERKKKKURY  .    .    .    ", "PUFF,  TERRORIFIKOA?  INOR  EZ  DAGO  EZTA  GERTU  ERE  NIRE  LORD  MAITEAREKIN:  FREDY  MERKKKURY  .    .    .    "];
         messageObject = Message.create(text, 170, 70, 45, "white", language);
         battlefieldMessages.push(messageObject);
     

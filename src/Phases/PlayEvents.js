@@ -1,4 +1,5 @@
-import { CardStates, EffectId, PlayEventsPhases, MessageCategory, Sound, CellStates } from "../Constants.js";
+import { CardStates, EffectId, PlayEventsPhases, MessageCategory, Sound, CellStates, State, Battlefield } from "../Constants.js";
+import globals from "../globals.js";
 import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
@@ -89,6 +90,9 @@ export default class PlayEvents extends Phase {
     joseph() {
         let selectedJoseph = this.hand.getJoseph();
         if (this.gridJoseph[this.current].isAnyCellSelected()) {
+            this.soundJoseph();
+            globals.battelfield = Battlefield.JOSEPH;
+            globals.gameState = State.BATTLEFIELD;
             let cell = this.gridJoseph[this.current].getCellSelected();
             selectedJoseph.xPos = cell.xPos;
             selectedJoseph.yPos = cell.yPos;
@@ -96,7 +100,8 @@ export default class PlayEvents extends Phase {
             selectedJoseph.ySize = cell.ySize;
             selectedJoseph.state = CardStates.NOT_SELECTED;
             selectedJoseph.zoomState = CardStates.NOT_SELECTED;
-    
+
+
             let eventJoseph = this.factory.createEvent(EffectId.JOSEPH, this.current, this.other);
             eventJoseph.execute();
 
@@ -104,7 +109,8 @@ export default class PlayEvents extends Phase {
             const index = this.hand.deck.indexOf(selectedJoseph);
             this.hand.deck.splice(index, 1);
             return true;
-        }
+            }
+
         return false;
     }
     
@@ -289,6 +295,11 @@ export default class PlayEvents extends Phase {
 
     soundApply() {
         this.assets.currentSound = Sound.APPLY;
+        this.assets.sounds[Sound.APPLY].volume = 0.7;
+    }
+
+    soundJoseph() {
+        this.assets.currentSound = Sound.JOSEPH;
         this.assets.sounds[Sound.APPLY].volume = 0.7;
     }
     

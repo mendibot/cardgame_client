@@ -1,4 +1,4 @@
-import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases, EffectId, Sound } from "./Constants.js";
+import { ButtonStates, CardRange, CellRange, CellStates, ParticleType, State, Players, particleState, Phases, EffectId, Sound, Battlefield } from "./Constants.js";
 import globals from "./globals.js";
 import Board from "./Board/Board.js";
 import DeckContainer from "./Deck/DeckContainer.js";
@@ -117,10 +117,7 @@ export default class Game {
                 this.Game();
                 break;
             case State.BATTLEFIELD:
-                // if (this.decksArray[this.currentTurn].deck.length > 0)
-                //     {
-                        this.battlefield.update(0);
-                    // }
+                this.battlefield.update(globals.battelfield);
                 break;
                 
             default:
@@ -178,34 +175,57 @@ export default class Game {
         this.context.fillStyle = 'rgba(139, 69, 19, 0.04)';
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
+        let texto1;
+
         let battlefieldCard;
         let bigImgXSize = 54;
         let bigImgYSize = 39;
+        let indexMax = 25;
+        let texto = [];
+        let addY = 0;
+        let xPos;
+        console.log(this.battlefield.battlefieldArray);
         for (let i = 0; i < this.battlefield.battlefieldArray[0].length; ++i)
             {
                 battlefieldCard = this.battlefield.battlefieldArray[0][i];
                 if (battlefieldCard.toPrint === true)
                     {
+                        xPos = battlefieldCard.xPos + 45;
                         this.context.drawImage(battlefieldCard.assetsBigImage,  battlefieldCard.xPos + 50, battlefieldCard.yPos + 150, bigImgXSize * 9, bigImgYSize * 9);
                         this.context.drawImage(battlefieldCard.assetsBorder, battlefieldCard.xPos, battlefieldCard.yPos, 63 * 9, 100 * 9);
                         this.context.fillStyle = "black";
                         this.context.font = battlefieldCard.textToPrint.fontSize + 'px Enchanted_Lands';
-                        this.context.fillText(battlefieldCard.textToPrint.texto[0], battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos);
+
+                        if (battlefieldCard.textToPrint.texto[this.language].length > indexMax) { // `indexMax` es la longitud máxima que queremos para la frase
+                        let correctIndex = this.findSpace(indexMax, battlefieldCard.textToPrint.texto[this.language]);
+                        let texto1 = battlefieldCard.textToPrint.texto[this.language].substring(0, correctIndex);
+                        let texto2 = battlefieldCard.textToPrint.texto[this.language].substring(correctIndex + 1);
+                        texto = [texto1, texto2];
+
+                        let textToModify = texto[1];
+
+                        while (textToModify.length > indexMax){
+                        let correctIndex1 = this.findSpace(indexMax, textToModify);
+                        let textoExtra = textToModify.substring(correctIndex1 + 1);
+                        texto[texto.length - 1] = textToModify.substring(0, correctIndex1);
+                        texto.push(textoExtra);
+                        textToModify = texto[texto.length - 1];
+                        }
+                        } else {
+                        texto = battlefieldCard.textToPrint.texto[this.language];
+                        }
                     }
             }
-        
 
-
-        ////////////////////////////////////////////////////////////////////////////
-        // let bigImgXSize = 54;
-        // let bigImgYSize = 39;
-        // ///josephCardId is 4
-
-        // this.context.drawImage(this.assets.ImageBigArray[4 - 1], this.canvas.width / 10 + 85, this.canvas.height / 6 + 70, bigImgXSize * 9, bigImgYSize * 9);
-        // this.context.drawImage(this.assets.borderImgBigArray[4 - 1], this.canvas.width / 10 + 40, this.canvas.height / 12, 63 * 9, 100 * 9);
-
-        ///after some time clean this and show another card
-        //////////////////////////////////////////////////////////////////////////
+            if (texto.constructor === Array){
+                    for (let i = 0; i < texto.length; ++i){
+                            this.context.fillText(texto[i], xPos, battlefieldCard.textToPrint.yPos + addY);
+                            addY += 50;
+                        }
+                }
+            else {
+                this.context.fillText(texto, xPos, battlefieldCard.textToPrint.yPos);
+            }
     }
 
     renderGameOver()
@@ -1317,4 +1337,53 @@ export default class Game {
     {
         
     }
+
+
+
+
+
+    ////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////
+    carryOn()
+    {
+
+    
+//     if (battlefieldCard.textToPrint.texto[this.language].length > 10)
+//         {
+//             texto1 = battlefieldCard.textToPrint.texto[this.language].substring(0, 10);
+//             let texto2 = battlefieldCard.textToPrint.texto[this.language].substring(11);
+//             this.context.fillText(texto1, battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos);
+//             this.context.fillText(texto2, battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos + 50);
+
+//             let textToModify 
+
+
+
+//             let textToModify = texto[1];
+
+//             while (textToModify.length > indexMax)
+// {
+// let correctIndex1 = this.findSpace(indexMax, textToModify);
+// let textoExtra = textToModify.substring(correctIndex1 + 1);
+// texto[texto.length - 1] = textToModify.substring(0, correctIndex1);
+// texto.push(textoExtra);
+// textToModify = texto[texto.length - 1];
+// }
+//         }
+
+//     /////////////////////////////////////////////////////////////////////////
+//     //console.log(battlefieldCard.textToPrint.cutInHalf(25));
+//     else {
+//         this.context.fillText(battlefieldCard.textToPrint.texto[this.language], battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos);
+//     }
+//     //////////////////////////////////////////////////////
+}
+
+findSpace(index, text) {
+    let correctIndex = index;
+    while (correctIndex > 0 && text.charAt(correctIndex) !== " ") {
+        correctIndex--;
+    }
+    return correctIndex;
+}
 }
