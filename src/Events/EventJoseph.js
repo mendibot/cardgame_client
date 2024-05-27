@@ -57,6 +57,18 @@ export default class EventJoseph extends Events
                     }
                 }        
             //////////////////////////////////////////////////////
+        
+        for (let i = 0; i < this.eventPreparation.deck.length; ++i){
+            this.eventPreparation.deck[i].setToBaseDuration();
+            this.eventPreparation.deck[i].state = CardStates.NOT_SELECTED;
+            this.deckEvents.deck.push(this.eventPreparation.deck[i]);
+        }
+
+        for (let i = 0; i < this.eventPreparationFoe.deck.length; ++i){
+            this.eventPreparationFoe.deck[i].setToBaseDuration();
+            this.eventPreparationFoe.deck[i].state = CardStates.NOT_SELECTED;
+            this.deckEvents.deck.push(this.eventPreparationFoe.deck[i]);
+        }
 
         this.eventPreparation.deck.splice(0);
         this.eventPreparationFoe.deck.splice(0);

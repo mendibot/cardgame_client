@@ -87,6 +87,7 @@ export default class EventDuration extends Events
 
                             /////PARA HACER:si es joseph o alguna carta de solo aparecer una vez, no se devuelve a la baraja deckEvents
                             selectedEvent[i].setToBaseDuration();
+                            selectedEvent[i].state = CardStates.NOT_SELECTED;
                             this.deckEvents.deck.push(selectedEvent[i]);
 
                             index = selectedEvent[i].parentDeck.deck.indexOf(selectedEvent[i]);

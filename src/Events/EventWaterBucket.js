@@ -29,6 +29,7 @@ export default class EventWaterBucket extends Events
             if ((eventEnemyMinion.cardId != 34 ) && (effectEnemyMinion.parentEventCard.type === "offensive" || effectEnemyMinion.parentEventCard.type === "debuff")) {
                 
                 eventEnemyMinion.setToBaseDuration();
+                eventEnemyMinion.state = CardStates.NOT_SELECTED;
                 this.deckEvents.deck.push(eventEnemyMinion);
                 index = eventEnemyMinion.parentDeck.deck.indexOf(eventEnemyMinion);
                 eventEnemyMinion.parentDeck.deck.splice(index, 1); // Elimina el evento de la baraja padre
