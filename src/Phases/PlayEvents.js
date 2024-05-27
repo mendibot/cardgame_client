@@ -142,6 +142,13 @@ export default class PlayEvents extends Phase {
 
                     return true;
                 }
+
+                else if (this.boardDeckFoe.isAnyCardSelected()){
+                        
+                    let selectedMinion = this.boardDeckFoe.getCardSelected();
+                    this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                    return false;
+                }
                 break;
                 
                 
@@ -161,7 +168,13 @@ export default class PlayEvents extends Phase {
                     card.zoomState = CardStates.NOT_SELECTED;
 
                     return true;
+                }
 
+                else if (this.boardDeckCurrent.isAnyCardSelected()){
+                        
+                    let selectedMinion = this.boardDeckCurrent.getCardSelected();
+                    this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                    return false;
                 }
                 break;
 
@@ -217,6 +230,13 @@ export default class PlayEvents extends Phase {
                         return done;
                     }
 
+                    else if (this.boardDeckCurrent.isAnyCardSelected()){
+                        
+                        let selectedMinion = this.boardDeckCurrent.getCardSelected();
+                        this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                        return false;
+                    }
+
                 case "defensive":                  
                     if(this.boardDeckCurrent.isAnyCardSelected()){
                     currentSelectedMinion = this.boardDeckCurrent.getCardSelected();
@@ -236,9 +256,16 @@ export default class PlayEvents extends Phase {
             
                         return done;
                     }
+
+                    else if (this.boardDeckFoe.isAnyCardSelected()){
+                        
+                        let selectedMinion = this.boardDeckFoe.getCardSelected();
+                        this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                        return false;
+                    }
             
-                default:
-                    break;
+                // default:
+                //     break;
             }
         }
         return false;
