@@ -196,3 +196,8 @@ export const Sound = {
     MISSILE:    7,
     JOSEPH:     8
 }
+export const Battlefield = {
+    JOSEPH:    0,
+    CHARACTER: 1,
+    WAITER:    2
+}

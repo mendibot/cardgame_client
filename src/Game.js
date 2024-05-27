@@ -12,6 +12,7 @@ import Timer from "./Time/Timer.js";
 import Games from "./Games.js";
 import {getUserId} from "./main.js" ;
 import EventFactory from "./Events/EventFactory.js";
+import BattlefieldContainer from "./Battlefield/BattlefieldContainer.js";
 
 
 
@@ -37,6 +38,7 @@ export default class Game {
         this.playername = playername;
         this.particles = [];
         this.language = language;
+        this.battlefield = {};
     }
 
     static create(canvas, context, cardData, contrincant, playername, language) {
@@ -78,6 +80,8 @@ export default class Game {
         this.asingCards();
         this.assets.sounds[Sound.GAME_MUSIC].play();
         this.assets.sounds[Sound.GAME_MUSIC].volume = 0.3;
+        console.log(this.messages.battlefieldMessages);
+        this.battlefield = BattlefieldContainer.create(this.assets, this.canvas, this.messages.battlefieldMessages);
         
     }
 
@@ -113,6 +117,12 @@ export default class Game {
                 this.Game();
                 break;
             case State.BATTLEFIELD:
+                // if (this.decksArray[this.currentTurn].deck.length > 0)
+                //     {
+                        this.battlefield.update(0);
+                    // }
+                break;
+                
             default:
                 console.error("Error: Game State invalid");
         }
@@ -142,6 +152,9 @@ export default class Game {
             case State.GAMEOVER:
                 this.renderGameOver();
                 break;
+            case State.BATTLEFIELD:
+                this.renderBattlefield();
+                break;
             default:
                 console.error("Error: Game State invalid");
         }
@@ -158,6 +171,41 @@ export default class Game {
         this.context.font = '120px Enchanted_Lands';
         let message = ["now is turn of " + otherPlayerCapital, "orain, honen txanda: " + otherPlayerCapital];
         this.context.fillText(message[this.language], 470, 570);
+    }
+
+    renderBattlefield()
+    {
+        this.context.fillStyle = 'rgba(139, 69, 19, 0.04)';
+        this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+        let battlefieldCard;
+        let bigImgXSize = 54;
+        let bigImgYSize = 39;
+        for (let i = 0; i < this.battlefield.battlefieldArray[0].length; ++i)
+            {
+                battlefieldCard = this.battlefield.battlefieldArray[0][i];
+                if (battlefieldCard.toPrint === true)
+                    {
+                        this.context.drawImage(battlefieldCard.assetsBigImage,  battlefieldCard.xPos + 50, battlefieldCard.yPos + 150, bigImgXSize * 9, bigImgYSize * 9);
+                        this.context.drawImage(battlefieldCard.assetsBorder, battlefieldCard.xPos, battlefieldCard.yPos, 63 * 9, 100 * 9);
+                        this.context.fillStyle = "black";
+                        this.context.font = battlefieldCard.textToPrint.fontSize + 'px Enchanted_Lands';
+                        this.context.fillText(battlefieldCard.textToPrint.texto[0], battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos);
+                    }
+            }
+        
+
+
+        ////////////////////////////////////////////////////////////////////////////
+        // let bigImgXSize = 54;
+        // let bigImgYSize = 39;
+        // ///josephCardId is 4
+
+        // this.context.drawImage(this.assets.ImageBigArray[4 - 1], this.canvas.width / 10 + 85, this.canvas.height / 6 + 70, bigImgXSize * 9, bigImgYSize * 9);
+        // this.context.drawImage(this.assets.borderImgBigArray[4 - 1], this.canvas.width / 10 + 40, this.canvas.height / 12, 63 * 9, 100 * 9);
+
+        ///after some time clean this and show another card
+        //////////////////////////////////////////////////////////////////////////
     }
 
     renderGameOver()

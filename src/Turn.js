@@ -262,7 +262,7 @@ export default class Turn{
                     globals.gameData.turnsCount++;
                     this.deselectButtonAtTheEndOfThePhase();
                     this.healMinions();
-                    globals.gameState = State.END_TURN;
+                    globals.gameState = State.BATTLEFIELD;
                 }            
         }
 
