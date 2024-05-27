@@ -16,14 +16,11 @@ export default class BattlefieldContainer {
     static create (assets, canvas, messages){
         let timer = new Timer (1, 0.1);
         const battlefieldArray = [];
-
-        console.log(messages);
         const battlefieldCardJoseph = BattlefieldCard.create(assets.ImageBigArray[4 - 1], assets.borderImgBigArray[4 - 1], messages[0], canvas.width / 10 + 85, canvas.height / 10, timer); ///texto es un objeto message e x/y son pos para draw image
         const AitostusWithJoseph = BattlefieldCard.create(assets.ImageBigArray[27 - 1], assets.borderImgBigArray[27 - 1], messages[1], canvas.width / 2 + 200, canvas.height / 10, timer);
         const PazusWithJoseph = BattlefieldCard.create(assets.ImageBigArray[11 - 1], assets.borderImgBigArray[11 - 1], messages[2], canvas.width / 2 + 200, canvas.height / 10, timer);
         const AldakusWithJoseph = BattlefieldCard.create(assets.ImageBigArray[26 - 1], assets.borderImgBigArray[26 - 1], messages[3], canvas.width / 2 + 200, canvas.height / 10, timer);
         const OzantusWithJoseph = BattlefieldCard.create(assets.ImageBigArray[12 - 1], assets.borderImgBigArray[12 - 1], messages[4], canvas.width / 2 + 200, canvas.height / 10, timer);                                 
-
         const battlefieldArrayJoseph = [battlefieldCardJoseph, AitostusWithJoseph, PazusWithJoseph, AldakusWithJoseph, OzantusWithJoseph] ///estos y de los demas casos se crean en otra clase
         battlefieldArray.push(battlefieldArrayJoseph);
 
@@ -42,12 +39,10 @@ export default class BattlefieldContainer {
                 done = battlefieldCards[this.index].execute(); //ejecuta aqui la carta necesaria que se quiere en el render
                 
                 if (done === true) {
-                    console.log("funciona");
                     if (this.index === this.battlefieldArray[battleId].length -1){
                             globals.gameState = State.PLAYING;
                         }
                     else {
-                        console.log("llega aqui");
                         this.index ++
                         if (this.index > 1) {battlefieldCards[this.index -1].toPrint = false}
                         battlefieldCards[this.index].toPrint = true;

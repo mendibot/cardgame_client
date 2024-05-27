@@ -31,8 +31,6 @@ export default class BattlefieldCard {
                 this.textToPrint.texto[1] = (this.text.texto[1].substring(0, this.index));
                 this.index ++;
                 this.timer.value = 1;
-                console.log(this.text.texto[0]);
-                console.log(this.textToPrint.texto[0]);
             }
                 
         if (this.text.texto[0].length === this.textToPrint.texto[0].length){

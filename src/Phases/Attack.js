@@ -2,11 +2,11 @@ import Phase from "./Phase.js"
 import EventAttack from "../Events/EventAttack.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
 import { AttackPhases, EffectId, MessageCategory } from "../Constants.js";
-import Message from "../Messages/Message.js";
 import globals from "../globals.js";
 import Particles from "../Particles/Particles.js";
+import { Sound } from "../Constants.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray,assets) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -28,6 +28,7 @@ export default class Attack extends Phase {
         this.startingXpos = 0;
         this.startingYpos = 0;
         this.particlesArray = particlesArray;
+        this.assets = assets;
         
 
         this.damageDealed;
@@ -116,6 +117,7 @@ export default class Attack extends Phase {
                  console.log("yPos: " + deltaY);
                  if (Math.abs(this.attackerMinion.xPos - this.defenderMinion.xPos) < tolerance && Math.abs(this.attackerMinion.yPos - this.defenderMinion.yPos) < tolerance) {
                     Particles.initBlood(this.defenderMinion.xPos, this.defenderMinion.yPos, this.particlesArray);
+                    this.soundMeele()
                     this.state = AttackPhases.GO_BACK;
                  }
                 break;
@@ -213,6 +215,7 @@ export default class Attack extends Phase {
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
                         Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                        this.soundDistance();
                         this.state = AttackPhases.IS_ANY_MINION_DEAD;   
                     }
                     this.messages.temporalText.push(attack);
@@ -369,5 +372,14 @@ export default class Attack extends Phase {
             }
         }
         return false;
+    }
+
+    soundMeele() {
+        this.assets.currentSound = Sound.MELEE;
+        this.assets.sounds[Sound.MELEE].volume = 1;
+    }
+    soundDistance() {
+        this.assets.currentSound = Sound.MISSILE;
+        this.assets.sounds[Sound.MISSILE].volume = 1;
     }
 } 
