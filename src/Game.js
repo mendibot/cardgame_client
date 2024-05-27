@@ -167,7 +167,7 @@ export default class Game {
         this.context.fillStyle = "white";
         this.context.font = '120px Enchanted_Lands';
         let message = ["now is turn of " + otherPlayerCapital, "orain, honen txanda: " + otherPlayerCapital];
-        this.context.fillText(message[this.language], 470, 570);
+        this.context.fillText(message[this.language], 510, 570);
     }
 
     renderBattlefield()
