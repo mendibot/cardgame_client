@@ -26,5 +26,7 @@ export default {
     
     playerGames:[],
     username: [],
+
+    battelfield: 0,
     
 };
