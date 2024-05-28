@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 import EventAttack from "../Events/EventAttack.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
-import { AttackPhases, EffectId, MessageCategory } from "../Constants.js";
+import { AttackPhases, CardStates, EffectId, MessageCategory, State } from "../Constants.js";
 import globals from "../globals.js";
 import Particles from "../Particles/Particles.js";
 import { Sound } from "../Constants.js";
@@ -246,9 +246,27 @@ export default class Attack extends Phase {
                     }
                 } 
                 if (this.attackerMinion.weapon != undefined && (this.attackerMinion.weapon.durability <= 0 || (this.attackerMinion.weapon.amount <= 0 && this.attackerMinion.weapon.amount != null))){
+                    this.attackerMinion.weapon.state = CardStates.NOT_SELECTED;
+                    if (this.attackerMinion.weapon != undefined){
+                        this.attackerMinion.weapon.amount = this.attackerMinion.weapon.baseAmount;
+                    } 
+                    this.attackerMinion.weapon.durability = this.attackerMinion.weapon.baseDurability;
+                    this.attackerMinion.weapon.turnForUse = this.attackerMinion.weapon.baseTurnForUse;
+                    this.attackerMinion.weapon.xPos = -500;
+                    this.attackerMinion.weapon.yPos = -500;
+                    this.deckEvents[0].deck.push(this.attackerMinion.weapon);
                     this.attackerMinion.weapon = undefined;
                 } 
                 if (this.defenderMinion.weapon != undefined && (this.defenderMinion.weapon.durability <= 0 || (this.defenderMinion.weapon.amount <= 0 && this.defenderMinion.weapon.amount != null))){
+                    this.defenderMinion.weapon.state = CardStates.NOT_SELECTED;
+                    if (this.defenderMinion.weapon != undefined){
+                        this.defenderMinion.weapon.amount = this.defenderMinion.weapon.baseAmount;
+                    } 
+                    this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
+                    this.defenderMinion.weapon.turnForUse = this.defenderMinion.weapon.baseTurnForUse;
+                    this.defenderMinion.weapon.xPos = -500;
+                    this.defenderMinion.weapon.yPos = -500;
+                    this.deckEvents[0].deck.push(this.defenderMinion.weapon);
                     this.defenderMinion.weapon = undefined;
                 } 
                 this.state = AttackPhases.SELECTION;
