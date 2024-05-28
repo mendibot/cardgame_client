@@ -121,6 +121,7 @@ export default class Game {
                 break;
             case State.BATTLEFIELD:
                 this.battlefield.update(globals.battelfield);
+                this.camera.updateShake();
                 break;
                 
             default:
@@ -187,7 +188,6 @@ export default class Game {
         let texto = [];
         let addY = 0;
         let xPos;
-        console.log(this.battlefield.battlefieldArray);
         for (let i = 0; i < this.battlefield.battlefieldArray[0].length; ++i)
             {
                 battlefieldCard = this.battlefield.battlefieldArray[0][i];

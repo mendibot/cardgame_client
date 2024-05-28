@@ -4,7 +4,7 @@ import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
 export default class PlayEvents extends Phase {
-    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, assets) {
+    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, assets,camara) {
         super(name);
         this.decksArray                     = decksArray;
         this.gridArray                      = gridArray;
@@ -21,6 +21,7 @@ export default class PlayEvents extends Phase {
         this.assets                         = assets;
         this.state                          = PlayEventsPhases.CARD_SELECTION;
         this.factory                        = new EventFactory (this.decksArray,this.gridArray,messages);
+        this.camara                         = camara;
         this.card;
         this.event;
         this.eventType
@@ -104,6 +105,7 @@ export default class PlayEvents extends Phase {
 
             let eventJoseph = this.factory.createEvent(EffectId.JOSEPH, this.current, this.other);
             eventJoseph.execute();
+            this.camara.initShake(10,1.5);
 
             this.decksArray[7][this.current].deck.push(selectedJoseph);
             const index = this.hand.deck.indexOf(selectedJoseph);

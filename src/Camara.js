@@ -24,10 +24,12 @@ export default class Camara {
         this.shakeDuration = new Timer(duration,0.2);
         this.shakeInterval = new Timer(1, 0.02); 
         this.intensity = intensity;
+        console.log("initshake");
     }
 
     updateShake() {
         if(this.shakeDuration != null){
+            console.log("updating shake");
             if (this.shakeDuration.value > 0) {
                 // Actualizar el temporizador de intervalo de sacudida
                 this.shakeInterval.update();
