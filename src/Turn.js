@@ -1,5 +1,5 @@
 import PreparePhase from "./Phases/PreparePhase.js";
-import {CardStates, Phases, ButtonStates, State, CellStates} from "./Constants.js";
+import {CardStates, Phases, ButtonStates, State, CellStates, Battlefield} from "./Constants.js";
 import Move from "./Phases/Move.js";
 import Attack from "./Phases/Attack.js";
 import PlayEvents from "./Phases/PlayEvents.js";
@@ -11,11 +11,12 @@ import SelectPhase from "./Phases/SelectPhase.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 
 import Particles from "./Particles/Particles.js"
+import Timer from "./Time/Timer.js";
 
 
 
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles, assets){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles, assets, timerBattlefield){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
@@ -30,7 +31,8 @@ export default class Turn{
         this.tableMinionsDeck   = [];
         this.preparationDeck    = [];
 
-        this.countDownTexts     = -1;
+        this.timerBattlefield   = timerBattlefield;
+        console.log(this.timerBattlefield);
         this.jugadores          = jugadores;
 
 
@@ -48,6 +50,7 @@ export default class Turn{
         this.temporalMessages = messages.temporalMessages;
         this.timer = timer;
         this.phaseCounter = 3;
+        this.battlefieldAppear = 0;
 
         this.otherTurn = otherTurn;
 
@@ -57,7 +60,7 @@ export default class Turn{
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets, timerBattlefield){
 
         
 
@@ -116,7 +119,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets, timerBattlefield);
     }
     
 
@@ -154,7 +157,7 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                //console.log(this.decksArray);
+                this.Battlefield_Waiter();
                 this.phase = this.phases[7].execute();
                 break;
 
@@ -502,8 +505,34 @@ ParticlesOfCharacter(){
     let y = this.decksArray[1][0].deck[this.currentTurn].yPos + 35
     Particles.initExplosion(x,y,this.particles)
 }
-       
 
+Battlefield_Waiter(){
+    if (this.timerBattlefield.value < -60 && this.timerBattlefield.value > -120 && this.battlefieldAppear === 0) {
+                    
+        globals.battelfield = Battlefield.WAITER_OZANTUS;    
+        globals.gameState = State.BATTLEFIELD;
+        this.battlefieldAppear ++;    
+    }
+    if (this.timerBattlefield.value < -300 && this.timerBattlefield.value > -370 && this.battlefieldAppear === 1) {
+        
+        globals.battelfield = Battlefield.WAITER_AITOSTUS;
+        globals.gameState = State.BATTLEFIELD;
+        this.battlefieldAppear++;   
+    }
 
-    
+    if (this.timerBattlefield.value < -490 && this.timerBattlefield.value > -550 && this.battlefieldAppear === 2) {
+        
+        globals.battelfield = Battlefield.WAITER_PAZUS;
+        globals.gameState = State.BATTLEFIELD;
+        this.battlefieldAppear++; 
+    }
+
+    if (this.timerBattlefield.value < -700 && this.timerBattlefield.value > -770 && this.battlefieldAppear === 3) {
+        
+        globals.battelfield = Battlefield.WAITER_ALDAKUS;
+        globals.gameState = State.BATTLEFIELD;
+        this.battlefieldAppear++; 
+    }
+}
+          
 }

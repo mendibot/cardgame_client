@@ -60,6 +60,38 @@ export default class MessageContainer{
         text = ["PUFF,  TERRORIFIC?  NO  ONE  IS  EVEN  CLOSE  TO  MY  DEAR  LORD:  FREDY  MERKKKKURY  .    .    .    ", "PUFF,  TERRORIFIKOA?  INOR  EZ  DAGO  EZTA  GERTU  ERE  NIRE  LORD  MAITEAREKIN:  FREDY  MERKKKURY  .    .    .    "];
         messageObject = Message.create(text, 170, 70, 45, "white", language);
         battlefieldMessages.push(messageObject);
+
+        text = ["YOU  LOOK  TIRED  OZANTUS  .    .    .    ", "NEKATUTA  EMATEN  DUZU  OZANTUS  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["I  WAS  AWAKE  CREATING  NEW  TORTURES  FOR  MY  PUPILS  .    .    .    ", "ESNA  NEGOEN  NIRE IKASLEENTZAR  TORTURA  BERRIAK  SORTZEN  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["ARE  YOU  WAITING  FOR  SOMEONE  PAZUS  BIZUPS??  .    .    .    ", "NORBAITERI  ITXAROTEN  ARI  ZARA  OZANTUS??  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["I  AM  WAITING  FOR  MY  BELOVED  LUCRETIA  .    .    .    ", "NIRE  LUCRETIA  MAITEAREN  ZAIN  NABIL  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["ALDAKUS,  THAT  CHAIR  IS  RESERVED  FOR  SOMEONE  TERRORIFIC  .    .    .    ", "ALDAKUS,  AULKI  HORI  IZAKI  TERRORIFIKO  BATENTZAT  ERRESERBATUA  DAGO  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["THAT  PERSON  WILL  ONLY  HAVE  RESERVED  MY  PUNCHES  .    .    .    ", "PERTSONA  HORREK  NIRE  UKABILAK  BAINO  EZ  DITU  ERRESERBATUKO  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["AITOSTUS,  YOU  LOOK  HURT  FROM  YOUR  JOURNEY  .    .    .    ", "AITOSTUS,  MINDUTA  DIRUDIZU  BIDAIATIK  HONERANTZ  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["I  FELL  FROM  THE  HORSE  86  TIMES  .    .    .    ", "ZALDITIK  86  ALDIZ  ERORI  NAIZ  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
     
         return new MessageContainer(phaseMessages, battlefieldMessages);
     }
