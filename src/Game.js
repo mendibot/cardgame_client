@@ -61,6 +61,7 @@ export default class Game {
     }
 
     initGame() {
+        
         this.assets = new Assets(this.cardData);
         this.assets.loadassets();
         this.mouse = new InputMouse(this.canvas);
@@ -163,6 +164,7 @@ export default class Game {
 
     renderEndTurn()
     {
+        this.context.textAlign = "left";
         let players = [this.playername, this.contrincant];
         let other = this.currentTurn.getOtherTurn();
         let otherPlayerCapital = players[other].toUpperCase();
@@ -178,6 +180,7 @@ export default class Game {
     {
         this.context.fillStyle = 'rgba(139, 69, 19, 0.04)';
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.context.textAlign = "left";
 
         let texto1;
 
@@ -1027,7 +1030,8 @@ export default class Game {
     }
     
     renderSkipButton() {
-
+        
+        this.context.textAlign = "left";
         let adjustedTextPos;
         // Fase Buttons
         for (let j = 0; j < this.buttons.arrayButtons[0].length; j++) {

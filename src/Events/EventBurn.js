@@ -44,13 +44,13 @@ export default class EventBurn extends Events
                 this.selectedMinion.modifiedBaseHp += 1;
             }
             else{
-                this.messages.temporalText.push(TemporalMessage.create("-" + 1 + " MaxHP",this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 40, 25, 2, "red", MessageCategory.DAMAGE));
+                this.messages.temporalText.push(TemporalMessage.create("-" + 1 + " MaxHP",this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos + 40, 25, 2, "red", MessageCategory.DAMAGE));
             }
     
             this.selectedMinion.hp -= 3;
             
-            this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 20, 25, 2, "red", MessageCategory.DAMAGE));
-            this.messages.temporalText.push(TemporalMessage.create("Burned" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 25, 2, "red", MessageCategory.DAMAGE));
+            this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos + 20, 25, 2, "red", MessageCategory.DAMAGE));
+            this.messages.temporalText.push(TemporalMessage.create("Burned" ,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 25, 2, "red", MessageCategory.DAMAGE));
 
             if (this.selectedMinion.hp <= 0) {
                 this.selectedMinion.hp = 1;
@@ -59,7 +59,7 @@ export default class EventBurn extends Events
         } else {
 
             this.selectedMinion.hp -= 3;
-            this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + 20, this.selectedMinion.yPos + 20, 40, 2, "red", MessageCategory.DAMAGE));
+            this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos + 20, 40, 2, "red", MessageCategory.DAMAGE));
             console.log( this.messages);
             if (this.selectedMinion.hp <= 0) {
                 this.selectedMinion.hp = 1;

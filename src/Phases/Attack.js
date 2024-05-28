@@ -83,14 +83,14 @@ export default class Attack extends Phase {
                 }
                 else if (this.isConfused() === true){
                     this.defending = true;
-                    attack = TemporalMessage.create("Confused", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    attack = TemporalMessage.create("Confused", this.defenderMinion.xPos, this.defenderMinion.yPos + this.defenderMinion.xSize / 2,25,2,"darkorange",MessageCategory.DAMAGE);
                     this.messages.temporalText.push(attack);
                     this.display = false;
                     this.Confused = true;
                 }
                 else if (this.isStuned() === true){
                     this.defending = true;
-                    attack = TemporalMessage.create("Stuned", this.defenderMinion.xPos, this.defenderMinion.yPos + -10,25,2,"darkorange",MessageCategory.DAMAGE);
+                    attack = TemporalMessage.create("Stuned", this.defenderMinion.xPos, this.defenderMinion.yPos + this.defenderMinion.xSize / 2,25,2,"darkorange",MessageCategory.DAMAGE);
                     this.messages.temporalText.push(attack);
                     this.display = false;
                     this.Stuned = true;
@@ -193,13 +193,13 @@ export default class Attack extends Phase {
                     if (this.attackerMinion.weapon === undefined || this.attackerMinion.weapon.type === "melee"){
                         globals.gameData.ataques[0].quantity++;
                         if (D20Attack <= 3){
-                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"darkorange",MessageCategory.DAMAGE);
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,25,2,"darkorange",MessageCategory.DAMAGE);
                         }
                         else if (D20Attack >= 18){
-                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"crimson",MessageCategory.DAMAGE);
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,55,2,"crimson",MessageCategory.DAMAGE);
                         }
                         else{
-                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
                         }
                         this.camara.initShake(5 + this.defenderMinion.damageRecived , 1.5);
                         this.state = AttackPhases.MELEE_ATTACK;
@@ -207,13 +207,13 @@ export default class Attack extends Phase {
                     else{
                         globals.gameData.ataques[1].quantity++;
                         if (D20Attack <= 3){
-                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,25,2,"#48C9B0",MessageCategory.DAMAGE);
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,25,2,"#48C9B0",MessageCategory.DAMAGE);
                         }
                         else if (D20Attack >= 18){
-                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,55,2,"#145A32",MessageCategory.DAMAGE);
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived + "!", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,55,2,"#145A32",MessageCategory.DAMAGE);
                         }
                         else{
-                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
+                            attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
                         Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
                         this.soundDistance();
@@ -257,6 +257,8 @@ export default class Attack extends Phase {
                     this.attackerMinion.weapon.yPos = -500;
                     this.deckEvents[0].deck.push(this.attackerMinion.weapon);
                     this.attackerMinion.weapon = undefined;
+                    let attack = TemporalMessage.create("weapon broken", this.attackerMinion.xPos + this.attackerMinion.xSize / 2, this.attackerMinion.yPos + 20,25,2,"red",MessageCategory.DAMAGE);
+                    this.messages.temporalText.push(attack);
                 } 
                 if (this.defenderMinion.weapon != undefined && (this.defenderMinion.weapon.durability <= 0 || (this.defenderMinion.weapon.amount <= 0 && this.defenderMinion.weapon.amount != null))){
                     this.defenderMinion.weapon.state = CardStates.NOT_SELECTED;
@@ -269,6 +271,8 @@ export default class Attack extends Phase {
                     this.defenderMinion.weapon.yPos = -500;
                     this.deckEvents[0].deck.push(this.defenderMinion.weapon);
                     this.defenderMinion.weapon = undefined;
+                    let attack = TemporalMessage.create("weapon broken", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 40,25,2,"red",MessageCategory.DAMAGE);
+                    this.messages.temporalText.push(attack);
                 } 
                 this.state = AttackPhases.SELECTION;
                 return true;            

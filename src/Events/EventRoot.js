@@ -22,7 +22,7 @@ export default class EventRoot extends Events
 
     execute ()
     {
-        this.messages.temporalText.push(TemporalMessage.create("Rooted" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "ligthblue", MessageCategory.DAMAGE));
+        this.messages.temporalText.push(TemporalMessage.create("Rooted" ,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "ligthblue", MessageCategory.DAMAGE));
         return true;
 
     }

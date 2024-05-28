@@ -31,7 +31,7 @@ export default class EventDirectDamage extends Events
             this.selectedMinion.hp = 1;
             damage = life_original -1;
         }
-        this.messages.temporalText.push(TemporalMessage.create("-" +  damage,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+        this.messages.temporalText.push(TemporalMessage.create("-" +  damage,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
         return true;
     }
     
