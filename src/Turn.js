@@ -9,17 +9,16 @@ import Restart from "./Phases/Restart.js";
 import DiscardPhase from "./Phases/discardPhase.js";
 import SelectPhase from "./Phases/SelectPhase.js";
 import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
-
 import Particles from "./Particles/Particles.js"
 
 
 
+
 export default class Turn{
-    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles, assets){
+    constructor(currentTurn, decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particles, assets,camara){
         this.currentTurn        = currentTurn;
         this.decksArray         = decksArray;
         this.gridsArray         = gridsArray;
-        console.log(this.gridsArray);
         this.player             = player;
         this.phases             = phases;
         
@@ -54,10 +53,11 @@ export default class Turn{
         this.particles = particles;
 
         this.assets = assets;
+        this.camara = camara;
 
         
     }
-    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets){
+    static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets,camara){
 
         
 
@@ -96,10 +96,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer,this.buttons, this.deckEvents,particle, assets)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer,this.buttons, this.deckEvents,particle, assets,camara)
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages,  this.timer,this.buttons, this.deckEvents,particle, assets)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages,  this.timer,this.buttons, this.deckEvents,particle, assets,camara)
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -116,7 +116,7 @@ export default class Turn{
         /////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         
-        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets);
+        return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets,camara);
     }
     
 
@@ -139,7 +139,6 @@ export default class Turn{
                this.resetCardsInPhase();
                this.minionsplaying();
                this.phase++; //se aplica automaticamente
-          
                 break;
 
             case Phases.PHASE_STEAL_CARD:

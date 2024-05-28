@@ -13,6 +13,7 @@ import Games from "./Games.js";
 import {getUserId} from "./main.js" ;
 import EventFactory from "./Events/EventFactory.js";
 import BattlefieldContainer from "./Battlefield/BattlefieldContainer.js";
+import Camara from "./Camara.js";
 
 
 
@@ -39,6 +40,7 @@ export default class Game {
         this.particles = [];
         this.language = language;
         this.battlefield = {};
+        this.camera;
     }
 
     static create(canvas, context, cardData, contrincant, playername, language) {
@@ -71,8 +73,9 @@ export default class Game {
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
         let jugadores = [this.playername, this.contrincant];
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets);
+        this.camera = new Camara(this.context);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets,this.camera);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets,this.camera);
         this.currentTurn = this.turns[0];
         globals.gameData = new Games();
         getUserId(this.playername);
@@ -85,7 +88,6 @@ export default class Game {
     }
 
     updateGame() {
-        let worked;
         switch (globals.gameState) {
             case State.LOADING:
                 loading();
@@ -108,6 +110,8 @@ export default class Game {
                 this.updateTurn();
                 this.updateParticles();
                 this.playSound();
+                this.camera.updateShake();
+                
                 break;
             case State.END_TURN:
                 this.turnEnd();

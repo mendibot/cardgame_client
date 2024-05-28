@@ -6,7 +6,7 @@ import globals from "../globals.js";
 import Particles from "../Particles/Particles.js";
 import { Sound } from "../Constants.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray,assets) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray,assets,camara) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -29,6 +29,7 @@ export default class Attack extends Phase {
         this.startingYpos = 0;
         this.particlesArray = particlesArray;
         this.assets = assets;
+        this.camara = camara;
         
 
         this.damageDealed;
@@ -122,7 +123,6 @@ export default class Attack extends Phase {
                  }
                 break;
                 case AttackPhases.GO_BACK:
-                    console.log("meeleee attack");
                      // Calcular el vector entre la posición actual y la posición de destino
                      const DX = this.startingXpos - this.attackerMinion.xPos;
                      const DY = this.startingYpos - this.attackerMinion.yPos;
@@ -201,6 +201,7 @@ export default class Attack extends Phase {
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + 20, this.defenderMinion.yPos + 20,40,2,"red",MessageCategory.DAMAGE);
                         }
+                        this.camara.initShake(5 + this.defenderMinion.damageRecived , 1.5);
                         this.state = AttackPhases.MELEE_ATTACK;
                     }
                     else{
