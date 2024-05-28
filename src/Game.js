@@ -83,7 +83,7 @@ export default class Game {
         this.asingCards();
         this.assets.sounds[Sound.GAME_MUSIC].play();
         this.assets.sounds[Sound.GAME_MUSIC].volume = 0.3;
-        this.battlefield = BattlefieldContainer.create(this.assets, this.canvas, this.messages.battlefieldMessages);
+        this.battlefield = BattlefieldContainer.create(this.assets, this.canvas, this.messages.battlefieldMessages,this.camera);
         
     }
 

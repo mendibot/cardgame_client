@@ -4,16 +4,17 @@ import BattlefieldCard from "./BattlefieldCard.js";
 import globals from "../globals.js";
 
 export default class BattlefieldContainer {
-    constructor(assets, canvas, messages, timer, battlefieldArray){
+    constructor(assets, canvas, messages, timer, battlefieldArray,camara){
         this.assets = assets;
         this.canvas = canvas;
         this.messages = messages;
         this.timer = timer;
         this.battlefieldArray = battlefieldArray;
         this.index = 0;
+        this.camara = camara;
     }
 
-    static create (assets, canvas, messages){
+    static create (assets, canvas, messages,camara){
         let timer = new Timer (1, 0.1);
         const battlefieldArray = [];
         const battlefieldCardJoseph = BattlefieldCard.create(assets.ImageBigArray[4 - 1], assets.borderImgBigArray[4 - 1], messages[0], canvas.width / 10 + 85, canvas.height / 10, timer); ///texto es un objeto message e x/y son pos para draw image
@@ -24,7 +25,7 @@ export default class BattlefieldContainer {
         const battlefieldArrayJoseph = [battlefieldCardJoseph, AitostusWithJoseph, PazusWithJoseph, AldakusWithJoseph, OzantusWithJoseph] ///estos y de los demas casos se crean en otra clase
         battlefieldArray.push(battlefieldArrayJoseph);
 
-        return new BattlefieldContainer (assets, canvas, messages, timer, battlefieldArray)
+        return new BattlefieldContainer (assets, canvas, messages, timer, battlefieldArray,camara)
     }
 
 
