@@ -25,56 +25,51 @@ export default class BattlefieldContainer {
         const battlefieldArrayJoseph = [battlefieldCardJoseph, AitostusWithJoseph, PazusWithJoseph, AldakusWithJoseph, OzantusWithJoseph] ///estos y de los demas casos se crean en otra clase
         battlefieldArray.push(battlefieldArrayJoseph);
 
-        return new BattlefieldContainer (assets, canvas, messages, timer, battlefieldArray,camara)
+        const Waiter = BattlefieldCard.create(assets.ImageBigArray[28 - 1], assets.borderImgBigArray[28 - 1], messages[5], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const OzantusWithWaiter = BattlefieldCard.create(assets.ImageBigArray[12 - 1], assets.borderImgBigArray[12 - 1], messages[6], canvas.width / 2 + 200, canvas.height / 10, timer);
+        const battlefieldArrayWaiterOzantus = [Waiter, OzantusWithWaiter];
+        battlefieldArray.push(battlefieldArrayWaiterOzantus);
+
+        const Waiter1 = BattlefieldCard.create(assets.ImageBigArray[28 - 1], assets.borderImgBigArray[28 - 1], messages[7], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const PazusWithWaiter = BattlefieldCard.create(assets.ImageBigArray[11 - 1], assets.borderImgBigArray[11 - 1], messages[8], canvas.width / 2 + 200, canvas.height / 10, timer);
+        const battlefieldArrayWaiterPazus = [Waiter1, PazusWithWaiter];
+        battlefieldArray.push(battlefieldArrayWaiterPazus);
+
+        const Waiter2 = BattlefieldCard.create(assets.ImageBigArray[28 - 1], assets.borderImgBigArray[28 - 1], messages[9], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const AldakusWithWaiter = BattlefieldCard.create(assets.ImageBigArray[26 - 1], assets.borderImgBigArray[26 - 1], messages[10], canvas.width / 2 + 200, canvas.height / 10, timer);
+        const battlefieldArrayWaiterAldakus = [Waiter2, AldakusWithWaiter];
+        battlefieldArray.push(battlefieldArrayWaiterAldakus);
+
+        const Waiter3 = BattlefieldCard.create(assets.ImageBigArray[28 - 1], assets.borderImgBigArray[28 - 1], messages[11], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const AitostusWithWaiter = BattlefieldCard.create(assets.ImageBigArray[27 - 1], assets.borderImgBigArray[27 - 1], messages[12], canvas.width / 2 + 200, canvas.height / 10, timer);
+        const battlefieldArrayWaiterAitostus = [Waiter3, AitostusWithWaiter];
+        battlefieldArray.push(battlefieldArrayWaiterAitostus);
+
+        
+
+        return new BattlefieldContainer (assets, canvas, messages, timer, battlefieldArray, camara)
     }
 
 
     update (battleId) {
         this.timer.update();
         let done;
-        switch (battleId) {
-            case Battlefield.JOSEPH:
-                let battlefieldCards = this.battlefieldArray[battleId]; 
-                battlefieldCards[0].toPrint = true;
+        
+        let battlefieldCards = this.battlefieldArray[battleId]; 
+        battlefieldCards[0].toPrint = true;
 
-                done = battlefieldCards[this.index].execute(); //ejecuta aqui la carta necesaria que se quiere en el render
-                
-                if (done === true) {
-                    if (this.index === this.battlefieldArray[battleId].length -1){
-                            globals.gameState = State.PLAYING;
-                        }
-                    else {
-                        this.index ++
-                        if (this.index > 1) {battlefieldCards[this.index -1].toPrint = false}
-                        battlefieldCards[this.index].toPrint = true;
-                    }   
+        done = battlefieldCards[this.index].execute(); //ejecuta aqui la carta necesaria que se quiere en el render
+        
+        if (done === true) {
+            if (this.index === this.battlefieldArray[battleId].length -1){
+                    this.index = 0;
+                    globals.gameState = State.PLAYING;
                 }
-                else {
-
-                }
-                break;
-
-            // case BattlefieldCharacter: ///With Lucretia askiing for pazus like a dog ans pazus appears saying yes yes my lady
-                
-            //     break;
-
-            // case BattleFieldWaiterWithAitostus: ///Anyone wants a drink? aitostus replies saying sorry I only drink onr barrel of kalimotxo per time
-
-            //     break;
-
-            // case BattleFieldWaiterWithAldakus: ///Has anyone have an spare chair? No one takes my chair
-
-            //     break;
-
-            // case BattlefieldWaiterWithPazus: ///Anyone can help moving the chair? pazus replies saying I can move the entire inn with my arms
-            
-            //     break;
-
-            // case BattlefieldWaiterWithOzantus: ///
-
-            //     break;
-                    
-        }
+            else {
+                this.index ++
+                if (this.index > 1) {battlefieldCards[this.index -1].toPrint = false}
+                battlefieldCards[this.index].toPrint = true;
+            }   
+        }                
     }
-
 }

@@ -34,12 +34,14 @@ export default class Game {
         this.messages = [];
         this.temporalMessages = [];
         this.timer;
+        this.timerBattlefield;
         this.buttons = [];
         this.contrincant = contrincant;
         this.playername = playername;
         this.particles = [];
         this.language = language;
         this.battlefield = {};
+        this.countDownBattlefield = 0;
         this.camera;
     }
 
@@ -69,14 +71,15 @@ export default class Game {
         this.board = Board.create();
         this.decksArray = DeckContainer.createDecks(this.cardData, this.assets);
         this.timer = new Timer(3, 1);
+        this.camera = new Camara (this.context);
+        this.timerBattlefield = new Timer (0, 1);
         this.buttons = ButtonContainer.createButtons();
         this.messages = MessageContainer.createTextPhases(this.language);
         let currentTurnPlayer1 = 0;
         let currentTurnPlayer2 = 1;
         let jugadores = [this.playername, this.contrincant];
-        this.camera = new Camara(this.context);
-        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets,this.camera);
-        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets,this.camera);
+        this.turns[0] = Turn.create(currentTurnPlayer1, this.decksArray, this.board.grids, Players.PLAYER1, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets, this.timerBattlefield, this.camera);
+        this.turns[1] = Turn.create(currentTurnPlayer2, this.decksArray, this.board.grids, Players.PLAYER2, this.messages, this.timer, this.buttons.arrayButtons, jugadores, this.particles, this.assets, this.timerBattlefield, this.camera);
         this.currentTurn = this.turns[0];
         globals.gameData = new Games();
         getUserId(this.playername);
@@ -111,6 +114,7 @@ export default class Game {
                 this.updateTurn();
                 this.updateParticles();
                 this.playSound();
+                this.timerBattlefield.update();
                 this.camera.updateShake();
                 
                 break;
@@ -191,9 +195,10 @@ export default class Game {
         let texto = [];
         let addY = 0;
         let xPos;
-        for (let i = 0; i < this.battlefield.battlefieldArray[0].length; ++i)
+        
+        for (let i = 0; i < this.battlefield.battlefieldArray[globals.battelfield].length; ++i)
             {
-                battlefieldCard = this.battlefield.battlefieldArray[0][i];
+                battlefieldCard = this.battlefield.battlefieldArray[globals.battelfield][i];
                 if (battlefieldCard.toPrint === true)
                     {
                         xPos = battlefieldCard.xPos + 45;
@@ -1366,57 +1371,11 @@ export default class Game {
             }
     }
 
-    updateBattlefield_Joseph()
-    {
-        
+    findSpace(index, text) {
+        let correctIndex = index;
+        while (correctIndex > 0 && text.charAt(correctIndex) !== " ") {
+            correctIndex--;
+        }
+        return correctIndex;
     }
-
-
-
-
-
-    ////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////
-    carryOn()
-    {
-
-    
-//     if (battlefieldCard.textToPrint.texto[this.language].length > 10)
-//         {
-//             texto1 = battlefieldCard.textToPrint.texto[this.language].substring(0, 10);
-//             let texto2 = battlefieldCard.textToPrint.texto[this.language].substring(11);
-//             this.context.fillText(texto1, battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos);
-//             this.context.fillText(texto2, battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos + 50);
-
-//             let textToModify 
-
-
-
-//             let textToModify = texto[1];
-
-//             while (textToModify.length > indexMax)
-// {
-// let correctIndex1 = this.findSpace(indexMax, textToModify);
-// let textoExtra = textToModify.substring(correctIndex1 + 1);
-// texto[texto.length - 1] = textToModify.substring(0, correctIndex1);
-// texto.push(textoExtra);
-// textToModify = texto[texto.length - 1];
-// }
-//         }
-
-//     /////////////////////////////////////////////////////////////////////////
-//     //console.log(battlefieldCard.textToPrint.cutInHalf(25));
-//     else {
-//         this.context.fillText(battlefieldCard.textToPrint.texto[this.language], battlefieldCard.textToPrint.xPos, battlefieldCard.textToPrint.yPos);
-//     }
-//     //////////////////////////////////////////////////////
-}
-
-findSpace(index, text) {
-    let correctIndex = index;
-    while (correctIndex > 0 && text.charAt(correctIndex) !== " ") {
-        correctIndex--;
-    }
-    return correctIndex;
-}
 }
