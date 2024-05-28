@@ -20,7 +20,7 @@ export function drawDonutChart() {
   const options = {
     title: 'Games',
     pieHole: 0.4, // Tamaño del agujero en el centro para hacerlo donut
-    backgroundColor: 'grey', // Color de fondo del gráfico
+    backgroundColor: 'white', // Color de fondo del gráfico
     is3D: true,
     width: 600, // Anchura del gráfico
     height: 400, // Altura del gráfico
