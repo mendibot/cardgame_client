@@ -4,7 +4,7 @@ import Phase from "./Phase.js"
 import EventFactory from "../Events/EventFactory.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
 export default class PlayEvents extends Phase {
-    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, assets) {
+    constructor(name, preparationDeck, boardDeckCurrent, gridArray, messages, current, decksArray, hand, gridJoseph, otherPlayer, boardDeckFoe, assets,camara) {
         super(name);
         this.decksArray                     = decksArray;
         this.gridArray                      = gridArray;
@@ -21,6 +21,7 @@ export default class PlayEvents extends Phase {
         this.assets                         = assets;
         this.state                          = PlayEventsPhases.CARD_SELECTION;
         this.factory                        = new EventFactory (this.decksArray,this.gridArray,messages);
+        this.camara                         = camara;
         this.card;
         this.event;
         this.eventType
@@ -104,6 +105,7 @@ export default class PlayEvents extends Phase {
 
             let eventJoseph = this.factory.createEvent(EffectId.JOSEPH, this.current, this.other);
             eventJoseph.execute();
+            this.camara.initShake(10,1.5);
 
             this.decksArray[7][this.current].deck.push(selectedJoseph);
             const index = this.hand.deck.indexOf(selectedJoseph);
@@ -146,7 +148,7 @@ export default class PlayEvents extends Phase {
                 else if (this.boardDeckFoe.isAnyCardSelected()){
                         
                     let selectedMinion = this.boardDeckFoe.getCardSelected();
-                    this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                    this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + selectedMinion.xSize / 2,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
                     return false;
                 }
                 break;
@@ -173,7 +175,7 @@ export default class PlayEvents extends Phase {
                 else if (this.boardDeckCurrent.isAnyCardSelected()){
                         
                     let selectedMinion = this.boardDeckCurrent.getCardSelected();
-                    this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                    this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + selectedMinion.xSize / 2,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
                     return false;
                 }
                 break;
@@ -211,14 +213,14 @@ export default class PlayEvents extends Phase {
                             for (let i = 0; i < this.decksArray[4][this.other].deck.length; ++i)
                                 {
                                     this.decksArray[4][this.other].deck[i].events.push(effects); 
-                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.decksArray[4][this.other].deck[i].xPos + 20, this.decksArray[4][this.other].deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.decksArray[4][this.other].deck[i].xPos + this.decksArray[4][this.other].deck[i].xSize / 2, this.decksArray[4][this.other].deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
                                     this.soundApply();
                                     done = true; 
                                 }
                             for (let i = 0; i < this.boardDeckFoe.deck.length; ++i)
                                 {
                                     this.boardDeckFoe.deck[i].events.push(effects); 
-                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.boardDeckFoe.deck[i].xPos + 20, this.boardDeckFoe.deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                                    this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.boardDeckFoe.deck[i].xPos + this.boardDeckFoe.deck[i].xSize / 2, this.boardDeckFoe.deck[i].yPos, 40, 2, "red", MessageCategory.DAMAGE));
                                     this.soundApply();
                                     done = true;
                                 } 
@@ -233,7 +235,7 @@ export default class PlayEvents extends Phase {
                     else if (this.boardDeckCurrent.isAnyCardSelected()){
                         
                         let selectedMinion = this.boardDeckCurrent.getCardSelected();
-                        this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                        this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + selectedMinion.xSize / 2,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
                         return false;
                     }
 
@@ -260,7 +262,7 @@ export default class PlayEvents extends Phase {
                     else if (this.boardDeckFoe.isAnyCardSelected()){
                         
                         let selectedMinion = this.boardDeckFoe.getCardSelected();
-                        this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + 20,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
+                        this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + selectedMinion.xSize / 2,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
                         return false;
                     }
             

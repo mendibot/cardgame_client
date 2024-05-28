@@ -17,9 +17,6 @@
     display: none;
     
 }
-/* #btn{
-    display: none;
-} */
 
 html,body{
     margin: 0;
@@ -373,7 +370,7 @@ width: 800px;
   position: fixed;
   top:10%;
   left: 60%;
-  background-color: grey;
+  background-color: rgb(255, 254, 254);
   }
 
 #games {
@@ -382,7 +379,7 @@ width: 800px;
   left: 10%;
   overflow-y: auto; /* Agrega desbordamiento vertical */
   max-height: 400px; /* Establece una altura máxima para activar el desplazamiento */
-  background-color: grey;
+  background-color: rgb(255, 255, 255);
 }
 
 .games::-webkit-scrollbar {

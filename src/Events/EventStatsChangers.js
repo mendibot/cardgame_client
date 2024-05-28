@@ -29,19 +29,19 @@ export default class EventStatsChanger extends Events
             { 
                 if (this.selectedEvent.type === "buff" && this.selectedEvent.getAtk() > 0)
                     {
-                        this.messages.temporalText.push(TemporalMessage.create("atk +" +  this.selectedEvent.getAtk(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                        this.messages.temporalText.push(TemporalMessage.create("atk +" +  this.selectedEvent.getAtk(),this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
                     }
                 if (this.selectedEvent.type === "debuff" && this.selectedEvent.getAtk() < 0)
                     {
-                        this.messages.temporalText.push(TemporalMessage.create("atk " +  this.selectedEvent.getAtk(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                        this.messages.temporalText.push(TemporalMessage.create("atk " +  this.selectedEvent.getAtk(),this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
                     }
                 if (this.selectedEvent.type === "buff" && this.selectedEvent.getDef() > 0)
                     {
-                        this.messages.temporalText.push(TemporalMessage.create("def +" +  this.selectedEvent.getDef(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                        this.messages.temporalText.push(TemporalMessage.create("def +" +  this.selectedEvent.getDef(),this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
                     }
                 if (this.selectedEvent.type === "debuff" && this.selectedEvent.getDef() < 0)
                     {
-                        this.messages.temporalText.push(TemporalMessage.create("def " +  this.selectedEvent.getDef(),this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                        this.messages.temporalText.push(TemporalMessage.create("def " +  this.selectedEvent.getDef(),this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
                     }
                 this.selectedMinion.attack = this.selectedMinion.attack + this.selectedEvent.getAtk();    
                 this.selectedMinion.defense = this.selectedMinion.defense + this.selectedEvent.getDef();    

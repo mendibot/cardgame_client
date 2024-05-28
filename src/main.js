@@ -311,16 +311,17 @@ function createGameList() {
     for (var i = 0; i < globals.playerGames[0].partidas.length; i++) { // Creamos tres partidas
 
         var partida = document.createElement('li');
-        partida.style.backgroundColor = '#3b2923';
-        partida.style.padding = '5px';
+        partida.style.backgroundColor = 'grey';
+        partida.style.padding = '10px';
         partida.style.marginBottom = '5px';
 
         var imagenIon = document.createElement('img');
         imagenIon.src = '../img/Avatars/pazos.png';
         imagenIon.alt = 'Imagen de Ion';
         imagenIon.style.borderRadius = '50%';
-        imagenIon.style.width = '30px';
+        imagenIon.style.width = '35px';
         imagenIon.style.height = '30px';
+        imagenIon.style.marginRight= '5px';
 
         var spanIon = document.createElement('span');
         spanIon.style.color = 'white';
@@ -340,8 +341,10 @@ function createGameList() {
         imagenLander.src = '../img/Avatars/lander.png';
         imagenLander.alt = 'Imagen del otro';
         imagenLander.style.borderRadius = '50%';
-        imagenLander.style.width = '30px';
+        imagenLander.style.width = '35px';
         imagenLander.style.height = '30px';
+        imagenLander.style.marginRight= '5px';
+        imagenLander.style.marginLeft= '5px';
 
         var spanGanador = document.createElement('span');
         spanGanador.style.color = 'white';

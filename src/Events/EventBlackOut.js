@@ -18,7 +18,7 @@ export default class EventConfusion extends Events
 
     execute() {
         
-        this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+        this.messages.temporalText.push(TemporalMessage.create("Confused" ,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
         return true;
         
         

@@ -23,12 +23,12 @@ export default class EventBook extends Events
         if(random < 60)
             {
                 this.selectedMinion.attack += 2;
-                this.messages.temporalText.push(TemporalMessage.create("atk +2" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                this.messages.temporalText.push(TemporalMessage.create("atk +2" ,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
             }
         if(random > 60)
             {
                 this.selectedMinion.attack -= 1;
-                this.messages.temporalText.push(TemporalMessage.create("atk -1" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                this.messages.temporalText.push(TemporalMessage.create("atk -1" ,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "red", MessageCategory.DAMAGE));
             }
         return true;
     }

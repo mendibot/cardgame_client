@@ -50,7 +50,7 @@ export default class EventWaterBucket extends Events
             }
         }
 
-        this.messages.temporalText.push(TemporalMessage.create("bad effects gone" ,this.selectedMinion.xPos + 20, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
+        this.messages.temporalText.push(TemporalMessage.create("bad effects gone" ,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos, 40, 2, "green", MessageCategory.DAMAGE));
         return true;
     }
 }
