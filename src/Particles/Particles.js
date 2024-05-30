@@ -170,6 +170,29 @@ import globals from "../globals.js";
             // Añadir la partícula al array
             particlesArray.push(particle);  
     }
+    static initCrossbow(initX, initY, particlesArray,destinationX,destinationY) {
+        const xInit = initX + 30;
+        const yInit = initY + 50;
+        const radius = 3;
+        const alpha = 1.0;
+
+            // Crear la partícula con las propiedades inicializadas
+            const particle = new Particles(
+                ParticleType.CROSSBOW,
+                particleState.ON,
+                xInit,
+                yInit,
+                radius,
+                alpha,
+                null, 
+                1,
+                null
+            );
+            particle.destinationX = destinationX;
+            particle.destinationY = destinationY;
+            // Añadir la partícula al array
+            particlesArray.push(particle);  
+    }
     
     update(particlesArray) {
         let particle = this;
@@ -184,6 +207,7 @@ import globals from "../globals.js";
             case ParticleType.FORK:
             case ParticleType.WATERMELON:
             case ParticleType.CHANDELIER:
+            case ParticleType.CROSSBOW:
                 this.updateDistanceAttack(particle,particlesArray);
                 break;
             default:

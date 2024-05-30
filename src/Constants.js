@@ -179,6 +179,7 @@ export const ParticleType ={
     FORK:       2,
     WATERMELON: 3,
     CHANDELIER: 4,
+    CROSSBOW:   5,
 }
 export const particleState = {
     ON:1,

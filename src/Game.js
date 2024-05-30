@@ -477,6 +477,7 @@ export default class Game {
                 case ParticleType.FORK:
                 case ParticleType.WATERMELON:
                 case ParticleType.CHANDELIER:
+                case ParticleType.CROSSBOW:
                     this.renderDistanceAttack(particle);
                     break;
                 default:

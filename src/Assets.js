@@ -169,6 +169,12 @@ export default class Assets
         this.asssetsToLoad.push(chandelier);
         this.sprites.push(chandelier);
 
+        let crossbow  = new Image();
+        crossbow.addEventListener("load", this.loadHandler.bind(this), false);
+        crossbow.src = "./img/sprites/flecha.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(crossbow);
+        this.sprites.push(crossbow);
+
         //Load sounds
         this.gameMusic = document.querySelector("#gameMusic");
         this.gameMusic.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
