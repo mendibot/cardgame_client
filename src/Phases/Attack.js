@@ -1,7 +1,7 @@
 import Phase from "./Phase.js"
 import EventAttack from "../Events/EventAttack.js";
 import TemporalMessage from "../Messages/TemporalMessages.js";
-import { AttackPhases, CardStates, EffectId, MessageCategory, State } from "../Constants.js";
+import { AttackPhases, CardStates, EffectId, MessageCategory, ParticleType, State } from "../Constants.js";
 import globals from "../globals.js";
 import Particles from "../Particles/Particles.js";
 import { Sound } from "../Constants.js";
@@ -213,7 +213,7 @@ export default class Attack extends Phase {
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
-                       this.initParticle(this.attackerMinion.weapon.name);
+                        this.initParticle(this.attackerMinion.weapon.name);
                         this.soundDistance();
                         this.state = AttackPhases.IS_ANY_MINION_DEAD;   
                     }
@@ -229,7 +229,7 @@ export default class Attack extends Phase {
                 let selectedEvent
                 for (let i = 0; i < this.defenderMinions.deck.length; i++){
 
-                    if (this.defenderMinions.deck[i].hp <= 0){
+                    if (this.defenderMinions.deck[i].hp <= 0 && !this.isAnyParticleOnGame()){
                         for (let j = 0; j < this.defenderMinions.deck[i].events.length;)
                             {
                                 selectedEvent = this.defenderMinions.deck[i].events[j].parentEventCard;
@@ -272,8 +272,11 @@ export default class Attack extends Phase {
                     let attack = TemporalMessage.create("weapon broken", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 40,25,2,"red",MessageCategory.DAMAGE);
                     this.messages.temporalText.push(attack);
                 } 
-                this.state = AttackPhases.SELECTION;
-                return true;            
+                if (!this.isAnyParticleOnGame()) {
+                    this.state = AttackPhases.SELECTION;
+                    return true;  
+                }
+                          
         }
         return false;
     }
@@ -386,7 +389,6 @@ export default class Attack extends Phase {
     isStuned(){
         for (let i = 0; i < this.defenderMinion.events.length; ++i)
         {
-            console.log("asdasdasd");
             if (this.defenderMinion.events[i].name === EffectId.STUN){
                 console.log("esta turbo stuneado");
                 return true;
@@ -404,7 +406,6 @@ export default class Attack extends Phase {
         this.assets.sounds[Sound.MISSILE].volume = 1;
     }
     initParticle(weapon){
-        console.log(weapon);
         switch (weapon[0]) {
             case "Metal Cutlery":
                 Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
@@ -422,5 +423,14 @@ export default class Attack extends Phase {
             default:
                 break;
         }
+    }
+    isAnyParticleOnGame(){
+        for (let i = 0; i < this.particlesArray.length; i++) {
+           if(this.particlesArray[i].id != ParticleType.EXPLOSION){
+            return true;
+           }
+            
+        }
+        return false;
     }
 } 
