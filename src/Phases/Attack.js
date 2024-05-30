@@ -133,8 +133,6 @@ export default class Attack extends Phase {
                      this.attackerMinion.xPos += X;
                      this.attackerMinion.yPos += Y;                    
                      const T = 5; 
-                     console.log("xPos: " + DX);
-                     console.log("yPos: " + DY);
                      if (Math.abs(this.attackerMinion.xPos - this.startingXpos) < T && Math.abs(this.attackerMinion.yPos - this.startingYpos) < T) {
                         this.state = AttackPhases.IS_ANY_MINION_DEAD;
                      }
@@ -215,7 +213,7 @@ export default class Attack extends Phase {
                         else{
                             attack = TemporalMessage.create("-" + this.defenderMinion.damageRecived, this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 20,40,2,"#1E8449",MessageCategory.DAMAGE);
                         }
-                        Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                       this.initParticle(this.attackerMinion.weapon.name);
                         this.soundDistance();
                         this.state = AttackPhases.IS_ANY_MINION_DEAD;   
                     }
@@ -404,5 +402,25 @@ export default class Attack extends Phase {
     soundDistance() {
         this.assets.currentSound = Sound.MISSILE;
         this.assets.sounds[Sound.MISSILE].volume = 1;
+    }
+    initParticle(weapon){
+        console.log(weapon);
+        switch (weapon[0]) {
+            case "Metal Cutlery":
+                Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                break;
+            case "Melon":
+                Particles.initWatermelon(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                break;
+            case "Chandelier":
+                Particles.initChandelier(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                break;
+            case "Crossbow":
+                Particles.initCrossbow(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
+                break;
+        
+            default:
+                break;
+        }
     }
 } 

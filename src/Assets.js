@@ -157,6 +157,18 @@ export default class Assets
         this.asssetsToLoad.push(fork);
         this.sprites.push(fork);
 
+        let waterMelon  = new Image();
+        waterMelon.addEventListener("load", this.loadHandler.bind(this), false);
+        waterMelon.src = "./img/sprites/sandia.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(waterMelon);
+        this.sprites.push(waterMelon);
+
+        let chandelier  = new Image();
+        chandelier.addEventListener("load", this.loadHandler.bind(this), false);
+        chandelier.src = "./img/sprites/chandelier.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(chandelier);
+        this.sprites.push(chandelier);
+
         //Load sounds
         this.gameMusic = document.querySelector("#gameMusic");
         this.gameMusic.addEventListener("canplaythrough", this.loadHandler.bind(this), false);

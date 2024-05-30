@@ -475,7 +475,9 @@ export default class Game {
                     this.renderExplosion(particle);
                     break;
                 case ParticleType.FORK:
-                    this.renderFork(particle);
+                case ParticleType.WATERMELON:
+                case ParticleType.CHANDELIER:
+                    this.renderDistanceAttack(particle);
                     break;
                 default:
                     break;
@@ -491,8 +493,8 @@ export default class Game {
               
             } 
         }
-        renderFork(particle) {
-            this.context.drawImage(this.assets.sprites[0],particle.xPos - 30,particle.yPos - 30 ,100,100);
+        renderDistanceAttack(particle) {
+            this.context.drawImage(this.assets.sprites[particle.id -2],particle.xPos - 30,particle.yPos - 30 ,100,100);
         }
         
 

@@ -123,6 +123,53 @@ import globals from "../globals.js";
             // Añadir la partícula al array
             particlesArray.push(particle);  
     }
+    static initWatermelon(initX, initY, particlesArray,destinationX,destinationY) {
+        const xInit = initX + 30;
+        const yInit = initY + 50;
+        const radius = 3;
+        const alpha = 1.0;
+
+            // Crear la partícula con las propiedades inicializadas
+            const particle = new Particles(
+                ParticleType.WATERMELON,
+                particleState.ON,
+                xInit,
+                yInit,
+                radius,
+                alpha,
+                null, 
+                1,
+                null
+            );
+            particle.destinationX = destinationX;
+            particle.destinationY = destinationY;
+            // Añadir la partícula al array
+            particlesArray.push(particle);  
+    }
+
+    static initChandelier(initX, initY, particlesArray,destinationX,destinationY) {
+        const xInit = initX + 30;
+        const yInit = initY + 50;
+        const radius = 3;
+        const alpha = 1.0;
+
+            // Crear la partícula con las propiedades inicializadas
+            const particle = new Particles(
+                ParticleType.CHANDELIER,
+                particleState.ON,
+                xInit,
+                yInit,
+                radius,
+                alpha,
+                null, 
+                1,
+                null
+            );
+            particle.destinationX = destinationX;
+            particle.destinationY = destinationY;
+            // Añadir la partícula al array
+            particlesArray.push(particle);  
+    }
     
     update(particlesArray) {
         let particle = this;
@@ -135,6 +182,8 @@ import globals from "../globals.js";
                 this.updateBlood(particle,particlesArray);
                 break;
             case ParticleType.FORK:
+            case ParticleType.WATERMELON:
+            case ParticleType.CHANDELIER:
                 this.updateDistanceAttack(particle,particlesArray);
                 break;
             default:
