@@ -358,6 +358,7 @@ export default class Game {
         for(let i = 0;i < this.board.grids.length ;i++){
             for(let j = 0; j < this.board.grids[i].length; j++)
             {
+                if(this.board.grids[i][this.currentTurn.getOtherTurn()])
                 this.drawGrid(this.board.grids[i][j].grid)
             }
             
