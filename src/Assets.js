@@ -16,6 +16,7 @@ export default class Assets
         this.boardimgbk;
         this.back_card;
         this.cellsImg;
+        this.cellsTransparentImg
         this.imgToLoad;
         this.back_img;
         this.buttons = [];
@@ -85,6 +86,12 @@ export default class Assets
         this.cellsImg.src = "./img/huecos.png"; //La ruta es relativa al HTML no al JS
         this.cellsImg = this.cellsImg;
         this.asssetsToLoad.push(this.cellsImg);
+
+        this.cellsTransparentImg = new Image();
+        this.cellsTransparentImg.addEventListener("load", this.loadHandler.bind(this), false);
+        this.cellsTransparentImg.src = "./img/huecos_transparentes.png"; //La ruta es relativa al HTML no al JS
+        this.cellsTransparentImg = this.cellsTransparentImg;
+        this.asssetsToLoad.push(this.cellsTransparentImg);
 
         this.cellsHoverImg = new Image();
         this.cellsHoverImg.addEventListener("load", this.loadHandler.bind(this), false);
