@@ -428,7 +428,7 @@ export default class Game {
                 const x1 = cell.xPos - 20;
                 const y1 = cell.yPos;
                 const w1 = cell.xSize * 1.6;
-                const h1 = cell.ySize;
+                const h1 = cell.ySize;                
     
                 this.context.drawImage(this.assets.cellsTransparentImg, x1, y1, w1, h1);
     
@@ -796,6 +796,7 @@ export default class Game {
         this.context.strokeStyle = 'black';
         this.context.lineWidth = 1.5;
         this.context.textAlign = "center";
+        
         switch (card.zoomState) {
             case CardStates.NOT_SELECTED:
                 
@@ -806,7 +807,7 @@ export default class Game {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos, littleImgXSize * 2.3, littleImgYSize * 2.3);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos - 10, card.xSize, card.ySize);
                 }
-                if (card.category === "joseph" && card.xPos === 430) {
+                if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
                 }
@@ -911,8 +912,8 @@ export default class Game {
                 } else {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, littleImgXSize * 2.3 * 1.3, littleImgYSize * 2.3 * 1.3);
                 }
-                if (card.category === "joseph" && card.xPos === 430) {
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.4, littleImgYSize * 2.4);
+                if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3 * 1.14, littleImgYSize * 2.3 * 1.14);
                 }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 15, card.xSize * 1.3, card.ySize * 1.3);
     
@@ -1013,8 +1014,8 @@ export default class Game {
                 } else {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 18 + offset, card.yPos - 5 + offset, littleImgXSize * 2.3 * 1.4, littleImgYSize * 2.3 * 1.4);
                 }
-                if (card.category === "joseph" && card.xPos === 430) {
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.6, littleImgYSize * 2.6);
+                if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3 * 1.26, littleImgYSize * 2.3 * 1.26);
                 }
                 this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 15, card.xSize * 1.4, card.ySize * 1.4);
     
@@ -1115,6 +1116,9 @@ export default class Game {
             case CardStates.HIDDEN:
                 this.context.drawImage(this.assets.back_img, card.xPos, card.yPos, card.xSize, card.ySize);
                 break;
+
+            case CardStates.EVENT_USED:
+
         }
     
         if (card.posibleToAttack === CardRange.POSIBLE) {
