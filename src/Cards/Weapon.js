@@ -86,4 +86,8 @@ export default class Weapon extends Card {
     getWeaponDurability() {
         return this.durability;
     }
+
+    setToBaseTurnOfUse() {
+        this.turnForUse = this.baseTurnForUse;
+    }
 }

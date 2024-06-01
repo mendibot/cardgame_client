@@ -63,14 +63,20 @@ export default class EventJoseph extends Events
             //////////////////////////////////////////////////////
         
         for (let i = 0; i < this.eventPreparation.deck.length; ++i){
-            this.eventPreparation.deck[i].setToBaseDuration();
+            if (this.eventPreparation.deck[i].category === "event"){this.eventPreparation.deck[i].setToBaseDuration();}
+            if (this.eventPreparation.deck[i].category === "weapon"){this.eventPreparation.deck[i].setToBaseTurnOfUse();}
             this.eventPreparation.deck[i].state = CardStates.NOT_SELECTED;
+            this.eventPreparation.deck[i].xPos = -500;
+            this.eventPreparation.deck[i].yPos = -500;
             this.deckEvents.deck.push(this.eventPreparation.deck[i]);
         }
 
         for (let i = 0; i < this.eventPreparationFoe.deck.length; ++i){
-            this.eventPreparationFoe.deck[i].setToBaseDuration();
+            if (this.eventPreparationFoe.deck[i].category === "event"){this.eventPreparationFoe.deck[i].setToBaseDuration();}
+            if (this.eventPreparationFoe.deck[i].category === "weapon"){this.eventPreparationFoe.deck[i].setToBaseTurnOfUse();}
             this.eventPreparationFoe.deck[i].state = CardStates.NOT_SELECTED;
+            this.eventPreparationFoe.deck[i].xPos = -500;
+            this.eventPreparationFoe.deck[i].yPos = -500;
             this.deckEvents.deck.push(this.eventPreparationFoe.deck[i]);
         }
 
