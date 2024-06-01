@@ -803,7 +803,8 @@ export default class Game {
                 if (card.category != "character" && card.category != "joseph") {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
-                } else if (card.category === "character") {
+                }
+                if (card.category === "character") {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos, littleImgXSize * 2.3, littleImgYSize * 2.3);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos - 10, card.xSize, card.ySize);
                 }
@@ -812,7 +813,7 @@ export default class Game {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos, card.xSize, card.ySize);
                 }
-                else if ((card.category === "joseph" && card.xPos <= 100 || card.xPos >= 1000)){
+                else if (card.category === "joseph" && (card.xPos <= 100 || card.xPos >= 1000)){
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
                 }
@@ -1108,7 +1109,7 @@ export default class Game {
                         this.context.fillStyle = 'red';
                         this.context.fillText(card.durability, card.xPos + card.xSize + 9, card.yPos + card.ySize + 38);
                         this.context.strokeText(card.durability, card.xPos + card.xSize + 9, card.yPos + card.ySize + 38);
-                    }
+                            }
                 }
                 break;
     

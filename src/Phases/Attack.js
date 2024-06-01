@@ -272,7 +272,7 @@ export default class Attack extends Phase {
                     let attack = TemporalMessage.create("weapon broken", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 40,25,2,"red",MessageCategory.DAMAGE);
                     this.messages.temporalText.push(attack);
                 } 
-                if (this.defenderMinion.hp <= 0){
+                if (this.defenderMinion.weapon != undefined && this.defenderMinion.hp <= 0){
                     this.defenderMinion.weapon.state = CardStates.NOT_SELECTED;
                     if (this.defenderMinion.weapon != undefined){
                         this.defenderMinion.weapon.amount = this.defenderMinion.weapon.baseAmount;
