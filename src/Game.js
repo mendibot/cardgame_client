@@ -328,7 +328,7 @@ export default class Game {
                         {
                             for (let j = 0; j < texto.length; ++j)
                                 {   
-                                    xPosText = this.messages.textos[i].xPos + this.adjustTextWithLocation(texto[j], 820);
+                                    xPosText = this.messages.textos[i].xPos + this.adjustTextWithLocation(texto[j], 820); //width max de culaquier texto
                                     this.context.strokeText(texto[j], xPosText , this.messages.textos[i].yPos + addY);
                                     this.context.fillText(texto[j], xPosText , this.messages.textos[i].yPos + addY);
                                     addY += 50;
@@ -336,7 +336,7 @@ export default class Game {
                         }
                     else 
                         {
-                            xPosText = this.messages.textos[i].xPos + this.adjustTextWithLocation(texto, 420);
+                            xPosText = this.messages.textos[i].xPos + this.adjustTextWithLocation(texto, 820);
                             this.context.strokeText(texto, xPosText, this.messages.textos[i].yPos);
                             this.context.fillText(texto, xPosText, this.messages.textos[i].yPos);
                         }
@@ -1451,7 +1451,7 @@ export default class Game {
     {
         let xPosAdjusted;
         let measureText = this.context.measureText(text);
-        xPosAdjusted = (boxSize - measureText.width)/2;
+        xPosAdjusted = 2 / (boxSize - measureText.width);
         
         return xPosAdjusted;
     }
