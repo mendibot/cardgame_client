@@ -272,6 +272,20 @@ export default class Attack extends Phase {
                     let attack = TemporalMessage.create("weapon broken", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 40,25,2,"red",MessageCategory.DAMAGE);
                     this.messages.temporalText.push(attack);
                 } 
+                if (this.defenderMinion.hp <= 0){
+                    this.defenderMinion.weapon.state = CardStates.NOT_SELECTED;
+                    if (this.defenderMinion.weapon != undefined){
+                        this.defenderMinion.weapon.amount = this.defenderMinion.weapon.baseAmount;
+                    } 
+                    this.defenderMinion.weapon.durability = this.defenderMinion.weapon.baseDurability;
+                    this.defenderMinion.weapon.turnForUse = this.defenderMinion.weapon.baseTurnForUse;
+                    this.defenderMinion.weapon.xPos = -500;
+                    this.defenderMinion.weapon.yPos = -500;
+                    this.deckEvents[0].deck.push(this.defenderMinion.weapon);
+                    this.defenderMinion.weapon = undefined;
+                    let attack = TemporalMessage.create("weapon broken", this.defenderMinion.xPos + this.defenderMinion.xSize / 2, this.defenderMinion.yPos + 40,25,2,"red",MessageCategory.DAMAGE);
+                    this.messages.temporalText.push(attack);
+                } 
                 if (!this.isAnyParticleOnGame()) {
                     this.state = AttackPhases.SELECTION;
                     return true;  
