@@ -237,6 +237,18 @@ export default class Assets
         this.joseph.load();
         this.sounds.push(this.joseph);
         this.asssetsToLoad.push(this.joseph);
+
+        this.character = document.querySelector("#character");
+        this.character.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.character.load();
+        this.sounds.push(this.character);
+        this.asssetsToLoad.push(this.character);
+
+        this.killed = document.querySelector("#killed");
+        this.killed.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        this.killed.load();
+        this.sounds.push(this.killed);
+        this.asssetsToLoad.push(this.killed);
         }  
 
     loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados

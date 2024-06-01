@@ -92,6 +92,22 @@ export default class MessageContainer{
         text = ["I  FELL  FROM  THE  HORSE  86  TIMES  .    .    .    ", "ZALDITIK  86  ALDIZ  ERORI  NAIZ  .    .    .    "];
         messageObject = Message.create(text, 170, 70, 45, "white", language);
         battlefieldMessages.push(messageObject);
+
+        text = ["WHERE  IS  MY  BABY  PATXIKI  ??  .    .    .    ", "NON  DAGO  NIRE  PATXIKI  MAITIA   .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = [".   .   .   CHAIRS  DON'T  TALK  .    .    .    ", ".   .   .   AULKIEK  EZ  DUTE  HITZ  EGITEN  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["LET'S  GO  EVERYONE  MAD  .    .    .    ", "BILAKATU  GAITEZ  GUZTIOK  ZORO  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
+
+        text = ["I  LIKE  TO  EAT  HEARTS  .    .    .    ", "BIHOTZAK  JATEA  GUSTATZEN  ZAIT  .    .    .    "];
+        messageObject = Message.create(text, 170, 70, 45, "white", language);
+        battlefieldMessages.push(messageObject);
     
         return new MessageContainer(phaseMessages, battlefieldMessages);
     }

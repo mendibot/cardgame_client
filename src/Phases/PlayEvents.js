@@ -122,6 +122,7 @@ export default class PlayEvents extends Phase {
     
 
     otherEvents() {
+        
         let card;
         let currentSelectedMinion;
         let eventCurrent;
@@ -187,10 +188,12 @@ export default class PlayEvents extends Phase {
                 case "offensive":
                     if (this.boardDeckFoe.isAnyCardSelected()) {
                     console.log("OFFENSIVE");
-                    foeSelectedMinion = this.boardDeckFoe.getCardSelected()
-                    // let arrayEffectos = [];
+                    foeSelectedMinion = this.boardDeckFoe.getCardSelected();
                     let effects;
                     console.log(card);
+                    if (card.cardId === 43) {
+                        this.soundCharacter();
+                    }
                     if (card.cardId != 32 && card.cardId != 34)
                         {
                             for (let index = 0; index < card.events.length; index++) {
@@ -200,9 +203,8 @@ export default class PlayEvents extends Phase {
                                 
                                foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
                                done =  effects.execute();
-                               if(done){this.soundApply()}
+                               if(done && card.cardId != 43) {this.soundApply();}
                             }
-
                         }
 
                     if (card.cardId === 32) //spell book
@@ -229,6 +231,7 @@ export default class PlayEvents extends Phase {
                                     done = true;
                                 } 
                         }
+                    
 
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
@@ -333,7 +336,12 @@ export default class PlayEvents extends Phase {
 
     soundJoseph() {
         this.assets.currentSound = Sound.JOSEPH;
-        this.assets.sounds[Sound.APPLY].volume = 0.7;
+        this.assets.sounds[Sound.JOSEPH].volume = 1;
+    }
+
+    soundCharacter() {
+        this.assets.currentSound = Sound.CHARACTER;
+        this.assets.sounds[Sound.CHARACTER].volume = 0.5;
     }
 
     findJoseph(decksJoseph) {

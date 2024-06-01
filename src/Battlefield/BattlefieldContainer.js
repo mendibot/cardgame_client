@@ -45,6 +45,22 @@ export default class BattlefieldContainer {
         const battlefieldArrayWaiterAitostus = [Waiter3, AitostusWithWaiter];
         battlefieldArray.push(battlefieldArrayWaiterAitostus);
 
+        const Lukretia = BattlefieldCard.create(assets.ImageBigArray[9 - 1], assets.borderImgBigArray[9 - 1], messages[13], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const battlefieldArrayLukretia = [Lukretia];
+        battlefieldArray.push(battlefieldArrayLukretia);
+
+        const Chair = BattlefieldCard.create(assets.ImageBigArray[10 - 1], assets.borderImgBigArray[10 - 1], messages[14], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const battlefieldArrayChair = [Chair];
+        battlefieldArray.push(battlefieldArrayChair);
+
+        const XG = BattlefieldCard.create(assets.ImageBigArray[5 - 1], assets.borderImgBigArray[5 - 1], messages[15], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const battlefieldArrayXG = [XG];
+        battlefieldArray.push(battlefieldArrayXG);
+
+        const Angelo = BattlefieldCard.create(assets.ImageBigArray[8 - 1], assets.borderImgBigArray[8 - 1], messages[16], canvas.width / 10 + 85, canvas.height / 10, timer);
+        const battlefieldArrayAngelo = [Angelo];
+        battlefieldArray.push(battlefieldArrayAngelo);
+
         
 
         return new BattlefieldContainer (assets, canvas, messages, timer, battlefieldArray, camara)

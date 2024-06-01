@@ -197,12 +197,17 @@ export const Sound = {
     FIST:       5,
     MELEE:      6,
     MISSILE:    7,
-    JOSEPH:     8
+    JOSEPH:     8,
+    CHARACTER:  9
 }
 export const Battlefield = {
     JOSEPH:             0,
     WAITER_OZANTUS:     1,
     WAITER_PAZUS:       2,
     WAITER_ALDAKUS:     3,
-    WAITER_AITOSTUS:    4
+    WAITER_AITOSTUS:    4,
+    CHARACTER_LUKRETIA: 5,
+    CHARACTER_CHAIR:    6,
+    CHARACTER_XG:       7,
+    CHARACTER_ANGELO:   8
 }
