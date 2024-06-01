@@ -157,6 +157,7 @@ export default class Turn{
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
                 console.log(this.decksArray);
+                this.timerBattlefield.update();
                 this.Battlefield_Waiter();
                 this.phase = this.phases[7].execute();
                 break;
@@ -511,31 +512,31 @@ ParticlesOfCharacter(){
 }
 
 Battlefield_Waiter(){
-    if (this.timerBattlefield.value < -60 && this.timerBattlefield.value > -120 && this.battlefieldAppear === 0) {
+    if (this.timerBattlefield.value === -60) {
                     
         globals.battelfield = Battlefield.WAITER_OZANTUS;    
         globals.gameState = State.BATTLEFIELD;
-        this.battlefieldAppear ++;    
+        this.timerBattlefield.value --; 
     }
-    if (this.timerBattlefield.value < -300 && this.timerBattlefield.value > -370 && this.battlefieldAppear === 1) {
+    if (this.timerBattlefield.value === -320) {
         
         globals.battelfield = Battlefield.WAITER_AITOSTUS;
         globals.gameState = State.BATTLEFIELD;
-        this.battlefieldAppear++;   
+        this.timerBattlefield.value --; 
     }
 
-    if (this.timerBattlefield.value < -490 && this.timerBattlefield.value > -550 && this.battlefieldAppear === 2) {
+    if (this.timerBattlefield.value === -480) {
         
         globals.battelfield = Battlefield.WAITER_PAZUS;
         globals.gameState = State.BATTLEFIELD;
-        this.battlefieldAppear++; 
+        this.timerBattlefield.value --; 
     }
 
-    if (this.timerBattlefield.value < -700 && this.timerBattlefield.value > -770 && this.battlefieldAppear === 3) {
+    if (this.timerBattlefield.value === -590 ) {
         
         globals.battelfield = Battlefield.WAITER_ALDAKUS;
         globals.gameState = State.BATTLEFIELD;
-        this.battlefieldAppear++; 
+        this.timerBattlefield.value --; 
     }
 }
           

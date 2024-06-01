@@ -114,7 +114,6 @@ export default class Game {
                 this.updateTurn();
                 this.updateParticles();
                 this.playSound();
-                this.timerBattlefield.update();
                 this.camera.updateShake();
                 
                 break;
