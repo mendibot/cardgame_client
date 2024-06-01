@@ -1,9 +1,11 @@
 
 import Events from "./Events.js";
+import { CardStates, MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventJoseph extends Events
 {
-    constructor(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe, deckEvents, starterCurrent, starterFoe) 
+    constructor(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe, deckEvents, starterCurrent, starterFoe, messages) 
     {
     super (name);
         this.eventPreparation    = eventPreparation;
@@ -16,6 +18,8 @@ export default class EventJoseph extends Events
         this.starterFoe = starterFoe;
 
         this.deckEvents = deckEvents;
+
+        this.messages = messages;
        
     }
 
@@ -73,20 +77,21 @@ export default class EventJoseph extends Events
         this.eventPreparation.deck.splice(0);
         this.eventPreparationFoe.deck.splice(0);
 
-        const decksToApply = [this.boardDeckCurrent.deck, this.boardDeckFoe.deck, this.starterCurrent.deck, this.starterFoe.deck]
+        const decksToApply = [this.boardDeckCurrent.deck, this.boardDeckFoe.deck, this.starterCurrent.deck, this.starterFoe.deck];
+        let damage;
 
         for (let i = 0; i < decksToApply.length; ++i)
             {
                 for (let j = 0; j < decksToApply[i].length; ++j) {
-                    decksToApply[i][j].weapon = undefined;
-                    decksToApply[i][j].hp = 2;
-                    if (decksToApply[i][j].events.length > 0) {
-                        decksToApply[i][j].events.splice(0);
+                    if (decksToApply[i][j].events != "joseph") {
+                        decksToApply[i][j].weapon = undefined;
+                        damage = 2 - decksToApply[i][j].hp;
+                        decksToApply[i][j].hp = 2;
+                        this.messages.temporalText.push(TemporalMessage.create(damage,decksToApply[i][j].xPos + 75, decksToApply[i][j].yPos + 20, 40, 2, "yellow", MessageCategory.DAMAGE));
+                        decksToApply[i][j].events = "joseph"
                     }
                 }
             }
-
-        ///elimina joseph de su grid o de su different deck????
     }
     
 

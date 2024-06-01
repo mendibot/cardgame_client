@@ -68,7 +68,7 @@ export default class EventFactory {
                     break;
         
                 case EffectId.JOSEPH:
-                    event = new EventJoseph(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe, deckEvents, starterDeckCurrent, starterDeckFoe);
+                    event = new EventJoseph(name, eventPreparation, eventPreparationFoe, boardDeckCurrent, boardDeckFoe, deckEvents, starterDeckCurrent, starterDeckFoe, this.messages);
                     break;
         
                 case EffectId.STATS_CHANGER:
@@ -139,7 +139,7 @@ export default class EventFactory {
         
                 case EffectId.SUMMON_CHARACTER:
                     selectedEvent = eventPreparation.getEventUsingCard();
-                    event = new EventSummon_character(name, selectedEvent, boardDeckCurrent, boardDeckFoe, characterDeck, starterDeckCurrent, starterDeckFoe);
+                    event = new EventSummon_character(name, selectedEvent, boardDeckCurrent, boardDeckFoe, characterDeck, starterDeckCurrent, starterDeckFoe, this.messages);
                     break;
             
                 case EffectId.INIT_BURN:

@@ -114,6 +114,7 @@ export default class EventDuration extends Events
                             for (let j = 0; j < decks[i].deck.length; ++j)
                                 {
                                     decks[i].deck[j].hp = 10;
+                                    decks[i].deck[j].events = [];
                                 }
                         }
                 }

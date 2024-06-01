@@ -1,9 +1,10 @@
 import Events from "./Events.js";
-import { CardStates } from "../Constants.js";
+import { CardStates, MessageCategory } from "../Constants.js";
+import TemporalMessage from "../Messages/TemporalMessages.js";
 
 export default class EventSummon_character extends Events
 {
-    constructor(name, selectedEvent, foeBoardDeck, currentBoardDeck, currentCharacterDeck, starterDeckCurrent, starterDeckFoe)
+    constructor(name, selectedEvent, currentBoardDeck, foeBoardDeck, currentCharacterDeck, starterDeckCurrent, starterDeckFoe, messages)
     {
     super (name);
 
@@ -16,52 +17,52 @@ export default class EventSummon_character extends Events
         this.starterDeckFoe = starterDeckFoe;
         this.parentEventCard = selectedEvent;
         this.duration = selectedEvent.duration;
+        this.messages = messages;
     }
 
     execute() {
-        switch (this.currentCharacterDeck.nameEn) {
+        let decksToApply = [];
+        switch (this.currentCharacterDeck.name[0]) {
             case "X.G":
-                for (let i = 0; i < this.foeBoardDeck.deck.length; ++i) {
-                    this.foeBoardDeck.deck[i].modifiedBaseHp += 5;
-                    this.foeBoardDeck.deck[i].hp += 5;
-                    this.foeBoardDeck.deck[i].events.push(this.selectedEvent);
-                }
-                for (let i = 0; i < this.starterDeckCurrent.deck.length; ++i) {
-                    this.starterDeckCurrent.deck[i].modifiedBaseHp += 5;
-                    this.starterDeckCurrent.deck[i].hp += 5;
-                    this.starterDeckCurrent.deck[i].events.push(this.selectedEvent);
+                decksToApply = [this.currentBoardDeck, this.starterDeckCurrent];
+                console.log(decksToApply);   
+                for (let i = 0; i < decksToApply.length; ++i) {
+                    for (let j = 0; j < decksToApply[i].deck.length; ++j){
+                        decksToApply[i].deck[j].modifiedBaseHp += 5;
+                        decksToApply[i].deck[j].hp             += 5;
+                        this.messages.temporalText.push(TemporalMessage.create("+5",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                    }
                 }
                 break;
             case "Angelo di Mortis":
-                for (let i = 0; i < this.currentBoardDeck.deck.length; ++i) {
-                    this.currentBoardDeck.deck[i].modifiedBaseHp -= 3;
-                    this.currentBoardDeck.deck[i].hp -= 3;
-                    this.currentBoardDeck.deck[i].events.push(this.selectedEvent);
-                }
-                for (let i = 0; i < this.starterDeckFoe.deck.length; ++i) {
-                    this.starterDeckFoe.deck[i].modifiedBaseHp -= 3;
-                    this.starterDeckFoe.deck[i].hp -= 3;
-                    this.starterDeckFoe.deck[i].events.push(this.selectedEvent);
+                decksToApply = [this.foeBoardDeck, this.starterDeckFoe];
+                console.log(decksToApply);   
+                for (let i = 0; i < decksToApply.length; ++i) {
+                    for (let j = 0; j < decksToApply[i].deck.length; ++j){
+                        decksToApply[i].deck[j].modifiedBaseHp -= 3;
+                        decksToApply[i].deck[j].hp             -= 3;
+                        this.messages.temporalText.push(TemporalMessage.create("-3",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                    }
                 }
                 break;
             case "The Decrepit Trone":
-                for (let i = 0; i < this.currentBoardDeck.deck.length; ++i) {
-                    this.currentBoardDeck.deck[i].defense -= 2;
-                    this.currentBoardDeck.deck[i].events.push(this.selectedEvent);
-                }
-                for (let i = 0; i < this.starterDeckFoe.deck.length; ++i) {
-                    this.starterDeckFoe.deck[i].defense -= 2;
-                    this.starterDeckFoe.deck[i].events.push(this.selectedEvent);
+                decksToApply = [this.foeBoardDeck, this.starterDeckFoe];
+                console.log(decksToApply);  
+                for (let i = 0; i < decksToApply.length; ++i) {
+                    for (let j = 0; j < decksToApply[i].deck.length; ++j){
+                        decksToApply[i].deck[j].defense -= 3;
+                        this.messages.temporalText.push(TemporalMessage.create("def -3",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "red", MessageCategory.DAMAGE));
+                    }
                 }
                 break;
             case "Lucretia":
-                for (let i = 0; i < this.foeBoardDeck.deck.length; ++i) {
-                    this.foeBoardDeck.deck[i].attack += 2;
-                    this.foeBoardDeck.deck[i].events.push(this.selectedEvent);
-                }
-                for (let i = 0; i < this.starterDeckCurrent.deck.length; ++i) {
-                    this.starterDeckCurrent.deck[i].attack += 2;
-                    this.starterDeckCurrent.deck[i].events.push(this.selectedEvent);
+                decksToApply = [this.currentBoardDeck, this.starterDeckCurrent];
+                console.log(decksToApply);   
+                for (let i = 0; i < decksToApply.length; ++i) {
+                    for (let j = 0; j < decksToApply[i].deck.length; ++j){
+                        decksToApply[i].deck[j].attack += 3;
+                        this.messages.temporalText.push(TemporalMessage.create("atak +3",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "green", MessageCategory.DAMAGE));
+                    }
                 }
                 break;
             default:

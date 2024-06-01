@@ -1425,7 +1425,6 @@ export default class Game {
         this.timer.update();
      
         if (this.timer.value === 0) {
-            console.log("funsona");
             let factory = new EventFactory(this.decksArray, this.board.grids);
             let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, 0/*this.currentTurn*/, 1/*this.otherTurn*/, 1);
             eventDuration.execute();

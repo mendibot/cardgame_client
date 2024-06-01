@@ -30,7 +30,7 @@ export default class PlayEvents extends Phase {
     }
 
     execute() {
-        if (!this.gridJoseph[this.current].isAnyCellOccupied() || !this.gridJoseph[this.current].isAnyCellOccupied())
+        if (!this.gridJoseph[this.current].isAnyCellOccupied())
             {
                 if (this.hand.isAnyJosephSelected()) {
                     return this.joseph();
@@ -42,7 +42,11 @@ export default class PlayEvents extends Phase {
                 }
             }
         else {
-
+            console.log("no te deja");
+            let joseph = this.findJoseph(this.decksArray[7]);
+            console.log(joseph);
+            this.messages.temporalText.push(TemporalMessage.create("I don't allow it",joseph.xPos + 75, joseph.yPos + 20, 40, 1, "yellow", MessageCategory.DAMAGE));
+            return false;        
         }
         
         
@@ -330,6 +334,30 @@ export default class PlayEvents extends Phase {
     soundJoseph() {
         this.assets.currentSound = Sound.JOSEPH;
         this.assets.sounds[Sound.APPLY].volume = 0.7;
+    }
+
+    findJoseph(decksJoseph) {
+        let joseph;
+        for (let i = 0; i < decksJoseph.length; ++i)
+            {
+                if (decksJoseph[i].deck.length > 0) {
+                    joseph = decksJoseph[i].deck[0];
+                }
+            }
+        return joseph;
+    }
+
+    applyLifeMessage(){
+        const decksToApply = [this.boardDeckCurrent.deck, this.decksArray[6][this.otherPlayer].deck, this.decksArray[4][this.current].deck, this.decksArray[4][this.otherPlayer].deck]
+
+        for (let i = 0; i < decksToApply.length; ++i)
+            {
+                for (let j = 0; j < decksToApply[i].length; ++j) {
+                    if (decksToApply[i][j].events != "joseph") {
+                        this.messages.temporalText.push(TemporalMessage.create(decksToApply[i][j],decksToApply[i][j].xPos + 75, decksToApply[i][j].yPos + 20, 40, 1, "yellow", MessageCategory.DAMAGE));
+                    }
+                }
+            }
     }
     
 }
