@@ -6,7 +6,7 @@ import globals from "../globals.js";
 import Particles from "../Particles/Particles.js";
 import { Sound } from "../Constants.js";
 export default class Attack extends Phase {
-    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray,assets,camara) {
+    constructor(name, attackerGrid, defenderGrid, attackerMinions, defenderMinions, messages, timers,buttons, deckEvents,particlesArray,assets,camara, preparationDeck) {
         super(name);
 
         this.attackerGrid = attackerGrid;
@@ -30,6 +30,7 @@ export default class Attack extends Phase {
         this.particlesArray = particlesArray;
         this.assets = assets;
         this.camara = camara;
+        this.preparationDeck = preparationDeck;
         
 
         this.damageDealed;
@@ -184,6 +185,36 @@ export default class Attack extends Phase {
                             trueDamage = 1;
                         }
                     }
+                    let oiled = false;
+                    let id;
+                    if (this.attackerMinion.weapon.effects[0].value != null) {
+
+                        for (let i = 0; i < this.defenderMinion.events.length; i++) {
+                            if (this.defenderMinion.events[i].name === EffectId.OILED) {
+                                id = this.defenderMinion.events[i].name;
+                                this.defenderMinion.events.splice(i, 1);
+                                oiled = true;
+                                break;
+                            }
+                            
+                        }
+                        for (let i = 0; i < this.preparationDeck.deck.length; i++) {
+                            console.log(this.preparationDeck.deck[i].events[0]);
+                            console.log(id);
+                            if (this.preparationDeck.deck[i].events[0].value === id) {
+                                this.preparationDeck.deck[i].xPos = -500;
+                                this.preparationDeck.deck[i].yPos = -500;
+                                this.preparationDeck.deck[i].state = CardStates.NOT_SELECTED;
+                                this.preparationDeck.deck[i].durtion = baseDuration;
+                                this.deckEvents[0].deck.push(this.preparationDeck.deck[i]);
+                                this.preparationDeck.deck.splice(i, 1);
+                            }    
+                        }
+                        if (oiled){
+                            this.defenderMinion.modifiedBaseHp -= 1;
+                            this.defenderMinion.hp -= 3;
+                        }
+                    }
     
                     this.defenderMinion.hp -= trueDamage;
                     this.defenderMinion.damageRecived = (trueDamage);
@@ -240,7 +271,9 @@ export default class Attack extends Phase {
                                 this.deckEvents[0].deck.push(selectedEvent);
                                 index = selectedEvent.parentDeck.deck.indexOf(selectedEvent);
                                 selectedEvent.parentDeck.deck.splice(index,1);   
+                                
                             }
+                            
                         this.defenderMinions.deck.splice(i,1);
                     }
                 } 
@@ -288,7 +321,7 @@ export default class Attack extends Phase {
                 } 
                 if (!this.isAnyParticleOnGame()) {
                     this.state = AttackPhases.SELECTION;
-                    return true;  
+                    return true;
                 }
                           
         }
