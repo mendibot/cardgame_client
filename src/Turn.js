@@ -99,10 +99,10 @@ export default class Turn{
         let attackPhase;
 
         if (currentTurn === 1){
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer,this.buttons, this.deckEvents,particle, assets,camara)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer, this.buttons, this.deckEvents, particle, assets, camara, this.preparationDeck[currentTurn])
         }
         else{
-            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages,  this.timer,this.buttons, this.deckEvents,particle, assets,camara)
+            attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timer, this.buttons, this.deckEvents, particle, assets, camara, this.preparationDeck[currentTurn])
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
 
@@ -158,6 +158,7 @@ export default class Turn{
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
                 console.log(this.decksArray);
                 this.timerBattlefield.update();
+
                 this.Battlefield_Waiter();
                 this.phase = this.phases[7].execute();
                 break;
