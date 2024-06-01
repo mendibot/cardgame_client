@@ -266,9 +266,13 @@ export default class Turn{
                     globals.gameData.turnsCount++;
                     this.deselectButtonAtTheEndOfThePhase();
                     this.healMinions();
-                    ///while(time %2 != 0) {} 
-                    globals.gameState = State.END_TURN;
-                }            
+                    this.timer.update();
+                    console.log(this.timer.value);
+                    if (this.timer.value === 1){
+                        this.timer.value = 2;
+                        globals.gameState = State.END_TURN;
+                    } 
+                }
         }
 
         this.gameOver()
