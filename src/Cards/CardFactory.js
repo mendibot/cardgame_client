@@ -93,6 +93,9 @@ export default class CardFactory {
                         rarity = this.cardData[i].rarity;
                         quantity = this.cardData[i].quantity;
                         type = this.cardData[i].type;
+                        attributes = this.cardData[i].attributes;
+                        turnForUse = attributes[1].turns_for_use;
+                        baseTurnForUse = attributes[1].turns_for_use;
                         let atributescopy = JSON.parse(JSON.stringify(this.cardData[i].attributes));
                         let effectscopy = JSON.parse(JSON.stringify(this.cardData[i].effects));
     
@@ -101,7 +104,7 @@ export default class CardFactory {
                         smallImg = this.cardData[i].img_small;
                         bigImg = this.cardData[i].img_big;
     
-                        card = Event.create(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg,this.assets ,rarity, atributescopy, effectscopy);
+                        card = Event.create(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg,this.assets ,rarity, atributescopy, effectscopy, turnForUse, baseTurnForUse);
                         card.baseDuration = card.getDuration();
                         break;
     

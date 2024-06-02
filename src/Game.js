@@ -844,7 +844,7 @@ export default class Game {
                         this.context.fillText(card.attack, card.xPos, card.yPos + card.ySize + 14);
                     }
                 }
-                if (card.category === "weapon") {
+                if (card.category === "weapon" || card.category === "event") {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
                     this.context.font = '30px Enchanted_Lands';
                     if (card.turnForUse > 0) {
@@ -855,24 +855,21 @@ export default class Game {
                         this.context.fillText("!", card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
                         this.context.strokeText("!", card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
                     }
-                    if (card.type === "melee") {
-                        this.context.fillStyle = 'darkorange';
-                    } else {
-                        this.context.fillStyle = 'green';
+                    if (card.category === "weapon"){
+                        if (card.type === "melee") {
+                            this.context.fillStyle = 'darkorange';
+                        } else {
+                            this.context.fillStyle = 'green';
+                        }
+                        this.context.font = '30px Enchanted_Lands';
+                        this.context.fillText(card.attack, card.xPos - 1, card.yPos + card.ySize + 14);
+                        this.context.strokeText(card.attack, card.xPos - 1, card.yPos + card.ySize + 14);
                     }
-                    this.context.font = '30px Enchanted_Lands';
-                    this.context.fillText(card.attack, card.xPos - 1, card.yPos + card.ySize + 14);
-                    this.context.strokeText(card.attack, card.xPos - 1, card.yPos + card.ySize + 14);
+                    
                 }
     
                 if (card.category === "event") {
-                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30, 30);
-                    this.context.font = '30px Enchanted_Lands';
-                    if (card.state === CardStates.PREPARED) {
-                        this.context.fillStyle = 'red';
-                        this.context.fillText("!", card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
-                        this.context.strokeText("!", card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
-                    } else {
+                    if (card.state === CardStates.EVENT_USED) {
                         this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
                         this.context.strokeText(card.getDuration(), card.xPos + card.xSize + 10, card.yPos + card.ySize - 46);
@@ -943,7 +940,7 @@ export default class Game {
                         this.context.fillText(card.attack, card.xPos - 15, card.yPos + card.ySize + 31);
                     }
                 }
-                if (card.category === "weapon") {
+                if (card.category === "weapon" || card.category === "event") {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
                     this.context.font = '40px Enchanted_Lands';
                     if (card.turnForUse > 0) {
@@ -955,24 +952,22 @@ export default class Game {
                         this.context.fillText("!", card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
                         this.context.strokeText("!", card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
                     }
-                    if (card.type === "melee") {
-                        this.context.fillStyle = 'darkorange';
-                    } else {
-                        this.context.fillStyle = 'green';
+                    if (card.category === "weapon"){
+                        if (card.type === "melee") {
+                            this.context.fillStyle = 'darkorange';
+                        } else {
+                            this.context.fillStyle = 'green';
+                        }
+                        this.context.font = '40px Enchanted_Lands';
+                        this.context.fillText(card.attack, card.xPos - 15, card.yPos + card.ySize + 31);
+                        this.context.strokeText(card.attack, card.xPos - 15, card.yPos + card.ySize + 31);
                     }
-                    this.context.font = '40px Enchanted_Lands';
-                    this.context.fillText(card.attack, card.xPos - 15, card.yPos + card.ySize + 31);
-                    this.context.strokeText(card.attack, card.xPos - 15, card.yPos + card.ySize + 31);
+                    
                 }
     
                 if (card.category === "event") {
-                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 5, card.yPos + card.ySize - 70, 30 * 1.3, 30 * 1.3);
-                    this.context.font = '40px Enchanted_Lands';
-                    if (card.state === CardStates.PREPARED) {
-                        this.context.fillStyle = 'red';
-                        this.context.fillText("!", card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
-                        this.context.strokeText("!", card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
-                    } else {
+                    console.log(card.turnForUse);
+                    if (card.state === CardStates.EVENT_USED) {
                         this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
                         this.context.strokeText(card.getDuration(), card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
@@ -1046,7 +1041,7 @@ export default class Game {
                         this.context.fillText(card.attack, card.xPos - 10, card.yPos + card.ySize + 40);
                     }
                 }
-                if (card.category === "weapon") {
+                if (card.category === "weapon" || card.category === "event") {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize + 3, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
                     this.context.font = '45px Enchanted_Lands';
                     if (card.turnForUse > 0) {
@@ -1058,24 +1053,20 @@ export default class Game {
                         this.context.fillText("!", card.xPos + card.xSize + 25, card.yPos + card.ySize - 36);
                         this.context.strokeText("!", card.xPos + card.xSize + 25, card.yPos + card.ySize - 36);
                     }
-                    if (card.type === "melee") {
-                        this.context.fillStyle = 'darkorange';
-                    } else {
-                        this.context.fillStyle = 'green';
+                    if (card.category === "weapon"){
+                        if (card.type === "melee") {
+                            this.context.fillStyle = 'darkorange';
+                        } else {
+                            this.context.fillStyle = 'green';
+                        }
+                        this.context.font = '45px Enchanted_Lands';
+                        this.context.fillText(card.attack, card.xPos - 10, card.yPos + card.ySize + 40);
+                        this.context.strokeText(card.attack, card.xPos - 10, card.yPos + card.ySize + 40);
                     }
-                    this.context.font = '45px Enchanted_Lands';
-                    this.context.fillText(card.attack, card.xPos - 10, card.yPos + card.ySize + 40);
-                    this.context.strokeText(card.attack, card.xPos - 10, card.yPos + card.ySize + 40);
                 }
     
                 if (card.category === "event") {
-                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize + 3, card.yPos + card.ySize - 70, 30 * 1.4, 30 * 1.4);
-                    this.context.font = '45px Enchanted_Lands';
-                    if (card.state === CardStates.EVENT_USING) {
-                        this.context.fillStyle = 'red';
-                        this.context.fillText("!", card.xPos + card.xSize + 25, card.yPos + card.ySize - 36);
-                        this.context.strokeText("!", card.xPos + card.xSize + 25, card.yPos + card.ySize - 36);
-                    } else {
+                    if (card.state === CardStates.EVENT_USED) {
                         this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 25, card.yPos + card.ySize - 36);
                         this.context.strokeText(card.getDuration(), card.xPos + card.xSize + 25, card.yPos + card.ySize - 36);

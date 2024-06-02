@@ -187,34 +187,37 @@ export default class Attack extends Phase {
                     }
                     let oiled = false;
                     let id;
-                    if (this.attackerMinion.weapon.effects[0].value != null) {
+                    if (this.attackerMinion.weapon != undefined){
+                        if (this.attackerMinion.weapon.effects[0].value != null) {
 
-                        for (let i = 0; i < this.defenderMinion.events.length; i++) {
-                            if (this.defenderMinion.events[i].name === EffectId.OILED) {
-                                id = this.defenderMinion.events[i].name;
-                                this.defenderMinion.events.splice(i, 1);
-                                oiled = true;
-                                break;
+                            for (let i = 0; i < this.defenderMinion.events.length; i++) {
+                                if (this.defenderMinion.events[i].name === EffectId.OILED) {
+                                    id = this.defenderMinion.events[i].name;
+                                    this.defenderMinion.events.splice(i, 1);
+                                    oiled = true;
+                                    break;
+                                }
+                                
                             }
-                            
-                        }
-                        for (let i = 0; i < this.preparationDeck.deck.length; i++) {
-                            console.log(this.preparationDeck.deck[i].events[0]);
-                            console.log(id);
-                            if (this.preparationDeck.deck[i].events[0].value === id) {
-                                this.preparationDeck.deck[i].xPos = -500;
-                                this.preparationDeck.deck[i].yPos = -500;
-                                this.preparationDeck.deck[i].state = CardStates.NOT_SELECTED;
-                                this.preparationDeck.deck[i].durtion = baseDuration;
-                                this.deckEvents[0].deck.push(this.preparationDeck.deck[i]);
-                                this.preparationDeck.deck.splice(i, 1);
-                            }    
-                        }
-                        if (oiled){
-                            this.defenderMinion.modifiedBaseHp -= 1;
-                            this.defenderMinion.hp -= 3;
+                            for (let i = 0; i < this.preparationDeck.deck.length; i++) {
+                                console.log(this.preparationDeck.deck[i].events[0]);
+                                console.log(id);
+                                if (this.preparationDeck.deck[i].events[0].value === id) {
+                                    this.preparationDeck.deck[i].xPos = -500;
+                                    this.preparationDeck.deck[i].yPos = -500;
+                                    this.preparationDeck.deck[i].state = CardStates.NOT_SELECTED;
+                                    this.preparationDeck.deck[i].durtion = baseDuration;
+                                    this.deckEvents[0].deck.push(this.preparationDeck.deck[i]);
+                                    this.preparationDeck.deck.splice(i, 1);
+                                }    
+                            }
+                            if (oiled){
+                                this.defenderMinion.modifiedBaseHp -= 1;
+                                this.defenderMinion.hp -= 3;
+                            }
                         }
                     }
+                    
     
                     this.defenderMinion.hp -= trueDamage;
                     this.defenderMinion.damageRecived = (trueDamage);

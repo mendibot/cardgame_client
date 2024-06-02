@@ -2,7 +2,7 @@ import Card from "./Card.js";
 import { CardStates } from "../Constants.js";
 
 export default class Event extends Card {
-    constructor(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg, assets, rarity ,atributes, events) { //duration
+    constructor(cardId, name, category, cardDescription, quantity, type, smallImg, bigImg, assets, rarity ,atributes, events, turnForUse, baseTurnForUse) { //duration
         super(cardId, name, category, cardDescription, quantity,smallImg,bigImg, assets);
 
         this.rarity = rarity;
@@ -11,6 +11,8 @@ export default class Event extends Card {
         this.baseDuration;
         this.atributes  = atributes;
         this.events  = events;
+        this.baseTurnForUse = baseTurnForUse;
+        this.turnForUse = turnForUse;
 
     }
 
