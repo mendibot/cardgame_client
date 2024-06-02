@@ -804,7 +804,7 @@ export default class Game {
             case CardStates.NOT_SELECTED:
                 
                 if (card.category != "character" && card.category != "joseph") {
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 4, card.yPos + 18, littleImgXSize, littleImgYSize);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos, card.yPos, card.xSize, card.ySize);
                 }
                 if (card.category === "character") {
@@ -1017,7 +1017,7 @@ export default class Game {
                 if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3 * 1.26, littleImgYSize * 2.3 * 1.26);
                 }
-                this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 15, card.xSize * 1.4, card.ySize * 1.4);
+                this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 10, card.yPos - 15, card.xSize * 1.4, card.ySize * 1.4);
     
                 if (card.category === "minion" || card.category === "weapon") {
                     this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize - 13, card.yPos + card.ySize + 5, 30 * 1.4, 30 * 1.4);
