@@ -30,10 +30,10 @@ html,body{
   position: absolute;
   top: 10%; /* Posición desde arriba */
   left: 38%; /* Posición desde la izquierda */
-  background-image: url("../img/tablon.png");
+  background-image: url("../img/pergamino.png");
   background-position:0% 50%;
-  background-size:100%;
-  height: 400px;
+  background-size:cover;
+  height: 600px;
   margin: 200px auto 0;
   width: 500px;
   display: none;
@@ -43,13 +43,14 @@ html,body{
   position: absolute;
   top: 10%; /* Posición desde arriba */
   left: 38%; /* Posición desde la izquierda */
-  background-image: url("../img/tablon.png");
+  background-image: url("../img/pergamino.png");
   background-position:0% 50%;
-  background-size:100%;
-  height: 400px;
+  background-size:cover;
+  height: 600px;
   margin: 200px auto 0;
   width: 500px;
   display: none;
+  font-family: 'Enchanted_Lands';
 }
 .login h1,.singup h1 {
   background-image: linear-gradient(top, #f1f3f3, #d4dae0);
@@ -59,7 +60,6 @@ html,body{
   color: #727678;
   display: none;
   height: 43px;
-  font: 600 14px/1 'Open Sans', sans-serif;
   padding-top: 14px;
   margin: 0;
   text-align: center;
@@ -77,6 +77,7 @@ input[type="password"]  {
   padding-left: 37px;
   transition: box-shadow 0.3s;
   width: 240px;
+  font-family: 'Enchanted_Lands';
 }
 input[type="text"]{
   background: url('http://i.minus.com/ibhqW9Buanohx2.png') center left no-repeat, linear-gradient(top, #d6d7d7, #dee0e0);
@@ -86,10 +87,11 @@ input[type="text"]{
   box-sizing: border-box;
   color: #696969;
   height: 39px;
-  margin: 130px 0 0 125px;
+  margin: 0px 0 0 125px;
   padding-left: 37px;
   transition: box-shadow 0.3s;
   width: 240px;
+  font-family: 'Enchanted_Lands';
 }
 input[type="email"]{
   background: url('http://i.minus.com/ibhqW9Buanohx2.png') center left no-repeat, linear-gradient(top, #d6d7d7, #dee0e0);
@@ -103,6 +105,7 @@ input[type="email"]{
   padding-left: 37px;
   transition: box-shadow 0.3s;
   width: 240px;
+  font-family: 'Enchanted_Lands';
 }
 input[type="password"]:focus, input[type="text"]:focus {
   box-shadow: 0 0 4px 1px rgba(55, 166, 155, 0.3);
@@ -135,20 +138,21 @@ input[type="checkbox"]:checked {
 }
 input[type="checkbox"]:checked + .toggle { background-position: 0 -16px }
 .forgot {
-  color: #ffffff;
+  color: #000000;
   display: block;
-  font: 12px/1 sans-serif;
+  font: 15px/1 sans-serif;
   margin: 30px 0 0 125px;
   text-decoration: none;
   top: 5px;
   transition: color .4s;
+  font-family: 'Enchanted_Lands';
 }
-.forgot:hover { color: #3b3b3b }
+.forgot:hover { color: #f5c116d3 }
 input[type="submit"] {
   width:240px;
   height:35px;
   display:block;
-  font-family:Arial, "Helvetica", sans-serif;
+  font-family: 'Enchanted_Lands';
   font-size:16px;
   font-weight:bold;
   color:#fff;
@@ -185,6 +189,14 @@ input[type="submit"]:active {
   top:3px;
   box-shadow: inset 0px 1px 0px #2ab7ec, 0px 2px 0px 0px #31524d, 0px 5px 3px #999;
 }
+.who{
+  align-items: center;
+  font-family: 'Enchanted_Lands';
+  font-size: 80px;
+  margin-left: 100px;
+  color: rgb(0, 0, 0);
+  margin-block-end: 0.5em;
+}
 
 
 
@@ -198,6 +210,7 @@ input[type="submit"]:active {
   width: 40px;
   height: auto;
   z-index: 99;
+  font-family: 'Enchanted_Lands';
   }
 
   .lobby{
@@ -220,6 +233,7 @@ input[type="submit"]:active {
     justify-content: center;
     align-content: center;
     text-transform: uppercase;
+    font-family: 'Enchanted_Lands';
 
 
  
@@ -230,13 +244,14 @@ input[type="submit"]:active {
     background-position:100% 0%;
     background-size:cover;
     border-radius: 6px;
-    height: 950px;
-    margin-left: 60%;
-    margin-top: -10%;
-    width: 35%;
+    height: 1000px;
+    margin-left: 50%;
+    margin-top: -20%;
+    width: 45%;
     font-size: 30px;
     align-content: center;
     text-align: center;
+    font-family: 'Enchanted_Lands';
   }
   .scroll-box{
     margin-top: -5%;
@@ -268,6 +283,7 @@ input[type="submit"]:active {
     padding: 0;
     font-size: 30px;
     cursor: pointer;
+    font-family: 'Enchanted_Lands';
   }
 
   /*boton log out*/
@@ -277,6 +293,7 @@ input[type="submit"]:active {
     top: 10px;
     right: 80px;
     display: none;
+    font-family: 'Enchanted_Lands';
   }
   
   #Buttonlogout {
@@ -286,6 +303,7 @@ input[type="submit"]:active {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-family: 'Enchanted_Lands';
   }
   
   #Buttonlogout:hover {
@@ -299,6 +317,7 @@ input[type="submit"]:active {
     top: 10px;
     right: 170px;
     display: none;
+    font-family: 'Enchanted_Lands';
   }
   
   #ButtonStats {
@@ -308,6 +327,7 @@ input[type="submit"]:active {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-family: 'Enchanted_Lands';
   }
   
   #ButtonStats:hover {
@@ -323,40 +343,45 @@ input[type="submit"]:active {
   }
 
     #ButtonEntry {
-    padding: 60px 120px;  
     background-color: transparent;
     font-family: 'Enchanted_Lands';
     font-size: 80px;
     color: white;
     border: none;
     border-radius: 50px;
-    cursor: pointer;
   }
 
-    #ButtonEntry:hover {
-    padding: 80px 140px;
-    font-size: 130px;
-    background-color: rgba(211, 47, 47, 0.5);
+    #ButtonEntry:hover { 
+      background-color: transparent;
+      font-family: 'Enchanted_Lands';
+      font-size: 80px;
+      color: rgb(0, 0, 0);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+  
   }
 
   #toggleButton {
-    padding: 80px 200px;
+    padding: 60px 200px;
     cursor: pointer;
-    font-size: 50px;
+    font-size: 60px;
     background-image: url("../img/botones/botonplata.png");
     background-color:transparent;
     border: none;
-    background-position:50% 0%;
-    background-size:105%;
+    background-position:10% 0%;
+    background-size:100%;
+    font-family: 'Enchanted_Lands';
+    
   }
   
   #toggleButton:hover {
-    padding: 80px 200px;
+    padding: 60px 200px;
     cursor: pointer;
-    font-size: 50px;
+    font-size: 60px;
     background-color:transparent;
     background-image: url("../img/botones/boton.png");
-    background-position:50% 0%;
+    background-position:60% 10%;
     background-size:105%;
     color: #a1a3a3;
     
@@ -364,8 +389,8 @@ input[type="submit"]:active {
 
   #btn {
     position: fixed;
-    top: 900px;
-    right: 1630px;
+    top: 700px;
+    right: 1230px;
     display: none;
   }
 
