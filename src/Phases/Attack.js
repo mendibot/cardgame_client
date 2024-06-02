@@ -454,7 +454,7 @@ export default class Attack extends Phase {
     initParticle(weapon){
         switch (weapon[0]) {
             case "Metal Cutlery":
-            case "Wood Cutlery":
+            case "Wooden cutlery":
                 Particles.initFork(this.attackerMinion.xPos,this.attackerMinion.yPos,this.particlesArray,this.defenderMinion.xPos, this.defenderMinion.yPos);
                 break;
             case "Melon":
