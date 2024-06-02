@@ -61,12 +61,7 @@ export default class Turn{
         
     }
     static create(currentTurn, decksArray, gridsArray, player, messages, timer, buttons, jugadores,particle, assets, timerBattlefield, camara){
-
-        
-
         this.deckEvents             = decksArray[0];
-       
-        
         this.currentTurn            = currentTurn;
         this.playableCharactersDeck = decksArray[1];
         this.hands                  = decksArray[2];
@@ -74,30 +69,20 @@ export default class Turn{
         this.boardMinionDeck = decksArray[6];
         this.startMinionsDeck = decksArray[4];
         this.preparationDeck = decksArray[5];
-
         this.gridHand = gridsArray[3]; //en las fases vamos a poner de que + currentTurn //mejor juega con el current turn dentro de la fase
         this.playingGrid = gridsArray[0];
         this.gridPreparation = gridsArray[2];
         this.josephGrid = gridsArray[5];
-
         this.messages = messages;
         this.temporalMessages = messages.temporalMessages;
         this.timer = timer;
-
         this.buttons = buttons;
-
-        let otherTurn = this.getOtherTurn(currentTurn);
-
-        
+        let otherTurn = this.getOtherTurn(currentTurn); 
         let restart = new Restart ("Restart", decksArray, gridsArray, currentTurn, otherTurn);
         let preparePhase = new PreparePhase ("Preparation phase", this.hands[currentTurn], this.preparationDeck[currentTurn],  this.gridPreparation[currentTurn], this.messages, assets);//this.gridHandCurrentTurn, this.gridPreparationCurrentTurn);
-       
-       
         let playEvent = new PlayEvents ("Play_Events", this.preparationDeck[currentTurn], this.boardMinionDeck[currentTurn], gridsArray , this.messages, currentTurn, decksArray, this.hands[currentTurn], this.josephGrid, otherTurn, this.boardMinionDeck[otherTurn], assets,camara);
-        
         let movePhase = new Move ("Move", this.playingGrid[currentTurn],this.startMinionsDeck[currentTurn], this.boardMinionDeck[currentTurn], this.messages, assets);
         let attackPhase;
-
         if (currentTurn === 1){
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[0], this.boardMinionDeck[currentTurn], this.boardMinionDeck[0], this.messages, this.timer, this.buttons, this.deckEvents, particle, assets, camara, this.preparationDeck[currentTurn])
         }
@@ -105,37 +90,20 @@ export default class Turn{
             attackPhase = new Attack ("Attack", this.playingGrid[currentTurn], this.playingGrid[1], this.boardMinionDeck[currentTurn], this.boardMinionDeck[1], this.messages, this.timer, this.buttons, this.deckEvents, particle, assets, camara, this.preparationDeck[currentTurn])
         }
         let discardPhase = new DiscardPhase ("Discard", this.hands[currentTurn], this.deckEvents, this.messages);
-
         let stealPhase = new StealCard("Steal",this.deckEvents,this.hands[currentTurn],this.gridHand[currentTurn]);
-
-
         let selectPhase = new SelectPhase("Select Phase", this.phases, this.buttons[0], this.messages);
-
-
-        ////////////////////////////////////////////////FASES////////////////////////////////////////////////////
-
         let phases =[restart, preparePhase,movePhase, playEvent, attackPhase,stealPhase, discardPhase, selectPhase];
-
-        /////////////////////////////////////////////////////////////////////////////////////////////////////////
-       
-        
         return new Turn(currentTurn,decksArray,gridsArray,player, phases, messages, timer, buttons, jugadores, otherTurn,particle, assets, timerBattlefield, camara);
     }
     
 
 
     updateTurn(){
-
         let done = false;
-        
         this.hideEnemyCard();
-
         this.messages.updatePhaseTexts(this.phase);
         this.messages.updateTemporalTexts();
         this.ParticlesOfCharacter()
-        
-        
-        
         switch(this.phase){
             case Phases.REINICIO: ///preparacion del turno pero no cuenta fase como tal 
                this.phases[0].execute();
