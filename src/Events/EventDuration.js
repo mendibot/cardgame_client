@@ -33,7 +33,7 @@ export default class EventDuration extends Events
                     selectedEvent[i].reduceDuration();
                     }
 
-                if (selectedEvent[i].getDuration() === 0 && this.phase === 1)
+                if (selectedEvent[i].getDuration() === 0 && this.phase === 0)
                     {
                             if (selectedEvent[i].cardId != 34)
                                 {
