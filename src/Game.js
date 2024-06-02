@@ -505,57 +505,61 @@ export default class Game {
         }
     }
 
-        renderBackgroundParticle(particle) {
-            const type = particle.id;
-        
-            switch (type) {
-                case ParticleType.EXPLOSION:
-                    this.renderExplosion(particle);
-                    break;
-                default:
-                    break;
+    renderBackgroundParticle(particle) {
+        const type = particle.id;
+    
+        switch (type) {
+            case ParticleType.EXPLOSION:
+                this.renderExplosion(particle);
+                break;
+            default:
+                break;
+        }
+    }
+
+    renderGameParticles(){
+        for(let i = 0; i< this.particles.length;i++){
+            const particle = this.particles[i];
+            this.renderGameParticle(particle);
             }
         }
 
-        renderGameParticles(){
-            for(let i = 0; i< this.particles.length;i++){
-                const particle = this.particles[i];
-                this.renderGameParticle(particle);
-                }
-            }
-
-        renderGameParticle(particle) {
-            const type = particle.id;
-        
-            switch (type) {
-                case ParticleType.BLOOD:
-                    this.renderExplosion(particle);
-                    break;
-                case ParticleType.FORK:
-                case ParticleType.WATERMELON:
-                case ParticleType.CHANDELIER:
-                case ParticleType.CROSSBOW:
-                    this.renderDistanceAttack(particle);
-                    break;
-                default:
-                    break;
-            }
+    renderGameParticle(particle) {
+        const type = particle.id;
+    
+        switch (type) {
+            case ParticleType.BLOOD:
+                this.renderExplosion(particle);
+                break;
+            case ParticleType.FORK:
+            case ParticleType.WATERMELON:
+            case ParticleType.CHANDELIER:
+            case ParticleType.CROSSBOW:
+                this.renderDistanceAttack(particle);
+                break;
+            case ParticleType.SHIELD:
+                this.renderShield(particle);
+                break;
+            default:
+                break;
         }
-        renderExplosion(particle) {
-            if (particle.state === particleState.ON) {
-                this.context.fillStyle = particle.color;
-                
-                this.context.beginPath();
-                this.context.rect(particle.xPos, particle.yPos, 2, 2);
-                this.context.fill();
-              
-            } 
-        }
-        renderDistanceAttack(particle) {
-            this.context.drawImage(this.assets.sprites[particle.id -2],particle.xPos - 30,particle.yPos - 30 ,100,100);
-        }
-        
-
+    }
+    renderExplosion(particle) {
+        if (particle.state === particleState.ON) {
+            this.context.fillStyle = particle.color;
+            
+            this.context.beginPath();
+            this.context.rect(particle.xPos, particle.yPos, 2, 2);
+            this.context.fill();
+            
+        } 
+    }
+    renderDistanceAttack(particle) {
+        this.context.drawImage(this.assets.sprites[particle.id -2],particle.xPos - 30,particle.yPos - 30 ,100,100);
+    }
+    renderShield(particle) {
+        this.context.drawImage(this.assets.sprites[particle.id -2],particle.xPos - 100,particle.yPos - 60 ,200,200);
+    }
     drawRoundedImage(image, x, y, width, height, radius, borderWidth) {
         this.context.save();
         // Dibujar el borde
