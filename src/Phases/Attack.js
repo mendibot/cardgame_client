@@ -278,15 +278,6 @@ export default class Attack extends Phase {
                             }
                             
                         this.defenderMinions.deck.splice(i,1);
-
-                        if (this.defenderMinion.events.length != 0){
-                            for (let i = 0; i < this.defenderMinions.deck.length; i++) {
-                                for (let j = 0; j < this.defenderMinions.deck[i].events.length; j++) {
-                                    console.log("asdasdasd");
-                                    
-                                }
-                            }
-                        }
                     }
                     
                 } 

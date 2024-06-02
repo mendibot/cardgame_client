@@ -1153,13 +1153,14 @@ export default class Game {
                     this.context.drawImage(this.assets.buttons[1], x1, y1, w1, h1);
                     break;
             }
-    
-            this.context.fillStyle = "white";
-            adjustedTextPos = this.adjustText(text, 70, 1525);
-            this.context.fillText(text, adjustedTextPos, y1 + (h1 / 2) +5);
+                this.context.fillStyle = "white";
+                adjustedTextPos = this.adjustText(text, 70, 1525); 
+                this.context.fillText(text, adjustedTextPos, y1 + (h1 / 2) +5);            
+            
         }
     
         if (this.currentTurn.phases[4].display === true) {
+            this.context.textAlign = "center";
             this.context.font = '20px Enchanted_Lands ';
             this.context.fillStyle = "black"; // Establece el color de relleno en negro
             this.context.fillRect(0, 0, this.canvas.width, this.canvas.height); // Dibuja un rectángulo negro que cubre todo el lienzo
@@ -1196,11 +1197,12 @@ export default class Game {
                 }
     
                 // Dibuja el texto sobre la imagen con la transparencia establecida
+                
                 this.context.globalAlpha = 1
                 this.context.fillStyle = "white";
                 this.context.font = '30px Enchanted_Lands ';
                 let xPosCorrect = x1 + this.adjustTextWithLocation(text, 240);
-                this.context.fillText(text, xPosCorrect, y1 + h1 / 2);
+                this.context.fillText(text, xPosCorrect + 120, y1 + h1 / 2);
                 this.context.globalAlpha = alpha;
             }
     

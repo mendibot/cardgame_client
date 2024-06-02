@@ -18,7 +18,7 @@ export default class ButtonContainer
         const moveButon = Button.create(1465, 210, 190, 70, "MOVE");
         const playEventButon = Button.create(1465, 300, 190, 70, "PLAY EVENT");
         const attackButon = Button.create(1465, 390, 190, 70, "ATTACK");
-        const defenceButton = Button.create(600, 475, 240, 120, " NOT DEFEND");
+        const defenceButton = Button.create(600, 475, 240, 120, "NOT DEFEND");
         const notDefenceButton = Button.create(1200, 475, 240, 120, "DEFEND");
 
         this.phaseButons = [skipButon, prepareEventButon, moveButon, playEventButon, attackButon]

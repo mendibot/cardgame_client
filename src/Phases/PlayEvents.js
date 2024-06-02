@@ -45,7 +45,7 @@ export default class PlayEvents extends Phase {
             console.log("no te deja");
             let joseph = this.findJoseph(this.decksArray[7]);
             console.log(joseph);
-            this.messages.temporalText.push(TemporalMessage.create("I don't allow it",joseph.xPos + 75, joseph.yPos + 20, 40, 1, "yellow", MessageCategory.DAMAGE));
+            this.messages.temporalText.push(TemporalMessage.create("I don't allow it",joseph.xPos + joseph.xSize / 2, joseph.yPos + 20, 40, 1, "yellow", MessageCategory.DAMAGE));
             return false;        
         }
         
@@ -66,7 +66,7 @@ export default class PlayEvents extends Phase {
 
                     if (this.card.weapon != undefined)
                         {
-                            this.messages.temporalText.push(TemporalMessage.create("Already has weapon",this.card.xPos + 10, this.card.yPos + 20, 40, 2, "yellow", MessageCategory.DAMAGE));
+                            this.messages.temporalText.push(TemporalMessage.create("Already has weapon",this.card.xPos + this.card.xSize / 2, this.card.yPos + 20, 40, 2, "yellow", MessageCategory.DAMAGE));
                             this.card.state = CardStates.NOT_SELECTED;
                             this.card.zoomState = CardStates.NOT_SELECTED;
                             return false;

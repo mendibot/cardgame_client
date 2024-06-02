@@ -41,19 +41,17 @@ export default class PreparePhase extends Phase {
     
                 selectedCard.setParentDeck(this.preparationDeck);
     
-                if (selectedCard.category === "event") {
-                    if (selectedCard.turnForUse === 0){
-                            this.messages.temporalText.push(TemporalMessage.create("Prepared" ,selectedCard.xPos + selectedCard.xSize / 2, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE));
-                        }
-                    if (selectedCard.turnForUse > 0) {
-                        this.messages.temporalText.push(TemporalMessage.create("Preparing" ,selectedCard.xPos + selectedCard.xSize / 2, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE));
-                    }
-                    // selectedCard.state = CardStates.PREPARED;
-                    // selectedCard.zoomState = CardStates.NOT_SELECTED;  
+                
+                if (selectedCard.turnForUse === undefined) {
+                    selectedCard.zoomState = CardStates.NOT_SELECTED
+                    selectedCard.state = CardStates.PREPARED
+                    console.log(selectedCard);
+                    this.messages.temporalText.push(TemporalMessage.create("Prepared" ,selectedCard.xPos + selectedCard.xSize / 2, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE));
                 }
 
                 else 
                 {
+                    
                     this.messages.temporalText.push(TemporalMessage.create("Preparing" ,selectedCard.xPos + selectedCard.xSize / 2, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE)); 
                 }
     
