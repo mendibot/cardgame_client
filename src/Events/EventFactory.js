@@ -84,7 +84,6 @@ export default class EventFactory {
         
                 case EffectId.POSITION_MODIFIERS:
                     selectedEvent = eventPreparation.getEventUsingCard();
-                    console.log(selectedEvent);
                     minionDefender = tableMinionDeck[otherPlayer].getCardSelected();
                     event = new GraseBarrel(name, boardGrid, minionDefender, selectedEvent,this.messages);
                     break;
@@ -148,9 +147,7 @@ export default class EventFactory {
                     break;
                 
                 case EffectId.SPELL_BOOK:
-                    console.log(eventPreparation);
                     selectedEvent = eventPreparation.getEventUsingCard();
-                    console.log(selectedEvent);
                     foeSelectedMinion = boardDeckFoe.getCardSelected();
                     event = new EventSpellBook(name, selectedEvent, foeSelectedMinion, deckEvents, this.messages);
                     break;

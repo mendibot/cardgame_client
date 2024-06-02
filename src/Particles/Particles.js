@@ -341,7 +341,6 @@ import globals from "../globals.js";
                 } else {
                     particle.fadeCounter += globals.deltaTime;
                 }
-                console.log("fork on");
                 break;
     
             case particleState.FADE:
@@ -365,7 +364,6 @@ import globals from "../globals.js";
                 const indexSpriteRemove1 = particlesArray.indexOf(particle);
                 if (indexSpriteRemove1 !== -1) {
                     particlesArray.splice(indexSpriteRemove1, 1);
-                    console.log("gork removed");
                 }
                 break;
     

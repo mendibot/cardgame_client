@@ -26,7 +26,6 @@ export default class EventDuration extends Events
         if (this.preparedDeck.isAnyEventUsed())
         {
             selectedEvent = this.preparedDeck.getEventUsed();
-            console.log(selectedEvent);
             for (let i = 0; i < selectedEvent.length; i++) {
                 
                 if (selectedEvent[i].getDuration() > 0 && this.phase === 0)

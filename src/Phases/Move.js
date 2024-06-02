@@ -58,7 +58,6 @@ export default class Move extends Phase {
                 break;
             case MovePhases.EFFECTS_COMPROBATION:
                 let random;
-                console.log("effects");
                 for (let i = 0; i < this.card.events.length; ++i) {
                     if (this.card.events[i].name === EffectId.ROOT)
                     {
@@ -71,9 +70,7 @@ export default class Move extends Phase {
                     if (this.card.events[i].name === EffectId.CONFUSION)
                     {
                         random = Math.floor(Math.random() * 2);
-                        console.log("random = " + random);
                         this.countdown = this.countdown + random;
-                        console.log(this.countdown);
                     }
                    
                 }

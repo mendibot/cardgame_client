@@ -19,7 +19,6 @@ export default class GraseBarrel extends Events {
 
     execute() {    
         this.cell = this.boardGrid.getRandomEmptyCell();
-        console.log(this.card);
         this.card.xPos = this.cell.xPos;
         this.card.yPos = this.cell.yPos;
         this.card.xSize = this.cell.xSize;

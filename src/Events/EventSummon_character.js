@@ -28,7 +28,6 @@ export default class EventSummon_character extends Events
                 globals.battelfield = Battlefield.CHARACTER_XG;
                 globals.gameState = State.BATTLEFIELD;
                 decksToApply = [this.currentBoardDeck, this.starterDeckCurrent];
-                console.log(decksToApply);   
                 for (let i = 0; i < decksToApply.length; ++i) {
                     for (let j = 0; j < decksToApply[i].deck.length; ++j){
                         decksToApply[i].deck[j].modifiedBaseHp += 3;
@@ -40,8 +39,7 @@ export default class EventSummon_character extends Events
             case "Angelo di Mortis":
                 globals.battelfield = Battlefield.CHARACTER_ANGELO;
                 globals.gameState = State.BATTLEFIELD;
-                decksToApply = [this.foeBoardDeck, this.starterDeckFoe];
-                console.log(decksToApply);   
+                decksToApply = [this.foeBoardDeck, this.starterDeckFoe];  
                 for (let i = 0; i < decksToApply.length; ++i) {
                     for (let j = 0; j < decksToApply[i].deck.length; ++j){
                         decksToApply[i].deck[j].modifiedBaseHp -= 3;
@@ -57,7 +55,6 @@ export default class EventSummon_character extends Events
                 globals.battelfield = Battlefield.CHARACTER_CHAIR;
                 globals.gameState = State.BATTLEFIELD;
                 decksToApply = [this.foeBoardDeck, this.starterDeckFoe];
-                console.log(decksToApply);  
                 for (let i = 0; i < decksToApply.length; ++i) {
                     for (let j = 0; j < decksToApply[i].deck.length; ++j){
                         decksToApply[i].deck[j].defense -= 3;
@@ -68,8 +65,7 @@ export default class EventSummon_character extends Events
             case "Lucretia":
                 globals.battelfield = Battlefield.CHARACTER_LUKRETIA;
                 globals.gameState = State.BATTLEFIELD;
-                decksToApply = [this.currentBoardDeck, this.starterDeckCurrent];
-                console.log(decksToApply);   
+                decksToApply = [this.currentBoardDeck, this.starterDeckCurrent]; 
                 for (let i = 0; i < decksToApply.length; ++i) {
                     for (let j = 0; j < decksToApply[i].deck.length; ++j){
                         if (decksToApply[i].deck[j].cardId != 11) {

@@ -10,17 +10,10 @@ export default class EventStatsChanger extends Events
 
         this.selectedEvent  = selectedEvent;
         this.selectedMinion = selectedMinion;
-        console.log(this.selectedMinion);
-
         this.deckEvents = deckEvents;
-
         this.parentEventCard = selectedEvent;
-
         this.duration = selectedEvent.duration;
-
         this.messages = messages;
-
-        
     }
 
     execute ()

@@ -141,7 +141,6 @@ export default class DeckContainer
         for (let i = 0; i < arrayDecks.length; i++) {
             for (let j = 0; j < arrayDecks[i].length; j++) {
                 const deck = arrayDecks[i][j];
-                console.log(deck);
                 for (let k = 0; k < deck.deck.length; k++) {
                     const card = deck.deck[k];
                     card.setParentDeck(deck);

@@ -104,7 +104,6 @@ export default class Attack extends Phase {
                  }
                 break;
             case AttackPhases.MELEE_ATTACK:
-                console.log("meeleee attack");
                  // Calcular el vector entre la posición actual y la posición de destino
                  const deltaX = this.defenderMinion.xPos - this.attackerMinion.xPos;
                  const deltaY = this.defenderMinion.yPos - this.attackerMinion.yPos;
@@ -115,8 +114,6 @@ export default class Attack extends Phase {
                  this.attackerMinion.xPos += stepX;
                  this.attackerMinion.yPos += stepY;                    
                  const tolerance = 10; 
-                 console.log("xPos: " + deltaX);
-                 console.log("yPos: " + deltaY);
                  if (Math.abs(this.attackerMinion.xPos - this.defenderMinion.xPos) < tolerance && Math.abs(this.attackerMinion.yPos - this.defenderMinion.yPos) < tolerance) {
                     Particles.initBlood(this.defenderMinion.xPos, this.defenderMinion.yPos, this.particlesArray);
                     this.soundMeele()
@@ -200,8 +197,6 @@ export default class Attack extends Phase {
                                 
                             }
                             for (let i = 0; i < this.preparationDeck.deck.length; i++) {
-                                console.log(this.preparationDeck.deck[i].events[0]);
-                                console.log(id);
                                 if (this.preparationDeck.deck[i].events[0].value === id) {
                                     this.preparationDeck.deck[i].xPos = -500;
                                     this.preparationDeck.deck[i].yPos = -500;
@@ -342,12 +337,10 @@ export default class Attack extends Phase {
         this.display = true;
         
             if(this.buttons[1][0].isPressed === true ){
-                console.log("pressed not defend");
                 this.display = false;
                 return false;
             }
             else if(this.buttons[1][1].isPressed === true){
-                console.log("pressed defend");
                 this.display = false;
                 Particles.initShield(this.defenderMinion.xPos,this.defenderMinion.yPos,this.particlesArray);
                 return true;
@@ -444,7 +437,6 @@ export default class Attack extends Phase {
         for (let i = 0; i < this.defenderMinion.events.length; ++i)
         {
             if (this.defenderMinion.events[i].name === EffectId.STUN){
-                console.log("esta turbo stuneado");
                 return true;
             }
         }

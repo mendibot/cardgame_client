@@ -158,50 +158,35 @@ export default class PlayEvents extends Phase {
                     return false;
                 }
                 break;
-                
-                
                 case "debuff":
                     if (this.boardDeckFoe.isAnyCardSelected()) {
-                        
-                    
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected()
-                    console.log(foeSelectedMinion);
                     eventFoe = this.factory.createEvent(EffectId.STATS_CHANGER, this.current, this.other);
-                    
                     foeSelectedMinion.events.push(eventFoe); ///////////////meterle al minion los efectos
                     eventFoe.execute();
                     this.soundApply();
-
                     card.state = CardStates.EVENT_USED;
                     card.zoomState = CardStates.NOT_SELECTED;
-
                     return true;
                 }
 
                 else if (this.boardDeckCurrent.isAnyCardSelected()){
-                        
                     let selectedMinion = this.boardDeckCurrent.getCardSelected();
                     this.messages.temporalText.push(TemporalMessage.create("Wrong  side" ,selectedMinion.xPos + selectedMinion.xSize / 2,selectedMinion.yPos, 40, 0, "red", MessageCategory.NORMAL));
                     return false;
                 }
                 break;
-
                 case "offensive":
                     if (this.boardDeckFoe.isAnyCardSelected()) {
-                    console.log("OFFENSIVE");
                     foeSelectedMinion = this.boardDeckFoe.getCardSelected();
                     let effects;
-                    console.log(card);
                     if (card.cardId === 43) {
                         this.soundCharacter();
                     }
                     if (card.cardId != 32 && card.cardId != 34)
                         {
                             for (let index = 0; index < card.events.length; index++) {
-                                console.log("card effects");
-                                console.log(this.other);
-                                effects = this.factory.createEvent(card.events[index].value, this.current, this.other); 
-                                
+                                effects = this.factory.createEvent(card.events[index].value, this.current, this.other);    
                                foeSelectedMinion.events.push(effects); ///meterle al minion los efectos
                                done =  effects.execute();
                                if(done && card.cardId != 43) {this.soundApply();}
@@ -252,8 +237,6 @@ export default class PlayEvents extends Phase {
                     currentSelectedMinion = this.boardDeckCurrent.getCardSelected();
                     let effectDefensive;
                     for (let index = 0; index < card.events.length; index++) {
-                        console.log("card effects");
-                        console.log(this.other);
                         effectDefensive = this.factory.createEvent(card.events[index].value, this.current, this.other); 
                         currentSelectedMinion.events.push(effectDefensive); ///meterle al minion los efectos
                         done = effectDefensive.execute();

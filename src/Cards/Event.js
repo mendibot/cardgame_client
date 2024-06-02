@@ -6,7 +6,6 @@ export default class Event extends Card {
         super(cardId, name, category, cardDescription, quantity,smallImg,bigImg, assets);
 
         this.rarity = rarity;
-        console.log(type);
         this.type = type;
         this.baseDuration;
         this.atributes  = atributes;

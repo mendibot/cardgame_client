@@ -20,7 +20,6 @@ languageLinks.forEach(function(link) {
     link.addEventListener('click', function(event) {
         event.preventDefault();
         const language = this.getAttribute('data-lang');
-        console.log("Selected language: ", language);
         selectedLanguage = language;
     });
 });
@@ -42,9 +41,6 @@ function init(){
         .finally(function () {
             const storedUsername = localStorage.getItem('username');
             const enemy = localStorage.getItem('enemy');
-            console.log(storedUsername);
-            console.log(enemy);
-            console.log(cardData);
             play = Game.create(canvas, ctx, cardData ,enemy,storedUsername,selectedLanguage);
             play.initGame();
             globals.gameState = State.PLAYING;
@@ -101,8 +97,6 @@ function onload(){
                     .catch(function (error) {
                     });
             } else {
-                console.log('No hay nombre de usuario almacenado en localStorage.');
-                // login.style.display = "block";
                 entry.style.display = "block";
             }
         });
@@ -124,7 +118,6 @@ function onload(){
                 } 
             })
             .then(function (response) {
-                console.log(response.data);
                 globals.playerGames = response.data;
                 google.charts.load('current',{packages:['corechart']});
                 google.charts.setOnLoadCallback(drawCharts);
@@ -135,7 +128,6 @@ function onload(){
                 stats.style.display = "block";
                 stats.style.backgroundImage = "url('../img/stats.jpg')";
                 btnBack.style.display = "block";
-                console.log(globals.playerGames);
             })
             .catch(function (error) {
             });
@@ -189,11 +181,9 @@ function onload(){
                             }
                         })
                         .catch(function (error) {
-                            console.log(error);
                         });
                 })
                 .catch(function (error) {
-                    console.log(error);
                 });
         });
 
@@ -220,7 +210,6 @@ function onload(){
                             }
                         })
                         .then(function (response) {
-                            console.log(response);
                             if(response.data === 'Usuario ya existe'){
                                 window.alert("El usuario que intentas crear ya existe.");
                             } else {
@@ -228,11 +217,10 @@ function onload(){
                             }
                         })
                         .catch(function (error) {
-                            //console.log(error);
+
                         });
                 })
                 .catch(function (error) {
-                    //console.log(error);
                 });
         });
 
@@ -384,7 +372,6 @@ function getName(id){
         .then(response => {
             for (let index = 0; index < response.data.rows.length; index++) {
                 globals.username.push([response.data.rows[index].id,response.data.rows[index].username]);
-                console.log(globals.playerGames);
             }
             createGameList(); 
         })
@@ -409,7 +396,6 @@ export function getUserId(name){
             for (let index = 0; index < response.data.rows.length; index++) {
                 
                 if(response.data.rows[index].username === name){
-                    console.log(response.data.rows[index].id);
                     globals.gameData.players.push(response.data.rows[index].id) ;
                     return true;
                 }

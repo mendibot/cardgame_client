@@ -38,8 +38,6 @@ export default class Assets
     }
 
     loadassets(){
-  
-        //console.log("CARGANDO ASSETS");
         // imagen de las cartas pequeñas
         for(let i = 0; i < this.cardData.length; i++){
             this.imgSmall = new Image();
@@ -260,9 +258,6 @@ export default class Assets
     loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados
         {
             this.assetsLoaded++;
-
-            //console.log("loadhandler");
-            //Una vez se han cargado todos los acttivos pasamos 
             if(this.assetsLoaded === this.asssetsToLoad.length)
             {
                 //UPDATE: Remove the load event listener for image
@@ -305,9 +300,6 @@ export default class Assets
 
                 music.currentTime = 0;
                 music.play();
-        
-                //game_over.currentTime = 0;
-                //game_over.play();
             }
         }
     

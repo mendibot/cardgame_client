@@ -45,7 +45,6 @@ export default class PreparePhase extends Phase {
                 if (selectedCard.turnForUse === undefined) {
                     selectedCard.zoomState = CardStates.NOT_SELECTED
                     selectedCard.state = CardStates.PREPARED
-                    console.log(selectedCard);
                     this.messages.temporalText.push(TemporalMessage.create("Prepared" ,selectedCard.xPos + selectedCard.xSize / 2, selectedCard.yPos, 40, 2, "purple", MessageCategory.DAMAGE));
                 }
 

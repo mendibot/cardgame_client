@@ -24,17 +24,14 @@ export default class Camara {
         this.shakeDuration = new Timer(duration,0.2);
         this.shakeInterval = new Timer(1, 0.02); 
         this.intensity = intensity;
-        console.log("initshake");
     }
 
     updateShake() {
         if(this.shakeDuration != null){
-            console.log("updating shake");
             if (this.shakeDuration.value > 0) {
                 // Actualizar el temporizador de intervalo de sacudida
                 this.shakeInterval.update();
                 if (this.shakeInterval.value <= 0) {
-                    console.log("Shaking");
                     // Calcular desplazamiento aleatorio basado en la intensidad
                     var offsetX = (Math.random() - 0.5) * this.intensity * 2;
                     var offsetY = (Math.random() - 0.5) * this.intensity * 2;
@@ -44,7 +41,6 @@ export default class Camara {
                     this.y = this.originalY + offsetY;
                     this.shakeInterval.value = 1;
                 }
-
                 // Actualizar el temporizador de duración de la sacudida
                 this.shakeDuration.update();
                 this.applyTransform()

@@ -15,8 +15,6 @@ export default class EventStun extends Events
         this.parentEventCard    = selectedEvent;
         this.duration           = selectedEvent.duration;
         this.messages           = messages;
-
-        
     }
 
 

@@ -8,7 +8,6 @@ export function drawCharts() {
 export function drawDonutChart() {
 
  let winrate = getWins()
-  console.log(winrate);
   // Configuración de los datos
   const data = google.visualization.arrayToDataTable([
     ['Result', 'Quantity'],
@@ -100,7 +99,7 @@ function getWins(){
 let wins = 0;
 let losses = 0;
   
-  console.log(globals.playerGames[0].partidas[0].ganador);
+
   for (let i = 0; i < globals.playerGames[0].partidas.length; i++) {
    
     if(globals.playerGames[0].partidas[i].ganador === globals.playerGames[0]._id){

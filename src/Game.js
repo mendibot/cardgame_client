@@ -608,7 +608,6 @@ export default class Game {
     
         switch (card.zoomState) {
             case CardStates.ZOOM:
-                // console.log(card);
                 this.context.textAlign = "left";
                 this.context.drawImage(this.assets.ImageBigArray[card.cardId - 1], this.canvas.width / 3 + 80, this.canvas.height / 6 + 70, bigImgXSize * 9, bigImgYSize * 9);
                 this.context.drawImage(this.assets.borderImgBigArray[card.cardId - 1], this.canvas.width / 3 + 40, this.canvas.height / 12, 63 * 9, 100 * 9);
@@ -970,7 +969,6 @@ export default class Game {
                 }
     
                 if (card.category === "event") {
-                    console.log(card.turnForUse);
                     if (card.state === CardStates.EVENT_USED) {
                         this.context.fillStyle = 'violet';
                         this.context.fillText(card.getDuration(), card.xPos + card.xSize + 15, card.yPos + card.ySize - 38);
@@ -1315,7 +1313,6 @@ export default class Game {
         for(let i = 0;i < this.board.grids.length ;i++){
             for (let j = 0; j< this.board.grids[i].length; j++)
             {
-                //console.log(this.board.grids[i][j].grid);
                 this.updateCell(this.board.grids[i][j].grid);
             }
             
@@ -1423,9 +1420,7 @@ export default class Game {
         if (this.timer.value === 0) {
             let factory = new EventFactory(this.decksArray, this.board.grids);
             let eventDuration = factory.createEvent(EffectId.EVENT_DURATION, 0/*this.currentTurn*/, 1/*this.otherTurn*/, 1);
-            eventDuration.execute();
-            console.log(eventDuration);
-                
+            eventDuration.execute();            
             this.timer.value = 3;
             this.currentTurn.phase = 7;
             globals.gameData.turnsCount++;

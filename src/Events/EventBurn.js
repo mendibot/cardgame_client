@@ -60,7 +60,6 @@ export default class EventBurn extends Events
 
             this.selectedMinion.hp -= 3;
             this.messages.temporalText.push(TemporalMessage.create("-" + 3,this.selectedMinion.xPos + this.selectedMinion.xSize / 2, this.selectedMinion.yPos + 20, 40, 2, "red", MessageCategory.DAMAGE));
-            console.log( this.messages);
             if (this.selectedMinion.hp <= 0) {
                 this.selectedMinion.hp = 1;
             }

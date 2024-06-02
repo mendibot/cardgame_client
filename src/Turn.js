@@ -31,7 +31,7 @@ export default class Turn{
         this.preparationDeck    = [];
 
         this.timerBattlefield   = timerBattlefield;
-        console.log(this.timerBattlefield);
+   
         this.jugadores          = jugadores;
 
 
@@ -156,17 +156,13 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                // console.log(this.decksArray);
                 this.timerBattlefield.update();
-
                 this.Battlefield_Waiter();
                 this.phase = this.phases[7].execute();
                 break;
 
             case Phases.SKIP:
-
                     this.phase = Phases.SELECT_PHASE;
-                    console.log("skip");
                     this.deselectButtonAtTheEndOfThePhase();
                     this.resetCardsInPhase();
                     this.phaseCounter--;
@@ -244,12 +240,10 @@ export default class Turn{
                     this.deselectButtonAtTheEndOfThePhase();
                     this.phaseCounter--;
                     this.goToSelectPhase(this.phase);
-                    console.log("done attack");
                     globals.gameData.phases[4].count++;
                 }
                 else if(done === -1) {
                     this.resetCardsInPhase();
-                    console.log("Not done");
                 }
 
                 else {
@@ -307,7 +301,6 @@ export default class Turn{
 
         axios.post('https://server-cards.onrender.com/PostGame', partida)
         .then(function(response) {
-            console.log(response);
         })
         .catch(function (error) {
         
