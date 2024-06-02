@@ -30,29 +30,30 @@ export default class PlayEvents extends Phase {
     }
 
     execute() {
+        let selectCard;
         if (!this.gridJoseph[this.current].isAnyCellOccupied())
             {
+            if (this.hand.isAnyJosephSelected() || this.preparationDeck.isAnyCardEquipping() || this.preparationDeck.isAnyEventUsingCard()) {
                 if (this.hand.isAnyJosephSelected()) {
                     return this.joseph();
                 } else if (this.preparationDeck.isAnyCardEquipping()) {
                     return this.Weapon();
                 } else if (this.preparationDeck.isAnyEventUsingCard()) {
-                    console.log("event ");
                     return this.otherEvents();
                 }
             }
+            else {
+                    if (this.preparationDeck.isAnyCardSelected()){
+                        selectCard = this.preparationDeck.getCardSelected();
+                        this.messages.temporalText.push(TemporalMessage.create("Not prepared",selectCard.xPos + 30, selectCard.yPos - 10, 40, 0, "red", MessageCategory.NORMAL));
+                    }  
+                }
+            }
         else {
-            console.log("no te deja");
             let joseph = this.findJoseph(this.decksArray[7]);
-            console.log(joseph);
             this.messages.temporalText.push(TemporalMessage.create("I don't allow it",joseph.xPos + joseph.xSize / 2, joseph.yPos + 20, 40, 1, "yellow", MessageCategory.DAMAGE));
             return false;        
         }
-        
-        
-        
-
-        ///// else mensaje desde Joseph diciendo no te dejo coger ni un arma
     }
     
     Weapon() {
