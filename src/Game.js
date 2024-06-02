@@ -97,25 +97,7 @@ export default class Game {
                 loading();
                 break;
             case State.PLAYING:
-                this.currentTurn.updateTurn();
-                this.mouse.getMousePositionOnCell(this.currentTurn, this.board.grids);
-                this.mouse.getMousePositionOnCard(this.decksArray);
-                for (let index = 0; index < this.buttons.arrayButtons.length; index++) {
-                    for (let index2 = 0; index2 < this.buttons.arrayButtons[index].length; index2++) {
-                        this.buttons.arrayButtons[index][index2].update();
-                        this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons);
-                        this.mouse.collisionButton(this.buttons.arrayButtons[index][index2]);
-                    }
-                }
-                this.updateCards();
-                this.updateCells();
-                this.mouse.update();
-                this.board.isAnyCellOcupated(this.decksArray);
-                this.updateTurn();
-                this.updateParticles();
-                this.playSound();
-                this.camera.updateShake();
-                
+               this.updatePlaying();
                 break;
             case State.END_TURN:
                 this.turnEnd();
@@ -127,9 +109,6 @@ export default class Game {
                 this.battlefield.update(globals.battelfield);
                 this.camera.updateShake();
                 break;
-                
-            default:
-                console.error("Error: Game State invalid");
         }
     }
 
@@ -138,18 +117,7 @@ export default class Game {
             case State.LOADING:
                 break;
             case State.PLAYING:
-                this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
-                this.renderBackgroundParticles();
-                this.drawgrids();
-                this.renderDamageNumber();
-                this.rendernames();
-                this.RenderCardsGrid();
-                this.renderTextos();
-                this.renderTemporalTextos();
-                this.renderPhaseCounter();
-                this.renderSkipButton();
-                this.RenderCardsZoomedGrid();
-                this.renderGameParticles();
+                this.renderPlaying();
                 break;
             case State.END_TURN:
                 this.renderEndTurn();
@@ -163,6 +131,41 @@ export default class Game {
             default:
                 console.error("Error: Game State invalid");
         }
+    }
+    updatePlaying(){
+        this.currentTurn.updateTurn();
+        this.mouse.getMousePositionOnCell(this.currentTurn, this.board.grids);
+        this.mouse.getMousePositionOnCard(this.decksArray);
+        for (let index = 0; index < this.buttons.arrayButtons.length; index++) {
+            for (let index2 = 0; index2 < this.buttons.arrayButtons[index].length; index2++) {
+                this.buttons.arrayButtons[index][index2].update();
+                this.buttons.arrayButtons[index][index2].setButtonContainer(this.buttons);
+                this.mouse.collisionButton(this.buttons.arrayButtons[index][index2]);
+            }
+        }
+        this.updateCards();
+        this.updateCells();
+        this.mouse.update();
+        this.board.isAnyCellOcupated(this.decksArray);
+        this.updateTurn();
+        this.updateParticles();
+        this.playSound();
+        this.camera.updateShake();
+        
+    }
+    renderPlaying(){
+        this.context.drawImage(this.assets.boardimg, 0, 0, this.canvas.width, this.canvas.height);
+        this.renderBackgroundParticles();
+        this.drawgrids();
+        this.renderDamageNumber();
+        this.rendernames();
+        this.RenderCardsGrid();
+        this.renderTextos();
+        this.renderTemporalTextos();
+        this.renderPhaseCounter();
+        this.renderSkipButton();
+        this.RenderCardsZoomedGrid();
+        this.renderGameParticles();
     }
 
     renderEndTurn()
@@ -1410,10 +1413,6 @@ export default class Game {
         character2.yPos    = this.board.grids[4][1].grid[0][0].yPos;
         character2.xSize   = this.board.grids[4][1].grid[0][0].xSize;
         character2.ySize   = this.board.grids[4][1].grid[0][0].ySize;
-
-
-        
-       
 
         this.board.grids[4][0].grid[0].card =  this.decksArray[1][0].deck; //character 1
         this.board.grids[4][1].grid[0].card =  this.decksArray[1][0].deck; //cahracter 2
