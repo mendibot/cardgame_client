@@ -358,6 +358,7 @@ export default class Attack extends Phase {
             else if(this.buttons[1][1].isPressed === true){
                 console.log("pressed defend");
                 this.display = false;
+                Particles.initShield(this.defenderMinion.xPos,this.defenderMinion.yPos,this.particlesArray);
                 return true;
             }
             else{
