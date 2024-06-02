@@ -314,6 +314,31 @@ input[type="submit"]:active {
     background-color: #d32f2f;
   }
 
+  /*Boton entry*/
+    #btnEntry {
+    position: fixed;
+    top: 50%;
+    right: 40%;
+    display: none;
+  }
+
+    #ButtonEntry {
+    padding: 60px 120px;  
+    background-color: transparent;
+    font-family: 'Enchanted_Lands';
+    font-size: 80px;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+    #ButtonEntry:hover {
+    padding: 80px 140px;
+    font-size: 130px;
+    background-color: rgba(211, 47, 47, 0.5);
+  }
+
   #toggleButton {
     padding: 80px 200px;
     cursor: pointer;

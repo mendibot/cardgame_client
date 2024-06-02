@@ -69,6 +69,7 @@ function onload(){
         const toggleButton = document.getElementById("toggleButton");
         const lobby = document.getElementById("lobby");
         const login = document.getElementById("login");
+        const entry = document.getElementById("btnEntry");
         const username = document.getElementById("username") 
         const storedUsername = localStorage.getItem('username'); 
         const botonlogout =  document.getElementById("btnLogOut");
@@ -101,8 +102,16 @@ function onload(){
                     });
             } else {
                 console.log('No hay nombre de usuario almacenado en localStorage.');
-                login.style.display = "block";
+                // login.style.display = "block";
+                entry.style.display = "block";
             }
+        });
+
+        const entryButton = document.getElementById("btnEntry");
+        entryButton.addEventListener("click", function(event){
+            event.preventDefault();
+            login.style.display = "block";
+            entry.style.display = "none";
         });
 
         //al hacer click del boton stats///////////////////////////////////////////////
