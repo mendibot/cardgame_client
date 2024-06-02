@@ -156,7 +156,7 @@ export default class Turn{
                 break;
 
             case Phases.SELECT_PHASE: ///selecciona aqui la fase
-                console.log(this.decksArray);
+                // console.log(this.decksArray);
                 this.timerBattlefield.update();
 
                 this.Battlefield_Waiter();
