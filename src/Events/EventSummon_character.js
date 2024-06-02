@@ -31,8 +31,8 @@ export default class EventSummon_character extends Events
                 console.log(decksToApply);   
                 for (let i = 0; i < decksToApply.length; ++i) {
                     for (let j = 0; j < decksToApply[i].deck.length; ++j){
-                        decksToApply[i].deck[j].modifiedBaseHp += 5;
-                        decksToApply[i].deck[j].hp             += 5;
+                        decksToApply[i].deck[j].modifiedBaseHp += 3;
+                        decksToApply[i].deck[j].hp             += 3;
                         this.messages.temporalText.push(TemporalMessage.create("+5",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "green", MessageCategory.DAMAGE));
                     }
                 }
@@ -46,6 +46,9 @@ export default class EventSummon_character extends Events
                     for (let j = 0; j < decksToApply[i].deck.length; ++j){
                         decksToApply[i].deck[j].modifiedBaseHp -= 3;
                         decksToApply[i].deck[j].hp             -= 3;
+                        if (decksToApply[i].deck[j].hp <= 0) {
+                            decksToApply[i].deck[j].hp = 1;
+                        }
                         this.messages.temporalText.push(TemporalMessage.create("-3",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "red", MessageCategory.DAMAGE));
                     }
                 }
@@ -74,7 +77,7 @@ export default class EventSummon_character extends Events
                                 this.messages.temporalText.push(TemporalMessage.create("atk +3",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "green", MessageCategory.DAMAGE));
                             }
                         if (decksToApply[i].deck[j].cardId === 11){
-                            decksToApply[i].deck[j].attack += 10;
+                            decksToApply[i].deck[j].attack += 5;
                             this.messages.temporalText.push(TemporalMessage.create("LOVE atk +10",decksToApply[i].deck[j].xPos,  decksToApply[i].deck[j].yPos, 40, 2, "green", MessageCategory.DAMAGE));
                             }
                     }
