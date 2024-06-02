@@ -182,6 +182,12 @@ export default class Assets
         this.asssetsToLoad.push(crossbow);
         this.sprites.push(crossbow);
 
+        let shield  = new Image();
+        shield.addEventListener("load", this.loadHandler.bind(this), false);
+        shield.src = "./img/sprites/escudo.png"; //La ruta es relativa al HTML no al JS
+        this.asssetsToLoad.push(shield);
+        this.sprites.push(shield);
+
         //Load sounds
         this.gameMusic = document.querySelector("#gameMusic");
         this.gameMusic.addEventListener("canplaythrough", this.loadHandler.bind(this), false);

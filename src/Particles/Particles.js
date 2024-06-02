@@ -193,6 +193,39 @@ import globals from "../globals.js";
             // Añadir la partícula al array
             particlesArray.push(particle);  
     }
+    static initShield(initX, initY, particlesArray) {
+        const xInit = initX + 30;
+        const yInit = initY + 50;
+        const radius = 3;
+        const alpha = 1.0;
+        const physics = new Physics(
+            20, // vlimit
+            2, // aLimit
+            0, // omega
+            0, // angle
+            0, // xRotorCenter (no usado aquí)
+            0, // yRotorCenter (no usado aquí)
+            0, // yRef (no usado aquí)
+            0, // jumpforce (no usado aquí)
+            0, // ax
+            0, // ay (gravedad)
+        );
+
+            // Crear la partícula con las propiedades inicializadas
+            const particle = new Particles(
+                ParticleType.SHIELD,
+                particleState.ON,
+                xInit,
+                yInit,
+                radius,
+                alpha,
+                physics, 
+                1,
+                null
+            );
+            // Añadir la partícula al array
+            particlesArray.push(particle);  
+    }
     
     update(particlesArray) {
         let particle = this;
@@ -209,6 +242,9 @@ import globals from "../globals.js";
             case ParticleType.CHANDELIER:
             case ParticleType.CROSSBOW:
                 this.updateDistanceAttack(particle,particlesArray);
+                break;
+            case ParticleType.SHIELD:
+                this.updateShield(particle,particlesArray);
                 break;
             default:
                 break;
@@ -234,8 +270,6 @@ import globals from "../globals.js";
                 const indexSpriteRemove1 = particlesArray.indexOf(particle);
                 particlesArray.splice(indexSpriteRemove1, 1);
                 break;
-    
-            default:
         }
     
         particle.physics.vx += particle.physics.ax * globals.deltaTime;
@@ -338,10 +372,38 @@ import globals from "../globals.js";
             default:
                 break;
         }
-
-
-                  
-
+    }
+    updateShield(particle, particlesArray) {
+    
+        switch (particle.state) {
+            case particleState.ON:
+                if (particle.fadeCounter > particle.timeToFade) {
+                    particle.fadeCounter = 0;
+                    particle.state = particleState.FADE;
+                } else {
+                    particle.fadeCounter += globals.deltaTime;
+                }
+                break;
+    
+            case particleState.FADE:
+                particle.alpha -= 0.01; // Hacer que el desvanecimiento sea más gradual
+                if (particle.alpha <= 0) {
+                    particle.state = particleState.OFF;
+                }
+                break;
+    
+            case particleState.OFF:
+                const indexSpriteRemove1 = particlesArray.indexOf(particle);
+                if (indexSpriteRemove1 !== -1) {
+                    particlesArray.splice(indexSpriteRemove1, 1);
+                }
+                break;
+    
+            default:
+                break;
+        }
+        particle.physics.vy -= (particle.physics.ay) * globals.deltaTime; 
+        particle.yPos += particle.physics.vy * globals.deltaTime;
     }
     
     
