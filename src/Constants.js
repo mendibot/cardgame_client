@@ -199,7 +199,8 @@ export const Sound = {
     MELEE:      6,
     MISSILE:    7,
     JOSEPH:     8,
-    CHARACTER:  9
+    CHARACTER:  9,
+    KILLED:     10
 }
 export const Battlefield = {
     JOSEPH:             0,

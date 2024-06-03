@@ -271,7 +271,7 @@ export default class Attack extends Phase {
                                 selectedEvent.parentDeck.deck.splice(index,1);   
                                 
                             }
-                            
+                        this.soundKilled();  
                         this.defenderMinions.deck.splice(i,1);
                     }
                     
@@ -479,5 +479,9 @@ export default class Attack extends Phase {
             
         }
         return false;
+    }
+    soundKilled(){
+        this.assets.currentSound = Sound.KILLED;
+        this.assets.sounds[Sound.KILLED].volume = 1; 
     }
 } 
