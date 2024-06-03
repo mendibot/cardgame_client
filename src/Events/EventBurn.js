@@ -24,13 +24,13 @@ export default class EventBurn extends Events
     
         for (let i = 0; i < this.selectedMinion.events.length; i++) {
             if (this.selectedMinion.events[i].name === EffectId.OILED) {
-                id = this.selectedMinion.events[i].name;
+                id = this.selectedMinion.events[i].parentEventCard.id;
                 this.selectedMinion.events.splice(i, 1);
                 oiled = true;
                 break;
             }
         }
-    
+        
         for (let i = 0; i < this.eventPreparation.deck.length; i++) {
             if (this.eventPreparation.deck[i].id === id) {
                 this.eventPreparation.deck.splice(i, 1);
