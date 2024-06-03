@@ -47,7 +47,7 @@ export default class Card{
                 }
                 break;
             case CardStates.HOVER:
-                if (this.isPressedLeft && !this.parentDeck.isAnyCardSelected()) {
+                if (this.isPressedLeft && !this.parentDeck.isAnyCardSelected() && !this.parentDeck.isAnyCardZoomSelected()) {
                     this.zoomState = CardStates.SELECTED;
                 } else if (this.isPressedRight && !this.parentDeck.isAnyCardZoom()) {
                     this.soundZoom();

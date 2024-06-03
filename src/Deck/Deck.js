@@ -60,6 +60,15 @@ export default class Deck {
         }
         return false;
     }
+
+    isAnyCardZoomSelected() {
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].zoomState === CardStates.SELECTED) {
+                return true;
+            }
+        }
+        return false;
+    }
     
 
     setAllCardsNotSelectedInPhase() {
