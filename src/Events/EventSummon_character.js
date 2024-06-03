@@ -82,8 +82,8 @@ export default class EventSummon_character extends Events
             default:
                 break;
         }
-        let index = this.selectedEvent.parentDeck.deck.indexOf(this.selectedEvent);
-        this.selectedEvent.parentDeck.deck.splice(index, 1); // Elimina el evento de la baraja padre
+        // let index = this.selectedEvent.parentDeck.deck.indexOf(this.selectedEvent);
+        // this.selectedEvent.parentDeck.deck.splice(index, 1); // Elimina el evento de la baraja padre
         return true;
     }
     
