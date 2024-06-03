@@ -133,6 +133,18 @@ export default class Deck {
         let isCardEquipping = false;
         for (let i = 0; i < this.deck.length; i++) {
             if (this.deck[i].state === CardStates.EQUIPPING) {
+                console.log(this.deck[i]);
+                isCardEquipping = true;
+                break;
+            }
+        }
+        return isCardEquipping; 
+    }
+    isAnyCardUsing() {
+        let isCardEquipping = false;
+        for (let i = 0; i < this.deck.length; i++) {
+            if (this.deck[i].state === CardStates.EVENT_USING) {
+                console.log(this.deck[i]);
                 isCardEquipping = true;
                 break;
             }
