@@ -817,6 +817,11 @@ export default class Game {
                 if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos, card.xSize, card.ySize);
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 130, 30 * 2.3, 30 * 2.3);
+                    this.context.fillStyle = 'violet';
+                    this.context.font = '70px Enchanted_Lands';
+                    this.context.fillText(card.duration, card.xPos + card.xSize + 35, card.yPos + card.ySize - 74);
+                    this.context.strokeText(card.duration, card.xPos + card.xSize + 35, card.yPos + card.ySize - 74);
                 }
                 else if (card.category === "joseph" && (card.xPos <= 100 || card.xPos >= 1000)){
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize, littleImgYSize);
@@ -844,6 +849,7 @@ export default class Game {
                         }
                         this.context.font = '30px Enchanted_Lands';
                         this.context.fillText(card.attack + card.weapon.attack, card.xPos, card.yPos + card.ySize + 14);
+                        this.context.strokeText(card.attack + card.weapon.attack, card.xPos, card.yPos + card.ySize + 14);
                     } else {
                         this.context.font = '30px Enchanted_Lands';
                         this.context.fillStyle = 'black';
@@ -913,16 +919,21 @@ export default class Game {
                 break;
     
             case CardStates.HOVER:
-                if (card.category != "character") {
+                if (card.category != "character" && !(card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000)) {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 10, card.yPos + 6, littleImgXSize * 1.3, littleImgYSize * 1.3);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 15, card.xSize * 1.3, card.ySize * 1.3);
-                } else {
+                } else if(!(card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000)){
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 5, littleImgXSize * 2.2 * 1.2, littleImgYSize * 2.2 * 1.2);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 37, card.xSize * 1.2, card.ySize * 1.3);
                 }
                 if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3 * 1.14, littleImgYSize * 2.3 * 1.14);
-                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 15, card.xSize * 1.3, card.ySize * 1.3);
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3);
+                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos, card.xSize, card.ySize);
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 130, 30 * 2.3, 30 * 2.3);
+                    this.context.fillStyle = 'violet';
+                    this.context.font = '70px Enchanted_Lands';
+                    this.context.fillText(card.duration, card.xPos + card.xSize + 35, card.yPos + card.ySize - 74);
+                    this.context.strokeText(card.duration, card.xPos + card.xSize + 35, card.yPos + card.ySize - 74);
                 }
                 
     
@@ -943,6 +954,7 @@ export default class Game {
                         }
                         this.context.font = '40px Enchanted_Lands';
                         this.context.fillText(card.attack + card.weapon.attack, card.xPos - 15 , card.yPos + card.ySize + 31);
+                        this.context.strokeText(card.attack + card.weapon.attack, card.xPos - 15 , card.yPos + card.ySize + 31);
                     } else {
                         this.context.font = '40px Enchanted_Lands';
                         this.context.fillStyle = 'black';
@@ -1013,17 +1025,22 @@ export default class Game {
                 break;
     
             case CardStates.SELECTED:
-                if (card.category != "character") {
+                if (card.category != "character" && !(card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000)) {
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 18 + offset, card.yPos - 5 + offset, littleImgXSize * 1.4, littleImgYSize * 1.4);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 10, card.yPos - 15, card.xSize * 1.4, card.ySize * 1.4);
                 }
-                else {
+                else if(!(card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000)){
                     this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 5, littleImgXSize * 2.2 * 1.2, littleImgYSize * 2.2 * 1.2);
                     this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 15, card.yPos - 37, card.xSize * 1.2, card.ySize * 1.3);
                 }
                 if (card.category === "joseph" && card.xPos >= 100 && card.xPos <= 1000) {
-                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 2, card.yPos + 18, littleImgXSize * 2.3 * 1.26, littleImgYSize * 2.3 * 1.26);
-                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos - 10, card.yPos - 15, card.xSize * 1.4, card.ySize * 1.4);
+                    this.context.drawImage(this.assets.ImageSmallArray[card.cardId - 1], card.xPos + 22, card.yPos + 18, littleImgXSize * 2.3, littleImgYSize * 2.3);
+                    this.context.drawImage(this.assets.borderImgSmallArray[card.cardId - 1], card.xPos + 20, card.yPos, card.xSize, card.ySize);
+                    this.context.drawImage(this.assets.icons[0], card.xPos + card.xSize, card.yPos + card.ySize - 130, 30 * 2.3, 30 * 2.3);
+                    this.context.fillStyle = 'violet';
+                    this.context.font = '70px Enchanted_Lands';
+                    this.context.fillText(card.duration, card.xPos + card.xSize + 35, card.yPos + card.ySize - 74);
+                    this.context.strokeText(card.duration, card.xPos + card.xSize + 35, card.yPos + card.ySize - 74);
                 }
                 
     
@@ -1047,6 +1064,7 @@ export default class Game {
                         }
                         this.context.font = '45px Enchanted_Lands';
                         this.context.fillText(card.attack + card.weapon.attack, card.xPos - 10, card.yPos + card.ySize + 40);
+                        this.context.strokeText(card.attack + card.weapon.attack, card.xPos - 10, card.yPos + card.ySize + 40);
                     } else {
                         this.context.font = '45px Enchanted_Lands';
                         this.context.fillStyle = 'black';
