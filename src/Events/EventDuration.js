@@ -103,7 +103,7 @@ export default class EventDuration extends Events
                 {
                     this.josephDeck.deck[0].duration -= 1;
                 }
-            if (this.josephDeck.deck[0].duration === 0 && this.phase === 1)
+            if (this.josephDeck.deck[0].duration === 0 && this.phase === 0)
                 {
                     this.josephDeck.deck.splice(0);
 
