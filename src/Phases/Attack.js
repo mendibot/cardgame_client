@@ -343,6 +343,7 @@ export default class Attack extends Phase {
             else if(this.buttons[1][1].isPressed === true){
                 this.display = false;
                 Particles.initShield(this.defenderMinion.xPos,this.defenderMinion.yPos,this.particlesArray);
+                this.soundDefence()
                 return true;
             }
             else{
@@ -451,6 +452,14 @@ export default class Attack extends Phase {
         this.assets.currentSound = Sound.MISSILE;
         this.assets.sounds[Sound.MISSILE].volume = 1;
     }
+    soundKilled(){
+        this.assets.currentSound = Sound.KILLED;
+        this.assets.sounds[Sound.KILLED].volume = 1; 
+    }
+    soundDefence(){
+        this.assets.currentSound = Sound.DEFEND;
+        this.assets.sounds[Sound.DEFEND].volume = 1;
+    }
     initParticle(weapon){
         switch (weapon[0]) {
             case "Metal Cutlery":
@@ -480,8 +489,5 @@ export default class Attack extends Phase {
         }
         return false;
     }
-    soundKilled(){
-        this.assets.currentSound = Sound.KILLED;
-        this.assets.sounds[Sound.KILLED].volume = 1; 
-    }
+
 } 

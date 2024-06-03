@@ -253,6 +253,12 @@ export default class Assets
         this.killed.load();
         this.sounds.push(this.killed);
         this.asssetsToLoad.push(this.killed);
+
+        let defend = document.querySelector("#defend");
+        defend.addEventListener("canplaythrough", this.loadHandler.bind(this), false);
+        defend.load();
+        this.sounds.push(defend);
+        this.asssetsToLoad.push(defend);
         }  
 
     loadHandler() ///es asincrona y se ejecuta cuando los asssets esten cargados
