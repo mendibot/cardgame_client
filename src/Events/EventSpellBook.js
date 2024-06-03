@@ -11,7 +11,6 @@ export default class EventSpellBook extends Events
         this.selectedMinion = selectedMinion;
         this.deckEvents = deckEvents;
         this.parentEventCard = selectedEvent;
-        this.duration = selectedEvent.duration; 
         this.messages = messages;       
     }
 
