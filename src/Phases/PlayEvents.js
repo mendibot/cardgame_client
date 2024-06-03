@@ -31,6 +31,14 @@ export default class PlayEvents extends Phase {
 
     execute() {
         let selectCard;
+        if (this.preparationDeck.isAnyEventUsed()) {
+            let card =  this.preparationDeck.getEventUsed();
+                for (let i = 0; i < card.length; ++i){
+                    if(card[i].zoomState === CardStates.SELECTED){
+                    this.messages.temporalText.push(TemporalMessage.create("used",card[i].xPos + 30, card[i].yPos - 20, 40, 0, "red", MessageCategory.NORMAL));
+                    }
+                }
+            }
         if (!this.gridJoseph[this.current].isAnyCellOccupied())
             {
             if (this.hand.isAnyJosephSelected() || this.preparationDeck.isAnyCardEquipping() || this.preparationDeck.isAnyEventUsingCard()) {
