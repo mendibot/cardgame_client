@@ -94,10 +94,17 @@ export default class CardFactory {
                         quantity = this.cardData[i].quantity;
                         type = this.cardData[i].type;
                         attributes = this.cardData[i].attributes;
-                        turnForUse = attributes[1].turns_for_use;
-                        baseTurnForUse = attributes[1].turns_for_use;
                         let atributescopy = JSON.parse(JSON.stringify(this.cardData[i].attributes));
                         let effectscopy = JSON.parse(JSON.stringify(this.cardData[i].effects));
+                        if (nameEn === "Spellbook") {
+                            turnForUse = attributes[4].turns_for_use;
+                            baseTurnForUse = attributes[4].turns_for_use;
+                        }
+                        else{
+                            turnForUse = attributes[1].turns_for_use;
+                            baseTurnForUse = attributes[1].turns_for_use;
+                        }
+                        
     
                         smallBorder = this.cardData[i].border_small;
                         bigBorder = this.cardData[i].border_big;
