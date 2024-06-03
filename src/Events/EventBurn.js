@@ -63,14 +63,17 @@ export default class EventBurn extends Events
             if (this.selectedMinion.hp <= 0) {
                 this.selectedMinion.hp = 1;
             }
-    
+            
+            for (let i = 0; i < this.selectedMinion.events.length; i++) {
+                console.log(this.selectedMinion.events);
+                if (this.selectedMinion.events[i].name === 2){
+                    this.selectedMinion.events.splice(i, 1);
+                }
+                
+            }
+            
             id = this.selectedEvent.id;
     
-            this.selectedEvent.state = CardStates.NOT_SELECTED;
-            this.selectedEvent.zoomState = CardStates.NOT_SELECTED;
-            this.selectedEvent.xPos = -500;
-            this.selectedEvent.yPos = -500;
-            this.deckEvents.deck.push(this.selectedEvent);
     
             for (let i = 0; i < this.eventPreparation.deck.length; i++) {
                 if (this.eventPreparation.deck[i].id === id) {
