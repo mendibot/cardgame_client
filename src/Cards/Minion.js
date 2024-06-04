@@ -74,8 +74,9 @@ export default class Minion extends Card {
     }
     deleteDesiredEffect(selectedEvent)
     {
+        console.log(selectedEvent);
         let index;
-        if (selectedEvent.events.lenght > 0 && this.events.length > 0) {
+        if (selectedEvent.events.length > 0 && this.events.length > 0) {
             for (let m = 0; m < this.events.length; ++m)
                 {
                     for (let z = 0; z < selectedEvent.events.length; ++z)
