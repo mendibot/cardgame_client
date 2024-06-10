@@ -197,7 +197,7 @@ export default class Attack extends Phase {
                                 
                             }
                             for (let i = 0; i < this.preparationDeck.deck.length; i++) {
-                                if (this.preparationDeck.deck[i].events[0].length > 0) {
+                                if (this.preparationDeck.deck[i].events.length > 0) {
                                     this.preparationDeck.deck[i].xPos = -500;
                                     this.preparationDeck.deck[i].yPos = -500;
                                     this.preparationDeck.deck[i].state = CardStates.NOT_SELECTED;

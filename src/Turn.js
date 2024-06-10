@@ -232,6 +232,10 @@ export default class Turn{
                     this.healMinions();
                     globals.gameState = State.END_TURN;
                 }
+                break;
+
+            default:
+                console.log("not work");
         }
 
         this.gameOver()
